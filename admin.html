@@ -42,7 +42,6 @@
       margin-top: 12px;
       max-height: var(--list-visible-height, none);
       overflow-y: auto;
-      padding-right: 6px;
       align-content: start;
     }
 
@@ -275,16 +274,16 @@
     .team-admin-table td { height: 42px; padding: 7px 9px; vertical-align: middle; text-align: left; font-size: 15px; }
     .team-admin-table th:nth-child(1), .team-admin-table td:nth-child(1) { width: 52px; }
     .team-admin-table th:nth-child(2), .team-admin-table td:nth-child(2) { width: 150px; }
-    .team-admin-table th:nth-child(3), .team-admin-table td:nth-child(3) { width: 190px; }
-    .team-admin-table th:nth-child(4), .team-admin-table td:nth-child(4) { width: 130px; }
-    .team-admin-table th:nth-child(5), .team-admin-table td:nth-child(5) { width: 180px; }
-    .team-admin-table th:nth-child(6), .team-admin-table td:nth-child(6) { width: 140px; }
-    .team-admin-table th:nth-child(7), .team-admin-table td:nth-child(7) { width: 165px; }
-    .team-admin-table th:nth-child(8), .team-admin-table td:nth-child(8) { width: 125px; }
-    .team-admin-table th:nth-child(9), .team-admin-table td:nth-child(9) { width: 230px; }
+    .team-admin-table :is(th, td):nth-child(3) { width: 92px; }
+    .team-admin-table th:nth-child(4), .team-admin-table td:nth-child(4) { width: 190px; }
+    .team-admin-table th:nth-child(5), .team-admin-table td:nth-child(5) { width: 130px; }
+    .team-admin-table th:nth-child(6), .team-admin-table td:nth-child(6) { width: 180px; }
+    .team-admin-table th:nth-child(7), .team-admin-table td:nth-child(7) { width: 140px; }
+    .team-admin-table th:nth-child(8), .team-admin-table td:nth-child(8) { width: 165px; }
+    .team-admin-table th:nth-child(9), .team-admin-table td:nth-child(9) { width: 125px; }
+    .team-admin-table th:nth-child(10), .team-admin-table td:nth-child(10) { width: 156px; }
     .team-admin-table input[type="text"], .team-admin-table input[type="email"], .team-admin-table input[type="tel"] { width: 100%; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 0; background: transparent; text-align: left; font-size: 15px; }
     .team-admin-table input[type="text"]:focus, .team-admin-table input[type="email"]:focus, .team-admin-table input[type="tel"]:focus { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 4px; }
-    .team-photo-actions { display: flex; align-items: center; justify-content: flex-start; gap: 8px; min-width: 0; }
     .team-photo-picker { position: relative; display: grid; place-items: center; flex: 0 0 70px; width: 70px; height: 64px; padding: 0; overflow: hidden; border: 2px solid var(--green); border-radius: 10px; background: #fff; cursor: pointer; }
     .team-admin-photo { width: 100%; height: 100%; display: block; object-fit: cover; }
     .team-photo-picker-empty { background: #fff; }
@@ -293,9 +292,9 @@
     .team-row-actions { display: flex; align-items: center; justify-content: flex-start; gap: 12px; }
     .team-row-actions { gap: 6px; }
     .team-row-actions .btn { min-width: 58px; min-height: 34px; padding: 5px 9px; font-size: 12px; }
-    #volunteer-panel .team-row-actions { flex-wrap: wrap; gap: 10px; }
-    #volunteer-panel .btn:not(.dashboard-section-toggle), #volunteer-panel .entry-name { min-height: 44px; padding: 9px 15px; font-size: 15px; }
-    #volunteer-panel .entry-name { overflow-wrap: anywhere; }
+    :is(#volunteer-panel, #reviews-panel) .volunteer-card-header .btn { min-width: 72px; min-height: 40px; padding: 7px 12px; font-size: 15px; flex-shrink: 0; }
+    :is(#volunteer-panel, #reviews-panel) .entry-name { min-height: 40px; overflow-wrap: anywhere; }
+    .team-admin-table .team-row-actions { width: max-content; }
     .team-row-actions [data-team-remove] { min-width: 72px; }
     .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); border: 0; }
     .dashboard[data-permission="member"] .admin-only { display: none !important; }
@@ -369,8 +368,36 @@
     .financial-records-header .btn-light { flex: 0 0 auto; }
     .financial-records-access { margin: 6px 0 0; color: #e1f1e9; font-size: .88rem; }
     .financial-records-content { padding: 18px clamp(16px, 3vw, 30px); }
+    .financial-records-group {
+      min-width: 0;
+      padding: clamp(12px, 2vw, 20px);
+      border: 1px solid #d4e5db;
+      border-radius: 12px;
+      background: #fff;
+    }
+    .financial-doc-actions [data-doc-action="view"] { --doc-action-color: #a7cfee; --doc-action-ink: #1e4c72; }
+    .financial-doc-actions [data-doc-action="download"] { --doc-action-color: #a6d8bf; --doc-action-ink: #155841; }
+    .financial-doc-actions [data-doc-action="edit"] { --doc-action-color: #f2ce84; --doc-action-ink: #6d480b; }
+    .financial-doc-actions [data-doc-action="history"] { --doc-action-color: #d4bce9; --doc-action-ink: #573775; }
+    .financial-doc-actions .btn-light:is([data-doc-action="view"], [data-doc-action="download"], [data-doc-action="edit"], [data-doc-action="history"]) {
+      background: color-mix(in srgb, var(--doc-action-color) 50%, white);
+      border-color: var(--doc-action-color);
+      color: var(--doc-action-ink);
+    }
+    .financial-doc-actions .btn-light:is([data-doc-action="view"], [data-doc-action="download"], [data-doc-action="edit"], [data-doc-action="history"]):is(:hover, :focus-visible) {
+      background: color-mix(in srgb, var(--doc-action-color) 75%, white);
+    }
+    .financial-records-group + .financial-records-group { margin-top: 16px; }
+    .financial-records-overview .financial-summary-note { margin-bottom: 0; }
+    .financial-records-year .financial-checklist { margin-top: 0; background: #f4f8f5; }
+    .financial-records-year .financial-checklist[hidden] + .financial-records-heading {
+      margin-top: 0; padding-top: 0; border-top: 0;
+    }
     .financial-records-filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
-    .financial-records-summary { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin: 16px 0 0; }
+    .financial-records-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 16px 0 0; }
+    @media (max-width: 768px) {
+      .financial-records-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     .financial-summary-card { background: #f2f8f4; border: 1px solid #d4e5db; border-radius: 13px; padding: 13px 16px; }
     .financial-summary-card dt { color: var(--muted); font-size: .88rem; }
     .financial-summary-card dd { margin: 3px 0 0; color: var(--green-dark); font-size: clamp(1rem, 3vw, 1.4rem); font-weight: 700; overflow-wrap: anywhere; }
@@ -508,6 +535,21 @@
     [aria-expanded="true"] > .dashboard-section-chevron { transform: translateY(2px) rotate(225deg); }
     #financial-doc-form-message.is-error, #financial-doc-success.is-error { color:#a92328; font-weight:650; }
     .dashboard-panel-count { color:inherit; font-size:.78em; font-weight:700; margin-inline-start:.4em; white-space:nowrap; }
+    .dashboard-section-intro, .financial-records-toolbar, .financial-checklist-heading {
+      display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px;
+    }
+    .dashboard-section-intro { margin-bottom: 14px; }
+    .dashboard-section-intro > p { flex: 1 1 320px; margin: 0; }
+    .dashboard-section-intro .dashboard-panel-actions, .report-end-action { margin-inline-start: auto; }
+    .financial-records-toolbar .financial-records-tabs { margin-block: 0; }
+    .financial-checklist-heading { margin-bottom: 6px; }
+    .financial-checklist-heading #financial-checklist-status { margin: 0; }
+    .dashboard-panel-note { margin: 0; }
+    .dashboard-panel-note + .dashboard-panel-content:not([hidden]) > form { margin-top: 14px; }
+    .panel:has(.dashboard-section-toggle[aria-expanded="false"]) > .dashboard-section-intro .dashboard-panel-actions { display: none; }
+    .panel:has(.dashboard-section-toggle[aria-expanded="false"]) > .dashboard-section-intro { margin-bottom: 0; }
+    #dashboard > .grid-2 > .panel:has(.dashboard-section-toggle[aria-expanded="false"]) { padding-bottom: 12px; }
+    #dashboard > .grid-2 > .panel:has(.dashboard-section-toggle[aria-expanded="false"]) > .expense-report-heading { margin-bottom: 12px; }
     .dashboard-panel-content[hidden], .dashboard-section-toggle[hidden] { display: none !important; }
     #dashboard .report-pending-only tr[data-report-published],
     #dashboard .panel:not(.report-pending-only) tr[data-report-pending-empty] { display: none; }
@@ -526,6 +568,7 @@ body input:is([type=checkbox],[type=radio]):focus-visible{outline:2px solid #126
 body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allowed}
 @media(forced-colors:active){body input:is([type=checkbox],[type=radio]){appearance:auto}}
 </style>
+<link rel="stylesheet" href="legal-compliance.css">
 </head>
 <body>
   <div class="topbar">
@@ -580,6 +623,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         <div class="grid-2 admin-only">
           <section class="panel">
             <h2 id="impact-panel-title">Impact Data</h2>
+            <p class="dashboard-panel-note">Update homepage impact totals.</p>
             <form id="stats-form">
               <div class="form-grid">
                 <label>
@@ -616,6 +660,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
 
           <section class="panel">
             <h2 id="notice-panel-title">Notice Format</h2>
+            <p class="dashboard-panel-note">Update the notice shown on the homepage.</p>
             <form id="notice-form">
               <div class="form-grid">
                 <label>
@@ -665,48 +710,56 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
 
 
 
+<section class="panel trustee-report legal-ui" id="legal-admin"><div class="expense-report-heading"><h2>Legal &amp; Statutory Compliance Management</h2></div><p class="dashboard-panel-note">Manage registrations, permissions, publication and renewals.</p><p id="legal-status" role="status"></p><h1>Legal & Statutory Compliance Management</h1><p>Manage registrations, permissions, publication and renewals.</p></div><div class="stats" id="stats"></div><div class="panel"><div class="row"><h2>Legal Records <span id="count"></span></h2><button class="primary" data-legal-admin hidden onclick="legalEdit()">+ Add Document</button></div><div class="toolbar"><input id="search" placeholder="Search documents"><select id="category" style="width:auto"></select><button onclick="loadLegalRecords()">Refresh</button><button data-legal-admin hidden onclick="legalExport()">Export CSV</button></div><div class="scroll"><table><thead><tr><th>Sr.</th><th>Document</th><th>Category</th><th>Access</th><th>Status</th><th>Valid until</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div></div><details><summary>Compliance Renewal Tracker</summary><div class="panel" id="renewRows"></div></details><dialog id="legal-editor" aria-labelledby="formTitle"><h2 id="formTitle">Add New Legal Document</h2><form id="docForm" class="panel"><h2>Basic Document Information</h2><div class="formgrid"><label>Document Category *<select name="category" required id="formCategory"></select></label><label>Document Name *<input name="name" maxlength="140" required></label><label>Registration / Certificate Number<input name="number"></label><label>Issuing Authority *<input name="authority" maxlength="160" required></label><label>Issue Date *<input type="date" name="issue" required></label><label>Validity Type<select name="validity"><option>Permanent</option><option>Fixed Validity</option><option>Not Applicable</option></select></label><label id="expiryField" hidden>Valid Until *<input type="date" name="expiry"></label><label>Renewal Reminder<select name="reminder"><option>30 days</option><option>60 days</option><option>90 days</option><option>7 days</option></select></label></div><label style="margin-top:16px">Description<textarea name="description" rows="2"></textarea></label><div class="section"><h2>Upload Legal Document</h2><p>PDF, JPG or PNG, up to 10 MB.</p><input type="file" name="file" accept=".pdf,.jpg,.jpeg,.png"></div><div class="section"><h2>Document Access Permission</h2><label>Access<select name="access"><option>Private</option><option>Restricted</option><option>Public</option></select></label></div><div class="section" id="displaySettings"><h2>Website Display Settings</h2><div class="checks"><label><input type="checkbox" name="home">Show on Home Page</label><label><input type="checkbox" name="listing">Show on Legal Documents Page</label><label><input type="checkbox" name="preview">Allow Public Preview</label><label><input type="checkbox" name="download">Allow Public Download</label><label><input type="checkbox" name="showNumber">Show Registration Number</label></div><label>Display Order<input type="number" name="order" min="1" value="1"></label></div><div class="actions"><button type="button" onclick="document.getElementById('legal-editor').close()">Cancel</button><button type="submit" value="Draft">Save Draft</button><button class="primary" type="submit" value="Published">Upload & Publish</button></div><p id="legal-form-status" role="status"></p></form></dialog></section>
         <section class="panel trustee-report" id="financial-documents-panel" aria-labelledby="financial-records-title">
           <header class="financial-records-header">
             <div class="expense-report-heading">
               <div><h2 id="financial-records-title">Financial &amp; Compliance Records</h2>
                 <p class="financial-records-access">Authorized Trustees &amp; Admin Only</p>
               </div>
-              <button class="btn btn-light" id="financial-doc-new" type="button" aria-haspopup="dialog" hidden>Upload Financial Document</button>
             </div>
           </header>
           <div class="financial-records-content">
-            <div class="financial-records-filters">
-              <label>Select Financial Year<select id="financial-doc-year"></select></label>
-              <label>Search Documents<input id="financial-doc-search" type="search" placeholder="Search document name" /></label>
+            <div class="financial-records-group financial-records-overview">
+              <div class="financial-records-filters">
+                <label>Select Financial Year<select id="financial-doc-year"></select></label>
+                <label>Search Documents<input id="financial-doc-search" type="search" placeholder="Search document name" /></label>
+              </div>
+              <dl class="financial-records-summary" id="financial-doc-summary" hidden>
+                <div class="financial-summary-card"><dt>Total Income</dt><dd id="financial-doc-income">&mdash;</dd></div>
+                <div class="financial-summary-card"><dt>Total Expenditure</dt><dd id="financial-doc-spent">&mdash;</dd></div>
+                <div class="financial-summary-card"><dt>Closing Fund Balance</dt><dd id="financial-doc-balance">&mdash;</dd></div>
+                <div class="financial-summary-card"><dt>Uploaded Documents</dt><dd id="financial-doc-count">&mdash;</dd></div>
+              </dl>
+              <p class="financial-summary-note" id="financial-doc-summary-note" hidden>Based on published Trust finance records.</p>
             </div>
-            <dl class="financial-records-summary" id="financial-doc-summary" hidden>
-              <div class="financial-summary-card"><dt>Total Income</dt><dd id="financial-doc-income">&mdash;</dd></div>
-              <div class="financial-summary-card"><dt>Total Expenditure</dt><dd id="financial-doc-spent">&mdash;</dd></div>
-              <div class="financial-summary-card"><dt>Closing Fund Balance</dt><dd id="financial-doc-balance">&mdash;</dd></div>
-              <div class="financial-summary-card"><dt>Uploaded Documents</dt><dd id="financial-doc-count">&mdash;</dd></div>
-            </dl>
-            <p class="financial-summary-note" id="financial-doc-summary-note" hidden>Based on published Trust finance records.</p>
-            <div class="financial-records-heading">
-              <h3 id="financial-doc-list-title">Financial Documents</h3>
-              <span class="financial-year-status" id="financial-doc-year-status" hidden></span>
+            <div class="financial-records-group financial-records-year">
+              <div class="financial-checklist" hidden>
+                <div class="financial-checklist-heading"><p id="financial-checklist-status" role="status"></p><span class="financial-year-status" id="financial-doc-year-status" hidden></span></div>
+                <progress id="financial-checklist-progress" max="8" value="0" aria-label="Year-end compliance progress"></progress>
+                <details>
+                  <summary>Financial Year Closing Checklist</summary>
+                  <div id="financial-checklist-options"></div>
+                </details>
+              </div>
+              <div class="financial-records-heading">
+                <h3 id="financial-doc-list-title">Financial Documents</h3>
+              </div>
+              <div id="financial-documents-details">
+                <div class="financial-records-toolbar">
+                  <div class="financial-records-tabs" id="financial-doc-tabs" role="group" aria-label="Document categories">
+                    <button class="btn btn-light" type="button" data-record-filter="all" aria-pressed="true">All Documents</button>
+                    <button class="btn btn-light" type="button" data-record-filter="financial" aria-pressed="false">Financial</button>
+                    <button class="btn btn-light" type="button" data-record-filter="tax" aria-pressed="false">Tax &amp; Audit</button>
+                    <button class="btn btn-light" type="button" data-record-filter="annual" aria-pressed="false">Annual Reports</button>
+                  </div>
+                  <button class="btn btn-primary" id="financial-doc-new" type="button" aria-haspopup="dialog" hidden>Upload Financial Document</button>
+                </div>
+                <p id="financial-doc-message" role="status"></p>
+                <div id="financial-doc-list"></div>
+                <p class="financial-records-footer">Confidential Records &middot; Sarvahit Charitable Trust</p>
+              </div>
             </div>
-            <div class="financial-records-tabs" id="financial-doc-tabs" role="group" aria-label="Document categories">
-              <button class="btn btn-light" type="button" data-record-filter="all" aria-pressed="true">All Documents</button>
-              <button class="btn btn-light" type="button" data-record-filter="financial" aria-pressed="false">Financial</button>
-              <button class="btn btn-light" type="button" data-record-filter="tax" aria-pressed="false">Tax &amp; Audit</button>
-              <button class="btn btn-light" type="button" data-record-filter="annual" aria-pressed="false">Annual Reports</button>
-            </div>
-            <p id="financial-doc-message" role="status"></p>
-            <div id="financial-doc-list"></div>
-            <div class="financial-checklist" hidden>
-              <p id="financial-checklist-status" role="status"></p>
-              <progress id="financial-checklist-progress" max="8" value="0" aria-label="Year-end compliance progress"></progress>
-              <details>
-                <summary>Financial Year Closing Checklist</summary>
-                <div id="financial-checklist-options"></div>
-              </details>
-            </div>
-            <p class="financial-records-footer">Confidential Records &middot; Sarvahit Charitable Trust</p>
           </div>
         </section>
 
@@ -755,13 +808,14 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
           </form>
         </dialog>
         <section class="panel trustee-report" id="expense-report">
-          <div class="expense-report-heading"><h2>Expense Report</h2><button class="btn btn-primary" type="button" id="open-finance-ledger" hidden>Financial Ledger</button></div>
+          <div class="expense-report-heading"><h2>Expense Report</h2></div>
           <p>Review recorded expenses by year or month. Only approved expenses are included in the public financial totals.</p>
           <div class="report-filters">
             <label>Year<select id="expense-year"><option value="all">All Years</option></select></label>
             <label>Month<select id="expense-month"><option value="all">All Months</option><option value="0">January</option><option value="1">February</option><option value="2">March</option><option value="3">April</option><option value="4">May</option><option value="5">June</option><option value="6">July</option><option value="7">August</option><option value="8">September</option><option value="9">October</option><option value="10">November</option><option value="11">December</option></select></label>
             <button class="btn btn-primary" type="button" id="refresh-expenses">Refresh</button>
             <button class="btn btn-primary" type="button" id="export-expenses">Download Excel</button>
+            <button class="btn btn-primary report-end-action" type="button" id="open-finance-ledger" hidden>Financial Ledger</button>
           </div>
           <div class="report-summary">
             <div class="report-stat">Selected Expenses<strong id="expense-selected-total">INR 0.00</strong></div>
@@ -771,7 +825,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
           <div class="table-wrap"><table class="donation-table"><thead><tr><th>Date</th><th>Time</th><th>Donation Purpose</th><th>Payee</th><th>Payment type</th><th>Amount</th><th>Submitted by</th><th>Status</th><th>Receipt / Bill</th><th class="admin-only">Actions</th></tr></thead><tbody id="expense-list"><tr><td colspan="10">Login to load expense data.</td></tr></tbody></table></div>
         </section>
         <section class="panel">
-          <div class="expense-report-heading"><h2 id="donation-panel-title">Donation Report</h2><button class="btn btn-primary" type="button" id="open-cash-donation">Add Donation</button></div>
+          <div class="expense-report-heading"><h2 id="donation-panel-title">Donation Report</h2></div>
           <p>Online donations are included in public totals only after you verify and publish them. Pending submissions remain visible here for review.</p>
           <div class="report-filters">
             <label>
@@ -792,6 +846,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
             </label>
             <button class="btn btn-primary" type="button" id="refresh-donations">Refresh</button>
             <button class="btn btn-primary" type="button" id="export-donations">Download Excel</button>
+            <button class="btn btn-primary report-end-action" type="button" id="open-cash-donation">Add Donation</button>
           </div>
           <div class="report-summary">
             <div class="report-stat">Published Total<strong id="donation-selected-total">INR 0</strong></div>
@@ -807,12 +862,12 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         </section>
 
         <section class="panel admin-only" id="team-admin-panel">
-          <div class="expense-report-heading"><h2>Our Leadership &amp; Team</h2><div class="team-admin-actions"><button class="btn btn-primary" type="button" id="open-trustee-access" aria-haspopup="dialog">Login Access</button><button class="btn btn-primary" type="button" id="refresh-team-members">Refresh</button></div></div>
-          <p>Manage the Founder &amp; President and ten core team profiles. Saving a new photo replaces the previous Drive photo. Remove Photo moves it to Drive trash and removes it from the website.</p>
+          <div class="expense-report-heading"><h2>Our Leadership &amp; Team</h2></div>
+          <div class="dashboard-section-intro"><p>Manage the Founder &amp; President and ten core team profiles. Saving a new photo replaces the previous Drive photo. Remove Photo moves it to Drive trash and removes it from the website.</p><div class="dashboard-panel-actions"><button class="btn btn-primary" type="button" id="open-trustee-access" aria-haspopup="dialog">Login Access</button><button class="btn btn-primary" type="button" id="refresh-team-members">Refresh</button></div></div>
           <div class="table-wrap">
             <table class="donation-table team-admin-table">
-              <thead><tr><th>Sr.No</th><th>Designation</th><th>Name</th><th>Contact</th><th>Email ID</th><th>PAN</th><th>Address</th><th>Contribution</th><th>Photo</th></tr></thead>
-              <tbody id="team-admin-list"><tr><td colspan="9">Login to load team profiles.</td></tr></tbody>
+              <thead><tr><th>Sr.No</th><th>Designation</th><th>Photo</th><th>Name</th><th>Contact</th><th>Email ID</th><th>PAN</th><th>Address</th><th>Contribution</th><th>Actions</th></tr></thead>
+              <tbody id="team-admin-list"><tr><td colspan="10">Login to load team profiles.</td></tr></tbody>
             </table>
           </div>
           <div class="message" id="team-admin-message" role="status"></div>
@@ -821,15 +876,14 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         <section class="panel admin-only" id="media-social-panel" aria-labelledby="media-social-title">
           <div class="expense-report-heading">
             <h2 id="media-social-title">Media &amp; Social Management</h2>
-            <button class="btn btn-primary" type="button" id="media-studio-toggle" aria-expanded="false" aria-controls="media-studio-container">Open Media Studio</button>
           </div>
-          <p>Manage program media, prepare watermarked content, and open your publishing destinations.</p>
+          <p class="dashboard-section-intro">Manage program media, prepare watermarked content, and open your publishing destinations.</p>
           <div class="team-admin-actions media-destinations">
             <a class="btn btn-light" href="https://drive.google.com/drive/folders/1s_N4J6ed4EDn_cj7UpqBb3pDjcA4VAdv" target="_blank" rel="noopener noreferrer">Program Photos Folder</a>
             <a class="btn btn-light" href="https://drive.google.com/file/d/1UWrgO3w4EcsO-GG9YUjRubZfDGYgB-g7/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Trust Watermark</a>
             <a class="btn btn-light" href="https://studio.youtube.com/channel/UCArUc8vHzOs3uQyhDwbl5eA/videos/upload?filter=%5B%5D&amp;sort=%7B%22columnType%22%3A%22date%22%2C%22sortOrder%22%3A%22DESCENDING%22%7D" target="_blank" rel="noopener noreferrer">YouTube Studio Upload</a>
           </div>
-          <div id="media-studio-container" hidden></div>
+          <div id="media-studio-container"></div>
           <template id="media-studio-template">
             <iframe class="media-studio-frame" title="Sarvahit Media Studio" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-downloads allow-popups allow-popups-to-escape-sandbox" allow="clipboard-write" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Sarvahit Media Studio V02&lt;/title&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;trust-portal.css&quot;&gt;&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;&lt;style&gt;
 *{box-sizing:border-box}body{margin:0;background:#f3f6f4;color:#20382f;font:15px system-ui,sans-serif}header{background:#173f35;color:white;padding:24px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px}header small{color:#e8d9ae;letter-spacing:2px}h1,h2,h3{margin:0 0 12px}h1{font-size:26px}h2{font-size:22px}p{line-height:1.6}main{max-width:1400px;margin:auto;display:grid;grid-template-columns:240px 1fr;gap:24px;padding:24px}nav,section,.card{background:white;border:1px solid #dce5df;border-radius:14px;padding:22px;box-shadow:0 3px 12px #173f3508}nav{align-self:start;position:sticky;top:16px}nav button{display:block;width:100%;text-align:left;background:transparent;color:#345448;margin:4px 0}nav button.active,nav button:hover{background:#e0eee5;color:#173f35}button{border:0;border-radius:8px;padding:11px 16px;background:#173f35;color:white;font:inherit;font-weight:600;cursor:pointer}button.secondary{background:#e8efeb;color:#173f35}button.danger{background:#a52d2d}button:hover{filter:brightness(1.08)}section{display:none}section.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.stat strong{display:block;font-size:30px;color:#176547}.muted,small{color:#64786d}.notice{background:#fff6df;border:1px solid #e7d5a5;padding:12px;border-radius:8px;margin-bottom:18px}label{display:block;font-weight:600;margin:12px 0 6px}input,select,textarea{width:100%;padding:11px;border:1px solid #c9d7ce;border-radius:8px;background:white;font:inherit;color:inherit}input[type=checkbox]{width:auto}input[type=range]{padding:0}textarea{min-height:90px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.drop{border:2px dashed #a9c3b4;border-radius:12px;padding:20px;background:#f6faf7}.media{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:20px}.media article{border:1px solid #dce5df;border-radius:12px;overflow:hidden;background:white}.media article&gt;div{padding:14px}.media img,.media video{width:100%;aspect-ratio:4/3;object-fit:cover;background:#e4eee7}.preview{position:relative;background:linear-gradient(140deg,#a8c8b3,#345c49);min-height:240px;border-radius:12px;overflow:hidden;display:grid;place-items:center;color:white}.preview img{width:100%;display:block}.preview .mark{position:absolute;right:2%;bottom:2%;width:18%;opacity:.4;text-align:center;font-weight:bold;font-size:12px}.mark img{width:100%}.pill{background:#e3efe7;border-radius:20px;padding:5px 10px;font-size:12px}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.row&gt;*{flex:1}progress{width:100%;accent-color:#176547}footer{text-align:center;padding:20px;color:#64786d} @media(max-width:800px){main{display:block;padding:12px}nav{position:static;display:flex;overflow:auto;gap:5px;margin-bottom:12px;padding:8px}nav button{white-space:nowrap;width:auto}.stats{grid-template-columns:repeat(2,1fr)}header{padding:18px}section{padding:16px}}@media(max-width:480px){.grid:not(.stats){grid-template-columns:1fr}h1{font-size:20px}}
@@ -937,8 +991,20 @@ main section :is(input[type=checkbox],input[type=radio]){
 main section :is(input[type=checkbox],input[type=radio]):checked{background:var(--green);border-color:var(--green)}
 main section :is(input[type=checkbox],input[type=radio]):disabled{opacity:.55;cursor:not-allowed}
 #mediaList .media-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:#e7f1eb}
-#mediaList .media-actions button{width:100%;min-width:0;text-align:center;line-height:1.2;background:var(--green-dark);border-color:var(--green-dark);color:#fff}
-#mediaList .media-actions button:is(:hover,:focus-visible){background:var(--green);border-color:var(--green);color:#fff}
+#mediaList .media-actions button{display:grid;place-items:center;box-sizing:border-box;width:100%;min-width:0;height:44px;min-height:44px;padding:6px;text-align:center;line-height:1.2;background:color-mix(in srgb,var(--media-action-tint) 50%,white);border:1px solid var(--media-action-tint);color:var(--media-action-text)}
+#mediaList .media-actions button:is(:hover,:focus-visible){background:color-mix(in srgb,var(--media-action-tint) 75%,white)}
+#mediaList .media-preview-action{--media-action-tint:#a7cfee;--media-action-text:#1e4c72}
+#mediaList .media-download-action{--media-action-tint:#a6d8bf;--media-action-text:#155841}
+#mediaList .media-visibility-action{--media-action-tint:#f2ce84;--media-action-text:#6d480b}
+#mediaList .media-actions .btn-danger{--media-action-tint:#efb3b3;--media-action-text:#922424}
+main #videoForm{display:grid;gap:14px}
+main #videoForm label{margin:0;line-height:1.3}
+main #videoForm label:has(&gt; :is(input,textarea,select):not([type=checkbox])){gap:4px}
+main #videoForm .grid{margin:0;align-items:start}
+main #videoForm textarea{min-height:76px}
+main #videoForm &gt; button{justify-self:start}
+main #videoForm &gt; p{margin:0}
+main #videoForm [role=status]:empty{display:none}
 #mediaList button.studio-card-cover img{object-fit:contain;object-position:center;background:#e5efe8}
 #mediaList article,#galleryList article{display:flex;flex-direction:column;min-width:0}
 #mediaList .media-actions,#galleryList .gallery-card-action{margin-top:auto}
@@ -954,7 +1020,7 @@ main section :is(input[type=checkbox],input[type=radio]):disabled{opacity:.55;cu
 &lt;section id=&quot;dashboard&quot; class=&quot;active&quot;&gt;&lt;h2&gt;Media Dashboard&lt;/h2&gt;&lt;p class=&quot;muted&quot;&gt;Upload once, organize by program, prepare for publication.&lt;/p&gt;&lt;div class=&quot;grid stats&quot; id=&quot;stats&quot;&gt;&lt;/div&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button onclick=&quot;go('programs')&quot;&gt;+ Create program&lt;/button&gt;&lt;button onclick=&quot;go('photos')&quot;&gt;Upload photos&lt;/button&gt;&lt;button onclick=&quot;go('videos')&quot;&gt;Prepare YouTube video&lt;/button&gt;&lt;/div&gt;&lt;h3 style=&quot;margin-top:30px&quot;&gt;Recent programs&lt;/h3&gt;&lt;div id=&quot;recent&quot;&gt;&lt;/div&gt;&lt;p id=&quot;studio-videos-status&quot; class=&quot;muted&quot; role=&quot;status&quot; hidden&gt;&lt;/p&gt;&lt;/section&gt;
 &lt;section id=&quot;programs&quot;&gt;&lt;h2&gt;Create &amp; Manage Programs&lt;/h2&gt;&lt;p id=&quot;program-folders-status&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;form id=&quot;programForm&quot;&gt;&lt;div class=&quot;grid&quot;&gt;&lt;div&gt;&lt;label&gt;Program name *&lt;/label&gt;&lt;input name=&quot;name&quot; required&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Category *&lt;/label&gt;&lt;select name=&quot;category&quot; required&gt;&lt;option value=&quot;&quot;&gt;Select Drive category&lt;/option&gt;&lt;option value=&quot;__new&quot;&gt;Add new category…&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Program date *&lt;/label&gt;&lt;input type=&quot;date&quot; name=&quot;date&quot; required&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Location *&lt;/label&gt;&lt;input name=&quot;location&quot; required&gt;&lt;/div&gt;&lt;div&gt;&lt;label for=&quot;studio-country&quot;&gt;Country&lt;/label&gt;&lt;select id=&quot;studio-country&quot; name=&quot;country&quot; autocomplete=&quot;country-name&quot;&gt;&lt;option selected&gt;India&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div&gt;&lt;label for=&quot;studio-state&quot;&gt;State&lt;/label&gt;&lt;select id=&quot;studio-state&quot; name=&quot;state&quot; autocomplete=&quot;address-level1&quot;&gt;&lt;option value=&quot;&quot;&gt;Select state&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div&gt;&lt;label for=&quot;studio-city&quot;&gt;City&lt;/label&gt;&lt;select id=&quot;studio-city&quot; name=&quot;city&quot; autocomplete=&quot;address-level2&quot;&gt;&lt;option value=&quot;&quot;&gt;Select city&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;p data-location-status role=&quot;status&quot; hidden&gt;&lt;/p&gt;&lt;div&gt;&lt;label&gt;PIN code&lt;/label&gt;&lt;input name=&quot;pin&quot; inputmode=&quot;numeric&quot; pattern=&quot;[0-9]{6}&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Beneficiaries&lt;/label&gt;&lt;input name=&quot;beneficiaries&quot; type=&quot;number&quot; min=&quot;0&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Volunteers&lt;/label&gt;&lt;input name=&quot;volunteers&quot; type=&quot;number&quot; min=&quot;0&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Working partner&lt;/label&gt;&lt;input name=&quot;partner&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Cover photo&lt;input name=&quot;cover&quot; type=&quot;file&quot; accept=&quot;image/*&quot;&gt;&lt;/label&gt;&lt;small&gt;Optional. The first program photo is used by default.&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;&lt;label&gt;Description *&lt;/label&gt;&lt;textarea name=&quot;description&quot; required&gt;&lt;/textarea&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;featured&quot;&gt; Feature on homepage&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;consent&quot; required&gt; Appropriate media publication consent obtained&lt;/label&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button&gt;Save program locally&lt;/button&gt;&lt;/div&gt;&lt;p id=&quot;programSaveStatus&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;/form&gt;&lt;h3 class=&quot;studio-list-title&quot;&gt;Saved Programs&lt;/h3&gt;&lt;div id=&quot;programList&quot; class=&quot;card&quot;&gt;&lt;select id=&quot;savedProgram&quot; aria-label=&quot;Saved program&quot;&gt;&lt;/select&gt;&lt;button type=&quot;button&quot; id=&quot;deleteSavedProgram&quot; class=&quot;danger&quot;&gt;Delete program&lt;/button&gt;&lt;/div&gt;&lt;/section&gt;
 &lt;section id=&quot;photos&quot;&gt;&lt;h2&gt;Upload Program Photos&lt;/h2&gt;&lt;details class=&quot;studio-folders&quot;&gt;&lt;summary&gt;Google Drive Program Folders &lt;span id=&quot;studio-folders-status&quot; role=&quot;status&quot;&gt;&lt;/span&gt;&lt;/summary&gt;&lt;ul id=&quot;studio-drive-folders&quot; class=&quot;studio-scroll&quot;&gt;&lt;/ul&gt;&lt;/details&gt;&lt;label&gt;Program *&lt;/label&gt;&lt;select class=&quot;programSelect&quot; id=&quot;photoProgram&quot;&gt;&lt;/select&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; id=&quot;photoWatermark&quot; checked&gt; Apply Trust watermark&lt;/label&gt;&lt;div class=&quot;drop&quot;&gt;&lt;label&gt;Choose multiple photos&lt;/label&gt;&lt;input id=&quot;photoFiles&quot; type=&quot;file&quot; accept=&quot;image/jpeg,image/png,image/webp&quot; multiple&gt;&lt;small&gt;Photos upload to a Drive folder named after the selected program.&lt;/small&gt;&lt;/div&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; id=&quot;photoConsent&quot;&gt; Confirm permission to process these photos&lt;/label&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button id=&quot;uploadProgramPhotos&quot; type=&quot;button&quot; onclick=&quot;processPhotos()&quot;&gt;Process &amp; Upload to Google Drive&lt;/button&gt;&lt;/div&gt;&lt;button type=&quot;button&quot; class=&quot;secondary&quot; id=&quot;retryPhotoUpload&quot; onclick=&quot;retryDrivePhotos()&quot;&gt;Retry pending uploads&lt;/button&gt;&lt;progress id=&quot;photoProgress&quot; value=&quot;0&quot; max=&quot;100&quot;&gt;&lt;/progress&gt;&lt;p id=&quot;photoStatus&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;/section&gt;
-&lt;section id=&quot;videos&quot;&gt;&lt;h2&gt;YouTube Video Preparation&lt;/h2&gt;&lt;p&gt;&lt;a  href=&quot;https://studio.youtube.com/channel/UCArUc8vHzOs3uQyhDwbl5eA/videos/upload?filter=%5B%5D&amp;amp;sort=%7B%22columnType%22%3A%22date%22%2C%22sortOrder%22%3A%22DESCENDING%22%7D&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;Open YouTube Studio upload&lt;/a&gt;&lt;/p&gt;&lt;p class=&quot;muted&quot;&gt;Save the title and description here, then upload the video file with the YouTube Studio link above.&lt;/p&gt;&lt;form id=&quot;videoForm&quot;&gt;&lt;label&gt;Program *&lt;/label&gt;&lt;select class=&quot;programSelect&quot; name=&quot;program&quot; required&gt;&lt;/select&gt;&lt;label&gt;Video title *&lt;/label&gt;&lt;input name=&quot;title&quot; required maxlength=&quot;100&quot;&gt;&lt;label&gt;Description&lt;/label&gt;&lt;textarea name=&quot;description&quot;&gt;&lt;/textarea&gt;&lt;label&gt;Tags / hashtags&lt;/label&gt;&lt;input name=&quot;tags&quot; value=&quot;#SarvahitCharitableTrust #SocialWork&quot;&gt;&lt;div class=&quot;grid&quot;&gt;&lt;div&gt;&lt;label&gt;Playlist&lt;/label&gt;&lt;input name=&quot;playlist&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Category&lt;/label&gt;&lt;select name=&quot;category&quot;&gt;&lt;option&gt;Nonprofits &amp; Activism&lt;/option&gt;&lt;option&gt;Education&lt;/option&gt;&lt;option&gt;People &amp; Blogs&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Format&lt;/label&gt;&lt;select name=&quot;format&quot;&gt;&lt;option&gt;Normal video&lt;/option&gt;&lt;option&gt;Shorts&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Visibility&lt;/label&gt;&lt;select name=&quot;visibility&quot;&gt;&lt;option&gt;Private&lt;/option&gt;&lt;option&gt;Unlisted&lt;/option&gt;&lt;option&gt;Public&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;/div&gt;&lt;label&gt;Audience *&lt;/label&gt;&lt;select name=&quot;audience&quot; required&gt;&lt;option value=&quot;&quot;&gt;Select audience&lt;/option&gt;&lt;option&gt;Made for kids&lt;/option&gt;&lt;option&gt;Not made for kids&lt;/option&gt;&lt;/select&gt;&lt;label&gt;Video file (local preview only)&lt;/label&gt;&lt;input type=&quot;file&quot; id=&quot;videoFile&quot; accept=&quot;video/*&quot;&gt;&lt;video id=&quot;videoPreview&quot; controls style=&quot;width:100%;max-height:300px;display:none&quot;&gt;&lt;/video&gt;&lt;label&gt;Custom thumbnail&lt;/label&gt;&lt;input type=&quot;file&quot; accept=&quot;image/*&quot; id=&quot;thumbFile&quot;&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; required&gt; Publication consent confirmed&lt;/label&gt;&lt;p&gt;Requested video processing: bottom-right logo, 40% opacity, preserve original. Video rendering is not implemented in this prototype.&lt;/p&gt;&lt;button&gt;Save Draft Details&lt;/button&gt;&lt;p id=&quot;videoDraftStatus&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;/form&gt;&lt;/section&gt;
+&lt;section id=&quot;videos&quot;&gt;&lt;h2&gt;YouTube Video Preparation&lt;/h2&gt;&lt;p&gt;&lt;a  href=&quot;https://studio.youtube.com/channel/UCArUc8vHzOs3uQyhDwbl5eA/videos/upload?filter=%5B%5D&amp;amp;sort=%7B%22columnType%22%3A%22date%22%2C%22sortOrder%22%3A%22DESCENDING%22%7D&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;Open YouTube Studio upload&lt;/a&gt;&lt;/p&gt;&lt;p class=&quot;muted&quot;&gt;Save the title and description here, then upload the video file with the YouTube Studio link above.&lt;/p&gt;&lt;form id=&quot;videoForm&quot;&gt;&lt;label&gt;Program *&lt;select class=&quot;programSelect&quot; name=&quot;program&quot; required&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Video title *&lt;input name=&quot;title&quot; required maxlength=&quot;100&quot;&gt;&lt;/label&gt;&lt;label&gt;Description&lt;textarea name=&quot;description&quot;&gt;&lt;/textarea&gt;&lt;/label&gt;&lt;label&gt;Tags / hashtags&lt;input name=&quot;tags&quot; value=&quot;#SarvahitCharitableTrust #SocialWork&quot;&gt;&lt;/label&gt;&lt;div class=&quot;grid&quot;&gt;&lt;div&gt;&lt;label&gt;Playlist&lt;input name=&quot;playlist&quot;&gt;&lt;/label&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Category&lt;select name=&quot;category&quot;&gt;&lt;option&gt;Nonprofits &amp; Activism&lt;/option&gt;&lt;option&gt;Education&lt;/option&gt;&lt;option&gt;People &amp; Blogs&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Format&lt;select name=&quot;format&quot;&gt;&lt;option&gt;Normal video&lt;/option&gt;&lt;option&gt;Shorts&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Visibility&lt;select name=&quot;visibility&quot;&gt;&lt;option&gt;Private&lt;/option&gt;&lt;option&gt;Unlisted&lt;/option&gt;&lt;option&gt;Public&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;&lt;/div&gt;&lt;label&gt;Audience *&lt;select name=&quot;audience&quot; required&gt;&lt;option value=&quot;&quot;&gt;Select audience&lt;/option&gt;&lt;option&gt;Made for kids&lt;/option&gt;&lt;option&gt;Not made for kids&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Video file (local preview only)&lt;input type=&quot;file&quot; id=&quot;videoFile&quot; accept=&quot;video/*&quot;&gt;&lt;/label&gt;&lt;video id=&quot;videoPreview&quot; controls style=&quot;width:100%;max-height:300px;display:none&quot;&gt;&lt;/video&gt;&lt;label&gt;Custom thumbnail&lt;input type=&quot;file&quot; accept=&quot;image/*&quot; id=&quot;thumbFile&quot;&gt;&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; required&gt; Publication consent confirmed&lt;/label&gt;&lt;p&gt;Requested video processing: bottom-right logo, 40% opacity, preserve original. Video rendering is not implemented in this prototype.&lt;/p&gt;&lt;button&gt;Save Draft Details&lt;/button&gt;&lt;p id=&quot;videoDraftStatus&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;/form&gt;&lt;/section&gt;
 &lt;section id=&quot;library&quot;&gt;&lt;h2&gt;Media Library&lt;/h2&gt;&lt;div class=&quot;grid&quot;&gt;&lt;input id=&quot;search&quot; placeholder=&quot;Search media&quot; oninput=&quot;render()&quot;&gt;&lt;select id=&quot;filter&quot; onchange=&quot;render()&quot;&gt;&lt;option value=&quot;all&quot;&gt;All media&lt;/option&gt;&lt;option value=&quot;photo&quot;&gt;Photos&lt;/option&gt;&lt;option value=&quot;video&quot;&gt;Video drafts&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div class=&quot;media&quot; id=&quot;mediaList&quot;&gt;&lt;/div&gt;&lt;/section&gt;
 &lt;section id=&quot;watermark&quot;&gt;&lt;h2&gt;Watermark Settings&lt;/h2&gt;&lt;div class=&quot;grid&quot;&gt;&lt;div&gt;&lt;p&gt;&lt;a  href=&quot;https://drive.google.com/file/d/1UWrgO3w4EcsO-GG9YUjRubZfDGYgB-g7/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;Open Trust watermark in Drive&lt;/a&gt;. &lt;span id=&quot;studio-logo-status&quot; role=&quot;status&quot;&gt;&lt;/span&gt;&lt;/p&gt;&lt;label for=&quot;logoFile&quot;&gt;Replace logo (optional)&lt;/label&gt;&lt;input type=&quot;file&quot; id=&quot;logoFile&quot; accept=&quot;image/png,image/webp,image/jpeg&quot;&gt;&lt;label&gt;Opacity: &lt;span id=&quot;opacityText&quot;&gt;40&lt;/span&gt;%&lt;/label&gt;&lt;input type=&quot;range&quot; id=&quot;opacity&quot; min=&quot;10&quot; max=&quot;100&quot; value=&quot;40&quot; oninput=&quot;updateMark()&quot;&gt;&lt;label&gt;Logo width: &lt;span id=&quot;sizeText&quot;&gt;18&lt;/span&gt;%&lt;/label&gt;&lt;input type=&quot;range&quot; id=&quot;logoSize&quot; min=&quot;8&quot; max=&quot;30&quot; value=&quot;18&quot; oninput=&quot;updateMark()&quot;&gt;&lt;label&gt;Position&lt;/label&gt;&lt;select id=&quot;position&quot; onchange=&quot;updateMark()&quot;&gt;&lt;option value=&quot;br&quot;&gt;Bottom right&lt;/option&gt;&lt;option value=&quot;bl&quot;&gt;Bottom left&lt;/option&gt;&lt;option value=&quot;tr&quot;&gt;Top right&lt;/option&gt;&lt;option value=&quot;tl&quot;&gt;Top left&lt;/option&gt;&lt;/select&gt;&lt;button class=&quot;secondary&quot; onclick=&quot;resetMark()&quot;&gt;Restore defaults&lt;/button&gt;&lt;label&gt;Preview photo&lt;/label&gt;&lt;input type=&quot;file&quot; id=&quot;previewFile&quot; accept=&quot;image/*&quot;&gt;&lt;/div&gt;&lt;div class=&quot;preview&quot; id=&quot;preview&quot;&gt;&lt;span id=&quot;previewText&quot;&gt;Sample preview&lt;/span&gt;&lt;img id=&quot;previewImg&quot; hidden&gt;&lt;div class=&quot;mark&quot; id=&quot;mark&quot;&gt;SARVAHIT&lt;br&gt;CHARITABLE TRUST&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
 &lt;section id=&quot;social&quot;&gt;&lt;h2&gt;Social Content Generator&lt;/h2&gt;&lt;label&gt;Program&lt;/label&gt;&lt;select class=&quot;programSelect&quot; id=&quot;socialProgram&quot;&gt;&lt;/select&gt;&lt;label&gt;Language&lt;/label&gt;&lt;select id=&quot;language&quot;&gt;&lt;option&gt;English&lt;/option&gt;&lt;option&gt;Hindi&lt;/option&gt;&lt;option&gt;Marathi&lt;/option&gt;&lt;/select&gt;&lt;label&gt;Format&lt;/label&gt;&lt;select id=&quot;format&quot;&gt;&lt;option&gt;Instagram / Facebook square — 1080 × 1080&lt;/option&gt;&lt;option&gt;Reels / Shorts — 1080 × 1920&lt;/option&gt;&lt;option&gt;YouTube thumbnail — 1280 × 720&lt;/option&gt;&lt;/select&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button onclick=&quot;caption()&quot;&gt;Generate caption&lt;/button&gt;&lt;button class=&quot;secondary&quot; onclick=&quot;copyCaption()&quot;&gt;Copy caption&lt;/button&gt;&lt;/div&gt;&lt;label&gt;Caption / description&lt;/label&gt;&lt;textarea id=&quot;caption&quot; style=&quot;min-height:160px&quot;&gt;&lt;/textarea&gt;&lt;p class=&quot;muted&quot;&gt;Poster, collage and reel rendering are planned integrations; caption generation works locally.&lt;/p&gt;&lt;/section&gt;
@@ -1022,8 +1088,8 @@ function renderMediaCards(query, filter) {
         open.setAttribute('aria-label', 'Preview ' + media.title);
         open.append(studioCover(media.data, media.title));
         card.append(open);
-        actions.append(studioButton('Preview', () =&gt; previewLibraryPhoto(media)), studioButton('Download', () =&gt; downloadPhoto(media.id)),
-          studioButton(media.hidden ? 'Show' : 'Hide', () =&gt; toggle(media.id)));
+        actions.append(studioButton('Preview', () =&gt; previewLibraryPhoto(media), 'media-preview-action'), studioButton('Download', () =&gt; downloadPhoto(media.id), 'media-download-action'),
+          studioButton(media.hidden ? 'Show' : 'Hide', () =&gt; toggle(media.id), 'media-visibility-action'));
       } else {
         card.append(studioNode('div', media.title));
       }
@@ -1580,21 +1646,21 @@ for (const tab of Object.keys(tabs)) {
         </section>
 
         <section class="panel admin-only" id="partners-admin-panel">
-          <div class="expense-report-heading"><h2>Partners and Supporters</h2><button class="btn btn-primary" type="button" id="add-partner">Add New Partner</button></div>
-          <p>Display Order sets the Sr. No. and the order of partners on the website.</p>
+          <div class="expense-report-heading"><h2>Partners and Supporters</h2></div>
+          <div class="dashboard-section-intro"><p>Display Order sets the Sr. No. and the order of partners on the website.</p><div class="dashboard-panel-actions"><button class="btn btn-primary" type="button" id="add-partner">Add New Partner</button></div></div>
           <div class="table-wrap" id="partner-table-scroll" tabindex="0" role="region" aria-label="Partners and Supporters table"><table class="donation-table partner-admin-table"><thead><tr><th>Sr. No.</th><th>Logo</th><th>Organization Name</th><th>Partner Category</th><th>Contact Details</th><th>City / State</th><th>Partnership Start Date</th><th>Actions</th></tr></thead><tbody id="partner-admin-list"><tr><td colspan="8">Login to load partners.</td></tr></tbody></table></div>
           <div class="message" id="partner-admin-message" role="status"></div>
         </section>
 
         <section class="panel trustee-report" id="volunteer-panel">
-          <div class="expense-report-heading"><h2>Volunteer Data</h2><div class="team-row-actions"><button class="btn btn-primary" type="button" id="refresh-volunteers">Refresh Volunteer Data</button><button class="btn btn-primary" type="button" id="export-volunteers">Download Excel</button></div></div>
-          <p>Click a name to view volunteer details. Download the complete volunteer list as an Excel file.</p>
+          <div class="expense-report-heading"><h2>Volunteer Data</h2></div>
+          <div class="dashboard-section-intro"><p>Click a name to view volunteer details. Download the complete volunteer list as an Excel file.</p><div class="dashboard-panel-actions"><button class="btn btn-primary" type="button" id="export-volunteers">Download Excel</button><button class="btn btn-primary" type="button" id="refresh-volunteers">Refresh</button></div></div>
           <div class="volunteer-list" id="volunteer-list"></div>
         </section>
 
         <section class="panel admin-only">
-          <div class="expense-report-heading"><h2 id="reviews-panel-title">Trusted Person Reviews</h2><button class="btn btn-primary" type="button" id="refresh-reviews">Refresh Reviews</button></div>
-          <p>Only names are listed here. Click a name to read the visitor’s review. Delete any unsuitable review.</p>
+          <div class="expense-report-heading"><h2 id="reviews-panel-title">Trusted Person Reviews</h2></div>
+          <div class="dashboard-section-intro"><p>Only names are listed here. Click a name to read the visitor’s review. Delete any unsuitable review.</p><div class="dashboard-panel-actions"><button class="btn btn-primary" type="button" id="refresh-reviews">Refresh</button></div></div>
           <div class="volunteer-list" id="review-list"></div>
         </section>
       </section>
@@ -1937,7 +2003,7 @@ for (const tab of Object.keys(tabs)) {
     const PAYMENT_BUCKET = "payment-screenshots";
     const FINANCE_BUCKET = "trust-finance-private";
     const FINANCE_TABLE = "trust_financial_entries";
-    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbxxmx58NYpxoWcK8Qqj2hevorTLQsJ-DMr8ZWE_tztGKhY5ysmHPI__CtMUiTEh_Bre/exec";
+    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycby3R2yLgyV6mv0QehNrUONkwKB14hCHWDS8gS7x9heB2HzqMB2mjXpiIq84-EBeZuC8/exec";
     let adminAccessToken = sessionStorage.getItem("trustAdminAccessToken") || "";
     let portalRole = "";
     let portalIdentity = null;
@@ -2150,28 +2216,28 @@ for (const tab of Object.keys(tabs)) {
         <tr data-team-row="${index}">
           <td>${index + 1}</td>
           <td><strong data-team-designation="${index}">${escapeHtml(member.designation || TEAM_DEFAULTS[index])}</strong></td>
+          <td><label class="team-photo-picker${member.thumbnailUrl ? "" : " team-photo-picker-empty"}" title="Choose File" aria-label="Choose photo for profile ${index + 1}">${member.thumbnailUrl ? `<img class="team-admin-photo" src="${escapeHtml(member.thumbnailUrl)}" alt="${escapeHtml(member.name || member.designation || "Team member photo")}" />` : ""}<span class="visually-hidden">Choose File</span><input type="file" data-team-file="${index}" accept="image/jpeg,image/png,image/webp" aria-label="Choose photo, profile ${index + 1}" /></label></td>
           <td><input type="text" data-team-name="${index}" value="${escapeHtml(member.name || "")}" maxlength="100" pattern="[A-Za-z ]+" placeholder="Letters and spaces only" aria-label="Name, profile ${index + 1}" /></td>
           <td><input type="tel" data-team-contact="${index}" value="${escapeHtml(member.contact || "")}" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" aria-label="Contact, profile ${index + 1}" /></td>
           <td><input type="email" data-team-email="${index}" value="${escapeHtml(member.email || "")}" maxlength="150" placeholder="Email ID" aria-label="Email ID, profile ${index + 1}" /></td>
           <td><input type="text" data-team-pan="${index}" value="${escapeHtml(member.pan || "")}" maxlength="10" pattern="[A-Z]{5}[0-9]{4}[A-Z]" placeholder="ABCDE1234F" aria-label="PAN, profile ${index + 1}" /></td>
           <td><input type="text" data-team-address="${index}" value="${escapeHtml(member.address || "")}" maxlength="240" placeholder="Address" aria-label="Address, profile ${index + 1}" /></td>
           <td><input type="text" data-team-contribution="${index}" value="${escapeHtml(member.contribution || "")}" inputmode="numeric" pattern="[0-9]*" maxlength="12" placeholder="Numbers only" aria-label="Contribution, profile ${index + 1}" /></td>
-          <td><div class="team-photo-actions">
-            <label class="team-photo-picker${member.thumbnailUrl ? "" : " team-photo-picker-empty"}" title="Choose File" aria-label="Choose photo for profile ${index + 1}">${member.thumbnailUrl ? `<img class="team-admin-photo" src="${escapeHtml(member.thumbnailUrl)}" alt="${escapeHtml(member.name || member.designation || "Team member photo")}" />` : ""}<span class="visually-hidden">Choose File</span><input type="file" data-team-file="${index}" accept="image/jpeg,image/png,image/webp" aria-label="Choose photo, profile ${index + 1}" /></label>
+          <td>
             <div class="team-row-actions"><button class="btn btn-primary" type="button" data-team-save="${index}">Save</button>${member.photoId ? `<button class="btn btn-danger" type="button" data-team-remove="${index}">Remove</button>` : ""}</div>
-          </div></td>
+          </td>
         </tr>`).join("");
     }
     async function loadTeamAdmin() {
       const body = document.getElementById("team-admin-list");
-      body.innerHTML = '<tr><td colspan="9">Loading team profiles…</td></tr>';
+      body.innerHTML = '<tr><td colspan="10">Loading team profiles…</td></tr>';
       try {
         const result = await sendFinanceDriveUpload({ type: "team_list", accessToken: adminAccessToken });
         teamMembers = Array.isArray(result.members) ? result.members : [];
         renderTeamAdmin();
         document.getElementById("team-admin-message").style.display = "none";
       } catch (error) {
-        body.innerHTML = '<tr><td colspan="9">Could not load profiles. Refresh after checking the Drive service.</td></tr>';
+        body.innerHTML = '<tr><td colspan="10">Could not load profiles. Refresh after checking the Drive service.</td></tr>';
         showTeamAdminMessage(error.message || "Could not load team profiles.", true);
       }
     }
@@ -3003,7 +3069,6 @@ for (const tab of Object.keys(tabs)) {
       }
     }
 
-    const mediaStudioToggle = document.getElementById("media-studio-toggle");
     const mediaStudioContainer = document.getElementById("media-studio-container");
     let mediaStudioResize;
     let clearStudioPopupLock;
@@ -3043,13 +3108,8 @@ for (const tab of Object.keys(tabs)) {
           }).build().setVisible(true);
       });
     }
-    mediaStudioToggle.addEventListener("click", () => {
-      if (!canManagePortal()) return;
-      const open = mediaStudioContainer.hidden;
-      mediaStudioContainer.hidden = !open;
-      mediaStudioToggle.setAttribute("aria-expanded", String(open));
-      mediaStudioToggle.textContent = open ? "Close Media Studio" : "Open Media Studio";
-      if (!open || mediaStudioContainer.firstElementChild) return;
+    function openMediaStudio() {
+      if (!canManagePortal() || mediaStudioContainer.firstElementChild) return;
       const frame = document.getElementById("media-studio-template").content.firstElementChild.cloneNode();
       frame.addEventListener("load", () => {
         const doc = frame.contentDocument;
@@ -3125,15 +3185,12 @@ for (const tab of Object.keys(tabs)) {
         resize();
       });
       mediaStudioContainer.append(frame);
-    });
+    }
     document.getElementById("admin-logout").addEventListener("click", () => {
       clearStudioPopupLock?.();
       clearStudioPopupLock = null;
       mediaStudioResize?.disconnect();
       mediaStudioContainer.replaceChildren();
-      mediaStudioContainer.hidden = true;
-      mediaStudioToggle.setAttribute("aria-expanded", "false");
-      mediaStudioToggle.textContent = "Open Media Studio";
     });
 
     const dateFormat = new Intl.DateTimeFormat("en-GB", {
@@ -3662,7 +3719,7 @@ for (const tab of Object.keys(tabs)) {
       document.getElementById("financial-checklist-progress").value = done;
       recordYearStatus.hidden = false;
       recordYearStatus.dataset.complete = String(done === docChecklistLabels.length);
-    recordYearStatus.textContent = done === docChecklistLabels.length ? "Complete" : "In Progress";
+      recordYearStatus.textContent = done === docChecklistLabels.length ? "Complete" : "In Progress";
       docChecklistStatus.textContent = "Financial year closing " + Math.round(done / docChecklistLabels.length * 100) + "% complete";
       for (const label of docChecklistLabels) {
         const container = document.createElement("label");
@@ -4149,12 +4206,15 @@ for (const tab of Object.keys(tabs)) {
         { id: "team-admin-panel", count: true },
         { id: "partners-admin-panel", count: true },
         { id: "volunteer-panel", count: true, list: "volunteer-list" },
+        { id: "media-social-panel", onExpand: openMediaStudio },
+        { id: "legal-admin", onExpand: () => window.loadLegalRecords?.(false) },
+        { id: "financial-documents-panel", content: "#financial-documents-details" },
         { id: "reviews-panel", title: "reviews-panel-title", count: true, list: "review-list" }
       ];
-      for (const { id, title, count, table, list } of panels) {
+      for (const { id, title, count, table, list, content, onExpand } of panels) {
         const panel = title ? document.getElementById(title).closest("section") : document.getElementById(id);
         panel.id = id;
-        let heading = panel.firstElementChild;
+        let heading = panel.querySelector(".expense-report-heading") || panel.firstElementChild;
         if (heading.tagName === "H2") {
           const header = document.createElement("div");
           header.className = "expense-report-heading";
@@ -4165,21 +4225,21 @@ for (const tab of Object.keys(tabs)) {
         let actions = heading.querySelector(".team-admin-actions, .team-row-actions");
         if (!actions) {
           actions = document.createElement("div");
-          actions.append(...Array.from(heading.children).filter(item => item.tagName !== "H2"));
           heading.append(actions);
         }
         actions.classList.add("dashboard-panel-actions");
         const toggle = document.createElement("button");
         toggle.type = "button";
         toggle.className = "btn btn-light dashboard-section-toggle";
-        let body = table ? document.getElementById(table) : null;
-        if (!table) {
+        let body = table ? document.getElementById(table) : panel.querySelector(content || ".dashboard-panel-content");
+        if (!body) {
           body = document.createElement("div");
           body.id = id + "-content";
           body.className = "dashboard-panel-content";
-          body.append(...Array.from(panel.children).filter(item => item !== heading && !(count && item.tagName === "P")));
+          body.append(...Array.from(panel.children).filter(item => item !== heading && !item.matches(".dashboard-panel-note, .dashboard-section-intro")));
           panel.append(body);
         }
+        body.id ||= id + "-content";
         toggle.setAttribute("aria-controls", body.id);
         const chevron = document.createElement("span");
         chevron.className = "dashboard-section-chevron";
@@ -4206,6 +4266,7 @@ for (const tab of Object.keys(tabs)) {
           toggle.setAttribute("aria-expanded", String(expanded));
           if (table) panel.classList.toggle("report-pending-only", !expanded);
           else body.hidden = !expanded;
+          if (expanded) onExpand?.();
           if (expanded && list) requestAnimationFrame(() => sizeListForFiveEntries(document.getElementById(list)));
         };
         toggle.addEventListener("click", () => {
@@ -4396,5 +4457,7 @@ for (const tab of Object.keys(tabs)) {
 
     document.querySelector("[data-close-entry-dialog]").addEventListener("click", () => entryDialog.close());
   </script>
+<dialog id="legal-preview" class="legal-ui" aria-labelledby="legal-preview-title"><div class="row"><strong>Sarvahit Charitable Trust</strong><form method="dialog"><button aria-label="Close preview">×</button></form></div><div class="paper"><h2 id="legal-preview-title"></h2><p id="legal-preview-meta"></p><div id="legal-preview-file"></div></div></dialog>
+<script src="legal-compliance.js"></script>
 </body>
 </html>

@@ -2217,6 +2217,7 @@ body input:is([type=checkbox],[type=radio]):focus-visible{outline:2px solid #126
 body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allowed}
 @media(forced-colors:active){body input:is([type=checkbox],[type=radio]){appearance:auto}}
 </style>
+<link rel="stylesheet" href="legal-compliance.css">
 </head>
 <body>
   <div class="topbar">
@@ -2255,6 +2256,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         <a href="#work">Work</a>
         <a href="#partners">Partners</a>
         <button class="involvement-toggle" id="get-involved-toggle" type="button" aria-expanded="false" aria-controls="get-involved-menu"><span>Get Involved</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></button>
+        <button class="involvement-toggle" id="legal-nav-toggle" type="button" aria-expanded="false" aria-controls="legal-menu"><span>Legal Documents</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></button>
         <a href="#gallery">Gallery</a>
         <a href="#blog">Blog</a>
         <a href="#reviews">Reviews</a>
@@ -2266,6 +2268,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
             <a href="#donor-window" class="involved-option" data-open-modal="donor-window">Donation</a>
             <a href="#volunteer-window" class="involved-option" data-open-modal="volunteer-window">Be a Volunteer</a>
           </div>
+      <div class="dropdown-menu" id="legal-menu" hidden></div>
     </nav>
   </header>
 
@@ -2594,7 +2597,8 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         </div>
       </div>
     </section>
-  </main>
+  <section class="legal-ui legal-public" id="legal-documents"><h2>Legal &amp; Statutory Compliance</h2><div class="grid" id="homeCards"></div><p><a href="#all-legal-documents" id="legal-all-link">View All Legal Documents</a></p><details class="panel" id="all-legal-documents"><summary>All Legal Documents</summary><h1>All Legal Documents</h1><p>Explore approved public certificates and registrations.</p></div><div class="toolbar"><input id="publicSearch" placeholder="Search public documents"><select id="publicCategory" style="width:auto"></select></div><div class="grid" id="allCards"></div></details><p id="legal-status" role="status"></p></section>
+</main>
 
   <dialog class="public-review-dialog" id="partners-directory" aria-labelledby="partners-directory-title">
     <div class="public-review-dialog-header">
@@ -2913,7 +2917,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     // Paste your deployed Google Apps Script Web App URL here.
     // The gallery will show one photo at a time for each work-wise folder.
     const GOOGLE_DRIVE_GALLERY_API_URL = "https://script.google.com/macros/s/AKfycby-g5wS4xmG9Y0zrGXkJIe-dKmI8QkXGGlHbNGp4Gav6QknLYVry0td3KvFm7VeGDGXGQ/exec";
-    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbxxmx58NYpxoWcK8Qqj2hevorTLQsJ-DMr8ZWE_tztGKhY5ysmHPI__CtMUiTEh_Bre/exec";
+    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycby3R2yLgyV6mv0QehNrUONkwKB14hCHWDS8gS7x9heB2HzqMB2mjXpiIq84-EBeZuC8/exec";
     const GOOGLE_DRIVE_TEAM_API_URL = GOOGLE_DRIVE_UPLOAD_URL;
     const volunteerCount = document.getElementById("volunteer-count");
     const impactStrip = document.querySelector(".impact-strip");
@@ -4947,5 +4951,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     });
   </script>
   <script src="public-location-fields.js"></script>
+<dialog id="legal-preview" class="legal-ui" aria-labelledby="legal-preview-title"><div class="row"><strong>Sarvahit Charitable Trust</strong><form method="dialog"><button aria-label="Close preview">×</button></form></div><div class="paper"><h2 id="legal-preview-title"></h2><p id="legal-preview-meta"></p><div id="legal-preview-file"></div></div></dialog>
+<script src="legal-compliance.js"></script>
 </body>
 </html>
