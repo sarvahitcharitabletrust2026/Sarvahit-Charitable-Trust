@@ -394,6 +394,8 @@
   const form = $("docForm");
   const editor = $("legal-editor");
   const formStatus = $("legal-form-status");
+  const saveSuccess = $("legal-save-success");
+  let successTimer;
   const fields = form.elements;
   listOptions($("category"), true);
   const addOption = "__add__";
@@ -526,6 +528,8 @@
     editing = staged = null;
     records = [];
     dialog.close();
+    clearTimeout(successTimer);
+    saveSuccess.textContent = "";
     catalogEditor.close();
     editor.close();
     renderAdmin();
@@ -585,11 +589,21 @@
     event.preventDefault();
     if (!manager() || saving) return;
     saving = true;
+    const submitter = event.submitter || form.querySelector('button[value="Draft"]');
+    const publish = submitter.value === "Published";
+    const buttonContent = [...submitter.childNodes];
+    const spinner = node("span", null, "button-spinner");
+    spinner.setAttribute("aria-hidden", "true");
+    submitter.replaceChildren(spinner, node("span", "Processing…"));
+    submitter.classList.add("legal-submit-processing");
+    clearTimeout(successTimer);
+    saveSuccess.textContent = "";
     const controls = [...editor.querySelectorAll("button")];
     const values = Object.fromEntries(new FormData(form));
     const file = fields.file.files[0];
     controls.forEach(control => { control.disabled = true; });
     void run(async () => {
+      formStatus.textContent = "Processing…";
       const token = auth();
       const original = editing;
       const row = {
@@ -598,7 +612,7 @@
         authority: values.authority.trim(),
         expiry: values.validity === "Fixed Validity" ? values.expiry : null,
         order: Number(values.order),
-        status: event.submitter?.value === "Published" ? "Published" : "Draft",
+        status: publish ? "Published" : "Draft",
         storage_path: original?.storage_path || null,
         drive_file_id: original?.drive_file_id || null
       };
@@ -631,12 +645,19 @@
       }
       if (row.status === "Published" && !row.drive_file_id) throw new Error("Choose a document before publishing.");
       if (auth() !== token) return;
+      formStatus.textContent = publish ? "Publishing document…" : "Saving draft…";
       await supabaseRequest("trust_legal_documents" + (original ? "?id=eq." + original.id : ""), {
         method: original ? "PATCH" : "POST", body: JSON.stringify(row)
       });
-      editor.close();
+      if (auth() !== token) return;
       await load();
+      if (auth() !== token) return;
+      editor.close();
+      saveSuccess.textContent = publish ? "Document published successfully." : "Draft saved successfully.";
+      successTimer = setTimeout(() => { saveSuccess.textContent = ""; }, 6000);
     }, formStatus).finally(() => {
+      submitter.replaceChildren(...buttonContent);
+      submitter.classList.remove("legal-submit-processing");
       controls.forEach(control => { control.disabled = false; });
       saving = false;
     });

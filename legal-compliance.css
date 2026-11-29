@@ -137,3 +137,6 @@ dialog.legal-ui::backdrop { background: #0a251ecc; }
 #legal-catalog-form label { display: grid; gap: 5px; margin-bottom: 12px; }
 #legal-catalog-form :is(input, select) { width: 100%; }
 #legal-catalog-status:empty { display: none; }
+
+#legal-editor .legal-form-actions .legal-submit-processing { display: flex; justify-content: center; }
+#legal-editor .legal-submit-processing .button-spinner { flex-shrink: 0; }
