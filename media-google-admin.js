@@ -234,7 +234,7 @@
     button("Connect YouTube Analytics", () => connect("analytics"), "primary")
   );
   actionRow("Account access",
-    button("Test Connection", () => run(status)), button("Refresh Status", () => run(status)),
+    button("Test Connection", () => run(status)), button("Refresh Status", () => run(status), "primary"),
     button("Disconnect Accounts", () => {
       if (!connected || !confirm("Revoke this portal’s Google permissions and disconnect all Google connections?")) return;
       run(async () => { await request("disconnect"); await status(); return "Google confirmed revocation."; });
@@ -514,7 +514,7 @@
   jobs.className = "card media-operation";
   const jobsHeader = element("div");
   jobsHeader.className = "media-card-header";
-  jobsHeader.append(element("h3", "Upload Jobs & Activity"), button("Refresh Jobs", () => run(loadHistory, jobsMessage)));
+  jobsHeader.append(element("h3", "Upload Jobs & Activity"), button("Refresh Jobs", () => run(loadHistory, jobsMessage), "primary"));
   jobs.append(jobsHeader, jobsMessage, details);
   operations.append(element("h3", "Media Upload"), uploadForm, driveBrowser, youtubeManager, jobs);
   cloud.append(operations, preview);

@@ -135,9 +135,9 @@
     }
     .nav { position: relative; }
     .involvement-toggle {
-      display: inline-flex; align-items: center; gap: 7px; min-height: 44px;
+      display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
       color: inherit; background: transparent; border: 0; font: inherit;
-      font-weight: 700; white-space: nowrap; cursor: pointer;
+      white-space: nowrap; cursor: pointer;
     }
     .involvement-toggle svg { width: 15px; height: 15px; fill: none; stroke: var(--green); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .involvement-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
@@ -2049,6 +2049,18 @@
     :is(.team-grid, .drive-gallery, .blog-gallery) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .team-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     :is(.drive-gallery-message, .drive-gallery-fallback, .youtube-gallery-message) { grid-column: 1 / -1; }
+    .media-preview-panel {
+      box-sizing: border-box; min-width: 0; max-width: 100%; overflow: hidden;
+      padding: clamp(12px, 1.7vw, 24px); border: 1px solid #9cb7a8; border-radius: 16px;
+      background: #fff; box-shadow: 0 4px 14px rgba(12, 75, 59, .08);
+    }
+    .media-preview-panel { --media-card-border: #91afa0; }
+    .media-preview-panel .drive-gallery-card,
+    .media-preview-panel #youtube-gallery button.blog-item {
+      box-sizing: border-box; min-width: 0; max-width: 100%;
+      border: 2px solid var(--media-card-border); border-radius: 14px;
+    }
+    .media-preview-panel .drive-gallery-info { border-top: 1px solid var(--media-card-border); }
     .directory-preview .team-card:nth-child(n+6),
     .directory-preview :is(.drive-gallery-card, .blog-item):nth-child(n+4) { display: none; }
     #content-directory { width: min(94vw, 1180px); background: linear-gradient(145deg, #e5f2e9, #fcf7ea); border-radius: 20px; }
@@ -2111,16 +2123,18 @@
     #partners-directory-grid .partner-card:is(:hover, :focus-within) { transform: none; }
     @media (max-width: 1000px) { #partners-directory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-    .nav-controls { display: flex; align-items: center; gap: 18px; min-width: 0; }
+    .nav-controls { display: flex; align-items: center; flex: 1 1 auto; justify-content: flex-end; gap: 10px; min-width: 0; max-width: 100%; }
+    .nav-links { min-width: 0; width: auto; gap: 0; overflow-x: auto; padding: 4px 2px; overscroll-behavior-x: contain; }
+    .nav-links > :is(a, button) { position: relative; flex: 0 0 auto; }
+    .nav-links > :is(a, button) + :is(a, button)::before {
+      content: ""; position: absolute; inset-inline-start: 0; top: 25%; height: 50%;
+      width: 1px; background: #adc4b8; pointer-events: none;
+    }
     .nav-donate { flex: none; white-space: nowrap; }
     @media (max-width: 1350px) {
       .nav { position: relative; flex-direction: column; align-items: stretch; gap: 6px; }
       .nav-controls { gap: 8px; }
-      .nav-links {
-        flex: 1 1 auto; min-width: 0; width: auto; flex-wrap: nowrap; white-space: nowrap;
-        overflow-x: auto; overscroll-behavior-x: contain; padding: 4px; gap: 8px;
-      }
-      .nav-links > * { flex: none; }
+      .nav-links { flex: 1 1 auto; flex-wrap: nowrap; white-space: nowrap; }
       .nav-donate { padding-inline: 12px; }
     }
     .hero-actions .btn { transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease; }
@@ -2463,7 +2477,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
           <p>Browse photos from our community service programs below.</p>
         </div>
         <div class="partners-toolbar directory-toolbar"><button class="btn btn-primary" id="open-photo-directory" type="button" aria-haspopup="dialog" hidden></button></div>
-        <div class="directory-preview">
+        <div class="directory-preview media-preview-panel">
           <div class="drive-gallery" id="social-activity-gallery" aria-live="polite">
             <p class="drive-gallery-message">Loading community service photos...</p>
           </div>
@@ -2478,7 +2492,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
           <p>Watch our social work, donation activities, community programs, and latest trust updates on YouTube.</p>
         </div>
         <div class="video-count-row"><button class="btn btn-primary" id="youtube-count" type="button" aria-haspopup="dialog" hidden></button></div>
-        <div class="directory-preview">
+        <div class="directory-preview media-preview-panel">
           <div class="blog-gallery" id="youtube-gallery" aria-live="polite">
             <p class="youtube-gallery-message">Loading latest YouTube videos...</p>
           </div>
@@ -2597,7 +2611,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         </div>
       </div>
     </section>
-  <section class="legal-ui legal-public" id="legal-documents"><h2>Legal &amp; Statutory Compliance</h2><div class="grid" id="homeCards"></div><p><a href="#all-legal-documents" id="legal-all-link">View All Legal Documents</a></p><details class="panel" id="all-legal-documents"><summary>All Legal Documents</summary><h1>All Legal Documents</h1><p>Explore approved public certificates and registrations.</p></div><div class="toolbar"><input id="publicSearch" placeholder="Search public documents"><select id="publicCategory" style="width:auto"></select></div><div class="grid" id="allCards"></div></details><p id="legal-status" role="status"></p></section>
+  
 </main>
 
   <dialog class="public-review-dialog" id="partners-directory" aria-labelledby="partners-directory-title">
@@ -2917,7 +2931,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     // Paste your deployed Google Apps Script Web App URL here.
     // The gallery will show one photo at a time for each work-wise folder.
     const GOOGLE_DRIVE_GALLERY_API_URL = "https://script.google.com/macros/s/AKfycby-g5wS4xmG9Y0zrGXkJIe-dKmI8QkXGGlHbNGp4Gav6QknLYVry0td3KvFm7VeGDGXGQ/exec";
-    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycby3R2yLgyV6mv0QehNrUONkwKB14hCHWDS8gS7x9heB2HzqMB2mjXpiIq84-EBeZuC8/exec";
+    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbzTREHJnhkTsLMYR4ryygukrJa0VzkekqNZKL-n6Ztlr2E7UvhBZgFKziPqL-Xeou5x/exec";
     const GOOGLE_DRIVE_TEAM_API_URL = GOOGLE_DRIVE_UPLOAD_URL;
     const volunteerCount = document.getElementById("volunteer-count");
     const impactStrip = document.querySelector(".impact-strip");
@@ -3113,6 +3127,33 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     }
 
     const financeCurrency = (value) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", minimumFractionDigits: 2 }).format(Number(value || 0));
+    const financeCountFrames = new WeakMap();
+    let initialFinanceCountShown = false;
+    function updateFinanceTotal(item, total, animate) {
+      const previousFrame = financeCountFrames.get(item);
+      if (previousFrame !== undefined) cancelAnimationFrame(previousFrame);
+      financeCountFrames.delete(item);
+      const final = financeCurrency(total);
+      if (!animate || Math.abs(total) <= 1 || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        item.textContent = final;
+        return;
+      }
+      const first = Math.sign(total);
+      item.textContent = financeCurrency(first);
+      const start = performance.now();
+      const tick = now => {
+        const progress = Math.min(1, (now - start) / 1050);
+        if (progress === 1) {
+          item.textContent = final;
+          financeCountFrames.delete(item);
+          return;
+        }
+        const amount = first + (total - first) * (1 - (1 - progress) ** 3);
+        item.textContent = financeCurrency(Math.trunc(amount));
+        financeCountFrames.set(item, requestAnimationFrame(tick));
+      };
+      financeCountFrames.set(item, requestAnimationFrame(tick));
+    }
     const financeMonthNames = Array.from({ length: 12 }, (_, month) => new Intl.DateTimeFormat("en-IN", { month: "long" }).format(new Date(2024, month, 1)));
     const heroFinanceReport = document.getElementById("hero-finance-report");
     let financeScrollPosition = 0;
@@ -3199,13 +3240,15 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         heroYear.value = yearSelect.value;
         publicFinanceAvailable = true;
         status.textContent = publicFinanceRows.length ? "Showing approved and published financial records." : "No financial records have been published yet. Totals are INR 0.00.";
-        renderPublicFinance();
+        const animateTotals = !initialFinanceCountShown;
+        initialFinanceCountShown = true;
+        renderPublicFinance(animateTotals);
         loadPublicDonorCount();
       } catch (error) {
         status.textContent = "Transparency summary is temporarily unavailable. Please try again later.";
       }
     }
-    function renderPublicFinance() {
+    function renderPublicFinance(animateTotals = false) {
       const mode = document.getElementById("finance-period").value;
       const startYear = Number(document.getElementById("finance-year").value);
       const month = Number(document.getElementById("finance-month").value);
@@ -3227,8 +3270,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
       const periodOpeningAdjustments = total(periodRows, "opening_balance");
       document.getElementById("finance-closing").textContent = financeCurrency(opening + income - expenses + periodOpeningAdjustments);
       document.querySelectorAll("[data-finance-mirror]").forEach((mirror) => {
-        const source = document.getElementById(mirror.dataset.financeMirror);
-        if (source) mirror.textContent = source.textContent;
+        updateFinanceTotal(mirror, mirror.dataset.financeMirror === "finance-income" ? income : expenses, animateTotals);
       });
       const categories = financeCategoryTotals(periodRows, "expense");
       if (heroFinanceReport.open) renderHeroFinanceReport(periodRows, mode, startYear, month);
@@ -4951,7 +4993,31 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     });
   </script>
   <script src="public-location-fields.js"></script>
-<dialog id="legal-preview" class="legal-ui" aria-labelledby="legal-preview-title"><div class="row"><strong>Sarvahit Charitable Trust</strong><form method="dialog"><button aria-label="Close preview">×</button></form></div><div class="paper"><h2 id="legal-preview-title"></h2><p id="legal-preview-meta"></p><div id="legal-preview-file"></div></div></dialog>
+<dialog id="all-legal-documents" class="legal-ui legal-public" aria-labelledby="legal-list-title">
+  <form class="legal-list-close" method="dialog"><button class="btn btn-light" type="submit" aria-label="Close document list">&times;</button></form>
+  <header class="legal-list-header">
+    <p class="legal-eyebrow">Trust Credentials</p>
+    <h2 id="legal-list-title">All Legal Documents</h2>
+    <p>Explore approved public certificates and registrations.</p>
+  </header>
+  <div class="legal-list-content">
+    <div class="toolbar">
+      <input id="publicSearch" type="search" placeholder="Search public documents" aria-label="Search public documents">
+      <select id="publicCategory" aria-label="Document Category"></select>
+    </div>
+    <div class="grid" id="allCards"></div>
+    <p id="legal-status" role="status"></p>
+  </div>
+</dialog>
+<dialog id="legal-preview" class="legal-ui legal-public-preview" aria-labelledby="legal-preview-title">
+  <header class="row"><strong>Sarvahit Charitable Trust</strong><form method="dialog"><button aria-label="Close preview">&times;</button></form></header>
+  <div class="paper">
+    <p id="legal-preview-sample" class="legal-eyebrow" hidden>Sample Preview</p>
+    <h2 id="legal-preview-title"></h2>
+    <p id="legal-preview-meta"></p>
+    <div id="legal-preview-file" aria-live="polite"></div>
+  </div>
+</dialog>
 <script src="legal-compliance.js"></script>
 </body>
 </html>

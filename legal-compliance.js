@@ -4,6 +4,109 @@
   const $ = id => document.getElementById(id);
   const adminPage = Boolean($("legal-admin"));
   const bucket = "trust-legal-documents";
+  const catalog = new Map(Object.entries({
+    "Trust Registration & Legal Identity": [
+      ["Trust Registration Certificate", "Public"],
+      ["Public Trust Registration (PTR) Certificate", "Public"],
+      ["Trust Deed", "Private"],
+      ["Supplementary Trust Deed", "Private"],
+      ["Trust Amendment Documents", "Private"],
+      ["Schedule I – Public Trust Register Extract", "Restricted"],
+      ["Charity Commissioner Change Report", "Restricted"],
+      ["Charity Commissioner Approval Order", "Restricted"],
+    ],
+    "Income Tax Registration & Compliance": [
+      ["Trust PAN Card", "Private"],
+      ["TAN Registration Certificate", "Private"],
+      ["12A Registration Certificate (Old)", "Public"],
+      ["12AA Registration Certificate (Old)", "Public"],
+      ["12AB Registration Certificate", "Public"],
+      ["80G Approval Certificate", "Public"],
+      ["Form 10AC – Registration / Approval Order", "Public"],
+      ["Form 10AD – Registration / Approval Order", "Public"],
+      ["Income Tax Exemption Orders", "Restricted"],
+    ],
+    "Government Registration & Recognition": [
+      ["NGO DARPAN Registration", "Public"],
+      ["Government Recognition Certificate", "Public"],
+      ["Government Empanelment Certificate", "Public"],
+      ["State Government Approval Certificate", "Public"],
+      ["Government Grant Sanction Letter", "Restricted"],
+      ["Government Authorization Letter", "Restricted"],
+    ],
+    "CSR Registration & Corporate Compliance": [
+      ["CSR-1 Registration Certificate / Acknowledgement", "Public"],
+      ["CSR Registration Number", "Public"],
+      ["Corporate Partnership Agreement", "Restricted"],
+      ["CSR Funding Agreement", "Private"],
+      ["Corporate Memorandum of Understanding (MoU)", "Restricted"],
+      ["CSR Project Approval Letter", "Restricted"],
+    ],
+    "FCRA & Foreign Contribution Compliance": [
+      ["FCRA Registration Certificate", "Public"],
+      ["FCRA Prior Permission Approval", "Public"],
+      ["FCRA Renewal Certificate", "Public"],
+      ["FCRA Registration Amendment", "Restricted"],
+      ["FCRA Bank Account Approval Documents", "Private"],
+      ["Foreign Contribution Authorization", "Restricted"],
+    ],
+    "GST & Other Tax Registrations": [
+      ["GST Registration Certificate", "Restricted"],
+      ["PTEC Registration Certificate", "Restricted"],
+      ["PTRC Registration Certificate", "Restricted"],
+      ["Tax Registration Amendment Documents", "Private"],
+      ["GST Cancellation / Revocation Order", "Restricted"],
+    ],
+    "Government Licenses & Operational Permits": [
+      ["Shop & Establishment Registration", "Restricted"],
+      ["FSSAI Registration / Food License", "Public"],
+      ["Municipal Corporation License", "Restricted"],
+      ["Fire Safety Certificate / NOC", "Public"],
+      ["Health Department Approval", "Public"],
+      ["Local Authority Permission", "Restricted"],
+      ["Building Safety Certificate", "Restricted"],
+      ["Other Operational Licenses", "Restricted"],
+    ],
+    "Trustee & Governance Documents": [
+      ["Founder Appointment Documents", "Private"],
+      ["Trustee Appointment Letter", "Private"],
+      ["Trustee Resignation Letter", "Private"],
+      ["Trustee Authorization Letter", "Private"],
+      ["Board Meeting Resolutions", "Private"],
+      ["Meeting Minutes", "Private"],
+      ["Trust Rules & Regulations", "Restricted"],
+      ["Trustee Identity Documents", "Private"],
+      ["Power of Attorney", "Private"],
+      ["Code of Conduct", "Restricted"],
+    ],
+    "Banking & Financial Authorization": [
+      ["Bank Account Opening Documents", "Private"],
+      ["Bank Account Verification Letter", "Private"],
+      ["Cancelled Cheque", "Private"],
+      ["Bank Authorization Resolution", "Private"],
+      ["Authorized Signatory Documents", "Private"],
+      ["Bank KYC Documents", "Private"],
+    ],
+    "Awards, Accreditation & Recognition": [
+      ["ISO Certification", "Public"],
+      ["NGO Accreditation Certificate", "Public"],
+      ["Government Appreciation Certificate", "Public"],
+      ["Social Service Award", "Public"],
+      ["Achievement Certificate", "Public"],
+      ["Institutional Recognition Certificate", "Public"],
+      ["Quality Certification", "Public"],
+    ],
+    "Other Legal Documents": [
+      ["Legal Agreements", "Private"],
+      ["Affidavits", "Private"],
+      ["Indemnity Bond", "Private"],
+      ["Property Ownership Documents", "Private"],
+      ["Rent / Lease Agreement", "Private"],
+      ["Insurance Policy Documents", "Private"],
+      ["Legal Notices", "Private"],
+      ["Other Supporting Documents", "Restricted"],
+    ],
+  }));
   const categories = ["Trust Registration", "Income Tax Compliance", "Government Registration", "CSR & FCRA", "Internal Legal Records", "Other Documents"];
   const displayFlags = ["home", "listing", "preview", "download", "showNumber"];
   const manager = () => adminPage && portalRole === "admin";
@@ -35,7 +138,10 @@
     return control;
   }
   function listOptions(select, all) {
-    select.replaceChildren(...(all ? [new Option("All Categories", "")] : []), ...categories.map(value => new Option(value)));
+    const selected = select.value;
+    const options = new Set([...catalog.keys(), ...categories, ...records.map(row => row.category)]);
+    select.replaceChildren(...(all ? [new Option("All Categories", "")] : []), ...Array.from(options, value => new Option(value)));
+    select.value = selected;
   }
   function filter(rows, search, category) {
     const query = search.value.trim().toLowerCase();
@@ -71,12 +177,18 @@
     if (download) url.searchParams.set("download", row.name + "." + row.storage_path.split(".").pop());
     return url.href;
   }
-  async function view(row) {
+  async function view(row, sample = false) {
     const request = ++previewRequest;
+    const sampleLabel = $("legal-preview-sample");
+    if (sampleLabel) sampleLabel.hidden = !sample;
     $("legal-preview-title").textContent = row.name;
     $("legal-preview-meta").textContent = [row.authority, row.number, row.issue, row.expiry ? "Valid until " + row.expiry : ""].filter(Boolean).join(" · ");
     fileView.textContent = "Loading document…";
     if (!dialog.open) dialog.showModal();
+    if (sample) {
+      fileView.textContent = "The public certificate preview is unavailable.";
+      return;
+    }
     if (!row.storage_path) {
       fileView.textContent = "No file has been uploaded.";
       return;
@@ -99,9 +211,9 @@
     fileView.replaceChildren();
   });
   function cards(rows, target) {
-    target.replaceChildren(...rows.map(row => {
+    target.replaceChildren(...rows.map((row, index) => {
       const card = node("article", null, "card cert");
-      const symbol = node("span", "▤", "symbol");
+      const symbol = node("span", ["\u2713", "\u2667", "\u25a4"][index % 3], "symbol");
       symbol.setAttribute("aria-hidden", "true");
       card.append(symbol, node("h3", row.name), node("p", row.authority));
       if (row.number) card.append(node("small", row.number));
@@ -117,28 +229,59 @@
     }));
     if (!rows.length) target.append(node("p", "No documents to display."));
   }
+  const requiredDocuments = [
+    "Trust Registration Certificate", "12AB Registration", "80G Approval",
+    "NGO DARPAN", "CSR-1 Registration", "Other Certifications"
+  ];
+  const publicMenuAliases = new Map([
+    ["12AB Registration", "12AB Registration Certificate"],
+    ["80G Approval", "80G Approval Certificate"],
+    ["NGO DARPAN", "NGO DARPAN Registration"],
+    ["CSR-1 Registration", "CSR-1 Registration Certificate / Acknowledgement"]
+  ]);
   function renderPublic() {
-    cards(records.filter(row => row.home).slice(0, 6), $("homeCards"));
-    cards(filter(records.filter(row => row.listing), $("publicSearch"), $("publicCategory")), $("allCards"));
+    listOptions($("publicCategory"), true);
+    const listing = records.filter(row => row.home || row.listing);
+    const category = $("publicCategory");
+    const visible = listing.filter(row => row.listing || (category.value && row.category === category.value));
+    cards(filter(visible, $("publicSearch"), category), $("allCards"));
+    const labels = [...new Set([...requiredDocuments, ...listing.map(row => row.name)])];
     const menu = $("legal-menu");
-    menu.replaceChildren(...records.filter(row => row.home || row.listing).slice(0, 6).map(row => {
-      const link = node("a", row.name, "involved-option");
-      link.href = "#legal-documents";
+    const items = labels.map(label => {
+      const link = node("a", label, "involved-option");
+      link.href = "#legal-preview";
+      link.setAttribute("aria-haspopup", "dialog");
       link.addEventListener("click", event => {
+        event.preventDefault();
+        const names = [label, publicMenuAliases.get(label)].filter(Boolean).map(name => name.toLowerCase());
+        const matches = listing.filter(row => names.includes(row.name.toLowerCase()));
+        const certificate = matches.find(row => row.preview && row.storage_path);
         closeMenu();
-        if (row.preview && row.storage_path) {
-          event.preventDefault();
-          void view(row);
-        }
+        if (certificate) void view(certificate);
+        else void view({ name: label, authority: matches[0]?.authority }, true);
       });
       return link;
-    }));
+    });
     const all = node("a", "All Legal Documents", "involved-option");
     all.href = "#all-legal-documents";
-    all.addEventListener("click", openAll);
-    menu.append(all);
+    all.addEventListener("click", event => {
+      event.preventDefault();
+      openAll();
+    });
+    const categoryLinks = Array.from(new Set(listing.map(row => row.category).filter(Boolean)), label => {
+      const link = node("a", label, "involved-option");
+      link.href = "#all-legal-documents";
+      link.setAttribute("aria-haspopup", "dialog");
+      link.addEventListener("click", event => {
+        event.preventDefault();
+        openAll(label);
+      });
+      return link;
+    });
+    menu.replaceChildren(all, ...categoryLinks, ...items);
   }
   function renderAdmin() {
+    listOptions($("category"), true);
     const editable = manager();
     const visible = filter(records, $("search"), $("category"));
     $("count").textContent = "[" + records.length + "]";
@@ -159,13 +302,13 @@
       const tr = node("tr");
       for (const value of [index + 1, row.name, row.category, row.access]) tr.append(node("td", value));
       const badge = node("td");
-      badge.append(node("span", row.status, "tag"));
+      badge.append(node("span", row.status, "tag legal-" + row.status.toLowerCase()));
       const actions = node("td");
       actions.className = "legal-actions";
-      actions.append(button("View", () => void view(row)));
+      actions.append(button("View", () => void view(row), "legal-view"));
       if (editable) actions.append(
-        button("Edit", () => edit(row)),
-        button(row.status === "Published" ? "Unpublish" : "Publish", () => changeStatus(row, row.status === "Published" ? "Draft" : "Published")),
+        button("Edit", () => edit(row), "legal-edit"),
+        button(row.status === "Published" ? "Unpublish" : "Publish", () => changeStatus(row, row.status === "Published" ? "Draft" : "Published"), row.status === "Published" ? "legal-unpublish" : "legal-published"),
         button("Delete", () => {
           if (confirm("Remove this record from the website and portal? The Drive copy will be retained.")) void changeStatus(row, "Archived");
         }, "danger")
@@ -207,15 +350,20 @@
     $("legal-menu").hidden = true;
     $("legal-nav-toggle").setAttribute("aria-expanded", "false");
   }
-  function openAll() {
-    $("all-legal-documents").open = true;
+  function openAll(category = "") {
+    $("publicSearch").value = "";
+    $("publicCategory").value = category;
     closeMenu();
+    renderPublic();
+    const list = $("all-legal-documents");
+    if (!list.open) list.showModal();
+    $("publicSearch").focus();
   }
   if (!adminPage) {
     listOptions($("publicCategory"), true);
     $("publicSearch").addEventListener("input", renderPublic);
     $("publicCategory").addEventListener("change", renderPublic);
-    $("legal-all-link").addEventListener("click", openAll);
+
     const toggle = $("legal-nav-toggle");
     const menu = $("legal-menu");
     toggle.addEventListener("click", event => {
@@ -248,7 +396,127 @@
   const formStatus = $("legal-form-status");
   const fields = form.elements;
   listOptions($("category"), true);
-  listOptions($("formCategory"), false);
+  const addOption = "__add__";
+  const catalogKey = "sarvahit-legal-document-custom-v1";
+  const additions = new Map();
+  const catalogEditor = $("legal-catalog-editor");
+  const catalogForm = $("legal-catalog-form");
+  const catalogFields = catalogForm.elements;
+  let addKind;
+  let selectedCategory = "";
+  let selectedName = "";
+  try {
+    for (const [category, names] of JSON.parse(localStorage.getItem(catalogKey) || "[]")) {
+      additions.set(category, names);
+    }
+  } catch { /* Existing options remain available when browser storage is unavailable. */ }
+
+  function fillCategory(value) {
+    const options = new Set([...catalog.keys(), ...additions.keys()]);
+    if (value) options.add(value);
+    fields.category.replaceChildren(new Option("Select Document Category", ""),
+      ...Array.from(options, option => new Option(option)),
+      new Option("+ Add Document Category", addOption));
+    fields.category.value = value;
+    selectedCategory = value;
+  }
+
+  function documentOptions(category) {
+    return new Map([...(catalog.get(category) || []), ...(additions.get(category) || [])]);
+  }
+
+  function fillNames(value) {
+    const options = documentOptions(selectedCategory);
+    if (value && !options.has(value)) options.set(value, "Private");
+    fields.name.replaceChildren(new Option("Select Document Name", ""),
+      ...Array.from(options.keys(), option => new Option(option)),
+      new Option("+ Add Document Name", addOption));
+    fields.name.disabled = !selectedCategory;
+    fields.name.value = value;
+    selectedName = value;
+  }
+
+  function openCatalogEditor(kind) {
+    addKind = kind;
+    const addingCategory = kind === "category";
+    $("legal-catalog-title").textContent = addingCategory ? "Add Document Category" : "Add Document Name";
+    $("legal-catalog-access").hidden = addingCategory;
+    $("legal-catalog-status").textContent = "";
+    catalogForm.reset();
+    catalogEditor.showModal();
+  }
+
+  fields.category.addEventListener("change", () => {
+    if (fields.category.value === addOption) {
+      fields.category.value = selectedCategory;
+      openCatalogEditor("category");
+      return;
+    }
+    selectedCategory = fields.category.value;
+    fillNames("");
+    fields.access.value = "Private";
+  });
+  fields.name.addEventListener("change", () => {
+    if (fields.name.value === addOption) {
+      fields.name.value = selectedName;
+      openCatalogEditor("name");
+      return;
+    }
+    selectedName = fields.name.value;
+    fields.access.value = documentOptions(selectedCategory).get(selectedName) || "Private";
+  });
+  function saveCatalog() {
+    try { localStorage.setItem(catalogKey, JSON.stringify([...additions])); }
+    catch { formStatus.textContent = "Custom choices are available for this session."; }
+  }
+
+  $("legal-catalog-close").addEventListener("click", () => catalogEditor.close());
+  $("delete-legal-category").addEventListener("click", () => {
+    if (!manager() || saving || !additions.has(selectedCategory) || catalog.has(selectedCategory)) return;
+    if (!confirm("Remove this custom category and its custom names from the dropdowns? Saved legal records will be kept.")) return;
+    additions.delete(selectedCategory);
+    fillCategory("");
+    fillNames("");
+    fields.access.value = "Private";
+    saveCatalog();
+    syncForm();
+    fields.category.focus();
+  });
+  $("delete-legal-name").addEventListener("click", () => {
+    const names = additions.get(selectedCategory) || [];
+    if (!manager() || saving || !names.some(([name]) => name === selectedName)) return;
+    if (!confirm("Remove this custom document name from the dropdown? Saved legal records will be kept.")) return;
+    additions.set(selectedCategory, names.filter(([name]) => name !== selectedName));
+    fillNames("");
+    fields.access.value = "Private";
+    saveCatalog();
+    syncForm();
+    fields.name.focus();
+  });
+  catalogForm.addEventListener("submit", event => {
+    event.preventDefault();
+    if (!manager()) return;
+    const label = catalogFields.label.value.trim();
+    const addingCategory = addKind === "category";
+    const existing = addingCategory ? Array.from(fields.category.options, option => option.value) : [...documentOptions(selectedCategory).keys()];
+    if (!label || label.length > 140 || label === addOption || /[\u0000-\u001f]/.test(label) || existing.some(value => value.toLowerCase() === label.toLowerCase())) {
+      $("legal-catalog-status").textContent = "Enter a unique name of up to 140 characters.";
+      return;
+    }
+    if (addingCategory) {
+      additions.set(label, []);
+      fillCategory(label);
+      fillNames("");
+      fields.access.value = "Private";
+    } else {
+      additions.set(selectedCategory, [...(additions.get(selectedCategory) || []), [label, catalogFields.access.value]]);
+      fillNames(label);
+      fields.access.value = catalogFields.access.value;
+    }
+    saveCatalog();
+    syncForm();
+    catalogEditor.close();
+  });
   window.loadLegalRecords = load;
   $("search").addEventListener("input", renderAdmin);
   $("category").addEventListener("change", renderAdmin);
@@ -258,6 +526,7 @@
     editing = staged = null;
     records = [];
     dialog.close();
+    catalogEditor.close();
     editor.close();
     renderAdmin();
     legalStatus.textContent = "";
@@ -265,15 +534,17 @@
   function syncForm() {
     const fixed = fields.validity.value === "Fixed Validity";
     $("expiryField").hidden = !fixed;
+    $("legal-renewal-reminder").hidden = !fixed;
+    $("delete-legal-category").hidden = !additions.has(selectedCategory) || catalog.has(selectedCategory);
+    $("delete-legal-name").hidden = !(additions.get(selectedCategory) || []).some(([name]) => name === selectedName);
     fields.expiry.required = fixed;
     fields.expiry.min = fields.issue.value;
     $("displaySettings").hidden = fields.access.value !== "Public";
   }
-  function edit(row = null) {
-    if (!manager() || saving) return;
-    editing = row;
+  function restoreForm(row) {
     staged = null;
-    form.reset();
+    fillCategory(row?.category || "");
+    fillNames(row?.name || "");
     for (const field of fields) {
       if (!row || !field.name || field.type === "file") continue;
       if (field.type === "checkbox") field.checked = row[field.name];
@@ -282,6 +553,12 @@
     $("formTitle").textContent = row ? "Edit Legal Document" : "Add New Legal Document";
     formStatus.textContent = "";
     syncForm();
+  }
+  function edit(row = null) {
+    if (!manager() || saving) return;
+    editing = row;
+    form.reset();
+    restoreForm(row);
     editor.showModal();
   }
   function changeStatus(row, status) {
@@ -295,12 +572,20 @@
     });
   }
   form.addEventListener("change", syncForm);
+  form.addEventListener("reset", event => {
+    if (saving) {
+      event.preventDefault();
+      return;
+    }
+    queueMicrotask(() => restoreForm(editing));
+  });
+  $("legal-editor-close").addEventListener("click", () => editor.close());
   editor.addEventListener("cancel", event => { if (saving) event.preventDefault(); });
   form.addEventListener("submit", event => {
     event.preventDefault();
     if (!manager() || saving) return;
     saving = true;
-    const controls = [...form.querySelectorAll("button")];
+    const controls = [...editor.querySelectorAll("button")];
     const values = Object.fromEntries(new FormData(form));
     const file = fields.file.files[0];
     controls.forEach(control => { control.disabled = true; });
@@ -319,7 +604,7 @@
       };
       delete row.file;
       for (const flag of displayFlags) row[flag] = row.access === "Public" && fields[flag].checked;
-      if (!row.name || !row.authority) throw new Error("Enter the document name and issuing authority.");
+      if (!row.category || row.category === addOption || !row.name || row.name === addOption || !row.authority) throw new Error("Enter the document name and issuing authority.");
       if (file) {
         const extension = file.name.split(".").pop().toLowerCase();
         const mime = { pdf: "application/pdf", jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png" }[extension];
@@ -360,14 +645,18 @@
   window.legalToggle = syncForm;
   window.legalExport = () => {
     if (!manager()) return;
-    const quote = value => '"' + String(value ?? "").replace(/^[\s]*[=+\-@]/, match => "'" + match).replace(/"/g, '""') + '"';
-    const csv = ["Name,Category,Access,Status,Expiry", ...records.map(row => [row.name, row.category, row.access, row.status, row.expiry].map(quote).join(","))].join("\r\n");
-    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
-    const link = node("a");
-    link.href = url;
-    link.download = "legal-records.csv";
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    void run(async () => {
+      if (!window.XLSX) throw new Error("Excel export is unavailable. Reload the admin page and try again.");
+      if (!records.length) throw new Error("No legal records to export.");
+      const rows = records.map((row, index) => ({
+        "Sr.No": index + 1,
+        Document: row.name,
+        Category: row.category,
+        Access: row.access,
+        Status: row.status,
+        "Valid until": row.expiry || ""
+      }));
+      writeStyledReport(rows, "Legal Records", "Sarvahit-Legal-Records.xlsx");
+    });
   };
 })();
-
