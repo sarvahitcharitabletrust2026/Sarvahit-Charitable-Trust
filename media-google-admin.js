@@ -48,6 +48,48 @@
   document.head.append(styles);
   styles.textContent += ".media-status-card{background:#f1f7f3}.media-status-card h3{margin:0;padding:10px}.media-status-pill{border-radius:0 0 9px 9px}.media-connection-actions{display:grid;gap:10px;margin-block:16px}.media-connection-actions div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.media-connection-actions strong{flex:0 0 8rem}.media-card-header{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.media-card-header h3{margin:0}.media-preview summary{cursor:pointer;font-weight:700;color:#0c4b3b}";
   styles.textContent += `
+    #dashboard .dashboard-group {
+      margin-block: 16px;
+      padding: 14px;
+      background: #fff;
+      border: 1px solid #8fada0;
+      border-radius: 12px;
+    }
+    #dashboard .dashboard-group > h3 { margin: 0 0 12px; color: #104d3b; }
+    #dashboard #stats .stat { background: #e5f0ea; border-color: #9cbaac; }
+    #dashboard #accountList { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+    #dashboard .media-status-card {
+      display: grid;
+      grid-template-rows: 1fr auto;
+      min-width: 0;
+      position: relative;
+      background: #edf4ef;
+      border-color: #a1bcae;
+    }
+    #dashboard .media-status-card h3 { display: grid; align-content: center; font-size: .9rem; overflow-wrap: anywhere; }
+    #dashboard .media-status-pill { padding-inline: 4px; }
+    #dashboard #recent {
+      max-height: 10rem;
+      overflow: auto;
+      padding: 8px 12px;
+      background: #f4f8f5;
+      border: 1px solid #a1bcae;
+      border-radius: 8px;
+    }
+    #dashboard #recent ol { margin: 0; padding-inline-start: 1.5rem; }
+    #dashboard #recent li { padding: 8px 4px; }
+    #dashboard #recent li + li { border-top: 1px solid #bfd6ca; }
+    #dashboard #dashboardAnalytics article {
+      padding: 10px 12px;
+      background: #f4f8f5;
+      border: 1px solid #a1bcae;
+      border-radius: 8px;
+    }
+    #dashboard #dashboardAnalytics article + article { margin-top: 8px; }
+    #dashboard #dashboardAnalytics :is(h4, p) { margin: 0; }
+    #dashboard #dashboardAnalytics h4 { color: #104d3b; margin-bottom: 4px; }
+    @media (max-width: 700px) { #dashboard #accountList { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 420px) { #dashboard #accountList { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     #cloud .card { background: #fff; border-color: #9db8aa; }
     #cloud .card .card { background: #f8fbf9; }
     #cloud :is(select, textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="range"])) {
@@ -58,11 +100,24 @@
   `;
   const cloud = $("cloud");
   const videos = $("videos");
-  const dashboard = $("dashboard");
   const account = element("div");
   const report = element("div");
-  const dashboardMetrics = element("p", "Connect YouTube Analytics in Cloud Publishing to load analytics.");
-  dashboard.append(element("h3", "YouTube Analytics · last 30 reported days"), dashboardMetrics);
+  const analyticsSection = $("dashboardAnalytics");
+  const analyticsRows = [
+    ["Photos", "Photo analytics are unavailable."],
+    ["YouTube", "Connect YouTube Analytics in Cloud Publishing & Setup to see live metrics."],
+    ["Instagram", "Instagram analytics are unavailable."],
+    ["Facebook", "Facebook analytics are unavailable."],
+    ["WhatsApp", "WhatsApp analytics are unavailable."]
+  ];
+  let dashboardMetrics;
+  for (const [platform, description] of analyticsRows) {
+    const row = element("article");
+    const metrics = element("p", description);
+    if (platform === "YouTube") dashboardMetrics = metrics;
+    row.append(element("h4", platform + " Analytics · last 30 reported days"), metrics);
+    analyticsSection.append(row);
+  }
   account.className = "card";
   account.append(element("h3", "Google Account & YouTube"));
   const connectionInfo = element("dl");
@@ -70,7 +125,6 @@
   connectionInfo.setAttribute("aria-live", "polite");
   const accountOverview = $("accountList");
   accountOverview.className = "media-status-grid";
-  const accountMetrics = accountOverview.parentElement.querySelector("p");
   const message = element("p");
   message.setAttribute("role", "status");
   report.setAttribute("role", "status");
@@ -163,7 +217,6 @@
       connected = false;
       renderConnections({}, error.message);
       dashboardMetrics.textContent = "YouTube Analytics unavailable.";
-      accountMetrics.textContent = dashboardMetrics.textContent;
       updateUploadAvailability();
       throw error;
     }
@@ -180,9 +233,6 @@
     dashboardMetrics.textContent = state.analytics
       ? state.analytics.views + " views · " + state.analytics.minutes + " minutes watched · " + state.analytics.subscribers + " subscribers gained"
       : "YouTube Analytics unavailable.";
-    accountMetrics.textContent = state.analytics
-      ? "YouTube, last 30 reported days: " + dashboardMetrics.textContent
-      : "Connect YouTube Analytics in Cloud Publishing & Setup to see live metrics.";
     return state.driveError ? "Google Drive needs attention. Open the Drive status for details." : "Account status refreshed.";
   }
   function connect(provider) {
@@ -525,7 +575,6 @@
   setInterval(() => { if (activeJobs && !document.hidden) loadHistory().catch(() => {}); }, 5000);
   document.addEventListener("google-media-ready", () => run(async () => { await status(); await loadHistory(); }), { once: true });
   window.refreshGoogleMedia = tab => {
-    if (tab === "accounts") return run(status);
     if (tab === "cloud" || tab === "dashboard") return run(async () => { await status(); await loadHistory(); });
   };
   window.isCloudUploadBusy = () => Boolean(upload);
