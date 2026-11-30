@@ -105,9 +105,9 @@ dialog.legal-ui::backdrop { background: #0a251ecc; }
 .legal-eyebrow { color: #216b49; font-size: .76rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
 .legal-list-header h2 { margin: 8px 0; }
 .legal-list-header > p:last-child, #allCards .cert p { color: #526a5e; }
-.legal-list-content { width: min(1152px, calc(100% - 32px)); margin: clamp(22px, 5vw, 62px) auto 24px; }
-#all-legal-documents .toolbar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(176px, 220px); gap: 10px; margin-bottom: 20px; }
-#all-legal-documents .toolbar :is(input, select) { width: 100%; min-width: 0; min-height: 44px; border: 1px solid #bfd2c6; border-radius: 8px; padding: 8px 10px; background: #fff; color: inherit; font: inherit; }
+.legal-list-content { width: min(1152px, calc(100% - 32px)); margin: 16px auto 24px; }
+#all-legal-documents .toolbar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(176px, 220px); gap: 10px; margin: 0 0 20px; }
+#all-legal-documents .toolbar :is(input, select) { width: 100%; min-width: 0; min-height: 44px; border: 1px solid #77978a; border-radius: 8px; padding: 8px 10px; background: #fff; color: inherit; font: inherit; }
 #allCards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 #allCards .cert { display: flex; align-items: center; flex-direction: column; padding: 24px 16px; box-shadow: 0 4px 12px #203b300c; }
 #allCards .cert h3 { margin: 2px 0 8px; font-size: 1.12rem; }
@@ -140,3 +140,10 @@ dialog.legal-ui::backdrop { background: #0a251ecc; }
 
 #legal-editor .legal-form-actions .legal-submit-processing { display: flex; justify-content: center; }
 #legal-editor .legal-submit-processing .button-spinner { flex-shrink: 0; }
+
+.legal-list-content > .toolbar select { max-width: none; }
+#all-legal-documents .toolbar :is(input, select):focus-visible { outline: 2px solid #12634e; outline-offset: 2px; }
+#allCards .cert { background: #fff; border: 1px solid #829f91; }
+#allCards .legal-actions .legal-cert-view { background: #145c49; color: #fff; border-color: #145c49; }
+#allCards .legal-actions .legal-cert-download { background: #245784; color: #fff; border-color: #245784; }
+#allCards .legal-actions button:hover { filter: brightness(.9); }

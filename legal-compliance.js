@@ -218,12 +218,12 @@
       card.append(symbol, node("h3", row.name), node("p", row.authority));
       if (row.number) card.append(node("small", row.number));
       const actions = node("div", null, "legal-actions");
-      if (row.preview && row.storage_path) actions.append(button("View Certificate", () => void view(row)));
+      if (row.preview && row.storage_path) actions.append(button("View Certificate", () => void view(row), "legal-cert-view"));
       if (row.download && row.storage_path) actions.append(button("Download", () => run(async () => {
         const link = node("a");
         link.href = await signedUrl(row, true);
         link.click();
-      })));
+      }), "legal-cert-download"));
       card.append(actions);
       return card;
     }));
@@ -240,45 +240,40 @@
     ["CSR-1 Registration", "CSR-1 Registration Certificate / Acknowledgement"]
   ]);
   function renderPublic() {
-    listOptions($("publicCategory"), true);
-    const listing = records.filter(row => row.home || row.listing);
     const category = $("publicCategory");
-    const visible = listing.filter(row => row.listing || (category.value && row.category === category.value));
-    cards(filter(visible, $("publicSearch"), category), $("allCards"));
-    const labels = [...new Set([...requiredDocuments, ...listing.map(row => row.name)])];
-    const menu = $("legal-menu");
-    const items = labels.map(label => {
+    const selected = category.value;
+    const listing = records.filter(row => row.listing || row.home);
+    const publicCategories = new Set(listing.map(row => row.category).filter(Boolean));
+    category.replaceChildren(new Option("All Categories", ""),
+      ...Array.from(publicCategories, value => new Option(value)));
+    category.value = publicCategories.has(selected) ? selected : "";
+    cards(filter(listing, $("publicSearch"), category), $("allCards"));
+    const items = [];
+    for (const label of requiredDocuments) {
+      const names = [label, publicMenuAliases.get(label)].filter(Boolean).map(name => name.toLowerCase());
+      const matches = listing.filter(row => row.home && names.includes(row.name.toLowerCase()));
+      if (!matches.length) continue;
+      const certificate = matches.find(row => row.preview && row.storage_path);
       const link = node("a", label, "involved-option");
-      link.href = "#legal-preview";
+      link.href = certificate ? "#legal-preview" : "#all-legal-documents";
       link.setAttribute("aria-haspopup", "dialog");
       link.addEventListener("click", event => {
         event.preventDefault();
-        const names = [label, publicMenuAliases.get(label)].filter(Boolean).map(name => name.toLowerCase());
-        const matches = listing.filter(row => names.includes(row.name.toLowerCase()));
-        const certificate = matches.find(row => row.preview && row.storage_path);
-        closeMenu();
-        if (certificate) void view(certificate);
-        else void view({ name: label, authority: matches[0]?.authority }, true);
+        if (certificate) {
+          closeMenu();
+          void view(certificate);
+        } else openAll(matches[0].category);
       });
-      return link;
-    });
+      items.push(link);
+    }
     const all = node("a", "All Legal Documents", "involved-option");
     all.href = "#all-legal-documents";
+    all.setAttribute("aria-haspopup", "dialog");
     all.addEventListener("click", event => {
       event.preventDefault();
       openAll();
     });
-    const categoryLinks = Array.from(new Set(listing.map(row => row.category).filter(Boolean)), label => {
-      const link = node("a", label, "involved-option");
-      link.href = "#all-legal-documents";
-      link.setAttribute("aria-haspopup", "dialog");
-      link.addEventListener("click", event => {
-        event.preventDefault();
-        openAll(label);
-      });
-      return link;
-    });
-    menu.replaceChildren(all, ...categoryLinks, ...items);
+    $("legal-menu").replaceChildren(...items, all);
   }
   function renderAdmin() {
     listOptions($("category"), true);
