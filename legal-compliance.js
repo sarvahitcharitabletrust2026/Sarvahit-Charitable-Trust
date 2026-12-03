@@ -303,9 +303,9 @@
       actions.append(button("View", () => void view(row), "legal-view"));
       if (editable) actions.append(
         button("Edit", () => edit(row), "legal-edit"),
-        button(row.status === "Published" ? "Unpublish" : "Publish", () => changeStatus(row, row.status === "Published" ? "Draft" : "Published"), row.status === "Published" ? "legal-unpublish" : "legal-published"),
-        button("Delete", () => {
-          if (confirm("Remove this record from the website and portal? The Drive copy will be retained.")) void changeStatus(row, "Archived");
+        button(row.status === "Published" ? "Unpublish" : "Publish", event => changeStatus(event.currentTarget, row, row.status === "Published" ? "Draft" : "Published"), row.status === "Published" ? "legal-unpublish" : "legal-published"),
+        button("Delete", event => {
+          if (confirm("Remove this record from the website and portal? The Drive copy will be retained.")) void changeStatus(event.currentTarget, row, "Archived");
         }, "danger")
       );
       tr.append(badge, node("td", row.expiry || "—"), actions);
@@ -560,15 +560,15 @@
     restoreForm(row);
     editor.showModal();
   }
-  function changeStatus(row, status) {
+  function changeStatus(button, row, status) {
     if (!manager()) return;
-    return run(async () => {
+    return runAdminAction(button, async () => {
       if (status === "Published" && !row.drive_file_id) throw new Error("Upload a document before publishing.");
       await supabaseRequest("trust_legal_documents?id=eq." + row.id, {
         method: "PATCH", body: JSON.stringify({ status })
       });
       await load();
-    });
+    }, status === "Published" ? "Document published successfully." : status === "Archived" ? "Document archived successfully." : "Document unpublished successfully.");
   }
   form.addEventListener("change", syncForm);
   form.addEventListener("reset", event => {
@@ -589,7 +589,7 @@
     const buttonContent = [...submitter.childNodes];
     const spinner = node("span", null, "button-spinner");
     spinner.setAttribute("aria-hidden", "true");
-    submitter.replaceChildren(spinner, node("span", "Processing…"));
+    submitter.replaceChildren(spinner, node("span", "Processing..."));
     submitter.classList.add("legal-submit-processing");
     clearTimeout(successTimer);
     saveSuccess.textContent = "";
@@ -649,6 +649,7 @@
       if (auth() !== token) return;
       editor.close();
       saveSuccess.textContent = publish ? "Document published successfully." : "Draft saved successfully.";
+      showAdminSuccess(saveSuccess.textContent);
       successTimer = setTimeout(() => { saveSuccess.textContent = ""; }, 6000);
     }, formStatus).finally(() => {
       submitter.replaceChildren(...buttonContent);
@@ -659,9 +660,9 @@
   });
   window.legalEdit = edit;
   window.legalToggle = syncForm;
-  window.legalExport = () => {
+  window.legalExport = button => {
     if (!manager()) return;
-    void run(async () => {
+    void runAdminAction(button, async () => {
       if (!window.XLSX) throw new Error("Excel export is unavailable. Reload the admin page and try again.");
       if (!records.length) throw new Error("No legal records to export.");
       const rows = records.map((row, index) => ({

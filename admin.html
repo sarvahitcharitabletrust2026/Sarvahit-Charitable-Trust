@@ -709,7 +709,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
 
 
 
-<section class="panel trustee-report legal-ui" id="legal-admin"><div class="expense-report-heading"><h2>Legal &amp; Statutory Compliance Management</h2></div><p class="dashboard-panel-note">Manage registrations, permissions, publication and renewals.</p><p id="legal-status" role="status"></p><div id="legal-save-success" role="status"></div><div class="stats" id="stats"></div><div class="dashboard-panel-content" id="legal-records-content" hidden><div class="panel"><div class="row"><h2>Legal Records <span id="count"></span></h2><button class="primary" data-legal-admin hidden onclick="legalEdit()">+ Add Document</button></div><div class="toolbar"><input id="search" placeholder="Search documents"><select id="category" style="width:auto"></select><button class="btn btn-primary" type="button" onclick="loadLegalRecords()">Refresh</button><button class="btn btn-primary" type="button" data-legal-admin hidden onclick="legalExport()">Download Excel</button></div><div class="scroll"><table><thead><tr><th>Sr.</th><th>Document</th><th>Category</th><th>Access</th><th>Status</th><th>Valid until</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div></div><details><summary>Compliance Renewal Tracker</summary><div class="panel" id="renewRows"></div></details></div><dialog class="entry-dialog" id="legal-editor" aria-labelledby="formTitle"><div class="financial-document-header"><div><h2 id="formTitle">Add New Legal Document</h2><p>Sarvahit Charitable Trust · Admin Panel</p></div><button class="entry-dialog-close" id="legal-editor-close" type="button" aria-label="Close form">&times;</button></div><form id="docForm" class="panel"><div class="formgrid"><div class="legal-catalog-field"><div class="legal-catalog-label"><label for="formCategory">Document Category *</label><button class="btn btn-danger" id="delete-legal-category" type="button" aria-label="Delete custom document category" hidden>Delete</button></div><select name="category" required id="formCategory"></select></div><div class="legal-catalog-field"><div class="legal-catalog-label"><label for="legal-document-name">Document Name *</label><button class="btn btn-danger" id="delete-legal-name" type="button" aria-label="Delete custom document name" hidden>Delete</button></div><select name="name" id="legal-document-name" required disabled></select></div><label>Registration / Certificate Number<input name="number"></label><label>Issuing Authority *<input name="authority" maxlength="160" required></label><label>Issue Date *<input type="date" name="issue" required></label><label>Validity Type<select name="validity"><option>Permanent</option><option>Fixed Validity</option><option>Not Applicable</option></select></label><label id="expiryField" hidden>Valid Until *<input type="date" name="expiry"></label><label id="legal-renewal-reminder" hidden>Renewal Reminder<select name="reminder"><option>30 days</option><option>60 days</option><option>90 days</option><option>7 days</option></select></label></div><label style="margin-top:16px">Description<textarea name="description" rows="2"></textarea></label><fieldset><legend>Upload Legal Document</legend><input type="file" name="file" accept=".pdf,.jpg,.jpeg,.png" aria-label="Choose legal document" aria-describedby="legal-file-note"><small id="legal-file-note">PDF, JPG or PNG, up to 10 MB.</small></fieldset><fieldset><legend>Document Access Permission</legend><label>Access<select name="access"><option>Private</option><option>Restricted</option><option>Public</option></select></label></fieldset><fieldset id="displaySettings"><legend>Website Display Settings</legend><div class="checks"><label><input type="checkbox" name="home">Show on Home Page</label><label><input type="checkbox" name="listing">Show on Legal Documents Page</label><label><input type="checkbox" name="preview">Allow Public Preview</label><label><input type="checkbox" name="download">Allow Public Download</label><label><input type="checkbox" name="showNumber">Show Registration Number</label></div><label>Display Order<input type="number" name="order" min="1" value="1"></label></fieldset><div class="legal-form-footer"><p id="legal-form-status" role="status"></p><div class="financial-document-form-actions legal-form-actions"><button class="btn btn-light form-clear" type="reset">Clear</button><button class="btn btn-light form-save-draft" type="submit" value="Draft">Save Draft</button><button class="btn btn-primary" type="submit" value="Published">Upload &amp; Publish</button></div></div></form></dialog>
+<section class="panel trustee-report legal-ui" id="legal-admin"><div class="expense-report-heading"><h2>Legal &amp; Statutory Compliance Management</h2></div><p class="dashboard-panel-note">Manage registrations, permissions, publication and renewals.</p><p id="legal-status" role="status"></p><div id="legal-save-success" role="status"></div><div class="stats" id="stats"></div><div class="dashboard-panel-content" id="legal-records-content" hidden><div class="panel"><div class="row"><h2>Legal Records <span id="count"></span></h2><button class="primary" data-legal-admin hidden onclick="legalEdit()">+ Add Document</button></div><div class="toolbar"><input id="search" placeholder="Search documents"><select id="category" style="width:auto"></select><button class="btn btn-primary" type="button" onclick="loadLegalRecords()">Refresh</button><button class="btn btn-primary" type="button" data-legal-admin hidden onclick="legalExport(this)">Download Excel</button></div><div class="scroll"><table><thead><tr><th>Sr.</th><th>Document</th><th>Category</th><th>Access</th><th>Status</th><th>Valid until</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div></div><details><summary>Compliance Renewal Tracker</summary><div class="panel" id="renewRows"></div></details></div><dialog class="entry-dialog" id="legal-editor" aria-labelledby="formTitle"><div class="financial-document-header"><div><h2 id="formTitle">Add New Legal Document</h2><p>Sarvahit Charitable Trust · Admin Panel</p></div><button class="entry-dialog-close" id="legal-editor-close" type="button" aria-label="Close form">&times;</button></div><form id="docForm" class="panel"><div class="formgrid"><div class="legal-catalog-field"><div class="legal-catalog-label"><label for="formCategory">Document Category *</label><button class="btn btn-danger" id="delete-legal-category" type="button" aria-label="Delete custom document category" hidden>Delete</button></div><select name="category" required id="formCategory"></select></div><div class="legal-catalog-field"><div class="legal-catalog-label"><label for="legal-document-name">Document Name *</label><button class="btn btn-danger" id="delete-legal-name" type="button" aria-label="Delete custom document name" hidden>Delete</button></div><select name="name" id="legal-document-name" required disabled></select></div><label>Registration / Certificate Number<input name="number"></label><label>Issuing Authority *<input name="authority" maxlength="160" required></label><label>Issue Date *<input type="date" name="issue" required></label><label>Validity Type<select name="validity"><option>Permanent</option><option>Fixed Validity</option><option>Not Applicable</option></select></label><label id="expiryField" hidden>Valid Until *<input type="date" name="expiry"></label><label id="legal-renewal-reminder" hidden>Renewal Reminder<select name="reminder"><option>30 days</option><option>60 days</option><option>90 days</option><option>7 days</option></select></label></div><label style="margin-top:16px">Description<textarea name="description" rows="2"></textarea></label><fieldset><legend>Upload Legal Document</legend><input type="file" name="file" accept=".pdf,.jpg,.jpeg,.png" aria-label="Choose legal document" aria-describedby="legal-file-note"><small id="legal-file-note">PDF, JPG or PNG, up to 10 MB.</small></fieldset><fieldset><legend>Document Access Permission</legend><label>Access<select name="access"><option>Private</option><option>Restricted</option><option>Public</option></select></label></fieldset><fieldset id="displaySettings"><legend>Website Display Settings</legend><div class="checks"><label><input type="checkbox" name="home">Show on Home Page</label><label><input type="checkbox" name="listing">Show on Legal Documents Page</label><label><input type="checkbox" name="preview">Allow Public Preview</label><label><input type="checkbox" name="download">Allow Public Download</label><label><input type="checkbox" name="showNumber">Show Registration Number</label></div><label>Display Order<input type="number" name="order" min="1" value="1"></label></fieldset><div class="legal-form-footer"><p id="legal-form-status" role="status"></p><div class="financial-document-form-actions legal-form-actions"><button class="btn btn-light form-clear" type="reset">Clear</button><button class="btn btn-light form-save-draft" type="submit" value="Draft">Save Draft</button><button class="btn btn-primary" type="submit" value="Published">Upload &amp; Publish</button></div></div></form></dialog>
 <dialog id="legal-catalog-editor" class="entry-dialog legal-ui" aria-labelledby="legal-catalog-title">
   <form id="legal-catalog-form">
     <div class="legal-catalog-header"><h2 id="legal-catalog-title"></h2><button class="entry-dialog-close" id="legal-catalog-close" type="button" aria-label="Close">&times;</button></div>
@@ -1129,7 +1129,7 @@ body{background:#fbfaf7}main{padding:24px 20px;max-width:1440px;margin:auto}.she
   &lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Media&lt;/th&gt;&lt;th&gt;Source&lt;/th&gt;&lt;th&gt;Category&lt;/th&gt;&lt;th&gt;Program Name&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
     &lt;tbody id=&quot;studio-inventory-rows&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;p class=&quot;muted&quot; id=&quot;studio-inventory-empty&quot;&gt;No connected media to display for these filters.&lt;/p&gt;&lt;p id=&quot;studio-videos-status&quot; class=&quot;muted&quot; role=&quot;status&quot; hidden&gt;&lt;/p&gt;&lt;/section&gt;&lt;article&gt;&lt;h3&gt;Recent Programs &lt;small class=&quot;muted&quot;&gt;This month&lt;/small&gt;&lt;/h3&gt;&lt;div id=&quot;recent&quot;&gt;&lt;/div&gt;&lt;/article&gt;&lt;section id=&quot;programs&quot;&gt;&lt;h2&gt;Create &amp; Manage Programs&lt;/h2&gt;&lt;p id=&quot;program-folders-status&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;details class=&quot;card&quot;&gt;&lt;summary&gt;Create a program photo folder in Drive&lt;/summary&gt;&lt;form id=&quot;reference-program-folder&quot;&gt;&lt;label&gt;Program name &lt;input required name=&quot;programName&quot; maxlength=&quot;120&quot;&gt;&lt;/label&gt;&lt;button type=&quot;submit&quot;&gt;Create Drive Folder&lt;/button&gt;&lt;p role=&quot;status&quot;&gt;&lt;/p&gt;&lt;/form&gt;&lt;/details&gt;&lt;form id=&quot;programForm&quot;&gt;&lt;div class=&quot;grid&quot;&gt;&lt;div&gt;&lt;label&gt;Program name *&lt;/label&gt;&lt;input name=&quot;name&quot; required&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Category *&lt;/label&gt;&lt;select name=&quot;category&quot; required&gt;&lt;option value=&quot;&quot;&gt;Select Drive category&lt;/option&gt;&lt;option value=&quot;__new&quot;&gt;Add new category…&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Program date *&lt;/label&gt;&lt;input type=&quot;date&quot; name=&quot;date&quot; required&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Location *&lt;/label&gt;&lt;input name=&quot;location&quot; required&gt;&lt;/div&gt;&lt;div&gt;&lt;label for=&quot;studio-country&quot;&gt;Country&lt;/label&gt;&lt;select id=&quot;studio-country&quot; name=&quot;country&quot; autocomplete=&quot;country-name&quot;&gt;&lt;option selected&gt;India&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div&gt;&lt;label for=&quot;studio-state&quot;&gt;State&lt;/label&gt;&lt;select id=&quot;studio-state&quot; name=&quot;state&quot; autocomplete=&quot;address-level1&quot;&gt;&lt;option value=&quot;&quot;&gt;Select state&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div&gt;&lt;label for=&quot;studio-city&quot;&gt;City&lt;/label&gt;&lt;select id=&quot;studio-city&quot; name=&quot;city&quot; autocomplete=&quot;address-level2&quot;&gt;&lt;option value=&quot;&quot;&gt;Select city&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;p data-location-status role=&quot;status&quot; hidden&gt;&lt;/p&gt;&lt;div&gt;&lt;label&gt;PIN code&lt;/label&gt;&lt;input name=&quot;pin&quot; inputmode=&quot;numeric&quot; pattern=&quot;[0-9]{6}&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Beneficiaries&lt;/label&gt;&lt;input name=&quot;beneficiaries&quot; type=&quot;number&quot; min=&quot;0&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Volunteers&lt;/label&gt;&lt;input name=&quot;volunteers&quot; type=&quot;number&quot; min=&quot;0&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Working partner&lt;/label&gt;&lt;input name=&quot;partner&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Cover photo&lt;input name=&quot;cover&quot; type=&quot;file&quot; accept=&quot;image/*&quot;&gt;&lt;/label&gt;&lt;small&gt;Optional. The first program photo is used by default.&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;&lt;label&gt;Description *&lt;/label&gt;&lt;textarea name=&quot;description&quot; required&gt;&lt;/textarea&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;featured&quot;&gt; Feature on homepage&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;consent&quot; required&gt; Appropriate media publication consent obtained&lt;/label&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button&gt;Save program locally&lt;/button&gt;&lt;/div&gt;&lt;p id=&quot;programSaveStatus&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;/form&gt;&lt;h3 class=&quot;studio-list-title&quot;&gt;Saved Programs&lt;/h3&gt;&lt;div id=&quot;programList&quot; class=&quot;card&quot;&gt;&lt;select id=&quot;savedProgram&quot; aria-label=&quot;Saved program&quot;&gt;&lt;/select&gt;&lt;button type=&quot;button&quot; id=&quot;deleteSavedProgram&quot; class=&quot;danger&quot;&gt;Delete program&lt;/button&gt;&lt;/div&gt;&lt;/section&gt;&lt;/div&gt;&lt;div class=&quot;media-reference-view&quot; hidden&gt;&lt;h2&gt;Content Creator&lt;/h2&gt;&lt;div class=&quot;subtabs&quot;&gt;&lt;button type=&quot;button&quot; data-sub=&quot;0&quot;&gt;Create Content&lt;/button&gt;&lt;button type=&quot;button&quot; data-sub=&quot;1&quot;&gt;Templates&lt;/button&gt;&lt;button type=&quot;button&quot; data-sub=&quot;2&quot;&gt;History&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;subpane&quot; &gt;&lt;section id=&quot;social&quot;&gt;&lt;h3&gt;AI &amp;amp; Manual Content&lt;/h3&gt;&lt;div class=&quot;grid&quot;&gt;&lt;label&gt;Program&lt;select class=&quot;programSelect&quot; id=&quot;socialProgram&quot;&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Language&lt;select id=&quot;language&quot;&gt;&lt;option&gt;English&lt;/option&gt;&lt;option&gt;Hindi&lt;/option&gt;&lt;option&gt;Marathi&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Content Type&lt;select id=&quot;studio-content-type&quot;&gt;&lt;option&gt;Social Caption&lt;/option&gt;&lt;option&gt;YouTube Title&lt;/option&gt;&lt;option&gt;YouTube Description&lt;/option&gt;&lt;option&gt;Video Script&lt;/option&gt;&lt;option&gt;Poster Text&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Tone&lt;select id=&quot;studio-content-tone&quot;&gt;&lt;option&gt;Professional&lt;/option&gt;&lt;option&gt;Friendly&lt;/option&gt;&lt;option&gt;Inspirational&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Creation Mode&lt;select id=&quot;studio-content-mode&quot;&gt;&lt;option&gt;Manual&lt;/option&gt;&lt;option disabled&gt;AI (integration pending)&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;&lt;label&gt;Instructions&lt;textarea id=&quot;studio-content-instructions&quot; placeholder=&quot;Enter details&quot;&gt;&lt;/textarea&gt;&lt;/label&gt;&lt;div class=&quot;actions studio-publish-actions&quot;&gt;&lt;button class=&quot;btn btn-primary&quot; type=&quot;button&quot; onclick=&quot;generateStudioContent()&quot;&gt;Generate Content&lt;/button&gt;&lt;/div&gt;&lt;label&gt;Content Preview&lt;textarea id=&quot;caption&quot; placeholder=&quot;Enter details&quot;&gt;&lt;/textarea&gt;&lt;/label&gt;&lt;div class=&quot;studio-content-actions&quot;&gt;&lt;div class=&quot;studio-content-draft-actions&quot;&gt;&lt;button class=&quot;btn btn-light&quot; type=&quot;button&quot; onclick=&quot;copyCaption()&quot;&gt;Copy&lt;/button&gt;&lt;button class=&quot;btn btn-light&quot; type=&quot;button&quot; onclick=&quot;saveStudioContent()&quot;&gt;Save Draft&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;p id=&quot;studio-content-feedback&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;/section&gt;&lt;/div&gt;&lt;div class=&quot;subpane&quot; hidden&gt;&lt;article class=&quot;studio-content-templates&quot;&gt;&lt;h3 id=&quot;studio-template-heading&quot;&gt;Content Templates&lt;/h3&gt;
+&lt;p class=&quot;muted&quot; id=&quot;studio-inventory-empty&quot;&gt;No connected media to display for these filters.&lt;/p&gt;&lt;p id=&quot;studio-videos-status&quot; class=&quot;muted&quot; role=&quot;status&quot; hidden&gt;&lt;/p&gt;&lt;/section&gt;&lt;article&gt;&lt;h3&gt;Recent Programs &lt;small class=&quot;muted&quot;&gt;This month&lt;/small&gt;&lt;/h3&gt;&lt;div id=&quot;recent&quot;&gt;&lt;/div&gt;&lt;/article&gt;&lt;section id=&quot;programs&quot;&gt;&lt;h2&gt;Create &amp; Manage Programs&lt;/h2&gt;&lt;p id=&quot;program-folders-status&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;details class=&quot;card&quot;&gt;&lt;summary&gt;Create a program photo folder in Drive&lt;/summary&gt;&lt;form id=&quot;reference-program-folder&quot;&gt;&lt;label&gt;Program name &lt;input required name=&quot;programName&quot; maxlength=&quot;120&quot;&gt;&lt;/label&gt;&lt;button type=&quot;submit&quot;&gt;Create Drive Folder&lt;/button&gt;&lt;p role=&quot;status&quot;&gt;&lt;/p&gt;&lt;/form&gt;&lt;/details&gt;&lt;form id=&quot;programForm&quot;&gt;&lt;div class=&quot;grid&quot;&gt;&lt;div&gt;&lt;label&gt;Program name *&lt;/label&gt;&lt;input name=&quot;name&quot; required&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Category *&lt;/label&gt;&lt;select name=&quot;category&quot; required&gt;&lt;option value=&quot;&quot;&gt;Select Drive category&lt;/option&gt;&lt;option value=&quot;__new&quot;&gt;Add new category…&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Program date *&lt;/label&gt;&lt;input type=&quot;date&quot; name=&quot;date&quot; required&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Location *&lt;/label&gt;&lt;input name=&quot;location&quot; required&gt;&lt;/div&gt;&lt;div&gt;&lt;label for=&quot;studio-country&quot;&gt;Country&lt;/label&gt;&lt;select id=&quot;studio-country&quot; name=&quot;country&quot; autocomplete=&quot;country-name&quot;&gt;&lt;option selected&gt;India&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div&gt;&lt;label for=&quot;studio-state&quot;&gt;State&lt;/label&gt;&lt;select id=&quot;studio-state&quot; name=&quot;state&quot; autocomplete=&quot;address-level1&quot;&gt;&lt;option value=&quot;&quot;&gt;Select state&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div&gt;&lt;label for=&quot;studio-city&quot;&gt;City&lt;/label&gt;&lt;select id=&quot;studio-city&quot; name=&quot;city&quot; autocomplete=&quot;address-level2&quot;&gt;&lt;option value=&quot;&quot;&gt;Select city&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;p data-location-status role=&quot;status&quot; hidden&gt;&lt;/p&gt;&lt;div&gt;&lt;label&gt;PIN code&lt;/label&gt;&lt;input name=&quot;pin&quot; inputmode=&quot;numeric&quot; pattern=&quot;[0-9]{6}&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Beneficiaries&lt;/label&gt;&lt;input name=&quot;beneficiaries&quot; type=&quot;number&quot; min=&quot;0&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Volunteers&lt;/label&gt;&lt;input name=&quot;volunteers&quot; type=&quot;number&quot; min=&quot;0&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Working partner&lt;/label&gt;&lt;input name=&quot;partner&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Cover photo&lt;input name=&quot;cover&quot; type=&quot;file&quot; accept=&quot;image/*&quot;&gt;&lt;/label&gt;&lt;small&gt;Optional. The first program photo is used by default.&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;&lt;label&gt;Description *&lt;/label&gt;&lt;textarea name=&quot;description&quot; required&gt;&lt;/textarea&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;featured&quot;&gt; Feature on homepage&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;consent&quot; required&gt; Appropriate media publication consent obtained&lt;/label&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button&gt;Save program locally&lt;/button&gt;&lt;/div&gt;&lt;p id=&quot;programSaveStatus&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;/form&gt;&lt;h3 class=&quot;studio-list-title&quot;&gt;Saved Programs&lt;/h3&gt;&lt;div id=&quot;programList&quot; class=&quot;card&quot;&gt;&lt;select id=&quot;savedProgram&quot; aria-label=&quot;Saved program&quot;&gt;&lt;/select&gt;&lt;button type=&quot;button&quot; id=&quot;deleteSavedProgram&quot; class=&quot;danger&quot;&gt;Delete program&lt;/button&gt;&lt;/div&gt;&lt;/section&gt;&lt;/div&gt;&lt;div class=&quot;media-reference-view&quot; hidden&gt;&lt;h2&gt;Content Creator&lt;/h2&gt;&lt;div class=&quot;subtabs&quot;&gt;&lt;button type=&quot;button&quot; data-sub=&quot;0&quot;&gt;Create Content&lt;/button&gt;&lt;button type=&quot;button&quot; data-sub=&quot;1&quot;&gt;Templates&lt;/button&gt;&lt;button type=&quot;button&quot; data-sub=&quot;2&quot;&gt;History&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;subpane&quot; &gt;&lt;section id=&quot;social&quot;&gt;&lt;h3&gt;AI &amp;amp; Manual Content&lt;/h3&gt;&lt;div class=&quot;grid&quot;&gt;&lt;label&gt;Program&lt;select class=&quot;programSelect&quot; id=&quot;socialProgram&quot;&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Language&lt;select id=&quot;language&quot;&gt;&lt;option&gt;English&lt;/option&gt;&lt;option&gt;Hindi&lt;/option&gt;&lt;option&gt;Marathi&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Content Type&lt;select id=&quot;studio-content-type&quot;&gt;&lt;option&gt;Social Caption&lt;/option&gt;&lt;option&gt;YouTube Title&lt;/option&gt;&lt;option&gt;YouTube Description&lt;/option&gt;&lt;option&gt;Video Script&lt;/option&gt;&lt;option&gt;Poster Text&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Tone&lt;select id=&quot;studio-content-tone&quot;&gt;&lt;option&gt;Professional&lt;/option&gt;&lt;option&gt;Friendly&lt;/option&gt;&lt;option&gt;Inspirational&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Creation Mode&lt;select id=&quot;studio-content-mode&quot;&gt;&lt;option&gt;Manual&lt;/option&gt;&lt;option disabled&gt;AI (integration pending)&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;&lt;label&gt;Instructions&lt;textarea id=&quot;studio-content-instructions&quot; placeholder=&quot;Enter details&quot;&gt;&lt;/textarea&gt;&lt;/label&gt;&lt;div class=&quot;actions studio-publish-actions&quot;&gt;&lt;button class=&quot;btn btn-primary&quot; type=&quot;button&quot; onclick=&quot;generateStudioContent()&quot;&gt;Generate Content&lt;/button&gt;&lt;/div&gt;&lt;label&gt;Content Preview&lt;textarea id=&quot;caption&quot; placeholder=&quot;Enter details&quot;&gt;&lt;/textarea&gt;&lt;/label&gt;&lt;div class=&quot;studio-content-actions&quot;&gt;&lt;div class=&quot;studio-content-draft-actions&quot;&gt;&lt;button class=&quot;btn btn-light&quot; type=&quot;button&quot; onclick=&quot;copyCaption()&quot;&gt;Copy&lt;/button&gt;&lt;button class=&quot;btn btn-light&quot; type=&quot;button&quot; onclick=&quot;saveStudioContent(this)&quot;&gt;Save Draft&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;p id=&quot;studio-content-feedback&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;/section&gt;&lt;/div&gt;&lt;div class=&quot;subpane&quot; hidden&gt;&lt;article class=&quot;studio-content-templates&quot;&gt;&lt;h3 id=&quot;studio-template-heading&quot;&gt;Content Templates&lt;/h3&gt;
   &lt;div class=&quot;studio-template-options&quot; role=&quot;group&quot; aria-labelledby=&quot;studio-template-heading&quot;&gt;
     &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;studio-content-template&quot; value=&quot;Festival wishes&quot;&gt;Festival wishes&lt;/label&gt;
     &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;studio-content-template&quot; value=&quot;Donor appreciation&quot;&gt;Donor appreciation&lt;/label&gt;
@@ -1158,7 +1158,7 @@ body{background:#fbfaf7}main{padding:24px 20px;max-width:1440px;margin:auto}.she
 &lt;label&gt;Fit&lt;select id=&quot;studio-fit&quot;&gt;&lt;option value=&quot;cover&quot;&gt;Fill frame&lt;/option&gt;&lt;option value=&quot;contain&quot;&gt;Fit entire image&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
 &lt;label&gt;Border&lt;select id=&quot;studio-border&quot;&gt;&lt;option value=&quot;&quot;&gt;None&lt;/option&gt;&lt;option value=&quot;#ffffff&quot;&gt;White&lt;/option&gt;&lt;option value=&quot;#115743&quot;&gt;Trust green&lt;/option&gt;&lt;option value=&quot;#d8ad60&quot;&gt;Gold&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
 &lt;label&gt;Video text&lt;input id=&quot;studio-overlay-text&quot; maxlength=&quot;100&quot; placeholder=&quot;Optional caption&quot;&gt;&lt;/label&gt;
-&lt;/div&gt;&lt;/fieldset&gt;&lt;div id=&quot;reel-options&quot; class=&quot;grid studio-reel-options&quot; hidden&gt;&lt;label&gt;Video Transition Effect&lt;select id=&quot;reel-transition&quot;&gt;&lt;option value=&quot;cut&quot;&gt;None&lt;/option&gt;&lt;option value=&quot;fade&quot;&gt;Crossfade&lt;/option&gt;&lt;option value=&quot;slide&quot;&gt;Slide left&lt;/option&gt;&lt;option value=&quot;up&quot;&gt;Slide up&lt;/option&gt;&lt;option value=&quot;wipe&quot;&gt;Wipe right&lt;/option&gt;&lt;option value=&quot;dip&quot;&gt;Fade through black&lt;/option&gt;&lt;option value=&quot;iris&quot;&gt;Circle reveal&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;FX Effect&lt;select id=&quot;reel-fx&quot;&gt;&lt;option value=&quot;none&quot;&gt;None&lt;/option&gt;&lt;option value=&quot;zoom&quot;&gt;Slow zoom&lt;/option&gt;&lt;option value=&quot;mono&quot;&gt;Black and white&lt;/option&gt;&lt;option value=&quot;warm&quot;&gt;Warm tint&lt;/option&gt;&lt;option value=&quot;cool&quot;&gt;Cool tint&lt;/option&gt;&lt;option value=&quot;vintage&quot;&gt;Vintage&lt;/option&gt;&lt;option value=&quot;bold&quot;&gt;High contrast&lt;/option&gt;&lt;option value=&quot;vignette&quot;&gt;Vignette&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button onclick=&quot;makeArt()&quot;&gt;Generate artwork&lt;/button&gt;&lt;button onclick=&quot;downloadArt()&quot;&gt;Download PNG&lt;/button&gt;&lt;button id=&quot;make-reel&quot; onclick=&quot;makeReel()&quot; hidden disabled&gt;Generate slideshow preview&lt;/button&gt;&lt;/div&gt;&lt;dialog id=&quot;reel-preview-panel&quot; aria-labelledby=&quot;reel-preview-title&quot; style=&quot;width:min(92%,450px);max-height:92vh;border:0;border-radius:16px;padding:16px;color:#153f34&quot;&gt;
+&lt;/div&gt;&lt;/fieldset&gt;&lt;div id=&quot;reel-options&quot; class=&quot;grid studio-reel-options&quot; hidden&gt;&lt;label&gt;Video Transition Effect&lt;select id=&quot;reel-transition&quot;&gt;&lt;option value=&quot;cut&quot;&gt;None&lt;/option&gt;&lt;option value=&quot;fade&quot;&gt;Crossfade&lt;/option&gt;&lt;option value=&quot;slide&quot;&gt;Slide left&lt;/option&gt;&lt;option value=&quot;up&quot;&gt;Slide up&lt;/option&gt;&lt;option value=&quot;wipe&quot;&gt;Wipe right&lt;/option&gt;&lt;option value=&quot;dip&quot;&gt;Fade through black&lt;/option&gt;&lt;option value=&quot;iris&quot;&gt;Circle reveal&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;FX Effect&lt;select id=&quot;reel-fx&quot;&gt;&lt;option value=&quot;none&quot;&gt;None&lt;/option&gt;&lt;option value=&quot;zoom&quot;&gt;Slow zoom&lt;/option&gt;&lt;option value=&quot;mono&quot;&gt;Black and white&lt;/option&gt;&lt;option value=&quot;warm&quot;&gt;Warm tint&lt;/option&gt;&lt;option value=&quot;cool&quot;&gt;Cool tint&lt;/option&gt;&lt;option value=&quot;vintage&quot;&gt;Vintage&lt;/option&gt;&lt;option value=&quot;bold&quot;&gt;High contrast&lt;/option&gt;&lt;option value=&quot;vignette&quot;&gt;Vignette&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button onclick=&quot;makeArt()&quot;&gt;Generate artwork&lt;/button&gt;&lt;button onclick=&quot;downloadArt(this)&quot;&gt;Download PNG&lt;/button&gt;&lt;button id=&quot;make-reel&quot; onclick=&quot;makeReel()&quot; hidden disabled&gt;Generate slideshow preview&lt;/button&gt;&lt;/div&gt;&lt;dialog id=&quot;reel-preview-panel&quot; aria-labelledby=&quot;reel-preview-title&quot; style=&quot;width:min(92%,450px);max-height:92vh;border:0;border-radius:16px;padding:16px;color:#153f34&quot;&gt;
 &lt;div class=&quot;actions&quot; style=&quot;justify-content:space-between;align-items:center;margin:0 0 12px&quot;&gt;&lt;h3 id=&quot;reel-preview-title&quot; style=&quot;margin:0&quot;&gt;Slideshow preview&lt;/h3&gt;&lt;form method=&quot;dialog&quot; style=&quot;margin:0&quot;&gt;&lt;button type=&quot;submit&quot; aria-label=&quot;Close preview&quot;&gt;&amp;times;&lt;/button&gt;&lt;/form&gt;&lt;/div&gt;
 &lt;video id=&quot;reel-preview&quot; controls playsinline preload=&quot;auto&quot; style=&quot;display:block;width:100%;max-height:62vh;background:#111;margin-bottom:12px&quot;&gt;&lt;/video&gt;
 &lt;button id=&quot;reel-download&quot; type=&quot;button&quot; disabled&gt;Download Slideshow&lt;/button&gt;&lt;/dialog&gt;
@@ -1325,21 +1325,23 @@ function generateStudioContent() {
   }
   feedback.textContent = &#39;&#39;;
 }
-async function saveStudioContent() {
+async function saveStudioContent(button) {
   const feedback = $(&#39;studio-content-feedback&#39;);
   const text = $(&#39;caption&#39;).value.trim();
   if (!text) { feedback.textContent = &#39;Enter content before saving.&#39;; return; }
   if (!db) { feedback.textContent = &#39;Browser storage is unavailable.&#39;; return; }
   const entry = { id: uid(), text, language: $(&#39;language&#39;).value, status: &#39;Draft&#39; };
   (state.contentDrafts ||= []).unshift(entry);
+  const restore = parent.beginAdminAction(button);
   try {
     await save();
     renderContentHistory();
     feedback.textContent = &#39;Draft saved.&#39;;
+    parent.showAdminSuccess(feedback.textContent);
   } catch (error) {
     state.contentDrafts = state.contentDrafts.filter(draft =&gt; draft.id !== entry.id);
     feedback.textContent = &#39;Draft could not be saved: &#39; + error.message;
-  }
+  } finally { restore(); }
 }
 function renderContentHistory() {
   const rows = (state.contentDrafts || []).map(entry =&gt; {
@@ -1659,7 +1661,7 @@ function renderMediaCards(query, filter) {
       details.append(studioNode(&#39;summary&#39;, name));
       const actions = studioNode(&#39;div&#39;, &#39;&#39;, &#39;media-actions&#39;);
       if (item.type === &#39;photo&#39; &amp;&amp; item.data) {
-        actions.append(studioButton(&#39;Preview&#39;, () =&gt; previewLibraryPhoto(item)), studioButton(&#39;Download&#39;, () =&gt; downloadPhoto(item.id)),
+        actions.append(studioButton(&#39;Preview&#39;, () =&gt; previewLibraryPhoto(item)), studioButton(&#39;Download&#39;, event =&gt; parent.runAdminAction(event.currentTarget, () =&gt; downloadPhoto(item.id), &#39;Download started.&#39;)),
           studioButton(item.hidden ? &#39;Show&#39; : &#39;Hide&#39;, () =&gt; toggle(item.id)));
       }
       actions.append(studioButton(&#39;Delete local record&#39;, () =&gt; removeMedia(item.id), &#39;danger&#39;));
@@ -1920,6 +1922,7 @@ $(&#39;videoFile&#39;).onchange=e=&gt;{if(e.target.files[0]){let v=$(&#39;videoP
      await save();
      render();
      status.textContent = &#39;Draft successfully saved in this browser.&#39;;
+     parent.showAdminSuccess(status.textContent);
    } catch (error) {
      state.media = state.media.filter(item =&gt; item.id !== draft.id);
      status.style.color = &#39;#a92328&#39;;
@@ -1932,11 +1935,15 @@ $(&#39;videoFile&#39;).onchange=e=&gt;{if(e.target.files[0]){let v=$(&#39;videoP
  function caption(){let p=state.programs.find(p=&gt;p.id===$(&#39;socialProgram&#39;).value);if(!p)return showMediaAdminError(&#39;Select program&#39;);let t={English:`Together for a better tomorrow. Sarvahit Charitable Trust organized ${p.name} at ${p.location}. Thank you to everyone who supported this initiative.`,Hindi:`एक बेहतर कल की ओर। सर्वहित चैरिटेबल ट्रस्ट ने ${p.location} में ${p.name} कार्यक्रम आयोजित किया। सभी सहयोगियों का धन्यवाद।`,Marathi:`उज्ज्वल उद्यासाठी एकत्र. सर्वहित चॅरिटेबल ट्रस्टने ${p.location} येथे ${p.name} कार्यक्रम आयोजित केला. सर्व सहकाऱ्यांचे मनःपूर्वक आभार.`};$(&#39;caption&#39;).value=t[$(&#39;language&#39;).value]+&#39;\n\n#SarvahitCharitableTrust #SocialWork #TogetherForGood&#39;}async function copyCaption(){try{await navigator.clipboard.writeText($(&#39;caption&#39;).value)}catch{ $(&#39;caption&#39;).select();showMediaAdminError(&#39;Select and copy the caption manually.&#39;)}}function exportData(){let data={...state,media:state.media.map(({data,...m})=&gt;m)};let a=document.createElement(&#39;a&#39;);a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:&#39;application/json&#39;}));a.download=&#39;sarvahit-media-metadata.json&#39;;a.click();setTimeout(()=&gt;URL.revokeObjectURL(a.href),1000)}try{let r=indexedDB.open(&#39;sarvahit-media-studio&#39;,1);r.onupgradeneeded=()=&gt;r.result.createObjectStore(&#39;data&#39;);r.onsuccess=()=&gt;{db=r.result;let g=db.transaction(&#39;data&#39;).objectStore(&#39;data&#39;).get(&#39;state&#39;);g.onsuccess=()=&gt;{if(g.result)state=g.result;render()}};r.onerror=()=&gt;showMediaAdminError(&#39;Browser storage unavailable; changes are temporary.&#39;)}catch(e){showMediaAdminError(&#39;Browser storage unavailable; changes are temporary.&#39;)}go(&#39;dashboard&#39;);
 function showMediaAdminError(message){parent.showAdminError(message,document)}
 &lt;/script&gt;&lt;!-- Integration contract: authenticate admin server-side with Supabase JWT/RLS; private original media storage; Drive folder Year YYYY / program ID and name / Original Photos, Watermarked Photos, Original Videos, Watermarked Videos, Thumbnails; server-side OAuth tokens; resumable uploads; FFmpeg worker overlays transparent logo at 40% opacity bottom right; YouTube Data API upload/update/delete with explicit confirmation; persist provider IDs and audit trail; use authorized consent, retry and job status; never expose service keys. Keep originals and processed copies separate. --&gt; &lt;script&gt;
-function saveBlob(blob,name){let a=document.createElement(&#39;a&#39;);a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=&gt;URL.revokeObjectURL(a.href),2000)}
+function saveBlob(blob,name){let a=document.createElement(&#39;a&#39;);a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=&gt;URL.revokeObjectURL(a.href),2000);parent.showAdminSuccess?.(&#39;Download started.&#39;)}
 function cover(ctx,im,x,y,w,h){let r=Math.max(w/im.width,h/im.height);ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.drawImage(im,x+(w-im.width*r)/2,y+(h-im.height*r)/2,im.width*r,im.height*r);ctx.restore()}
 async function stamp(ctx,w,h,loadedLogo){if(!logo)throw Error(&#39;Upload original Trust logo in Watermark Settings first&#39;);let im=loadedLogo||await load(logo),a=w*.18,b=a*im.height/im.width;if(b&gt;h*.8){b=h*.8;a=b*im.width/im.height}ctx.save();ctx.globalAlpha=.4;ctx.drawImage(im,w*.98-a,h*.98-b,a,b);ctx.restore()}
 async function makeArt(){try{let fs=[...$(&#39;studioPhotos&#39;).files];if(!fs.length)throw Error(&#39;Choose photos&#39;);let c=$(&#39;art&#39;),[w,h]=$(&#39;studioFormat&#39;).value.split(&#39;,&#39;).map(Number);c.width=w;c.height=h;let x=c.getContext(&#39;2d&#39;);x.fillStyle=&#39;#173f35&#39;;x.fillRect(0,0,w,h);let ims=await Promise.all(fs.slice(0,9).map(async f=&gt;load(await read(f))));let n=$(&#39;studioFormat&#39;).selectedIndex===3?ims.length:1,cols=Math.ceil(Math.sqrt(n)),rows=Math.ceil(n/cols);for(let i=0;i&lt;n;i++)cover(x,ims[i],i%cols*w/cols,Math.floor(i/cols)*h*.76/rows,w/cols,h*.76/rows);x.fillStyle=&#39;white&#39;;x.font=`bold ${Math.round(w*.042)}px sans-serif`;x.fillText($(&#39;studioTitle&#39;).value,w*.05,h*.84,w*.9);x.fillStyle=&#39;#e8d9ae&#39;;x.font=`${Math.round(w*.026)}px sans-serif`;x.fillText(&#39;SARVAHIT CHARITABLE TRUST&#39;,w*.05,h*.92,w*.68);await stamp(x,w,h);c.hidden=false;$(&#39;studioStatus&#39;).textContent=&#39;Artwork ready.&#39;}catch(e){$(&#39;studioStatus&#39;).textContent=e.message}}
-function downloadArt(){if(!$(&#39;art&#39;).width||!logo)return; $(&#39;art&#39;).toBlob(b=&gt;saveBlob(b,&#39;sarvahit-artwork.png&#39;))}
+function downloadArt(button){if(!$(&#39;art&#39;).width||!logo)return; return parent.runAdminAction(button, async () =&gt; {
+  const blob = await new Promise(resolve =&gt; $(&#39;art&#39;).toBlob(resolve));
+  if (!blob) throw new Error(&#39;Could not create the artwork download.&#39;);
+  saveBlob(blob, &#39;sarvahit-artwork.png&#39;);
+});}
 async function recordCanvas(canvas, draw, duration, audio, finished = () =&gt; false, startAudio) {
   if (!window.MediaRecorder || !canvas.captureStream) throw Error(&#39;Video recording is unavailable in this browser.&#39;);
   await draw(0);
@@ -2315,7 +2322,7 @@ for (const tab of Object.keys(tabs)) {
   heading.before(header);
   header.append(heading, toolbar);
 }
-&lt;/script&gt;&lt;script src=&quot;public-location-fields.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/npm/tus-js-client@4.3.1/dist/tus.min.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;media-google-admin.js?v=media-reference-v14&quot;&gt;&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+&lt;/script&gt;&lt;script src=&quot;public-location-fields.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/npm/tus-js-client@4.3.1/dist/tus.min.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;media-google-admin.js?v=media-reference-v15&quot;&gt;&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
           </template>
         </section>
 
@@ -2474,6 +2481,59 @@ for (const tab of Object.keys(tabs)) {
     <button type="button" class="recovery-back" id="recovery-back">Back to Trust Portal Login</button>
   </dialog>
   <script>
+    function showAdminSuccess(message) {
+      const previous = document.getElementById("admin-success-popup");
+      if (previous?.open) previous.close();
+      previous?.remove();
+      const popup = document.createElement("dialog");
+      popup.id = "admin-success-popup";
+      popup.setAttribute("aria-label", "Success");
+      popup.style.cssText = "width:min(420px,calc(100% - 32px));box-sizing:border-box;border:1px solid #bddaca;border-radius:12px;padding:20px;color:#105a38;background:#f1faf4;box-shadow:0 12px 36px #10251b55;overflow-wrap:anywhere";
+      const title = document.createElement("strong");
+      title.textContent = "Success";
+      const text = document.createElement("p");
+      text.textContent = message;
+      const close = document.createElement("button");
+      close.type = "button";
+      close.className = "btn btn-primary";
+      close.textContent = "Close";
+      close.autofocus = true;
+      close.addEventListener("click", () => popup.close());
+      popup.addEventListener("click", (event) => {
+        if (event.target !== popup) return;
+        const bounds = popup.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX >= bounds.right ||
+            event.clientY < bounds.top || event.clientY >= bounds.bottom) popup.close();
+      });
+      popup.addEventListener("close", () => popup.remove(), { once: true });
+      popup.append(title, text, close);
+      document.body.append(popup);
+      popup.showModal();
+    }
+    function beginAdminAction(button) {
+      if (!button) return () => {};
+      const original = [...button.childNodes];
+      const disabled = button.disabled;
+      button.setAttribute("aria-busy", "true");
+      button.disabled = true;
+      button.textContent = "Processing...";
+      return () => {
+        button.replaceChildren(...original);
+        button.disabled = disabled;
+        button.removeAttribute("aria-busy");
+      };
+    }
+    async function runAdminAction(button, action, success) {
+      if (button?.getAttribute("aria-busy") === "true") return;
+      const restore = beginAdminAction(button);
+      try {
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        const result = await action();
+        if (result !== false && success) showAdminSuccess(success);
+      } catch (error) {
+        showAdminError(error.message || "The action could not be completed.");
+      } finally { restore(); }
+    }
     function showAdminError(message, targetDocument = document) {
       const existing = targetDocument.getElementById("admin-error-popup");
       if (existing?.open) existing.close();
@@ -2952,8 +3012,7 @@ for (const tab of Object.keys(tabs)) {
       const index = Number(saveButton?.dataset.teamSave ?? removeButton?.dataset.teamRemove);
       if (!saveButton && !removeButton) return;
       if (removeButton && !confirm("Remove this photo from the website and move it to Google Drive trash?")) return;
-      try { await saveTeamAdminRow(index, Boolean(removeButton)); }
-      catch (error) { showTeamAdminMessage(error.message || "Could not save this profile.", true); }
+      await runAdminAction(saveButton || removeButton, () => saveTeamAdminRow(index, Boolean(removeButton)), removeButton ? "Photo removed successfully." : "Profile saved successfully.");
     });
     document.getElementById("team-admin-list").addEventListener("change", (event) => {
       const input = event.target.closest("[data-team-file]");
@@ -2982,10 +3041,13 @@ for (const tab of Object.keys(tabs)) {
       const form = event.currentTarget;
       const data = Object.fromEntries(new FormData(form).entries());
       const message = document.getElementById("trustee-access-message");
+      const restore = beginAdminAction(event.submitter || form.querySelector('[type="submit"]'));
       try {
         await supabaseRequest("rpc/set_trust_portal_user", { method: "POST", body: JSON.stringify({ p_email: data.email, p_full_name: data.fullName, p_role: data.role }) });
         message.className = "message"; message.textContent = "Trustee portal access saved."; message.style.display = "block"; form.reset();
+        showAdminSuccess(message.textContent);
       } catch (error) { message.className = "message error"; message.textContent = error.message || "Could not save login access."; message.style.display = "block"; }
+      finally { restore(); }
     });
     const partnerDetailFields = ["category", "about_organization", "contact_person", "contact_designation", "contact_email", "contact_phone", "full_address", "city", "state", "country", "collaboration_type", "partnership_start_date", "partnership_end_date"];
     const partnerListFields = ["id", "name", "logo_url", "website_url", "description", "sort_order", "is_published", "featured", "partner_permission", "supporting_document_name", ...partnerDetailFields];
@@ -3194,19 +3256,21 @@ for (const tab of Object.keys(tabs)) {
       }
       const message = document.getElementById("partner-form-message");
       partnerForm.dataset.saving = "true";
+      const restore = beginAdminAction(event.submitter || partnerForm.querySelector('[value="save"]'));
       try {
         await savePartner(partnerForm, draft);
         await loadPartners();
         partnerDialog.close();
         const status = document.getElementById("partner-admin-message");
-        status.textContent = draft ? "Draft saved." : "Partner saved.";
+        status.textContent = draft ? "Draft saved successfully." : "Partner saved successfully.";
+        showAdminSuccess(status.textContent);
         status.style.display = "block";
       } catch (error) {
         message.className = "message error";
         if (error.field) return showPartnerFieldError(fields[error.field], error.message);
         message.textContent = error.message || "Could not save partner.";
         message.style.display = "block";
-      } finally { delete partnerForm.dataset.saving; }
+      } finally { restore(); delete partnerForm.dataset.saving; }
     });
     partnerDocument.addEventListener("click", async () => {
       try {
@@ -3245,7 +3309,12 @@ for (const tab of Object.keys(tabs)) {
       const edit = event.target.closest("[data-edit-partner]"); const remove = event.target.closest("[data-delete-partner]");
       try {
         if (edit) { openPartnerForm(partnerRecords.find((partner) => partner.id === edit.dataset.editPartner)); }
-        if (remove && confirm("Remove this partner from the website?")) { await supabaseRequest(`${PARTNER_TABLE}?id=eq.${encodeURIComponent(remove.dataset.deletePartner)}`, { method: "DELETE" }); await loadPartners(); }
+        if (remove && confirm("Remove this partner from the website?")) {
+          await runAdminAction(remove, async () => {
+            await supabaseRequest(`${PARTNER_TABLE}?id=eq.${encodeURIComponent(remove.dataset.deletePartner)}`, { method: "DELETE" });
+            await loadPartners();
+          }, "Partner removed successfully.");
+        }
       } catch (error) { showAdminError(error.message || "Could not save partner."); }
     });
     async function sendDonationCertificate(record) {
@@ -3295,11 +3364,13 @@ for (const tab of Object.keys(tabs)) {
       if (cancelButton) {
         const record = allDonations.find((item) => item.id === cancelButton.dataset.cancelDonation);
         if (!record || !confirm("Cancel this donation? It will stay in the report and will not be included in totals.")) return;
-        cancelButton.disabled = true;
+        const restore = beginAdminAction(cancelButton);
         try {
           await supabaseRequest(`${SUPABASE_DONATION_TABLE}?id=eq.${encodeURIComponent(record.id)}`, { method: "PATCH", body: JSON.stringify({ payment_status: "cancelled" }) });
           await renderDonationReport(true);
-        } catch (error) { showAdminError("Could not cancel donation: " + error.message); cancelButton.disabled = false; }
+          showAdminSuccess("Donation cancelled successfully.");
+        } catch (error) { showAdminError("Could not cancel donation: " + error.message); }
+        finally { restore(); }
         return;
       }
       const open80G = event.target.closest("[data-open-eighty-g]");
@@ -3346,7 +3417,7 @@ for (const tab of Object.keys(tabs)) {
       }
       submit.disabled = true;
       submit.setAttribute("aria-busy", "true");
-      submitLabel.textContent = "Sending…";
+      submitLabel.textContent = "Processing...";
       spinner.hidden = false;
       closeControls.forEach((button) => { button.disabled = true; });
       message.className = "message";
@@ -3365,6 +3436,7 @@ for (const tab of Object.keys(tabs)) {
           const donorName = active80GDonation.donor_name || "the donor";
           message.className = "message";
           message.textContent = "80G certificate successfully sent to " + donorName + ".";
+          showAdminSuccess(message.textContent);
           form.reset();
           document.getElementById("80g-donor-name").textContent = "";
           document.getElementById("80g-donor-name-detail").textContent = "—";
@@ -3838,6 +3910,7 @@ for (const tab of Object.keys(tabs)) {
           XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet(performance), "Platform Performance");
           XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet(activity), "Audit History");
           XLSX.writeFile(workbook, "Sarvahit-Media-Analytics.xlsx");
+          showAdminSuccess("Excel download started.");
         };
         doc.dispatchEvent(new frame.contentWindow.Event("google-media-ready"));
         frame.contentWindow.refreshStudioSource = async (tab) => {
@@ -3943,6 +4016,7 @@ for (const tab of Object.keys(tabs)) {
       }
       XLSX.utils.book_append_sheet(workbook, worksheet, sheetName);
       XLSX.writeFile(workbook, filename);
+      showAdminSuccess("Excel download started.");
     }
 
     async function exportDonationExcel(event) {
@@ -4590,6 +4664,7 @@ for (const tab of Object.keys(tabs)) {
       }
       docSaving = true;
       docForm.inert = true;
+      const restore = beginAdminAction(event.submitter || docForm.querySelector('[type="submit"]'));
       document.getElementById("financial-doc-wait-label").textContent = publish ? "Publishing document..." : "Saving draft...";
       docWait.hidden = false;
       const buttons = Array.from(docForm.querySelectorAll("button"));
@@ -4644,6 +4719,7 @@ for (const tab of Object.keys(tabs)) {
           return;
         }
         docDialog.close();
+        showAdminSuccess(docSuccess.textContent);
       } catch (error) {
         docFormMessage.classList.add("is-error");
         docFormMessage.textContent = error.message || "Could not save the document.";
@@ -4652,6 +4728,7 @@ for (const tab of Object.keys(tabs)) {
         docSaving = false;
         docWait.hidden = true;
         docForm.inert = false;
+        restore();
         buttons.forEach((button) => { button.disabled = false; });
         document.getElementById("financial-doc-close").disabled = false;
       }
@@ -4690,6 +4767,11 @@ for (const tab of Object.keys(tabs)) {
     function addFinancialFileButton(title, url, label) {
       showEntryDetails(title, '<p><a class="btn btn-primary" target="_blank" rel="noopener" href="' +
         escapeHtml(url) + '">' + label + '</a></p>');
+      if (label.startsWith("Download")) {
+        document.querySelector("#entry-detail-content a")?.addEventListener("click", () => {
+          setTimeout(() => showAdminSuccess("Download started."), 0);
+        });
+      }
     }
 
     docList.addEventListener("click", async (event) => {
@@ -4698,6 +4780,7 @@ for (const tab of Object.keys(tabs)) {
       const item = docRecords.find((record) => record.id === button.dataset.docId);
       if (!item) return;
       const action = button.dataset.docAction;
+      const restore = beginAdminAction(button);
       try {
         if (action === "view" || action === "download") {
           const url = await signedFinancialDocUrl(item.storage_path, action === "download" ? item.file_name : "");
@@ -4712,16 +4795,18 @@ for (const tab of Object.keys(tabs)) {
             await supabaseRequest("financial_documents?id=eq." + item.id, { method: "PATCH", body: '{"archived":false,"published":false}' });
             await loadFinancialDocuments();
             docMessage.textContent ||= "Document restored. Review and publish it to share again.";
+            showAdminSuccess("Document restored successfully.");
           }
           if (action === "archive" && confirm('Archive "' + item.title + '"? The private file will be retained.')) {
             await supabaseRequest("financial_documents?id=eq." + item.id, { method: "PATCH", body: '{"archived":true}' });
             await loadFinancialDocuments();
             docMessage.textContent ||= "Document archived.";
+            showAdminSuccess("Document archived successfully.");
           }
         }
       } catch (error) {
         docMessage.textContent = error.message;
-      }
+      } finally { restore(); }
     });
 
     document.getElementById("entry-detail-content").addEventListener("click", async (event) => {
@@ -4821,11 +4906,13 @@ for (const tab of Object.keys(tabs)) {
       }
       if (button.dataset.approveFinance) {
         const prompt = entry.workflow_status === "approved" ? "Publish this approved record on the website?" : "Approve and publish this record on the website?";
-        if (confirm(prompt)) await approveFinanceEntry(entry);
+        if (confirm(prompt)) await runAdminAction(button, () => approveFinanceEntry(entry), "Financial record published successfully.");
       }
       if (button.dataset.deleteFinance && confirm("Delete this financial record? The audit log will retain its change history.")) {
-        await supabaseRequest(FINANCE_TABLE + "?id=eq." + encodeURIComponent(entry.id), { method: "DELETE" });
-        await loadFinanceEntries();
+        await runAdminAction(button, async () => {
+          await supabaseRequest(FINANCE_TABLE + "?id=eq." + encodeURIComponent(entry.id), { method: "DELETE" });
+          await loadFinanceEntries();
+        }, "Financial record deleted successfully.");
       }
     }
     function selectedExpenseExcel() {
@@ -4846,11 +4933,13 @@ for (const tab of Object.keys(tabs)) {
       const submitButton = form.querySelector("[type=submit]");
       const message = document.getElementById("finance-admin-message");
       submitButton.disabled = true;
-      submitButton.textContent = "Saving…";
+      submitButton.textContent = "Processing...";
       message.textContent = "Saving expense…";
       message.style.display = "block";
       try {
+        if (!canOpenFinanceLedger()) return;
         await saveFinanceEntry(event);
+        if (!message.textContent.includes("could not")) showAdminSuccess(message.textContent);
       } catch (error) {
         message.textContent = "Could not save expense: " + error.message;
         message.style.display = "block";
@@ -4867,7 +4956,8 @@ for (const tab of Object.keys(tabs)) {
     document.getElementById("stats-form").addEventListener("submit", async (event) => {
       event.preventDefault();
       const data = Object.fromEntries(new FormData(event.currentTarget).entries());
-      await saveImpactStats({
+      await runAdminAction(event.submitter, async () => {
+        await saveImpactStats({
         foodPackets: Number(data.foodPackets || 0),
         studentsSupported: Number(data.studentsSupported || 0),
         medicalCases: Number(data.medicalCases || 0),
@@ -4875,24 +4965,30 @@ for (const tab of Object.keys(tabs)) {
         treePlantations: Number(data.treePlantations || 0),
         communityWelfare: Number(data.communityWelfare || 0)
       });
-      showMessage("stats-message");
+        showMessage("stats-message");
+      }, "Impact statistics saved successfully.");
     });
 
     document.getElementById("notice-form").addEventListener("submit", async (event) => {
       event.preventDefault();
       const data = Object.fromEntries(new FormData(event.currentTarget).entries());
       const title = data.customTitle?.trim() || data.title;
-      await saveNotice({
+      await runAdminAction(event.submitter, async () => {
+        await saveNotice({
         title,
         message: data.message
       });
       document.getElementById("notice-preview-title").textContent = title;
       document.getElementById("notice-preview-message").textContent = data.message;
-      showMessage("notice-message");
+        showMessage("notice-message");
+      }, "Notice saved successfully.");
     });
 
     document.getElementById("refresh-volunteers").addEventListener("click", renderVolunteers);
-    document.getElementById("export-volunteers").addEventListener("click", exportVolunteerExcel);
+    document.getElementById("export-volunteers").addEventListener("click", (event) => {
+      const button = event.currentTarget;
+      return runAdminAction(button, () => exportVolunteerExcel({ currentTarget: button }));
+    });
     document.getElementById("refresh-reviews").addEventListener("click", renderReviews);
     document.getElementById("refresh-donations").addEventListener("click", () => renderDonationReport(true));
     function reportRowsHtml(rows, publishedCount, columns, emptyMessage) {
@@ -5004,15 +5100,16 @@ for (const tab of Object.keys(tabs)) {
     }, 20000);
     document.getElementById("donation-year").addEventListener("change", () => renderDonationReport(false));
     document.getElementById("donation-month").addEventListener("change", () => renderDonationReport(false));
-    document.getElementById("export-donations").addEventListener("click", exportDonationExcel);
+    document.getElementById("export-donations").addEventListener("click", (event) => {
+      const button = event.currentTarget;
+      return runAdminAction(button, () => exportDonationExcel({ currentTarget: button }));
+    });
     document.getElementById("donation-list").addEventListener("click", async (event) => {
       const approveLedgerDonation = event.target.closest("[data-approve-ledger-donation]");
       if (approveLedgerDonation) {
         const entry = financeEntries.find((item) => item.id === approveLedgerDonation.dataset.approveLedgerDonation && item.entry_type === "donation");
         if (!entry || !confirm("Approve and publish this cash donation? It will then be included in the totals.")) return;
-        approveLedgerDonation.disabled = true;
-        try { await approveFinanceEntry(entry); await renderDonationReport(true); }
-        catch (error) { showAdminError("Could not approve this donation: " + error.message); approveLedgerDonation.disabled = false; }
+        await runAdminAction(approveLedgerDonation, async () => { await approveFinanceEntry(entry); await renderDonationReport(true); }, "Donation published successfully.");
         return;
       }
       const publishButton = event.target.closest("[data-publish-donation]");
@@ -5020,7 +5117,8 @@ for (const tab of Object.keys(tabs)) {
         const id = publishButton.dataset.publishDonation;
         const record = allDonations.find((item) => item.id === id && item.entry_type !== "donation");
         if (!record || !confirm("Verify this donation and publish it in the public totals?")) return;
-        publishButton.disabled = true;
+        const restore = beginAdminAction(publishButton);
+        let deliveryNeedsAttention = false;
         let published = false;
         try {
           await supabaseRequest(`${SUPABASE_DONATION_TABLE}?id=eq.${encodeURIComponent(id)}`, { method: "PATCH", body: JSON.stringify({ payment_status: "published" }) });
@@ -5028,23 +5126,28 @@ for (const tab of Object.keys(tabs)) {
           if (record.certificate_delivery?.length) {
             const delivery = await sendDonationCertificate(record);
             const failures = Object.entries(delivery).filter(([, state]) => String(state).startsWith("failed"));
-            if (failures.length) showAdminError("Donation published. Certificate delivery needs attention: " + failures.map(([channel, state]) => channel + ": " + state).join("; "));
+            deliveryNeedsAttention = failures.length > 0;
+            if (deliveryNeedsAttention) showAdminError("Donation published. Certificate delivery needs attention: " + failures.map(([channel, state]) => channel + ": " + state).join("; "));
           }
           await renderDonationReport(true);
+          if (!deliveryNeedsAttention) showAdminSuccess("Donation published successfully.");
         } catch (error) { showAdminError((published ? "Donation was published, but certificate delivery status could not be saved: " : "Could not publish donation: ") + error.message); await renderDonationReport(true); }
+        finally { restore(); }
         return;
       }
       const sendButton = event.target.closest("[data-send-certificate]");
       if (sendButton) {
         const record = allDonations.find((item) => item.id === sendButton.dataset.sendCertificate);
         if (!record) return;
-        sendButton.disabled = true;
+        const restore = beginAdminAction(sendButton);
         try {
           const delivery = await sendDonationCertificate(record);
           const failures = Object.entries(delivery).filter(([, state]) => String(state).startsWith("failed"));
           if (failures.length) showAdminError("Certificate delivery needs attention: " + failures.map(([channel, state]) => channel + ": " + state).join("; "));
           await renderDonationReport(true);
-        } catch (error) { showAdminError("Could not save certificate delivery status: " + error.message); sendButton.disabled = false; }
+          if (!failures.length) showAdminSuccess("Certificate sent successfully.");
+        } catch (error) { showAdminError("Could not save certificate delivery status: " + error.message); }
+        finally { restore(); }
         return;
       }
       const button = event.target.closest("[data-delete-donation]");
@@ -5054,7 +5157,7 @@ for (const tab of Object.keys(tabs)) {
       const recordKey = (item) => String(item.id || item.certificate_id || item.certificateId || "");
       const record = allDonations.find((item) => recordKey(item) === id && (source === "ledger" ? item.entry_type === "donation" : item.entry_type !== "donation"));
       if (!record || !confirm("Delete this donation entry from Supabase? This cannot be undone.")) return;
-      button.disabled = true;
+      const restore = beginAdminAction(button);
       try {
         if (!supabaseEnabled()) {
           const saved = JSON.parse(localStorage.getItem("trustDonations") || "[]");
@@ -5067,8 +5170,9 @@ for (const tab of Object.keys(tabs)) {
         if (supabaseEnabled()) await loadFinanceEntries();
       } catch (error) {
         showAdminError("Could not delete donation: " + error.message);
-        button.disabled = false;
-      }
+        return;
+      } finally { restore(); }
+      showAdminSuccess("Donation deleted successfully.");
     });
     const financePaymentType = document.querySelector('#finance-entry-form [name="payment_method"]');
     const financeReferenceRow = document.getElementById("finance-reference-row");
@@ -5115,7 +5219,7 @@ for (const tab of Object.keys(tabs)) {
     document.getElementById("cash-donation-form").addEventListener("submit", async (event) => {
       event.preventDefault();
       const form = event.currentTarget; const button = form.querySelector("[type=submit]"); const message = document.getElementById("cash-donation-message");
-      button.disabled = true; message.textContent = "Saving donation…"; message.style.display = "block";
+      const restore = beginAdminAction(button); message.textContent = "Saving donation…"; message.style.display = "block";
       try {
         const data = Object.fromEntries(new FormData(form).entries());
         const record = { entry_type: "donation", entry_date: data.entry_date, amount: Number(data.amount), category: data.category.trim(), fund_type: "unrestricted", public_note: null, donor_name: data.donor_name.trim(), donor_email: data.donor_email.trim() || null, donor_phone: data.donor_phone.trim() || null, bank_reference: data.bank_reference.trim() || null, payment_method: data.payment_method, reconciliation_status: "unreconciled", workflow_status: canManagePortal() ? "approved" : "pending" };
@@ -5127,13 +5231,14 @@ for (const tab of Object.keys(tabs)) {
           await supabaseRequest(FINANCE_TABLE + "?id=eq." + encodeURIComponent(id), { method: "PATCH", body: JSON.stringify({ workflow_status: "published" }) });
         } catch (error) { publicationError = error.message || "Publication failed."; }
         await renderDonationReport(true); await loadFinanceEntries(); form.reset(); form.elements.entry_date.value = new Date().toISOString().slice(0, 10); message.textContent = !canManagePortal() ? "Donation submitted for admin approval. It will be included in public totals after publication." : publicationError ? "Donation saved as approved and added to the report, but could not be published: " + publicationError : "Donation saved, approved, and added to the donation report.";
+        if (!publicationError) showAdminSuccess(message.textContent);
       } catch (error) { message.textContent = "Could not save donation: " + error.message; }
-      finally { button.disabled = false; }
+      finally { restore(); }
     });
     document.getElementById("refresh-expenses").addEventListener("click", loadFinanceEntries);
     document.getElementById("expense-year").addEventListener("change", renderExpenseReport);
     document.getElementById("expense-month").addEventListener("change", renderExpenseReport);
-    document.getElementById("export-expenses").addEventListener("click", selectedExpenseExcel);
+    document.getElementById("export-expenses").addEventListener("click", (event) => runAdminAction(event.currentTarget, selectedExpenseExcel));
 
     document.getElementById("volunteer-list").addEventListener("click", async (event) => {
       const nameButton = event.target.closest("[data-open-volunteer]");
@@ -5145,9 +5250,12 @@ for (const tab of Object.keys(tabs)) {
       const button = event.target.closest("[data-delete-volunteer]");
       if (!button || !canDeleteVolunteers()) return;
       const index = Number(button.dataset.deleteVolunteer);
-      const volunteers = await loadVolunteers();
-      await deleteVolunteer(volunteers[index], index);
-      await renderVolunteers();
+      await runAdminAction(button, async () => {
+        const volunteers = await loadVolunteers();
+        if (!volunteers[index] || !canDeleteVolunteers()) return false;
+        await deleteVolunteer(volunteers[index], index);
+        await renderVolunteers();
+      }, "Volunteer deleted successfully.");
     });
 
     document.getElementById("review-list").addEventListener("click", async (event) => {
@@ -5161,9 +5269,12 @@ for (const tab of Object.keys(tabs)) {
       const button = event.target.closest("[data-delete-review]");
       if (!button) return;
       const index = Number(button.dataset.deleteReview);
-      const reviews = await loadReviews();
-      await deleteReview(reviews[index], index);
-      await renderReviews();
+      await runAdminAction(button, async () => {
+        const reviews = await loadReviews();
+        if (!reviews[index]) return false;
+        await deleteReview(reviews[index], index);
+        await renderReviews();
+      }, "Review deleted successfully.");
     });
 
     document.getElementById("entry-detail-dialog").addEventListener("click", async (event) => {
@@ -5172,6 +5283,6 @@ for (const tab of Object.keys(tabs)) {
     document.querySelector("[data-close-entry-dialog]").addEventListener("click", () => entryDialog.close());
   </script>
 <dialog id="legal-preview" class="legal-ui" aria-labelledby="legal-preview-title"><div class="row"><strong>Sarvahit Charitable Trust</strong><form method="dialog"><button aria-label="Close preview">×</button></form></div><div class="paper"><h2 id="legal-preview-title"></h2><p id="legal-preview-meta"></p><div id="legal-preview-file"></div></div></dialog>
-<script src="legal-compliance.js"></script>
+<script src="legal-compliance.js?v=admin-actions-1"></script>
 </body>
 </html>

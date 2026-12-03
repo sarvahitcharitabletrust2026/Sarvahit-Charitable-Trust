@@ -17,8 +17,10 @@
       const result = handler(event);
       if (!result?.then) return;
       node.disabled = true;
-      node.textContent = "Processing…";
-      try { await result; }
+      node.textContent = "Processing...";
+      try {
+        if (await result === true) parent.showAdminSuccess?.("Action completed successfully.");
+      }
       finally { node.disabled = false; node.textContent = text; }
     });
     return node;
@@ -494,7 +496,7 @@
     const local = location.protocol === "file:" || new URL(document.baseURI).protocol === "file:";
     const drive = kind.value.startsWith("drive");
     const ready = drive ? verifiedConnection?.drive : verifiedConnection?.channel;
-    submit.disabled = local || !ready || Boolean(upload) || !overlay.hidden;
+    submit.disabled = local || !ready || Boolean(upload) || Boolean(lastJob) || !overlay.hidden;
     uploadHint.textContent = local ? "Cloud uploading needs the deployed HTTPS Admin Portal. This copy is opened from a local file." :
       !verifiedConnection?.connected ? "Connect your Google account and refresh status to enable cloud uploads." :
       !ready ? (drive ? "Verify access to the configured Drive folder." : "Connect and verify the Trust YouTube channel.") : "";
@@ -511,7 +513,7 @@
     thumbnailAction.hidden = youtubeNotice.hidden = draft.hidden = social.hidden = !yt;
     publishingHeading.textContent = yt ? "YouTube Publishing" : thumb ? "YouTube Thumbnail Upload" : "Google Drive Photo Upload";
     mediaLabel.textContent = yt ? "Video File" : thumb ? "Thumbnail File" : "Photo File";
-    submit.textContent = yt ? "Publish to YouTube" : "Upload Media";
+    submit.textContent = lastJob || upload || !overlay.hidden ? "Processing..." : yt ? "Publish to YouTube" : "Upload Media";
     program.closest("label").hidden = !kind.value.startsWith("drive");
     title.required = audience.required = yt;
     playlistFields.hidden = !yt || playlist.value !== "__new";
@@ -584,7 +586,7 @@
       return;
     }
     submit.disabled = true;
-    submit.textContent = "Processing…";
+    submit.textContent = "Processing...";
     progress.value = 0;
     overlay.hidden = false;
     feedback(report, "Preparing private staging…");
@@ -644,8 +646,12 @@
       activity.append(row);
       if (job.id === lastJob) {
         feedback(report, job.status === "done" ? "Successfully uploaded." + (job.result?.warning ? " " + job.result.warning : "") : job.stage + (job.error ? " — " + job.error : ""), Boolean(job.error));
-        if (job.status === "done") {
+        if (["done", "failed", "cancelled"].includes(job.status)) {
           lastJob = null;
+          updateDestination();
+        }
+        if (job.status === "done") {
+          if (!job.result?.warning) parent.showAdminSuccess?.("Media uploaded successfully.");
           if (job.request.playlistName) {
             playlist.value = "";
             void listYouTube().catch(error => feedback(report, "Successfully uploaded. Playlist refresh failed: " + error.message, true));
@@ -715,7 +721,9 @@
       }
       selected.value = editTitle.value = editDescription.value = "";
       return "Successfully updated!";
-    }, editMessage).finally(() => {
+    }, editMessage).then(success => {
+      if (success) parent.showAdminSuccess?.("YouTube changes saved successfully.");
+    }).finally(() => {
       editSubmit.disabled = false;
       editSubmit.textContent = "Save YouTube Changes";
     });
