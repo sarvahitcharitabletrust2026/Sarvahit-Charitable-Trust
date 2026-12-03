@@ -46,7 +46,7 @@
   styles.textContent += ".media-status-card dd{margin:0}#cloud button.btn{margin:0}";
   styles.textContent += ".media-status-card dd{position:relative;margin:0}.media-status-pill{width:100%;min-height:44px;border:0;cursor:pointer}.media-status-pill:not(.connected){background:#fce4e4;color:#8e2424}.media-status-pill.connected{background:#d7f0df;color:#105a38}.media-status-card:focus-within,.media-status-card:hover{position:relative;z-index:3}.media-status-detail{position:absolute;inset:100% 0 auto;z-index:4;margin:0;padding:12px;border:1px solid #779786;border-radius:8px;background:#fff;color:#173a32;box-shadow:0 6px 16px #10251b33;text-align:left;overflow-wrap:anywhere}.media-status-detail p{margin:0}.media-status-detail a{display:block;margin-top:8px;text-decoration:underline}";
   document.head.append(styles);
-  styles.textContent += ".media-status-card{background:#f1f7f3}.media-status-card h3{margin:0;padding:10px}.media-status-pill{border-radius:0 0 9px 9px}.media-connection-actions{display:grid;gap:10px;margin-block:16px}.media-connection-actions div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.media-connection-actions strong{flex:0 0 8rem}.media-card-header{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.media-card-header h3{margin:0}.media-preview summary{cursor:pointer;font-weight:700;color:#0c4b3b}";
+  styles.textContent += ".media-status-card{background:#f1f7f3}.media-status-card h3{margin:0;padding:10px}.media-status-pill{border-radius:0 0 9px 9px}.media-card-header{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.media-card-header h3{margin:0}";
   styles.textContent += `
     #dashboard .dashboard-group {
       margin-block: 16px;
@@ -98,33 +98,36 @@
     }
     #cloud .media-operation > button.btn { margin: 0 8px 8px 0; }
   `;
+  styles.textContent += `
+    #cloud > .card:first-of-type { background: #edf5f0; border-color: #aac4b7; }
+
+
+
+
+
+
+    #cloud .media-status-card dt { display: grid; place-items: center; overflow-wrap: anywhere; }
+    #cloud .media-connection-actions { display: grid; gap: 10px; margin-block: 16px; }
+    #cloud .media-connection-row { display: grid; grid-template-columns: 8rem minmax(0,1fr); align-items: start; gap: 10px; padding: 12px; border: 1px solid #cbdcd4; border-radius: 8px; background: #f1f7f3; }
+    #cloud .media-connection-row > strong { padding-block: 9px; }
+    #cloud .media-connection-buttons { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+    #cloud .media-connection-buttons .btn { max-width: 100%; min-height: 44px; white-space: normal; text-align: center; }
+    @media (max-width: 540px) {
+      #cloud .media-connection-row { grid-template-columns: minmax(0,1fr); gap: 6px; }
+      #cloud .media-connection-row > strong { padding-block: 0; }
+    }
+    :is(#reference-youtube-upload, #reference-youtube-manager) .media-youtube-card { background: #edf5f0; border: 1px solid #aac4b7; border-radius: 8px; padding: clamp(12px, 3vw, 22px); margin: 8px 0 16px; min-width: 0; }
+    #reference-youtube-manager legend { padding-inline: 6px; color: #0c4b3b; font-weight: 800; }
+    #reference-youtube-manager .media-video-editor { padding: clamp(12px, 2vw, 16px); margin-top: 14px; border: 1px solid #b6cfc2; border-radius: 8px; background: #f8fbf9; }
+    :is(#reference-youtube-upload, #reference-youtube-manager) :is(input:not([type=checkbox]):not([type=range]), select, textarea) { background: #fff; border: 1px solid #789787; }
+    :is(#reference-youtube-upload, #reference-youtube-manager) label { color: #0c4b3b; }
+    :is(#reference-youtube-upload, #reference-youtube-manager) .btn { margin: 4px 8px 4px 0; }
+    #reference-youtube-upload fieldset { border: 1px solid #b6cfc2; border-radius: 8px; background: #f8fbf9; min-width: 0; margin: 12px 0; }
+  `;
   const cloud = $("cloud");
-  const videos = $("videos");
-  const account = element("div");
+  const account = $("studio-connected-services");
   const report = element("div");
-  const analyticsSection = $("dashboardAnalytics");
-  const analyticsRows = [
-    ["Photos", "Photo analytics are unavailable."],
-    ["YouTube", "Connect YouTube Analytics in Cloud Publishing & Setup to see live metrics."],
-    ["Instagram", "Instagram analytics are unavailable."],
-    ["Facebook", "Facebook analytics are unavailable."],
-    ["WhatsApp", "WhatsApp analytics are unavailable."]
-  ];
-  let dashboardMetrics;
-  for (const [platform, description] of analyticsRows) {
-    const row = element("article");
-    const metrics = element("p", description);
-    if (platform === "YouTube") dashboardMetrics = metrics;
-    row.append(element("h4", platform + " Analytics · last 30 reported days"), metrics);
-    analyticsSection.append(row);
-  }
-  account.className = "card";
-  account.append(element("h3", "Google Account & YouTube"));
-  const connectionInfo = element("dl");
-  connectionInfo.className = "media-status-grid";
-  connectionInfo.setAttribute("aria-live", "polite");
-  const accountOverview = $("accountList");
-  accountOverview.className = "media-status-grid";
+  const connectionInfo = $("studio-service-list");
   const message = element("p");
   message.setAttribute("role", "status");
   report.setAttribute("role", "status");
@@ -156,58 +159,32 @@
     catch (error) { feedback(target, error.message, true); return false; }
     finally { busy = false; operations.inert = false; account.setAttribute("aria-busy", "false"); }
   }
+
+
+  for (const row of connectionInfo.querySelectorAll("[data-provider]")) {
+    const action = row.querySelector("button");
+    action.disabled = false;
+    action.addEventListener("click", () => connect(row.dataset.provider));
+  }
   function renderConnections(state = {}, requestError) {
-    const items = [
-      ["Google Drive account", "drive", state.drive, state.driveError, state.drive?.name],
-      ["YouTube account", "youtube", state.channel, state.channelError, state.channel?.name],
-      ["YouTube Analytics account", "analytics", state.analytics, state.analyticsError]
-    ];
-    function renderCard([name, provider, verified, error, accountName], scope) {
-      const card = element("div");
-      card.className = "media-status-card";
-      const definition = element(scope === "cloud" ? "dd" : "div");
-      const badge = element("button", verified ? "Connected" : "Unconnected");
-      badge.className = "media-status-pill" + (verified ? " connected" : "");
-      const email = state.accounts?.[provider];
-      const description = verified
-        ? [...new Set([accountName, email].filter(Boolean))].join(" · ") || "Account verified by Google."
-        : ["instagram", "facebook", "whatsapp"].includes(provider)
-          ? "This platform has no connection configured in the Media Studio."
-          : error || requestError || "Connect this account in Cloud Publishing & Setup.";
-      badge.type = "button";
-      const detail = element("div");
-      detail.className = "media-status-detail";
-      detail.id = "media-status-" + scope + "-" + provider;
-      detail.hidden = true;
-      detail.append(element("p", description));
-      if (provider === "drive" && error && /^[\w-]+$/.test(state.driveFolderId || "")) {
-        detail.append(link("Open configured folder in Google Drive", "https://drive.google.com/drive/folders/" + state.driveFolderId));
-      }
-      badge.setAttribute("aria-controls", detail.id);
-      const reveal = (open) => {
-        detail.hidden = !open;
-        badge.setAttribute("aria-expanded", String(open));
-      };
-      reveal(false);
-      definition.addEventListener("pointerenter", event => { if (event.pointerType !== "touch") reveal(true); });
-      definition.addEventListener("pointerleave", () => { if (!definition.contains(document.activeElement)) reveal(false); });
-      definition.addEventListener("focusout", event => { if (!definition.contains(event.relatedTarget)) reveal(false); });
-      badge.addEventListener("focus", () => reveal(true));
-      badge.addEventListener("click", () => reveal(true));
-      definition.addEventListener("keydown", event => {
-        if (event.key === "Escape" && !detail.hidden) {
-          event.stopPropagation();
-          badge.focus();
-          reveal(false);
-        }
-      });
-      definition.append(badge, detail);
-      card.append(element(scope === "cloud" ? "dt" : "h3", name), definition);
-      return card;
+    const providers = {
+      drive: [state.drive, state.driveError, state.drive?.name],
+      youtube: [state.channel, state.channelError, state.channel?.name],
+      analytics: [state.analytics, state.analyticsError]
+    };
+    for (const row of connectionInfo.querySelectorAll("[data-provider]")) {
+      const provider = row.dataset.provider;
+      const [verified, error, name] = providers[provider];
+      const status = row.querySelector(".media-service-status");
+      const action = row.querySelector("button");
+      status.textContent = verified ? "Connected" : "Not connected";
+      status.classList.toggle("connected", Boolean(verified));
+      status.title = verified ? [name, state.accounts?.[provider]].filter(Boolean).join(" · ") : error || requestError || "";
+      action.textContent = verified ? "Reconnect" : "Connect";
     }
-    const otherPlatforms = [["Instagram", "instagram"], ["Facebook", "facebook"], ["WhatsApp", "whatsapp"]];
-    connectionInfo.replaceChildren(...items.map(item => renderCard(item, "cloud")));
-    accountOverview.replaceChildren(...[...items, ...otherPlatforms].map(item => renderCard(item, "overview")));
+    driveFolderLink.hidden = !(state.driveError && /^[\w-]+$/.test(state.driveFolderId || ""));
+    if (!driveFolderLink.hidden) driveFolderLink.href = "https://drive.google.com/drive/folders/" + state.driveFolderId;
+    feedback(message, requestError || state.driveError || "", Boolean(requestError || state.driveError));
   }
   async function status() {
     let state;
@@ -216,7 +193,6 @@
       verifiedConnection = null;
       connected = false;
       renderConnections({}, error.message);
-      dashboardMetrics.textContent = "YouTube Analytics unavailable.";
       updateUploadAvailability();
       throw error;
     }
@@ -230,9 +206,6 @@
         setPrograms(names);
       } catch (error) { feedback(programMessage, error.message, true); }
     } else setPrograms([]);
-    dashboardMetrics.textContent = state.analytics
-      ? state.analytics.views + " views · " + state.analytics.minutes + " minutes watched · " + state.analytics.subscribers + " subscribers gained"
-      : "YouTube Analytics unavailable.";
     return state.driveError ? "Google Drive needs attention. Open the Drive status for details." : "Account status refreshed.";
   }
   function connect(provider) {
@@ -271,18 +244,14 @@
   actions.className = "media-connection-actions";
   function actionRow(label, ...buttons) {
     const row = element("div");
-    row.append(element("strong", label), ...buttons);
+    row.className = "media-connection-row";
+    const controls = element("div");
+    controls.className = "media-connection-buttons";
+    controls.append(...buttons);
+    row.append(element("strong", label), controls);
     actions.append(row);
   }
-  actionRow("Google Drive",
-    button("Connect Google Drive", () => connect("drive"), "primary"),
-    button("Authorize Drive Folder", () => run(authorizeDriveFolder), "primary"),
-    button("Reconnect Google Drive", () => connect("drive"))
-  );
-  actionRow("YouTube",
-    button("Connect YouTube Channel", () => connect("youtube"), "primary"),
-    button("Connect YouTube Analytics", () => connect("analytics"), "primary")
-  );
+  actionRow("Google Drive", button("Authorize Drive Folder", () => run(authorizeDriveFolder)));
   actionRow("Account access",
     button("Test Connection", () => run(status)), button("Refresh Status", () => run(status), "primary"),
     button("Disconnect Accounts", () => {
@@ -290,23 +259,34 @@
       run(async () => { await request("disconnect"); await status(); return "Google confirmed revocation."; });
     }, "danger")
   );
-  account.append(connectionInfo, actions, message);
+  const driveFolderLink = link("Open configured folder in Google Drive", "https://drive.google.com/");
+  driveFolderLink.hidden = true;
+  account.append(actions, message, driveFolderLink);
   const cloudHeader = cloud.querySelector(".studio-tab-header");
-  const preview = element("details");
-  preview.className = "card media-preview media-operation";
-  preview.append(element("summary", "More · Publishing request preview"));
-  for (const child of [...cloud.children]) {
-    if (child !== cloudHeader) preview.append(child);
-  }
-  cloudHeader.after(account);
+  cloud.prepend(account);
+  if (cloudHeader) account.before(cloudHeader);
   const uploadForm = element("form");
-  uploadForm.className = "card";
+  uploadForm.className = "card media-youtube-card";
   const kind = field(uploadForm, "Destination", "kind", "select", [
-    ["drive-photo","Google Drive photo"], ["drive-video","Google Drive video"],
+    ["drive-photo","Google Drive photo"],
     ["youtube-video","YouTube video"], ["youtube-thumbnail","YouTube thumbnail"]
   ]);
+  kind.id = "cloud-upload-kind";
   const media = field(uploadForm, "Media file", "media", "file");
   media.required = true;
+  const watermark = field(uploadForm, "Apply Trust watermark", "watermark", "checkbox");
+  watermark.defaultChecked = true;
+  watermark.closest("label").classList.add("media-inline-check");
+  const logoWidth = field(uploadForm, "", "logoWidth", "range");
+  Object.assign(logoWidth, { id: "media-upload-logo-width", min: 8, max: 30, defaultValue: 18 });
+  const widthTitle = element("span", "Logo Width (");
+  const widthDisplay = element("output", "18%");
+  widthDisplay.setAttribute("for", logoWidth.id);
+  widthTitle.append(widthDisplay, ")");
+  logoWidth.before(widthTitle);
+  const syncLogoWidth = () => { widthDisplay.value = logoWidth.value + "%"; };
+  logoWidth.addEventListener("input", syncLogoWidth);
+  uploadForm.addEventListener("reset", () => queueMicrotask(syncLogoWidth));
   const program = field(uploadForm, "Program", "program", "select", [["","Select a Drive program"],["__new","Add new category…"]]);
   const programMessage = element("p");
   programMessage.setAttribute("role", "status");
@@ -328,17 +308,40 @@
   const title = field(uploadForm, "Video title", "title", "text");
   title.maxLength = 100;
   const description = field(uploadForm, "Description", "description", "textarea");
+  const tags = field(uploadForm, "Tags / hashtags", "tags", "text");
+  tags.placeholder = "Separate tags with commas";
+  tags.maxLength = 400;
+  const category = field(uploadForm, "Category", "category", "select", [["29","Nonprofits & Activism"],["27","Education"],["22","People & Blogs"]]);
+  const format = field(uploadForm, "Format", "format", "select", [["video","Normal video"],["shorts","Shorts"]]);
+  const youtubeProgram = field(uploadForm, "Program", "youtubeProgram", "select", [["","Select program"]]);
+  youtubeProgram.className = "programSelect";
+  const publishDate = field(uploadForm, "Publish Date & Time (IST)", "publishDate", "datetime-local");
+  const thumbnailAction = element("div");
+  thumbnailAction.append(element("strong", "Thumbnail"), button("Upload separately", () => window.selectMediaUpload("youtube-thumbnail")));
   const visibility = field(uploadForm, "Visibility", "visibility", "select", [["private","Private"],["unlisted","Unlisted"],["public","Public"]]);
   const audience = field(uploadForm, "Audience", "audience", "select", [["","Select audience"],["no","Not made for kids"],["yes","Made for kids"]]);
   const playlist = field(uploadForm, "Playlist", "playlist", "select", [["","No playlist"]]);
-  let newPlaylist = "";
-  playlist.add(new Option("Add new playlist…", "__new"));
-  playlist.addEventListener("change", () => {
-    if (playlist.value !== "__new") return;
-    newPlaylist = (prompt("New YouTube playlist name (created as Private)") || "").trim().slice(0, 150);
-    playlist.options[playlist.options.length - 1].text = newPlaylist || "Add new playlist…";
-    if (!newPlaylist) playlist.value = "";
-  });
+  const playlistFields = element("fieldset");
+  playlistFields.append(element("legend", "Create New Playlist"));
+  playlistFields.hidden = true;
+  const playlistName = field(playlistFields, "Playlist name", "playlistName", "text");
+  playlistName.maxLength = 150;
+  const playlistVisibility = field(playlistFields, "Playlist visibility", "playlistVisibility", "select", [["private", "Private"], ["unlisted", "Unlisted"], ["public", "Public"]]);
+  const playlistDescription = field(playlistFields, "Playlist description", "playlistDescription", "textarea");
+  const playlistMessage = element("p");
+  playlistMessage.setAttribute("role", "status");
+  playlistFields.append(button("Create Playlist", () => run(async () => {
+    if (!playlistName.value.trim()) throw new Error("Enter a playlist name.");
+    const created = await request("youtube-playlist-create", { title: playlistName.value, visibility: playlistVisibility.value, description: playlistDescription.value });
+    playlist.add(new Option(created.title, created.id), playlist.options.length - 1);
+    playlist.value = created.id;
+    playlistFields.hidden = true;
+    playlistName.value = playlistDescription.value = "";
+    return "Playlist successfully created and selected."; 
+  }, playlistMessage), "primary"), button("Cancel", () => { playlist.value = ""; playlistFields.hidden = true; }));
+  playlist.add(new Option("+ Create New Playlist", "__new"));
+  playlist.addEventListener("change", () => { playlistFields.hidden = playlist.value !== "__new"; });
+  uploadForm.append(playlistFields, playlistMessage);
   const thumbnailVideo = field(uploadForm, "Video to update", "videoId", "select", [["","Select video"]]);
   const consent = field(uploadForm, "I confirm I have permission to upload this media", "consent", "checkbox");
   consent.required = true;
@@ -366,10 +369,17 @@
   function updateDestination() {
     const yt = kind.value === "youtube-video";
     const thumb = kind.value === "youtube-thumbnail";
-    for (const control of [title, description, visibility, audience, playlist]) control.closest("label").hidden = !yt;
+    for (const control of [title, description, visibility, audience, playlist, tags, category, format, youtubeProgram, publishDate]) control.closest("label").hidden = !yt;
     thumbnailVideo.closest("label").hidden = !thumb;
+    kind.closest("label").hidden = yt;
+    thumbnailAction.hidden = youtubeNotice.hidden = draft.hidden = social.hidden = !yt;
+    publishingHeading.textContent = yt ? "YouTube Publishing" : thumb ? "YouTube Thumbnail Upload" : "Google Drive Photo Upload";
+    mediaLabel.textContent = yt ? "Video File" : thumb ? "Thumbnail File" : "Photo File";
+    submit.textContent = yt ? "Publish to YouTube" : "Upload Media";
     program.closest("label").hidden = !kind.value.startsWith("drive");
     title.required = audience.required = yt;
+    playlistFields.hidden = !yt || playlist.value !== "__new";
+    if (!yt) playlistMessage.textContent = "";
     thumbnailVideo.required = thumb;
     program.required = kind.value.startsWith("drive");
     media.accept = thumb ? "image/jpeg,image/png" : kind.value === "drive-photo" ? "image/jpeg,image/png,image/webp" : "video/*";
@@ -386,13 +396,57 @@
     updateDestination();
     if (!upload) { progress.value = 0; report.textContent = ""; }
   }));
-  uploadForm.append(uploadHint, submit, progress, overlay, report);
+  const publishingHeading = element("h3", "YouTube Publishing");
+  const youtubeNotice = element("p", "Direct upload to YouTube. Short classification depends on the uploaded video. Scheduled uploads require Private visibility.");
+  youtubeNotice.className = "notice";
+  const draft = button("Save Draft", () => {
+    const form = $("videoForm");
+    for (const [name, value] of Object.entries({
+      program: youtubeProgram.value, playlist: playlist.value && playlist.value !== "__new" ? playlist.selectedOptions[0].textContent : "", title: title.value, description: description.value, tags: tags.value,
+      category: category.selectedOptions[0].textContent, format: format.selectedOptions[0].textContent,
+      visibility: visibility.selectedOptions[0].textContent, audience: audience.value ? audience.selectedOptions[0].textContent : "",
+      publishDate: publishDate.value, logoWidth: logoWidth.value
+    })) form.elements[name].value = value;
+    form.elements.watermark.checked = watermark.checked;
+    form.elements.consent.checked = consent.checked;
+    form.elements.logoWidth.dispatchEvent(new Event("input"));
+    form.requestSubmit();
+  });
+  const social = button("Send to Social Media", () => {
+    showMediaView(4, 0);
+    $("studio-social-caption").value = [title.value, description.value, tags.value].filter(Boolean).join("\n\n");
+    $("studio-social-program").value = youtubeProgram.value;
+  }, "primary");
+  const grid = element("div");
+  grid.className = "yt-publishing-grid";
+  const mediaLabel = element("span", "Video File");
+  media.closest("label").firstChild.replaceWith(mediaLabel);
+  const label = control => control.closest("label");
+  grid.append(...[kind, program, youtubeProgram, media, title, playlist].map(label),
+    thumbnailAction, ...[audience, visibility, publishDate, category, format, tags, logoWidth, thumbnailVideo].map(label));
+  const buttons = element("div");
+  buttons.className = "actions yt-publishing-actions";
+  buttons.append(draft, submit, social);
+  const uploadOptions = element("div");
+  uploadOptions.className = "checks studio-upload-choices";
+  uploadOptions.append(label(watermark), label(consent));
+  uploadForm.replaceChildren(publishingHeading, grid, programMessage, playlistFields, playlistMessage,
+    label(description), youtubeNotice, uploadOptions, uploadHint, buttons, progress, overlay, report);
   uploadForm.addEventListener("submit", async event => {
     event.preventDefault();
     if (upload || submit.disabled || !uploadForm.reportValidity()) return;
     if (!window.tus?.Upload) { feedback(report, "Resumable-upload library could not load.", true); return; }
     const file = media.files[0];
     if (!file || !consent.checked) return;
+    if (kind.value === "youtube-video" && playlist.value === "__new") {
+      feedback(report, "Create the playlist or choose another playlist before uploading.", true);
+      return;
+    }
+    const publishAt = kind.value === "youtube-video" && publishDate.value ? new Date(publishDate.value + "+05:30") : null;
+    if (publishAt && (visibility.value !== "private" || !(publishAt.getTime() > Date.now()))) {
+      feedback(report, "Choose Private visibility and a future publish date.", true);
+      return;
+    }
     submit.disabled = true;
     submit.textContent = "Processing…";
     progress.value = 0;
@@ -401,8 +455,9 @@
     try {
       const staged = await request("stage", {
         kind: kind.value, program: program.value === "__new" ? newProgram : program.value, title: title.value, description: description.value,
-        visibility: visibility.value, madeForKids: audience.value === "yes", playlist: playlist.value === "__new" ? "" : playlist.value, playlistName: playlist.value === "__new" ? newPlaylist : "",
-        videoId: thumbnailVideo.value, consent: consent.checked, size: file.size, filename: file.name
+        tags: kind.value === "youtube-video" ? tags.value : "", categoryId: category.value, format: format.value,
+        publishAt: publishAt?.toISOString(), visibility: visibility.value, madeForKids: audience.value === "yes", playlist: kind.value === "youtube-video" ? playlist.value : "",
+        videoId: thumbnailVideo.value, watermark: watermark.checked, logoWidth: Number(logoWidth.value), consent: consent.checked, size: file.size, filename: file.name
       });
       await new Promise((resolve, reject) => {
         upload = new window.tus.Upload(file, {
@@ -421,10 +476,10 @@
       await request("queue", { id: staged.id });
       lastJob = staged.id;
       activeJobs = true;
-      report.textContent = "Queued. The worker will process the watermark and upload to Google.";
+      report.textContent = "Queued. The worker will process the file and upload it to Google.";
       void loadHistory().catch(error => feedback(jobsMessage, error.message, true));
     } catch (error) { feedback(report, error.message, true); }
-    finally { upload = null; overlay.hidden = true; submit.textContent = "Upload Media"; updateUploadAvailability(); }
+    finally { upload = null; overlay.hidden = true; updateDestination(); }
   });
   async function loadHistory() {
     if (loadingJobs) return;
@@ -456,7 +511,6 @@
         if (job.status === "done") {
           lastJob = null;
           if (job.request.playlistName) {
-            newPlaylist = "";
             playlist.value = "";
             void listYouTube().catch(error => feedback(report, "Successfully uploaded. Playlist refresh failed: " + error.message, true));
           }
@@ -502,7 +556,8 @@
   editSubmit.type = "submit";
   const editMessage = element("p");
   editMessage.setAttribute("role", "status");
-  videoEditor.className = "media-operation";
+  videoEditor.className = "media-operation media-video-editor";
+  videoEditor.hidden = true;
   videoEditor.prepend(element("h4", "Edit channel video"));
   videoEditor.append(editSubmit, button("Delete Video", () => {
     if (!selected.value || !confirm("Permanently delete this video from the Trust YouTube channel?")) return;
@@ -520,6 +575,7 @@
         video.title = editTitle.value;
         video.description = editDescription.value;
         selected.selectedOptions[0].text = video.title;
+        renderManagedVideos();
       }
       selected.value = editTitle.value = editDescription.value = "";
       return "Successfully updated!";
@@ -528,27 +584,59 @@
       editSubmit.textContent = "Save YouTube Changes";
     });
   });
+
+  function renderManagedVideos() {
+    const rows = remoteVideos.map(video => {
+      const row = element("tr");
+      const url = element("td");
+      url.append(link("Watch on YouTube", "https://www.youtube.com/watch?v=" + encodeURIComponent(video.id)));
+      const actions = element("td");
+      actions.append(button("Edit", () => {
+        selected.value = video.id;
+        selected.dispatchEvent(new Event("change"));
+        videoEditor.hidden = false;
+        editTitle.focus();
+      }), " ", button("Delete", () => {
+        if (!confirm("Permanently delete this video from the Trust YouTube channel?")) return;
+        return run(async () => {
+          await request("youtube-delete", { id: video.id });
+          remoteVideos = remoteVideos.filter(item => item.id !== video.id);
+          renderManagedVideos();
+          if (selected.value === video.id) videoEditor.hidden = true;
+          try { await listYouTube(); }
+          catch { return "Video deleted. Refresh the channel list to update the available videos."; }
+          return "YouTube confirmed deletion.";
+        }, editMessage);
+      }, "danger"));
+      const status = video.status ? video.status[0].toUpperCase() + video.status.slice(1) : "—";
+      row.append(element("td", video.title), element("td", "YouTube"), url, element("td", status), actions);
+      return row;
+    });
+    $("studio-youtube-videos").replaceChildren(...rows);
+    window.setStudioLibraryVideos?.(remoteVideos);
+  }
   async function listYouTube(page) {
     const data = await request("youtube-list", { page });
     videoPage = data.nextPage;
-    remoteVideos = page ? [...remoteVideos, ...data.videos] : data.videos;
+    remoteVideos = page ? [...new Map([...remoteVideos, ...data.videos].map(video => [video.id, video])).values()] : data.videos;
+    renderManagedVideos();
     for (const select of [selected, thumbnailVideo, playlist]) {
       const old = select.value;
       const list = select === playlist ? data.playlists : remoteVideos;
       select.replaceChildren(new Option(select === playlist ? "No playlist" : "Select video", ""), ...list.map(item => new Option(item.title, item.id)));
-      if (select === playlist) select.add(new Option(newPlaylist || "Add new playlist…", "__new"));
+      if (select === playlist) select.add(new Option("+ Create New Playlist", "__new"));
       if ([...select.options].some(option => option.value === old)) select.value = old;
     }
     selected.dispatchEvent(new Event("change"));
   }
   const youtubeManager = element("fieldset");
-  youtubeManager.className = "card media-operation";
+  youtubeManager.className = "card media-operation media-youtube-card";
   youtubeManager.style.minWidth = "0";
   youtubeManager.append(
     element("legend", "Manage YouTube Videos"),
     button("Load Channel Videos & Playlists", () => run(() => listYouTube(), editMessage)),
     button("Load More Videos", () => videoPage && run(() => listYouTube(videoPage), editMessage)),
-    videoEditor
+    videoEditor, editMessage
   );
   operations.className = "card";
   const driveBrowser = element("div");
@@ -566,10 +654,152 @@
   jobsHeader.className = "media-card-header";
   jobsHeader.append(element("h3", "Upload Jobs & Activity"), button("Refresh Jobs", () => run(loadHistory, jobsMessage), "primary"));
   jobs.append(jobsHeader, jobsMessage, details);
-  operations.append(element("h3", "Media Upload"), uploadForm, driveBrowser, youtubeManager, jobs);
-  cloud.append(operations, preview);
-  videos.append(button("Open Direct YouTube Upload", () => { go("cloud"); kind.value = "youtube-video"; kind.dispatchEvent(new Event("change")); media.focus(); }));
-  $("photos").append(button("Open OAuth Drive Upload", () => { go("cloud"); kind.value = "drive-photo"; updateDestination(); media.focus(); }));
+  operations.append(jobs);
+  const youtubeUpload = $("reference-youtube-upload");
+  const driveUpload = element("details");
+  driveUpload.className = "card";
+  driveUpload.append(element("summary", "Advanced Google Drive upload"));
+  $("photos").append(driveUpload);
+  $("reference-drive-browser").append(driveBrowser);
+  $("reference-youtube-manager").append(youtubeManager);
+
+  const reportForm = $("media-report-form");
+  const reportFeedback = $("media-report-feedback");
+  const { from, to, platform } = reportForm.elements;
+  const endDate = Date.now() - 2 * 86400000;
+  to.value = new Date(endDate).toISOString().slice(0, 10);
+  from.value = new Date(endDate - 29 * 86400000).toISOString().slice(0, 10);
+  const metricsFormat = new Intl.NumberFormat("en-IN");
+  const activityFormat = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" });
+  const activityDay = new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"});
+  let reportMetrics, reportRange, reportHistory = [], reportVersion = 0, reportBusy = false;
+  const visiblePlatforms = () => [...platform.options].slice(1).map(option => option.value)
+    .filter(name => platform.value === "All" || platform.value === name);
+  const selectedMetrics = () => reportRange === from.value + "/" + to.value && visiblePlatforms().includes("YouTube") ? reportMetrics : null;
+  const performanceRows = () => visiblePlatforms().map(name => [name, null, name === "YouTube" ? selectedMetrics()?.views : null, null]);
+  const reportAuditRows = () => reportHistory.filter(entry => {
+    const parts = Object.fromEntries(activityDay.formatToParts(new Date(entry.date)).map(part => [part.type, part.value]));
+    const day = [parts.year, parts.month, parts.day].join("-");
+    return (!from.value || day >= from.value) && (!to.value || day <= to.value);
+  }).map(item => [activityFormat.format(new Date(item.date)), "Signed-in admin", item.action, item.status]);
+  function renderReportTable(id, rows, empty) {
+    const body = $(id);
+    body.replaceChildren(...rows.map(row => {
+      const tr = element("tr");
+      for (const value of row) tr.append(element("td", value == null ? "—" : typeof value === "number" ? metricsFormat.format(value) : value));
+      return tr;
+    }));
+    if (!rows.length) {
+      const tr = element("tr");
+      const td = element("td", empty);
+      td.colSpan = 4;
+      tr.append(td);
+      body.append(tr);
+    }
+  }
+  function renderMediaReport() {
+    const metrics = selectedMetrics();
+    $("media-report-views").textContent = metrics ? metricsFormat.format(metrics.views) : "—";
+    $("media-report-followers").textContent = metrics ? metricsFormat.format(metrics.subscribers) : "—";
+    renderReportTable("media-report-performance", performanceRows());
+    renderReportTable("media-report-audit", reportAuditRows(), "No activity in this period.");
+  }
+  window.refreshMediaReport = async () => {
+    const version = ++reportVersion;
+    const start = from.value, end = to.value;
+    const wantYouTube = visiblePlatforms().includes("YouTube");
+    const exportButton = $("media-report-export");
+    if (!start || !end || start > end) {
+      reportBusy = false;
+      exportButton.disabled = false;
+      renderMediaReport();
+      feedback(reportFeedback, "Select a valid date range.", true);
+      return;
+    }
+    reportBusy = true;
+    exportButton.disabled = true;
+    feedback(reportFeedback, "Refreshing report…");
+    const [metrics, history] = await Promise.allSettled([
+      wantYouTube ? Promise.resolve().then(() => request("analytics-report", { from: start, to: end })) : Promise.resolve(null),
+      Promise.resolve().then(() => request("history"))
+    ]);
+    if (version !== reportVersion) return;
+    reportBusy = false;
+    exportButton.disabled = false;
+    reportMetrics = metrics.value?.analytics;
+    reportRange = start + "/" + end;
+    if (history.status === "fulfilled") {
+      reportHistory = [
+        ...history.value.events.map(event => ({ date: event.created_at, action: event.action.replaceAll("_", " "), status: "Recorded" })),
+        ...history.value.jobs.map(job => ({ date: job.created_at, action: "Media upload", status: job.stage || job.status }))
+      ].filter(item => Number.isFinite(Date.parse(item.date))).sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+    }
+    renderMediaReport();
+    const issues = [metrics.reason?.message, history.reason?.message].filter(Boolean);
+    feedback(reportFeedback, [...new Set(issues)].join(" ") || (wantYouTube && !reportMetrics ? "Connect YouTube Analytics to load views and subscribers gained." : "Report refreshed."), Boolean(issues.length));
+  };
+  renderMediaReport();
+  reportForm.addEventListener("submit", event => { event.preventDefault(); void window.refreshMediaReport(); });
+  reportForm.addEventListener("change", () => { renderMediaReport(); void window.refreshMediaReport(); });
+  $("media-report-export").addEventListener("click", () => {
+    if (reportBusy) return;
+    try {
+      window.downloadStudioReport(
+        [["Platform", "Reach", "Views", "Engagement", "Followers gained"], ...performanceRows().map(row => [...row, row[0] === "YouTube" ? selectedMetrics()?.subscribers : null])],
+        [["Date (IST)", "User", "Action", "Status"], ...reportAuditRows()]
+      );
+    } catch (error) { feedback(reportFeedback, error.message, true); }
+  });
+
+  window.selectMediaUpload = destination => {
+    if (upload || !overlay.hidden) return;
+    const inDrive = destination.startsWith("drive");
+    const target = inDrive ? driveUpload : youtubeUpload;
+    if (uploadForm.parentElement !== target) target.append(uploadForm);
+    if (!inDrive) driveUpload.open = false;
+    for (const option of kind.options) option.hidden = option.disabled = option.value.startsWith("drive") !== inDrive;
+    if (kind.value !== destination) {
+      kind.value = destination;
+      updateDestination();
+    }
+  };
+  driveUpload.addEventListener("toggle", () => {
+    if (driveUpload.open && !driveUpload.contains(uploadForm)) window.selectMediaUpload("drive-photo");
+  });
+  let listing = false;
+  window.preparedVideoToPublishing = form => {
+    if (upload || !overlay.hidden) return;
+    showMediaView(3, 1);
+    window.selectMediaUpload("youtube-video");
+    const fields = form.elements;
+    youtubeProgram.value = fields.program.value;
+    title.value = fields.title.value;
+    description.value = fields.description.value;
+    tags.value = fields.tags.value;
+    category.value = [...category.options].find(option => option.textContent === fields.category.value)?.value || "29";
+    format.value = fields.format.value === "Shorts" ? "shorts" : "video";
+    visibility.value = fields.visibility.value.toLowerCase();
+    audience.value = fields.audience.value === "Made for kids" ? "yes" : fields.audience.value ? "no" : "";
+    publishDate.value = fields.publishDate.value;
+    logoWidth.value = fields.logoWidth.value;
+    syncLogoWidth();
+    watermark.checked = fields.watermark.checked;
+    consent.checked = fields.consent.checked;
+    media.value = "";
+    if (fields.videoFile.files.length) media.files = fields.videoFile.files;
+    feedback(report, "Preparation details copied. Confirm the playlist and thumbnail before publishing.");
+    uploadForm.scrollIntoView({ block: "nearest" });
+  };
+  window.refreshYouTubeStudio = async () => {
+    render();
+    if (!verifiedConnection?.channel || listing) return;
+    listing = true;
+    try { await listYouTube(); }
+    catch (error) { feedback(report, error.message, true); feedback(editMessage, error.message, true); }
+    finally { listing = false; }
+  };
+  cloud.append(operations);
+  window.selectMediaUpload("youtube-video");
   updateDestination();
   renderConnections();
   setInterval(() => { if (activeJobs && !document.hidden) loadHistory().catch(() => {}); }, 5000);

@@ -93,6 +93,10 @@ function doPost(event) {
     const rawPayload = formTransport ? event.parameter.uploadPayload : (event.postData.contents || "{}");
     const data = JSON.parse(rawPayload);
     requestId = String(data.requestId || "");
+    if (data.type === "donation_acknowledgment") {
+      sendDonationAcknowledgment_(data);
+      return uploadResponse_({ ok: true }, formTransport, requestId);
+    }
     if (data.type === "media_photo_upload") {
       verifyFinanceAdmin_(data.accessToken);
       return uploadResponse_({ ok: true, ...uploadProgramPhoto_(data) }, formTransport, requestId);
@@ -107,13 +111,27 @@ function doPost(event) {
       if (bytes.length > 2 * 1024 * 1024) throw new Error("The Drive watermark must be 2 MB or smaller.");
       return uploadResponse_({ ok: true, dataUrl: "data:" + mime + ";base64," + Utilities.base64Encode(bytes) }, formTransport, requestId);
     }
+    if (data.type === "media_program_folder") {
+      verifyFinanceAdmin_(data.accessToken);
+      const lock = LockService.getScriptLock();
+      lock.waitLock(20000);
+      try {
+        const folder = getProgramPhotoFolder_(data.programName);
+        return uploadResponse_({ ok: true, folderUrl: folder.getUrl() }, formTransport, requestId);
+      } finally {
+        lock.releaseLock();
+      }
+    }
     if (data.type === "media_folder_list") {
       verifyFinanceAdmin_(data.accessToken);
       return uploadResponse_({ ok: true, folders: listProgramPhotoFolders_() }, formTransport, requestId);
     }
+    if (data.type === "legal_document_backup") {
+      return uploadResponse_({ ok: true, ...saveLegalDocumentBackup_(data) }, formTransport, requestId);
+    }
     if (data.type === "financial_document_backup") {
-      saveFinancialDocumentBackup_(data);
-      return uploadResponse_({ ok: true }, formTransport, requestId);
+      const backup = saveFinancialDocumentBackup_(data);
+      return uploadResponse_({ ok: true, ...backup }, formTransport, requestId);
     }
     if (data.type === "partner_files") {
       return uploadResponse_({ ok: true, files: savePartnerFiles_(data) }, formTransport, requestId);
@@ -344,6 +362,8 @@ function saveAndSend80GCertificate_(data) {
   if (bytes.length > 8 * 1024 * 1024) throw new Error("The certificate must be 8 MB or smaller.");
   const mimeType = String(data.mimeType || "application/pdf");
   if (mimeType !== "application/pdf") throw new Error("Upload the 80G certificate as a PDF.");
+  const certificateNumber = String(data.certificateNumber || "").trim();
+  if (!certificateNumber || certificateNumber.length > 120 || /[\r\n]/.test(certificateNumber)) throw new Error("Enter the certificate number from the 80G PDF.");
   const isLedgerDonation = data.sourceType === "ledger";
   const table = isLedgerDonation ? "trust_financial_entries" : "donation_records";
   const fields = isLedgerDonation
@@ -391,7 +411,7 @@ function saveAndSend80GCertificate_(data) {
     try {
       const recipient = String(donation.email || "").trim();
       if (!recipient) throw new Error("Donor email address is missing.");
-      MailApp.sendEmail(recipient, "Your 80G certificate from Sarvahit Charitable Trust", "Thank you for supporting Sarvahit Charitable Trust. Your 80G certificate is attached.", { name: "Sarvahit Charitable Trust", attachments: [blob.copyBlob()] });
+      sendFormattedDonationEmail_(recipient, "80g", donation, blob.copyBlob(), certificateNumber);
       delivery.email = "sent";
     } catch (error) { delivery.email = "failed: " + String(error.message || error); }
   }
@@ -439,6 +459,108 @@ function verifyFinanceAdmin_(accessToken) {
   }
 }
 
+function sendFormattedDonationEmail_(recipient, kind, donation, attachment, certificateNumber) {
+  const trust = "Sarvahit Charitable Trust";
+  const site = "https://sarvahitcharitabletrust.vercel.app/";
+  const donor = String(donation.donor_name || "Donor").replace(/[\r\n]+/g, " ");
+  const blocks = [];
+  const paragraph = (parts) => blocks.push({ parts });
+  const bold = (value) => ({ bold: String(value) });
+  paragraph(["Dear ", bold(donor), ","]);
+  paragraph([bold("Greetings from " + trust + (kind === "acknowledgment" ? "! ❤️" : "! 💚"))]);
+
+  let subject;
+  if (kind === "acknowledgment") {
+    subject = "Thank you for supporting " + trust;
+    paragraph(["Thank you for your generous donation. Your kindness and support bring hope, happiness, and positive change to the lives of those in need."]);
+    paragraph(["Every contribution makes a difference. We are truly grateful to have you as a part of our mission."]);
+    paragraph([bold("🙏 Together, We Can Make the World a Better Place!")]);
+    paragraph([bold("Important Note: "), "The Trust’s website threshold for requesting an 80G Tax Benefit Certificate is ₹5,000 or more for eligible donations, subject to applicable rules and verification."]);
+    paragraph(["Your Certificate of Appreciation will be emailed after the Trust verifies your donation."]);
+  } else {
+    const date = donation.entry_date || Utilities.formatDate(new Date(donation.created_at), DRIVE_TIME_ZONE, "yyyy-MM-dd");
+    const [year, month] = date.split("-").map(Number);
+    const fy = month < 4 ? year - 1 : year;
+    const yearRange = (start) => start + "–" + String(start + 1).slice(-2);
+    const details = [
+      ["Donor Name: ", bold(donor)],
+      ["Donation Amount: ", bold("₹" + Number(donation.amount).toLocaleString("en-IN"))],
+      ["Financial Year (FY): ", bold(yearRange(fy))],
+      ["Assessment Year (AY): ", bold(yearRange(fy + 1))]
+    ];
+    if (kind === "appreciation") {
+      subject = "Your Donation Has Been Received | " + trust;
+      paragraph(["We are delighted to inform you that your donation has been successfully verified and approved."]);
+      paragraph(["Thank you for your valuable contribution. Your kindness and generosity help us bring hope and positive change to the lives of those in need."]);
+      paragraph([bold("Donation & Tax Details:")]);
+      blocks.push({ list: details });
+      paragraph(["Please find your personalized ", bold("Appreciation Certificate attached"), " to this email as a token of our gratitude."]);
+      paragraph(["We sincerely appreciate your association with " + trust + "."]);
+    } else {
+      subject = "Your 80G Tax Benefit Certificate is Ready | " + trust;
+      paragraph(["We are pleased to inform you that your ", bold("80G Tax Benefit Certificate"), " has been successfully generated."]);
+      paragraph(["Thank you for your generous contribution and for being a valuable part of our mission to serve humanity."]);
+      paragraph(["Please find your ", bold("80G Tax Benefit Certificate attached"), " to this email for your records and applicable tax purposes."]);
+      paragraph([bold("Donation & Tax Details:")]);
+      blocks.push({ list: [...details, ["Certificate Number: ", bold(certificateNumber)]] });
+      paragraph(["We truly appreciate your trust and support. Your generosity inspires us to continue making a positive difference in society."]);
+    }
+  }
+
+  paragraph([bold(kind === "acknowledgment" ? "With heartfelt gratitude," : "Warm Regards,")]);
+  paragraph([bold("Team " + trust), " 💚"]);
+  blocks.push({ site }, { tagline: "Your Kindness. Their Hope. Our Mission." });
+  if (kind !== "acknowledgment") paragraph(["© 2026 " + trust + ". All Rights Reserved."]);
+
+  const plain = parts => parts.map(part => typeof part === "string" ? part : part.bold).join("");
+  const rich = parts => parts.map(part => typeof part === "string" ? escapeHtml_(part) : "<strong>" + escapeHtml_(part.bold) + "</strong>").join("");
+  const body = blocks.map(block => block.list ? block.list.map(item => "- " + plain(item)).join("\n")
+    : block.site || block.tagline || plain(block.parts)).join("\n\n");
+  const htmlBody = '<div style="font:12.8px/1.55 Arial,sans-serif;color:#173a32">' + blocks.map(block => {
+    if (block.list) return "<ul>" + block.list.map(item => "<li>" + rich(item) + "</li>").join("") + "</ul>";
+    if (block.site) return '<p>🌐 <a href="' + site + '">' + site + "</a></p>";
+    if (block.tagline) return "<p><em>" + escapeHtml_(block.tagline) + "</em></p>";
+    return "<p>" + rich(block.parts) + "</p>";
+  }).join("") + "</div>";
+  const options = { name: trust, htmlBody };
+  if (attachment) options.attachments = [attachment];
+  MailApp.sendEmail(recipient, subject, body, options);
+}
+
+function sendDonationAcknowledgment_(data) {
+  const certificateId = String(data.certificateId || "");
+  const screenshotPath = String(data.screenshotPath || "");
+  if (!/^SCT-[A-Z0-9]{1,64}$/.test(certificateId) || !/^drive\/[A-Za-z0-9_-]{10,128}$/.test(screenshotPath)) {
+    throw new Error("Invalid donation confirmation details.");
+  }
+  const properties = PropertiesService.getScriptProperties();
+  const serviceKey = properties.getProperty("SUPABASE_SERVICE_ROLE_KEY");
+  if (!serviceKey) throw new Error("The donation email service is not configured.");
+  const url = SUPABASE_PROJECT_URL + "/rest/v1/donation_records?select=id,donor_name,email"
+    + "&certificate_id=eq." + encodeURIComponent(certificateId)
+    + "&screenshot_path=eq." + encodeURIComponent(screenshotPath)
+    + "&payment_status=in.(submitted,published)&limit=1";
+  const response = UrlFetchApp.fetch(url, {
+    headers: { apikey: serviceKey, Authorization: "Bearer " + serviceKey },
+    muteHttpExceptions: true
+  });
+  if (response.getResponseCode() !== 200) throw new Error("The saved donation could not be verified.");
+  const donation = JSON.parse(response.getContentText())[0];
+  if (!donation || !/^[^\s,@]+@[^\s,@]+\.[^\s,@]+$/.test(donation.email || "")) {
+    throw new Error("The saved donation or its email address is unavailable.");
+  }
+  const key = "donation_ack_sent_" + donation.id;
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    if (properties.getProperty(key)) return;
+    sendFormattedDonationEmail_(donation.email, "acknowledgment", donation);
+    properties.setProperty(key, new Date().toISOString());
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 function sendDonationCertificate_(donationId, accessToken) {
   if (!donationId) throw new Error("Donation record ID is missing.");
   const response = UrlFetchApp.fetch(SUPABASE_PROJECT_URL + "/rest/v1/donation_records?id=eq." + encodeURIComponent(donationId) + "&select=id,donor_name,pan_card_number,email,phone,amount,purpose,certificate_id,certificate_delivery,payment_status,created_at", {
@@ -480,7 +602,7 @@ function sendDonationCertificate_(donationId, accessToken) {
       try {
         const recipient = String(donation.email || "").trim();
         if (!recipient) throw new Error("Donor email address is missing.");
-        MailApp.sendEmail(recipient, "Your Sarvahit Charitable Trust certificate", "Thank you for supporting Sarvahit Charitable Trust. Your certificate is attached.", { name: "Sarvahit Charitable Trust", attachments: [pdf.copyBlob()] });
+        sendFormattedDonationEmail_(recipient, "appreciation", donation, pdf.copyBlob());
         properties.setProperty(key, new Date().toISOString());
         result.email = "sent";
       } catch (error) { result.email = "failed: " + String(error && error.message ? error.message : error); }
@@ -559,37 +681,48 @@ function saveFinancialDocumentBackup_(data) {
   }
   const year = Number(data.fiscalYear);
   if (!Number.isInteger(year) || year < 2000 || year > 2199) throw new Error("Invalid financial year.");
-  const categories = [
-    "01 - Financial Statements", "02 - Income Tax Returns", "03 - Audit Reports", "04 - Bank Statements",
-    "05 - Donation & Expense Records", "06 - Annual Reports", "07 - Meetings & Resolutions", "08 - Other Documents", "Permanent Documents"
-  ];
-  if (!categories.includes(data.category)) throw new Error("Invalid document category.");
+  const categoryName = String(data.category || "").trim();
+  if (!categoryName || categoryName.length > 140 || /[\u0000-\u001f]/.test(categoryName)) throw new Error("Invalid document category.");
   const path = String(data.storagePath || "");
   if (!/^[0-9a-f-]{36}\/[0-9a-f-]{36}\.(pdf|xlsx|docx|jpg|jpeg|png)$/.test(path)) throw new Error("Invalid document path.");
   const file = UrlFetchApp.fetch(SUPABASE_PROJECT_URL + "/storage/v1/object/authenticated/trust-financial-documents/" + path, {
     headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: "Bearer " + token },
     muteHttpExceptions: true
   });
-  if (file.getResponseCode() !== 200) throw new Error("Could not read the private Supabase file.");
+  if (file.getResponseCode() !== 200) {
+    throw new Error("Could not read the saved file from private storage (HTTP " + file.getResponseCode() + ").");
+  }
   const shortYear = (value) => String(value).slice(-2);
-  const label = "Assessment Year " + (year + 1) + "-" + shortYear(year + 2) + " (FY " + year + "-" + shortYear(year + 1) + ")";
-  const root = DriveApp.getFolderById("1PIJ1kpJSY_bS7dftenxaQ_i9PbBdioZz");
-  const checkPrivate = (folder) => {
-    if (folder.getSharingAccess() !== DriveApp.Access.PRIVATE || folder.getEditors().length || folder.getViewers().length) {
-      throw new Error("Use a Drive folder restricted to the Apps Script owner for private backups.");
-    }
-  };
+  const label = "FY " + year + "-" + shortYear(year + 1) + " (AY " + (year + 1) + "-" + shortYear(year + 2) + ")";
   const lock = LockService.getScriptLock();
   lock.waitLock(15000);
   try {
-    checkPrivate(root);
-    const yearFolder = data.category === "Permanent Documents" ? root : getOrCreateFolder_(root, label);
-    checkPrivate(yearFolder);
-    const folder = getOrCreateFolder_(yearFolder, data.category);
-    checkPrivate(folder);
+    const requirePrivateFolder = (folder) => {
+      if (folder.isTrashed() || folder.getSharingAccess() !== DriveApp.Access.PRIVATE) {
+        throw new Error("Set General access to Restricted for the financial Drive folder: " + folder.getName());
+      }
+      return folder;
+    };
+    let linkedFolder;
+    try {
+      linkedFolder = DriveApp.getFolderById("1PIJ1kpJSY_bS7dftenxaQ_i9PbBdioZz");
+    } catch (error) {
+      throw new Error("The Apps Script deployment account cannot open the linked Financial & Compliance Records folder. Grant that account Editor access.");
+    }
+    requirePrivateFolder(linkedFolder);
+    const rootName = "Financial & Compliance Records";
+    const root = linkedFolder.getName() === rootName
+      ? linkedFolder : requirePrivateFolder(getOrCreateFolder_(linkedFolder, rootName));
+    const yearFolder = requirePrivateFolder(getOrCreateFolder_(root, label));
+    const folder = requirePrivateFolder(getOrCreateFolder_(yearFolder, data.category));
     const name = path.split("/")[1].split(".")[0] + "-" + sanitizeFileNamePart_(data.fileName || "document").slice(0, 150);
-    if (folder.getFilesByName(name).hasNext()) return;
-    folder.createFile(file.getBlob().setName(name));
+    try {
+      const existing = folder.getFilesByName(name);
+      const copy = existing.hasNext() ? existing.next() : folder.createFile(file.getBlob().setName(name));
+      return { folderName: label + " / " + data.category, fileUrl: copy.getUrl() };
+    } catch (error) {
+      throw new Error("Could not write the Drive copy in " + label + " / " + data.category + ". " + error.message);
+    }
   } finally {
     lock.releaseLock();
   }
@@ -612,6 +745,13 @@ function listProgramPhotoFolders_() {
   return folders.sort((a, b) => a.path.localeCompare(b.path, undefined, { numeric: true, sensitivity: "base" }));
 }
 
+function getProgramPhotoFolder_(programName) {
+  const folderName = String(programName || "").trim().replace(/[\/\\\u0000-\u001f]/g, "-").slice(0, 120);
+  if (!folderName) throw new Error("Program name is required.");
+  const root = DriveApp.getFolderById("1s_N4J6ed4EDn_cj7UpqBb3pDjcA4VAdv");
+  return getOrCreateFolder_(root, folderName);
+}
+
 function uploadProgramPhoto_(data) {
   if (data.consent !== true) throw new Error("Photo publication permission is required.");
   const name = String(data.programName || "").trim();
@@ -621,14 +761,12 @@ function uploadProgramPhoto_(data) {
   if (base64.length > Math.ceil(8 * 1024 * 1024 / 3) * 4) throw new Error("The processed photo must be 8 MB or smaller.");
   const bytes = Utilities.base64Decode(base64);
   if (bytes.length < 4 || (bytes[0] & 255) !== 255 || (bytes[1] & 255) !== 216) throw new Error("A processed JPEG photo is required.");
-  const folderName = name.replace(/[\/\\\u0000-\u001f]/g, "-").slice(0, 120);
   const stem = sanitizeFileNamePart_(String(data.fileName || "Photo").replace(/\.[^.]+$/, "")).slice(0, 100);
   const filename = stem + (data.watermarked === false ? "-" : "-watermarked-") + photoId + ".jpg";
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
-    const root = DriveApp.getFolderById("1s_N4J6ed4EDn_cj7UpqBb3pDjcA4VAdv");
-    const folder = getOrCreateFolder_(root, folderName);
+    const folder = getProgramPhotoFolder_(name);
     const matches = folder.getFilesByName(filename);
     const file = matches.hasNext() ? matches.next() : folder.createFile(Utilities.newBlob(bytes, "image/jpeg", filename));
     return { fileId: file.getId(), fileUrl: file.getUrl(), folderUrl: folder.getUrl() };
@@ -636,3 +774,44 @@ function uploadProgramPhoto_(data) {
     lock.releaseLock();
   }
 }
+
+// Keep Drive originals restricted. Public access is governed by Supabase.
+function saveLegalDocumentBackup_(data) {
+  const headers = { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: "Bearer " + String(data.accessToken || "") };
+  const identity = UrlFetchApp.fetch(SUPABASE_PROJECT_URL + "/rest/v1/rpc/trust_portal_identity", {
+    method: "post", contentType: "application/json", payload: "{}", headers, muteHttpExceptions: true
+  });
+  if (identity.getResponseCode() !== 200 || JSON.parse(identity.getContentText()).role !== "admin") {
+    throw new Error("Only an Admin can upload legal documents.");
+  }
+  const categoryName = String(data.category || "").trim();
+  const path = String(data.storagePath || "");
+  const title = String(data.documentName || "").trim();
+  if (!categoryName || categoryName.length > 140 || /[\u0000-\u001f]/.test(categoryName) || !/^[0-9a-f-]{36}\.(pdf|jpg|jpeg|png)$/.test(path) || !title || title.length > 140) {
+    throw new Error("Invalid legal document details.");
+  }
+  const filename = sanitizeFileNamePart_(title).slice(0, 140) + " - " + path;
+  const file = UrlFetchApp.fetch(SUPABASE_PROJECT_URL + "/storage/v1/object/authenticated/trust-legal-documents/" + path, {
+    headers, muteHttpExceptions: true
+  });
+  if (file.getResponseCode() !== 200) throw new Error("Could not read the uploaded legal document.");
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    function restricted(folder) {
+      if (folder.isTrashed() || folder.getSharingAccess() !== DriveApp.Access.PRIVATE) {
+        throw new Error("Set Drive General access to Restricted for " + folder.getName() + ".");
+      }
+      return folder;
+    }
+    const root = restricted(DriveApp.getFolderById("1Q19S-I0l-3vT0GRNatgw1-Q19wPMT6nJ"));
+    const category = restricted(getOrCreateFolder_(root, sanitizeFileNamePart_(categoryName)));
+    const folder = restricted(getOrCreateFolder_(category, sanitizeFileNamePart_(title)));
+    const existing = folder.getFilesByName(filename);
+    const copy = existing.hasNext() ? existing.next() : folder.createFile(file.getBlob().setName(filename));
+    return { driveFileId: copy.getId() };
+  } finally {
+    lock.releaseLock();
+  }
+}
+

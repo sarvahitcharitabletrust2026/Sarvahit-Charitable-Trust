@@ -1024,16 +1024,123 @@ main #videoForm [role=status]:empty{display:none}
 .studio-program-preview header h3{margin:0}
 .studio-program-preview img{border-radius:8px;max-height:42vh}
 @media(forced-colors:active){main section :is(input[type=checkbox],input[type=radio]){appearance:auto}}
-&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;main&gt;&lt;nav id=&quot;nav&quot;&gt;&lt;/nav&gt;&lt;div&gt;
-&lt;section id=&quot;dashboard&quot; class=&quot;active&quot;&gt;&lt;h2&gt;Media Dashboard&lt;/h2&gt;&lt;p class=&quot;muted&quot;&gt;Upload once, organize by program, prepare for publication.&lt;/p&gt;&lt;div class=&quot;dashboard-group&quot;&gt;&lt;h3&gt;Photos and Video Count&lt;/h3&gt;&lt;div class=&quot;grid stats&quot; id=&quot;stats&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;dashboard-group&quot;&gt;&lt;h3&gt;Connected Accounts&lt;/h3&gt;&lt;div id=&quot;accountList&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;dashboard-group&quot;&gt;&lt;h3&gt;Recent Programs &lt;small class=&quot;muted&quot;&gt;· This month&lt;/small&gt;&lt;/h3&gt;&lt;div id=&quot;recent&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;dashboard-group&quot; id=&quot;dashboardAnalytics&quot;&gt;&lt;h3&gt;Social Media Accounts &amp; Analytics&lt;/h3&gt;&lt;/div&gt;&lt;p id=&quot;studio-videos-status&quot; class=&quot;muted&quot; role=&quot;status&quot; hidden&gt;&lt;/p&gt;&lt;/section&gt;
-&lt;section id=&quot;programs&quot;&gt;&lt;h2&gt;Create &amp; Manage Programs&lt;/h2&gt;&lt;p id=&quot;program-folders-status&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;form id=&quot;programForm&quot;&gt;&lt;div class=&quot;grid&quot;&gt;&lt;div&gt;&lt;label&gt;Program name *&lt;/label&gt;&lt;input name=&quot;name&quot; required&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Category *&lt;/label&gt;&lt;select name=&quot;category&quot; required&gt;&lt;option value=&quot;&quot;&gt;Select Drive category&lt;/option&gt;&lt;option value=&quot;__new&quot;&gt;Add new category…&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Program date *&lt;/label&gt;&lt;input type=&quot;date&quot; name=&quot;date&quot; required&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Location *&lt;/label&gt;&lt;input name=&quot;location&quot; required&gt;&lt;/div&gt;&lt;div&gt;&lt;label for=&quot;studio-country&quot;&gt;Country&lt;/label&gt;&lt;select id=&quot;studio-country&quot; name=&quot;country&quot; autocomplete=&quot;country-name&quot;&gt;&lt;option selected&gt;India&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div&gt;&lt;label for=&quot;studio-state&quot;&gt;State&lt;/label&gt;&lt;select id=&quot;studio-state&quot; name=&quot;state&quot; autocomplete=&quot;address-level1&quot;&gt;&lt;option value=&quot;&quot;&gt;Select state&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div&gt;&lt;label for=&quot;studio-city&quot;&gt;City&lt;/label&gt;&lt;select id=&quot;studio-city&quot; name=&quot;city&quot; autocomplete=&quot;address-level2&quot;&gt;&lt;option value=&quot;&quot;&gt;Select city&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;p data-location-status role=&quot;status&quot; hidden&gt;&lt;/p&gt;&lt;div&gt;&lt;label&gt;PIN code&lt;/label&gt;&lt;input name=&quot;pin&quot; inputmode=&quot;numeric&quot; pattern=&quot;[0-9]{6}&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Beneficiaries&lt;/label&gt;&lt;input name=&quot;beneficiaries&quot; type=&quot;number&quot; min=&quot;0&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Volunteers&lt;/label&gt;&lt;input name=&quot;volunteers&quot; type=&quot;number&quot; min=&quot;0&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Working partner&lt;/label&gt;&lt;input name=&quot;partner&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Cover photo&lt;input name=&quot;cover&quot; type=&quot;file&quot; accept=&quot;image/*&quot;&gt;&lt;/label&gt;&lt;small&gt;Optional. The first program photo is used by default.&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;&lt;label&gt;Description *&lt;/label&gt;&lt;textarea name=&quot;description&quot; required&gt;&lt;/textarea&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;featured&quot;&gt; Feature on homepage&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;consent&quot; required&gt; Appropriate media publication consent obtained&lt;/label&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button&gt;Save program locally&lt;/button&gt;&lt;/div&gt;&lt;p id=&quot;programSaveStatus&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;/form&gt;&lt;h3 class=&quot;studio-list-title&quot;&gt;Saved Programs&lt;/h3&gt;&lt;div id=&quot;programList&quot; class=&quot;card&quot;&gt;&lt;select id=&quot;savedProgram&quot; aria-label=&quot;Saved program&quot;&gt;&lt;/select&gt;&lt;button type=&quot;button&quot; id=&quot;deleteSavedProgram&quot; class=&quot;danger&quot;&gt;Delete program&lt;/button&gt;&lt;/div&gt;&lt;/section&gt;
-&lt;section id=&quot;photos&quot;&gt;&lt;h2&gt;Upload Program Photos&lt;/h2&gt;&lt;details class=&quot;studio-folders&quot;&gt;&lt;summary&gt;Google Drive Program Folders &lt;span id=&quot;studio-folders-status&quot; role=&quot;status&quot;&gt;&lt;/span&gt;&lt;/summary&gt;&lt;ul id=&quot;studio-drive-folders&quot; class=&quot;studio-scroll&quot;&gt;&lt;/ul&gt;&lt;/details&gt;&lt;label&gt;Program *&lt;/label&gt;&lt;select class=&quot;programSelect&quot; id=&quot;photoProgram&quot;&gt;&lt;/select&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; id=&quot;photoWatermark&quot; checked&gt; Apply Trust watermark&lt;/label&gt;&lt;div class=&quot;drop&quot;&gt;&lt;label&gt;Choose multiple photos&lt;/label&gt;&lt;input id=&quot;photoFiles&quot; type=&quot;file&quot; accept=&quot;image/jpeg,image/png,image/webp&quot; multiple&gt;&lt;small&gt;Photos upload to a Drive folder named after the selected program.&lt;/small&gt;&lt;/div&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; id=&quot;photoConsent&quot;&gt; Confirm permission to process these photos&lt;/label&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button id=&quot;uploadProgramPhotos&quot; type=&quot;button&quot; onclick=&quot;processPhotos()&quot;&gt;Process &amp; Upload to Google Drive&lt;/button&gt;&lt;/div&gt;&lt;button type=&quot;button&quot; class=&quot;secondary&quot; id=&quot;retryPhotoUpload&quot; onclick=&quot;retryDrivePhotos()&quot;&gt;Retry pending uploads&lt;/button&gt;&lt;progress id=&quot;photoProgress&quot; value=&quot;0&quot; max=&quot;100&quot;&gt;&lt;/progress&gt;&lt;p id=&quot;photoStatus&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;/section&gt;
-&lt;section id=&quot;videos&quot;&gt;&lt;h2&gt;YouTube Video Preparation&lt;/h2&gt;&lt;p&gt;&lt;a  href=&quot;https://studio.youtube.com/channel/UCArUc8vHzOs3uQyhDwbl5eA/videos/upload?filter=%5B%5D&amp;amp;sort=%7B%22columnType%22%3A%22date%22%2C%22sortOrder%22%3A%22DESCENDING%22%7D&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;Open YouTube Studio upload&lt;/a&gt;&lt;/p&gt;&lt;p class=&quot;muted&quot;&gt;Save the title and description here, then upload the video file with the YouTube Studio link above.&lt;/p&gt;&lt;form id=&quot;videoForm&quot;&gt;&lt;label&gt;Program *&lt;select class=&quot;programSelect&quot; name=&quot;program&quot; required&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Video title *&lt;input name=&quot;title&quot; required maxlength=&quot;100&quot;&gt;&lt;/label&gt;&lt;label&gt;Description&lt;textarea name=&quot;description&quot;&gt;&lt;/textarea&gt;&lt;/label&gt;&lt;label&gt;Tags / hashtags&lt;input name=&quot;tags&quot; value=&quot;#SarvahitCharitableTrust #SocialWork&quot;&gt;&lt;/label&gt;&lt;div class=&quot;grid&quot;&gt;&lt;div&gt;&lt;label&gt;Playlist&lt;input name=&quot;playlist&quot;&gt;&lt;/label&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Category&lt;select name=&quot;category&quot;&gt;&lt;option&gt;Nonprofits &amp; Activism&lt;/option&gt;&lt;option&gt;Education&lt;/option&gt;&lt;option&gt;People &amp; Blogs&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Format&lt;select name=&quot;format&quot;&gt;&lt;option&gt;Normal video&lt;/option&gt;&lt;option&gt;Shorts&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Visibility&lt;select name=&quot;visibility&quot;&gt;&lt;option&gt;Private&lt;/option&gt;&lt;option&gt;Unlisted&lt;/option&gt;&lt;option&gt;Public&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;&lt;/div&gt;&lt;label&gt;Audience *&lt;select name=&quot;audience&quot; required&gt;&lt;option value=&quot;&quot;&gt;Select audience&lt;/option&gt;&lt;option&gt;Made for kids&lt;/option&gt;&lt;option&gt;Not made for kids&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Video file (local preview only)&lt;input type=&quot;file&quot; id=&quot;videoFile&quot; accept=&quot;video/*&quot;&gt;&lt;/label&gt;&lt;video id=&quot;videoPreview&quot; controls style=&quot;width:100%;max-height:300px;display:none&quot;&gt;&lt;/video&gt;&lt;label&gt;Custom thumbnail&lt;input type=&quot;file&quot; accept=&quot;image/*&quot; id=&quot;thumbFile&quot;&gt;&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; required&gt; Publication consent confirmed&lt;/label&gt;&lt;p&gt;Requested video processing: bottom-right logo, 40% opacity, preserve original. Video rendering is not implemented in this prototype.&lt;/p&gt;&lt;button class=&quot;btn btn-primary form-save-draft&quot;&gt;Save Draft Details&lt;/button&gt;&lt;p id=&quot;videoDraftStatus&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;/form&gt;&lt;/section&gt;
-&lt;section id=&quot;library&quot;&gt;&lt;h2&gt;Media Library&lt;/h2&gt;&lt;div class=&quot;grid&quot;&gt;&lt;input id=&quot;search&quot; placeholder=&quot;Search media&quot; oninput=&quot;render()&quot;&gt;&lt;select id=&quot;filter&quot; onchange=&quot;render()&quot;&gt;&lt;option value=&quot;all&quot;&gt;All media&lt;/option&gt;&lt;option value=&quot;photo&quot;&gt;Photos&lt;/option&gt;&lt;option value=&quot;video&quot;&gt;Video drafts&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div class=&quot;media&quot; id=&quot;mediaList&quot;&gt;&lt;/div&gt;&lt;/section&gt;
-&lt;section id=&quot;watermark&quot;&gt;&lt;h2&gt;Watermark Settings&lt;/h2&gt;&lt;div class=&quot;grid&quot;&gt;&lt;div&gt;&lt;p&gt;&lt;a  href=&quot;https://drive.google.com/file/d/1UWrgO3w4EcsO-GG9YUjRubZfDGYgB-g7/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;Open Trust watermark in Drive&lt;/a&gt;. &lt;span id=&quot;studio-logo-status&quot; role=&quot;status&quot;&gt;&lt;/span&gt;&lt;/p&gt;&lt;label for=&quot;logoFile&quot;&gt;Replace logo (optional)&lt;/label&gt;&lt;input type=&quot;file&quot; id=&quot;logoFile&quot; accept=&quot;image/png,image/webp,image/jpeg&quot;&gt;&lt;label&gt;Opacity: &lt;span id=&quot;opacityText&quot;&gt;40&lt;/span&gt;%&lt;/label&gt;&lt;input type=&quot;range&quot; id=&quot;opacity&quot; min=&quot;10&quot; max=&quot;100&quot; value=&quot;40&quot; oninput=&quot;updateMark()&quot;&gt;&lt;label&gt;Logo width: &lt;span id=&quot;sizeText&quot;&gt;18&lt;/span&gt;%&lt;/label&gt;&lt;input type=&quot;range&quot; id=&quot;logoSize&quot; min=&quot;8&quot; max=&quot;30&quot; value=&quot;18&quot; oninput=&quot;updateMark()&quot;&gt;&lt;label&gt;Position&lt;/label&gt;&lt;select id=&quot;position&quot; onchange=&quot;updateMark()&quot;&gt;&lt;option value=&quot;br&quot;&gt;Bottom right&lt;/option&gt;&lt;option value=&quot;bl&quot;&gt;Bottom left&lt;/option&gt;&lt;option value=&quot;tr&quot;&gt;Top right&lt;/option&gt;&lt;option value=&quot;tl&quot;&gt;Top left&lt;/option&gt;&lt;/select&gt;&lt;button class=&quot;secondary&quot; onclick=&quot;resetMark()&quot;&gt;Restore defaults&lt;/button&gt;&lt;label&gt;Preview photo&lt;/label&gt;&lt;input type=&quot;file&quot; id=&quot;previewFile&quot; accept=&quot;image/*&quot;&gt;&lt;/div&gt;&lt;div class=&quot;preview&quot; id=&quot;preview&quot;&gt;&lt;span id=&quot;previewText&quot;&gt;Sample preview&lt;/span&gt;&lt;img id=&quot;previewImg&quot; hidden&gt;&lt;div class=&quot;mark&quot; id=&quot;mark&quot;&gt;SARVAHIT&lt;br&gt;CHARITABLE TRUST&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
-&lt;section id=&quot;social&quot;&gt;&lt;h2&gt;Social Content Generator&lt;/h2&gt;&lt;label&gt;Program&lt;/label&gt;&lt;select class=&quot;programSelect&quot; id=&quot;socialProgram&quot;&gt;&lt;/select&gt;&lt;label&gt;Language&lt;/label&gt;&lt;select id=&quot;language&quot;&gt;&lt;option&gt;English&lt;/option&gt;&lt;option&gt;Hindi&lt;/option&gt;&lt;option&gt;Marathi&lt;/option&gt;&lt;/select&gt;&lt;label&gt;Format&lt;/label&gt;&lt;select id=&quot;format&quot;&gt;&lt;option&gt;Instagram / Facebook square — 1080 × 1080&lt;/option&gt;&lt;option&gt;Reels / Shorts — 1080 × 1920&lt;/option&gt;&lt;option&gt;YouTube thumbnail — 1280 × 720&lt;/option&gt;&lt;/select&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button onclick=&quot;caption()&quot;&gt;Generate caption&lt;/button&gt;&lt;button class=&quot;secondary&quot; onclick=&quot;copyCaption()&quot;&gt;Copy caption&lt;/button&gt;&lt;/div&gt;&lt;label&gt;Caption / description&lt;/label&gt;&lt;textarea id=&quot;caption&quot; style=&quot;min-height:160px&quot;&gt;&lt;/textarea&gt;&lt;p class=&quot;muted&quot;&gt;Poster, collage and reel rendering are planned integrations; caption generation works locally.&lt;/p&gt;&lt;/section&gt;
-&lt;section id=&quot;gallery&quot;&gt;&lt;h2&gt;Seva Ki Tasveerein&lt;/h2&gt;&lt;p&gt;Our journey of kindness · Public gallery preview&lt;/p&gt;&lt;div class=&quot;media&quot; id=&quot;galleryList&quot;&gt;&lt;/div&gt;&lt;/section&gt;
-&lt;section id=&quot;history&quot;&gt;&lt;h2&gt;Local Activity History&lt;/h2&gt;&lt;div id=&quot;history-filters&quot; class=&quot;studio-date-filters&quot;&gt;&lt;label&gt;DD&lt;select id=&quot;history-day&quot;&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;MM&lt;select id=&quot;history-month&quot;&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;YYYY&lt;select id=&quot;history-year&quot;&gt;&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;&lt;div id=&quot;historyList&quot; class=&quot;studio-scroll&quot; tabindex=&quot;0&quot; aria-label=&quot;Filtered activity logs&quot;&gt;&lt;/div&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button onclick=&quot;exportData()&quot;&gt;Export project metadata JSON&lt;/button&gt;&lt;/div&gt;&lt;/section&gt;&lt;section id=&quot;production&quot;&gt;&lt;h2&gt;Production Studio&lt;/h2&gt;&lt;p class=&quot;notice&quot;&gt;Local tools work without cloud accounts. Cloud operations require the authenticated backend described in Integration Setup.&lt;/p&gt;&lt;label&gt;Choose photos (first photo used for poster)&lt;/label&gt;&lt;input id=&quot;studioPhotos&quot; type=&quot;file&quot; accept=&quot;image/*&quot; multiple&gt;&lt;label&gt;Headline&lt;/label&gt;&lt;input id=&quot;studioTitle&quot; value=&quot;Together for a Better Tomorrow&quot;&gt;&lt;label&gt;Format&lt;/label&gt;&lt;select id=&quot;studioFormat&quot;&gt;&lt;option value=&quot;1080,1080&quot;&gt;Social poster&lt;/option&gt;&lt;option value=&quot;1280,720&quot;&gt;YouTube thumbnail&lt;/option&gt;&lt;option value=&quot;1080,1920&quot;&gt;Story / Reel&lt;/option&gt;&lt;option value=&quot;1080,1350&quot;&gt;Photo collage&lt;/option&gt;&lt;/select&gt;&lt;fieldset class=&quot;studio-reel-options&quot;&gt;&lt;legend&gt;Video layout&lt;/legend&gt;&lt;div class=&quot;grid&quot;&gt;
+body{background:#fbfaf7}main{padding:24px 20px;max-width:1440px;margin:auto}.shell{display:grid;grid-template-columns:230px minmax(0,1fr);gap:14px}nav,section,article{border:1px solid #e6e0d6;border-radius:8px;background:#fff;padding:15px}nav{align-self:start;position:sticky;top:12px}nav button,.subtabs button{font:inherit;font-weight:700;border:1px solid transparent;border-radius:8px;background:#eef4ef;color:#0c4b3b;padding:9px 12px;cursor:pointer}nav button{display:block;width:100%;text-align:left;margin:5px 0}nav button.active,.subtabs button.active{background:#126a51;color:white}h2,h3{font-family:Poppins,system-ui,sans-serif;color:#0c4b3b}h2{font-size:21px}h3{font-size:16px;margin:0 0 12px}article{background:#edf5f0;margin-bottom:14px;border-color:#cbdcd4}label{margin-bottom:10px}input,select,textarea{border-color:#bacfc3;background:white}input[type=checkbox]{width:auto;min-height:0;accent-color:#126a51}input[type=range]{padding:0;accent-color:#126a51}.actions,.subtabs,.checks{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.actions{justify-content:flex-end}.btn{background:#126a51;color:white}.btn.soft{background:#daeae1;color:#0c4b3b;border-color:#779786}.checks label{display:flex;align-items:center;background:white;border:1px solid #bacfc3;border-radius:8px;padding:8px 12px;margin:0}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.stats div{background:white;border:1px solid #bacfc3;border-radius:8px;padding:12px}.stats strong{display:block;color:#126a51;font-size:26px}.stats span{display:block}.scroll{overflow:auto;max-height:220px}table{border-collapse:collapse;width:100%;background:white}th,td{padding:9px;border:1px solid #d7e4da;text-align:left}th{background:#dcebe3;color:#0c4b3b;position:sticky;top:0}.preview{min-height:150px;display:grid;place-items:center;background:white;border:1px solid #bacfc3;border-radius:8px;color:#5b6770;overflow:hidden}.preview img{max-height:300px;max-width:100%}.dark{background:#172026;color:white}.timeline{display:flex;gap:4px;margin:10px 0}.timeline span{flex:1;background:#d0e4d8;padding:10px;text-align:center;border-radius:5px}.notice{background:#fff8df;border:1px solid #e6d4a5;padding:10px;border-radius:8px}.account{display:flex;align-items:center;gap:10px;border-bottom:1px solid #d7e4da;padding:10px 0;flex-wrap:wrap}.account strong{flex:1}.status{color:#9b1c1c;font-size:14px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:15px}.calendar span{background:white;border:1px solid #d7e4da;padding:8px;text-align:center}dialog{border:1px solid #e6e0d6;border-radius:8px;max-width:460px;padding:24px}dialog::backdrop{background:#17202699;backdrop-filter:blur(3px)}[hidden]{display:none!important}@media(max-width:800px){.shell{grid-template-columns:1fr}nav{position:static;display:flex;overflow:auto}nav button{width:auto;white-space:nowrap}.form-grid{grid-template-columns:1fr}main{padding:12px}.timeline span{padding:4px}}
+.media-reference{display:block;max-width:1440px;padding:12px}
+.media-reference-view{min-width:0;background:white;border:1px solid #e6e0d6;border-radius:8px;padding:15px}
+.studio-social-card{background:#edf5f0;border-color:#aac4b7}
+.studio-social-card label{color:#0c4b3b}
+.studio-social-card input:disabled{opacity:.65}
+.studio-social-card .studio-social-preview{padding:12px;gap:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.studio-social-preview :is(img,video){max-width:100%;max-height:300px;object-fit:contain}
+.studio-social-card .btn:disabled{opacity:.62;cursor:not-allowed}
+.studio-social-card [role=status]:empty{display:none}
+#reference-analytics article{background:#edf5f0;border-color:#aac4b7}
+#reference-analytics .media-report-stats{margin:10px 0;grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr))}
+.media-reference #dashboard{background:#edf5f0;border-color:#aac4b7}
+.media-reference #stats{grid-template-columns:repeat(auto-fit,minmax(min(110px,100%),1fr));gap:8px}
+.media-reference #stats .stat{background:white;padding:9px;margin:0;border:1px solid #b6cfc2;box-shadow:none}
+.media-reference #stats .stat strong{font-size:19px}
+.media-reference #stats .stat small{color:#172026}
+#reference-analytics .scroll{max-height:166px}
+#reference-analytics .media-report-stats{margin-bottom:0}
+.media-reference :is(input[type=checkbox],input[type=radio]){appearance:none;display:inline-block;box-sizing:border-box;width:18px;height:18px;min-width:18px;min-height:18px;flex:0 0 18px;padding:0;border:1.5px solid #126a51;border-radius:50%;background:#fff;box-shadow:none;vertical-align:middle;cursor:pointer}
+.media-reference :is(input[type=checkbox],input[type=radio]):checked{background:#0c4b3b;border-color:#0c4b3b;box-shadow:none}
+.media-reference :is(input[type=checkbox],input[type=radio]):checked::before,.media-reference :is(input[type=checkbox],input[type=radio]):checked::after{content:none}
+.media-reference :is(input[type=checkbox],input[type=radio]):focus-visible{outline:2px solid #126a51;outline-offset:3px}
+.media-reference :is(input[type=checkbox],input[type=radio]):disabled{opacity:.55;cursor:not-allowed}
+.media-reference .media-inline-check{display:flex;align-items:center;gap:8px}
+ @media(forced-colors:active){.media-reference :is(input[type=checkbox],input[type=radio]){appearance:auto}}
+#reference-youtube-upload .yt-publishing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+#reference-youtube-upload .yt-publishing-grid label{min-width:0;margin:0}
+#reference-youtube-upload .yt-publishing-grid :is(strong,input[type=range]){display:block}
+#reference-youtube-upload .yt-publishing-actions{justify-content:flex-end}
+@media(max-width:560px){#reference-youtube-upload .yt-publishing-grid{grid-template-columns:minmax(0,1fr)}}
+.media-reference :is(#photos,#videos,#gallery,.studio-albums){background:#edf5f0;border-color:#aac4b7}
+.media-reference .studio-publish-actions{justify-content:flex-end}
+.media-reference #watermark .grid{align-items:start}
+.media-reference #watermark #preview{width:min(100%,var(--preview-width,520px));aspect-ratio:var(--preview-ratio,4/3);min-height:0;height:auto;justify-self:center;position:relative}
+.media-reference #previewImg{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}
+.media-reference #preview #mark{position:absolute}
+.media-reference #preview #mark img{display:block;width:100%;height:auto;max-height:none}
+.media-reference #galleryList img{width:84px;height:58px;object-fit:cover;border-radius:5px}
+.media-reference #galleryList button{padding:2px;background:transparent}
+.media-reference #photos input[type=range],.media-reference #videos input[type=range]{display:block}
+.media-reference #social{background:#edf5f0;border-color:#aac4b7}
+.media-reference #studio-content-history button{max-width:100%;text-align:left;overflow-wrap:anywhere}
+.media-reference #studio-content-feedback:empty{display:none}
+.media-reference :is(#studio-photo-editor,#studio-thumbnail-editor){background:#edf5f0;border-color:#aac4b7}
+:is(#studio-photo-editor,#studio-thumbnail-editor) input[type=range]{display:block;margin-top:8px}
+:is(#studio-photo-editor,#studio-thumbnail-editor) .studio-photo-preview{margin:12px 0;min-height:115px}
+:is(#studio-photo-canvas,#studio-thumbnail-canvas){display:block;width:auto;max-width:100%;max-height:520px;height:auto}
+:is(#studio-photo-editor,#studio-thumbnail-editor):has(input[name=faceBlur]:checked) canvas{cursor:crosshair}
+:is(#studio-photo-editor-status,#studio-thumbnail-editor-status):empty{display:none}
+.studio-content-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:12px}
+.studio-content-draft-actions{display:grid;gap:8px;min-width:0}
+.studio-content-draft-actions{grid-template-columns:repeat(2,max-content)}
+.studio-content-actions .btn{height:100%;min-width:0;margin:0;text-align:center;white-space:normal;justify-content:center}
+.studio-library-card{background:#edf5f0;border-color:#aac4b7}
+.studio-library-card td{overflow-wrap:anywhere}
+.studio-library-card .media-actions{flex-wrap:wrap}
+#studio-brand-kit input[type=color]{padding:7px 10px}
+:is(#studio-library-status,#studio-brand-status):empty{display:none}
+.media-reference #studio-connected-services{background:#edf5f0;border-color:#aac4b7}
+#studio-service-list .media-service-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(74px,auto);align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #cbdcd4}
+#studio-service-list .media-service-status{padding:6px 10px;border-radius:8px;background:#fce4e4;color:#8e2424;font-size:.86rem;font-weight:700;overflow-wrap:anywhere}
+#studio-service-list .media-service-status + .btn{background:#fce4e4;color:#8e2424;border-color:#d6a0a0}
+#studio-service-list .media-service-status.connected,#studio-service-list .media-service-status.connected + .btn{background:#d7f0df;color:#105a38;border-color:#9ac7aa}
+.studio-content-templates .studio-template-options{display:flex;flex-wrap:wrap;gap:8px}
+.studio-content-templates .studio-template-options label{display:flex;align-items:center;gap:8px;margin:0;padding:10px 12px;border:1px solid #bfd0c7;border-radius:8px;background:#fff;cursor:pointer}
+.studio-content-templates .studio-template-options input{width:1rem;height:1rem;margin:0;accent-color:#126a51}
+.studio-content-templates .studio-template-options label:has(input:checked){background:#d7f0df;border-color:#126a51}
+.studio-content-templates #studio-use-templates{margin-top:12px}
+#studio-service-list .btn{margin:0;min-width:74px}
+#studio-service-list .btn:disabled{cursor:not-allowed;opacity:.75}
+#studio-connected-services .media-service-notice{margin-top:12px}
+@media(max-width:480px){#studio-service-list .media-service-row{grid-template-columns:minmax(0,1fr) auto}#studio-service-list .media-service-row&gt;strong{grid-column:1/-1}}
+.media-reference section{display:block;margin:0 0 14px;min-width:0}
+.studio-campaign-card{background:#edf5f0;border-color:#aac4b7}
+.studio-campaign-card h4{margin:12px 0 10px;color:#0c4b3b}
+.studio-campaign-card form{margin-top:14px}
+.studio-campaign-card .actions{justify-content:flex-end}
+.studio-campaign-card .btn:disabled{opacity:.62;cursor:not-allowed}
+.studio-campaign-card [role=status]:empty{display:none}
+.media-calendar-controls{display:grid;grid-template-columns:minmax(0,8rem) minmax(0,5.25rem);gap:8px;margin:0 0 10px}
+.media-calendar-controls label{font-size:.88rem;gap:4px;margin:0}
+.media-calendar-controls :is(select,input){min-height:36px;height:36px;padding:5px 8px;font-size:.9rem}
+.media-reference .calendar{grid-template-columns:repeat(7,minmax(0,1fr))}
+.media-reference .calendar span{min-width:0;padding-inline:2px}
+.media-reference .calendar span:nth-child(-n+7){background:#daeae1;font-weight:700;color:#0c4b3b}
+.media-reference .calendar span[aria-hidden=true]{background:transparent;border-color:transparent}
+.media-reference .stats .stat{min-width:0}
+.media-reference .btn.btn-light{background:#daeae1;color:#0c4b3b}
+.media-reference .btn.btn-danger{background:#a52d2d;color:#fff}
+.media-reference .studio-upload-options{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+@media(max-width:640px){.media-reference .grid{grid-template-columns:minmax(0,1fr)}}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;main class=&quot;media-reference&quot;&gt;&lt;div class=&quot;shell&quot;&gt;&lt;nav id=&quot;media-reference-nav&quot; aria-label=&quot;Media and social management&quot;&gt;&lt;button data-tab=&quot;0&quot; class=&quot;active&quot; aria-current=&quot;true&quot;&gt;Dashboard &amp;amp; Programs&lt;/button&gt;&lt;button data-tab=&quot;1&quot;&gt;Content Creator&lt;/button&gt;&lt;button data-tab=&quot;2&quot;&gt;Photo Studio &amp;amp; Google Photos&lt;/button&gt;&lt;button data-tab=&quot;3&quot;&gt;YouTube Video Studio&lt;/button&gt;&lt;button data-tab=&quot;4&quot;&gt;Social Media Studio&lt;/button&gt;&lt;button data-tab=&quot;5&quot;&gt;Media Library&lt;/button&gt;&lt;button data-tab=&quot;6&quot;&gt;Publishing Calendar&lt;/button&gt;&lt;button data-tab=&quot;7&quot;&gt;Analytics &amp;amp; Reports&lt;/button&gt;&lt;button data-tab=&quot;8&quot;&gt;Cloud &amp;amp; Integration&lt;/button&gt;&lt;/nav&gt;&lt;nav id=&quot;nav&quot; hidden&gt;&lt;/nav&gt;&lt;div class=&quot;media-reference-content&quot;&gt;&lt;div class=&quot;media-reference-view&quot;&gt;&lt;h2&gt;Dashboard &amp;amp; Programs&lt;/h2&gt;&lt;section id=&quot;dashboard&quot; class=&quot;active&quot;&gt;&lt;h3&gt;Media Dashboard&lt;/h3&gt;&lt;div class=&quot;grid stats&quot; id=&quot;stats&quot;&gt;&lt;/div&gt;&lt;p id=&quot;studio-videos-status&quot; class=&quot;muted&quot; role=&quot;status&quot; hidden&gt;&lt;/p&gt;&lt;/section&gt;&lt;article&gt;&lt;h3&gt;Recent Programs &lt;small class=&quot;muted&quot;&gt;This month&lt;/small&gt;&lt;/h3&gt;&lt;div id=&quot;recent&quot;&gt;&lt;/div&gt;&lt;/article&gt;&lt;section id=&quot;programs&quot;&gt;&lt;h2&gt;Create &amp; Manage Programs&lt;/h2&gt;&lt;p id=&quot;program-folders-status&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;details class=&quot;card&quot;&gt;&lt;summary&gt;Create a program photo folder in Drive&lt;/summary&gt;&lt;form id=&quot;reference-program-folder&quot;&gt;&lt;label&gt;Program name &lt;input required name=&quot;programName&quot; maxlength=&quot;120&quot;&gt;&lt;/label&gt;&lt;button type=&quot;submit&quot;&gt;Create Drive Folder&lt;/button&gt;&lt;p role=&quot;status&quot;&gt;&lt;/p&gt;&lt;/form&gt;&lt;/details&gt;&lt;form id=&quot;programForm&quot;&gt;&lt;div class=&quot;grid&quot;&gt;&lt;div&gt;&lt;label&gt;Program name *&lt;/label&gt;&lt;input name=&quot;name&quot; required&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Category *&lt;/label&gt;&lt;select name=&quot;category&quot; required&gt;&lt;option value=&quot;&quot;&gt;Select Drive category&lt;/option&gt;&lt;option value=&quot;__new&quot;&gt;Add new category…&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Program date *&lt;/label&gt;&lt;input type=&quot;date&quot; name=&quot;date&quot; required&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Location *&lt;/label&gt;&lt;input name=&quot;location&quot; required&gt;&lt;/div&gt;&lt;div&gt;&lt;label for=&quot;studio-country&quot;&gt;Country&lt;/label&gt;&lt;select id=&quot;studio-country&quot; name=&quot;country&quot; autocomplete=&quot;country-name&quot;&gt;&lt;option selected&gt;India&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div&gt;&lt;label for=&quot;studio-state&quot;&gt;State&lt;/label&gt;&lt;select id=&quot;studio-state&quot; name=&quot;state&quot; autocomplete=&quot;address-level1&quot;&gt;&lt;option value=&quot;&quot;&gt;Select state&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div&gt;&lt;label for=&quot;studio-city&quot;&gt;City&lt;/label&gt;&lt;select id=&quot;studio-city&quot; name=&quot;city&quot; autocomplete=&quot;address-level2&quot;&gt;&lt;option value=&quot;&quot;&gt;Select city&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;p data-location-status role=&quot;status&quot; hidden&gt;&lt;/p&gt;&lt;div&gt;&lt;label&gt;PIN code&lt;/label&gt;&lt;input name=&quot;pin&quot; inputmode=&quot;numeric&quot; pattern=&quot;[0-9]{6}&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Beneficiaries&lt;/label&gt;&lt;input name=&quot;beneficiaries&quot; type=&quot;number&quot; min=&quot;0&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Volunteers&lt;/label&gt;&lt;input name=&quot;volunteers&quot; type=&quot;number&quot; min=&quot;0&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Working partner&lt;/label&gt;&lt;input name=&quot;partner&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Cover photo&lt;input name=&quot;cover&quot; type=&quot;file&quot; accept=&quot;image/*&quot;&gt;&lt;/label&gt;&lt;small&gt;Optional. The first program photo is used by default.&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;&lt;label&gt;Description *&lt;/label&gt;&lt;textarea name=&quot;description&quot; required&gt;&lt;/textarea&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;featured&quot;&gt; Feature on homepage&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;consent&quot; required&gt; Appropriate media publication consent obtained&lt;/label&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button&gt;Save program locally&lt;/button&gt;&lt;/div&gt;&lt;p id=&quot;programSaveStatus&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;/form&gt;&lt;h3 class=&quot;studio-list-title&quot;&gt;Saved Programs&lt;/h3&gt;&lt;div id=&quot;programList&quot; class=&quot;card&quot;&gt;&lt;select id=&quot;savedProgram&quot; aria-label=&quot;Saved program&quot;&gt;&lt;/select&gt;&lt;button type=&quot;button&quot; id=&quot;deleteSavedProgram&quot; class=&quot;danger&quot;&gt;Delete program&lt;/button&gt;&lt;/div&gt;&lt;/section&gt;&lt;/div&gt;&lt;div class=&quot;media-reference-view&quot; hidden&gt;&lt;h2&gt;Content Creator&lt;/h2&gt;&lt;div class=&quot;subtabs&quot;&gt;&lt;button type=&quot;button&quot; data-sub=&quot;0&quot;&gt;Create Content&lt;/button&gt;&lt;button type=&quot;button&quot; data-sub=&quot;1&quot;&gt;Templates&lt;/button&gt;&lt;button type=&quot;button&quot; data-sub=&quot;2&quot;&gt;History&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;subpane&quot; &gt;&lt;section id=&quot;social&quot;&gt;&lt;h3&gt;AI &amp;amp; Manual Content&lt;/h3&gt;&lt;div class=&quot;grid&quot;&gt;&lt;label&gt;Program&lt;select class=&quot;programSelect&quot; id=&quot;socialProgram&quot;&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Language&lt;select id=&quot;language&quot;&gt;&lt;option&gt;English&lt;/option&gt;&lt;option&gt;Hindi&lt;/option&gt;&lt;option&gt;Marathi&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Content Type&lt;select id=&quot;studio-content-type&quot;&gt;&lt;option&gt;Social Caption&lt;/option&gt;&lt;option&gt;YouTube Title&lt;/option&gt;&lt;option&gt;YouTube Description&lt;/option&gt;&lt;option&gt;Video Script&lt;/option&gt;&lt;option&gt;Poster Text&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Tone&lt;select id=&quot;studio-content-tone&quot;&gt;&lt;option&gt;Professional&lt;/option&gt;&lt;option&gt;Friendly&lt;/option&gt;&lt;option&gt;Inspirational&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Creation Mode&lt;select id=&quot;studio-content-mode&quot;&gt;&lt;option&gt;Manual&lt;/option&gt;&lt;option disabled&gt;AI (integration pending)&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;&lt;label&gt;Instructions&lt;textarea id=&quot;studio-content-instructions&quot; placeholder=&quot;Enter details&quot;&gt;&lt;/textarea&gt;&lt;/label&gt;&lt;div class=&quot;actions studio-publish-actions&quot;&gt;&lt;button class=&quot;btn btn-primary&quot; type=&quot;button&quot; onclick=&quot;generateStudioContent()&quot;&gt;Generate Content&lt;/button&gt;&lt;/div&gt;&lt;label&gt;Content Preview&lt;textarea id=&quot;caption&quot; placeholder=&quot;Enter details&quot;&gt;&lt;/textarea&gt;&lt;/label&gt;&lt;div class=&quot;studio-content-actions&quot;&gt;&lt;div class=&quot;studio-content-draft-actions&quot;&gt;&lt;button class=&quot;btn btn-light&quot; type=&quot;button&quot; onclick=&quot;copyCaption()&quot;&gt;Copy&lt;/button&gt;&lt;button class=&quot;btn btn-light&quot; type=&quot;button&quot; onclick=&quot;saveStudioContent()&quot;&gt;Save Draft&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;p id=&quot;studio-content-feedback&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;/section&gt;&lt;/div&gt;&lt;div class=&quot;subpane&quot; hidden&gt;&lt;article class=&quot;studio-content-templates&quot;&gt;&lt;h3 id=&quot;studio-template-heading&quot;&gt;Content Templates&lt;/h3&gt;
+  &lt;div class=&quot;studio-template-options&quot; role=&quot;group&quot; aria-labelledby=&quot;studio-template-heading&quot;&gt;
+    &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;studio-content-template&quot; value=&quot;Festival wishes&quot;&gt;Festival wishes&lt;/label&gt;
+    &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;studio-content-template&quot; value=&quot;Donor appreciation&quot;&gt;Donor appreciation&lt;/label&gt;
+    &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;studio-content-template&quot; value=&quot;Volunteer appreciation&quot;&gt;Volunteer appreciation&lt;/label&gt;
+    &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;studio-content-template&quot; value=&quot;Awareness campaign&quot;&gt;Awareness campaign&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;button id=&quot;studio-use-templates&quot; type=&quot;button&quot; class=&quot;btn btn-primary&quot; hidden&gt;Use Selected Templates&lt;/button&gt;
+&lt;/article&gt;&lt;/div&gt;&lt;div class=&quot;subpane&quot; hidden&gt;&lt;div class=&quot;scroll&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Content&lt;/th&gt;&lt;th&gt;Language&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;studio-content-history&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;section id=&quot;history&quot; hidden&gt;&lt;h2&gt;Local Activity History&lt;/h2&gt;&lt;div id=&quot;history-filters&quot; class=&quot;studio-date-filters&quot;&gt;&lt;label&gt;DD&lt;select id=&quot;history-day&quot;&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;MM&lt;select id=&quot;history-month&quot;&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;YYYY&lt;select id=&quot;history-year&quot;&gt;&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;&lt;div id=&quot;historyList&quot; class=&quot;studio-scroll&quot; tabindex=&quot;0&quot; aria-label=&quot;Filtered activity logs&quot;&gt;&lt;/div&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button onclick=&quot;exportData()&quot;&gt;Export project metadata JSON&lt;/button&gt;&lt;/div&gt;&lt;/section&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;media-reference-view&quot; hidden&gt;&lt;h2&gt;Photo Studio &amp;amp; Google Photos&lt;/h2&gt;&lt;div class=&quot;subtabs&quot;&gt;&lt;button type=&quot;button&quot; data-sub=&quot;0&quot;&gt;Photo Creator&lt;/button&gt;&lt;button type=&quot;button&quot; data-sub=&quot;1&quot;&gt;Upload Photos&lt;/button&gt;&lt;button type=&quot;button&quot; data-sub=&quot;2&quot;&gt;Google Photos&lt;/button&gt;&lt;button type=&quot;button&quot; data-sub=&quot;3&quot;&gt;Photo Gallery&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;subpane&quot;&gt;&lt;article id=&quot;studio-photo-editor&quot;&gt;&lt;h3&gt;Photo Creation &amp;amp; Editing&lt;/h3&gt;&lt;form id=&quot;studio-photo-editor-form&quot;&gt;
+&lt;div class=&quot;grid&quot;&gt;
+&lt;label&gt;Program&lt;select name=&quot;program&quot; class=&quot;programSelect&quot;&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;label&gt;Template&lt;select name=&quot;template&quot;&gt;&lt;option&gt;Program Poster&lt;/option&gt;&lt;option&gt;Photo Only&lt;/option&gt;&lt;option&gt;Social Announcement&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;label&gt;Image Size&lt;select name=&quot;imageSize&quot;&gt;&lt;option value=&quot;1080,1080&quot;&gt;1080 × 1080&lt;/option&gt;&lt;option value=&quot;1080,1350&quot;&gt;1080 × 1350&lt;/option&gt;&lt;option value=&quot;1080,1920&quot;&gt;1080 × 1920&lt;/option&gt;&lt;option value=&quot;1280,720&quot;&gt;1280 × 720&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;label&gt;Photo&lt;input name=&quot;photo&quot; type=&quot;file&quot; accept=&quot;image/jpeg,image/png,image/webp&quot;&gt;&lt;/label&gt;
+&lt;label&gt;Poster Text&lt;input name=&quot;posterText&quot; maxlength=&quot;180&quot; placeholder=&quot;Enter Poster Text&quot;&gt;&lt;/label&gt;
+&lt;label&gt;Watermark Position&lt;select name=&quot;position&quot;&gt;&lt;option value=&quot;br&quot;&gt;Bottom Right&lt;/option&gt;&lt;option value=&quot;bl&quot;&gt;Bottom Left&lt;/option&gt;&lt;option value=&quot;tr&quot;&gt;Top Right&lt;/option&gt;&lt;option value=&quot;tl&quot;&gt;Top Left&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;label&gt;&lt;span&gt;Watermark Opacity (&lt;output for=&quot;studio-photo-opacity&quot;&gt;40%&lt;/output&gt;)&lt;/span&gt;&lt;input name=&quot;opacity&quot; id=&quot;studio-photo-opacity&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;40&quot;&gt;&lt;/label&gt;
+&lt;label&gt;&lt;span&gt;Logo Width (&lt;output for=&quot;studio-photo-logo-width&quot;&gt;15%&lt;/output&gt;)&lt;/span&gt;&lt;input name=&quot;logoWidth&quot; id=&quot;studio-photo-logo-width&quot; type=&quot;range&quot; min=&quot;8&quot; max=&quot;50&quot; value=&quot;15&quot;&gt;&lt;/label&gt;
+&lt;/div&gt;
+&lt;div class=&quot;preview studio-photo-preview&quot;&gt;&lt;span id=&quot;studio-photo-placeholder&quot;&gt;Photo preview&lt;/span&gt;&lt;canvas id=&quot;studio-photo-canvas&quot; aria-label=&quot;Edited photo preview&quot; hidden&gt;&lt;/canvas&gt;&lt;/div&gt;
+&lt;div class=&quot;checks&quot;&gt;&lt;label&gt;&lt;input name=&quot;crop&quot; type=&quot;checkbox&quot;&gt; Crop &amp;amp; Resize&lt;/label&gt;&lt;label&gt;&lt;input name=&quot;addLogo&quot; type=&quot;checkbox&quot;&gt; Add Logo&lt;/label&gt;&lt;label&gt;&lt;input name=&quot;color&quot; type=&quot;checkbox&quot;&gt; Color Adjustment&lt;/label&gt;&lt;label&gt;&lt;input name=&quot;faceBlur&quot; type=&quot;checkbox&quot;&gt; Face Blur&lt;/label&gt;&lt;label&gt;&lt;input name=&quot;compression&quot; type=&quot;checkbox&quot;&gt; Compression&lt;/label&gt;&lt;label&gt;&lt;input name=&quot;duplicate&quot; type=&quot;checkbox&quot;&gt; Duplicate Check&lt;/label&gt;&lt;label&gt;&lt;input name=&quot;watermark&quot; type=&quot;checkbox&quot; checked&gt; Apply Trust watermark&lt;/label&gt;&lt;/div&gt;
+&lt;p class=&quot;muted&quot; id=&quot;studio-photo-blur-hint&quot; hidden&gt;After selecting Preview, click each face you want to blur.&lt;/p&gt;
+&lt;div class=&quot;actions studio-publish-actions&quot;&gt;&lt;button class=&quot;btn btn-light&quot; type=&quot;submit&quot;&gt;Preview&lt;/button&gt;&lt;button class=&quot;btn btn-light&quot; id=&quot;studio-photo-download&quot; type=&quot;button&quot;&gt;Download&lt;/button&gt;&lt;button class=&quot;btn btn-light&quot; id=&quot;studio-photo-save&quot; type=&quot;button&quot;&gt;Save Draft&lt;/button&gt;&lt;/div&gt;
+&lt;p role=&quot;status&quot; id=&quot;studio-photo-editor-status&quot;&gt;&lt;/p&gt;&lt;/form&gt;
+&lt;details id=&quot;studio-photo-drafts&quot; hidden&gt;&lt;summary&gt;Photo Drafts&lt;/summary&gt;&lt;ul id=&quot;studio-photo-draft-list&quot;&gt;&lt;/ul&gt;&lt;/details&gt;&lt;/article&gt;&lt;details class=&quot;card&quot;&gt;&lt;summary&gt;Watermark Settings&lt;/summary&gt;&lt;section id=&quot;watermark&quot;&gt;&lt;h2&gt;Watermark Settings&lt;/h2&gt;&lt;div class=&quot;grid&quot;&gt;&lt;div&gt;&lt;p&gt;&lt;a  href=&quot;https://drive.google.com/file/d/1UWrgO3w4EcsO-GG9YUjRubZfDGYgB-g7/view?usp=drive_link&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;Open Trust watermark in Drive&lt;/a&gt;. &lt;span id=&quot;studio-logo-status&quot; role=&quot;status&quot;&gt;&lt;/span&gt;&lt;/p&gt;&lt;label for=&quot;logoFile&quot;&gt;Replace logo (optional)&lt;/label&gt;&lt;input type=&quot;file&quot; id=&quot;logoFile&quot; accept=&quot;image/png,image/webp,image/jpeg&quot;&gt;&lt;label&gt;Opacity (&lt;span id=&quot;opacityText&quot;&gt;40&lt;/span&gt;%)&lt;/label&gt;&lt;input type=&quot;range&quot; id=&quot;opacity&quot; min=&quot;10&quot; max=&quot;100&quot; value=&quot;40&quot; oninput=&quot;updateMark()&quot;&gt;&lt;label&gt;Logo Width (&lt;span id=&quot;sizeText&quot;&gt;18&lt;/span&gt;%)&lt;/label&gt;&lt;input type=&quot;range&quot; id=&quot;logoSize&quot; min=&quot;8&quot; max=&quot;50&quot; value=&quot;18&quot; oninput=&quot;updateMark()&quot;&gt;&lt;label&gt;Position&lt;/label&gt;&lt;select id=&quot;position&quot; onchange=&quot;updateMark()&quot;&gt;&lt;option value=&quot;br&quot;&gt;Bottom right&lt;/option&gt;&lt;option value=&quot;bl&quot;&gt;Bottom left&lt;/option&gt;&lt;option value=&quot;tr&quot;&gt;Top right&lt;/option&gt;&lt;option value=&quot;tl&quot;&gt;Top left&lt;/option&gt;&lt;/select&gt;&lt;button class=&quot;secondary&quot; onclick=&quot;resetMark()&quot;&gt;Restore defaults&lt;/button&gt;&lt;label&gt;Preview photo&lt;/label&gt;&lt;input type=&quot;file&quot; id=&quot;previewFile&quot; accept=&quot;image/*&quot;&gt;&lt;/div&gt;&lt;div class=&quot;preview&quot; id=&quot;preview&quot;&gt;&lt;span id=&quot;previewText&quot;&gt;Sample preview&lt;/span&gt;&lt;img id=&quot;previewImg&quot; hidden&gt;&lt;div class=&quot;mark&quot; id=&quot;mark&quot;&gt;SARVAHIT&lt;br&gt;CHARITABLE TRUST&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;&lt;/details&gt;&lt;/div&gt;&lt;div class=&quot;subpane&quot; hidden&gt;&lt;section id=&quot;photos&quot;&gt;&lt;h2&gt;Upload Program Photos&lt;/h2&gt;&lt;div class=&quot;grid&quot;&gt;&lt;label&gt;Program&lt;select class=&quot;programSelect&quot; id=&quot;photoProgram&quot;&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Select Photos&lt;input id=&quot;photoFiles&quot; type=&quot;file&quot; accept=&quot;image/jpeg,image/png,image/webp&quot; multiple&gt;&lt;/label&gt;&lt;label&gt;&lt;span&gt;Logo Width (&lt;output id=&quot;upload-logo-width-value&quot; for=&quot;upload-logo-width&quot;&gt;18%&lt;/output&gt;)&lt;/span&gt;&lt;input id=&quot;upload-logo-width&quot; type=&quot;range&quot; min=&quot;8&quot; max=&quot;50&quot; value=&quot;18&quot; oninput=&quot;document.getElementById(&amp;quot;logoSize&amp;quot;).value=this.value;updateMark()&quot;&gt;&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;checks&quot;&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; id=&quot;photoDriveDestination&quot; checked&gt; Google Drive photo backup&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; disabled&gt; Google Photos album&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; id=&quot;photoGalleryDestination&quot; checked&gt; Studio Photo Gallery&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; id=&quot;photoWatermark&quot; checked&gt; Apply Trust watermark&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; id=&quot;photoConsent&quot;&gt; Confirm permission to process these photos&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;actions studio-publish-actions&quot;&gt;&lt;button class=&quot;btn btn-light&quot; id=&quot;clearPhotoUpload&quot; type=&quot;button&quot; onclick=&quot;clearStudioInputs(document.getElementById(&amp;quot;photos&amp;quot;))&quot;&gt;Clear&lt;/button&gt;&lt;button class=&quot;btn btn-primary&quot; id=&quot;uploadProgramPhotos&quot; type=&quot;button&quot; onclick=&quot;processPhotos()&quot;&gt;Publish Photos&lt;/button&gt;&lt;/div&gt;&lt;details class=&quot;studio-folders&quot;&gt;&lt;summary&gt;Google Drive Program Folders &lt;span id=&quot;studio-folders-status&quot; role=&quot;status&quot;&gt;&lt;/span&gt;&lt;/summary&gt;&lt;ul id=&quot;studio-drive-folders&quot; class=&quot;studio-scroll&quot;&gt;&lt;/ul&gt;&lt;/details&gt;&lt;button type=&quot;button&quot; class=&quot;secondary&quot; id=&quot;retryPhotoUpload&quot; onclick=&quot;retryDrivePhotos()&quot;&gt;Retry pending uploads&lt;/button&gt;&lt;progress id=&quot;photoProgress&quot; value=&quot;0&quot; max=&quot;100&quot;&gt;&lt;/progress&gt;&lt;p id=&quot;photoStatus&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;/section&gt;&lt;/div&gt;&lt;div class=&quot;subpane&quot; hidden&gt;&lt;article class=&quot;studio-albums&quot;&gt;&lt;h3&gt;Google Photos Albums&lt;/h3&gt;&lt;div class=&quot;grid&quot;&gt;&lt;label&gt;Program&lt;select class=&quot;programSelect&quot; id=&quot;albumProgram&quot;&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Album Name&lt;input type=&quot;text&quot; maxlength=&quot;150&quot; placeholder=&quot;Enter Album Name&quot;&gt;&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;actions studio-publish-actions&quot;&gt;&lt;button class=&quot;btn btn-primary&quot; type=&quot;button&quot; disabled&gt;Create Album&lt;/button&gt;&lt;button class=&quot;btn btn-light&quot; type=&quot;button&quot; onclick=&quot;render()&quot;&gt;Refresh&lt;/button&gt;&lt;button class=&quot;btn btn-primary&quot; type=&quot;button&quot; disabled&gt;Publish Photos&lt;/button&gt;&lt;/div&gt;&lt;p class=&quot;muted&quot;&gt;Album creation and publishing require the Google Photos integration. &lt;a href=&quot;https://photos.google.com/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;Open Google Photos&lt;/a&gt;&lt;/p&gt;&lt;/article&gt;&lt;/div&gt;&lt;div class=&quot;subpane&quot; hidden&gt;&lt;section id=&quot;gallery&quot;&gt;&lt;h2&gt;Photo Gallery&lt;/h2&gt;&lt;div class=&quot;scroll&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Photo&lt;/th&gt;&lt;th&gt;Program&lt;/th&gt;&lt;th&gt;Destination&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;galleryList&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/section&gt;&lt;div id=&quot;reference-drive-browser&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;media-reference-view&quot; hidden&gt;&lt;h2&gt;YouTube Video Studio&lt;/h2&gt;&lt;div class=&quot;subtabs&quot;&gt;&lt;button type=&quot;button&quot; data-sub=&quot;0&quot;&gt;Video Creator&lt;/button&gt;&lt;button type=&quot;button&quot; data-sub=&quot;1&quot;&gt;YouTube Upload&lt;/button&gt;&lt;button type=&quot;button&quot; data-sub=&quot;2&quot;&gt;Thumbnail Creator&lt;/button&gt;&lt;button type=&quot;button&quot; data-sub=&quot;3&quot;&gt;Manage Videos&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;subpane&quot; &gt;&lt;section id=&quot;production&quot;&gt;&lt;h2&gt;Production Studio&lt;/h2&gt;&lt;p class=&quot;notice&quot;&gt;Local tools work without cloud accounts. Cloud operations require the authenticated backend described in Integration Setup.&lt;/p&gt;&lt;label&gt;Choose photos (first photo used for poster)&lt;/label&gt;&lt;input id=&quot;studioPhotos&quot; type=&quot;file&quot; accept=&quot;image/*&quot; multiple&gt;&lt;label&gt;Headline&lt;/label&gt;&lt;input id=&quot;studioTitle&quot; value=&quot;Together for a Better Tomorrow&quot;&gt;&lt;label&gt;Format&lt;/label&gt;&lt;select id=&quot;studioFormat&quot;&gt;&lt;option value=&quot;1080,1080&quot;&gt;Social poster&lt;/option&gt;&lt;option value=&quot;1280,720&quot;&gt;YouTube thumbnail&lt;/option&gt;&lt;option value=&quot;1080,1920&quot;&gt;Story / Reel&lt;/option&gt;&lt;option value=&quot;1080,1350&quot;&gt;Photo collage&lt;/option&gt;&lt;/select&gt;&lt;fieldset class=&quot;studio-reel-options&quot;&gt;&lt;legend&gt;Video layout&lt;/legend&gt;&lt;div class=&quot;grid&quot;&gt;
 &lt;label&gt;Resolution&lt;select id=&quot;studio-resolution&quot;&gt;&lt;option value=&quot;&quot;&gt;Match format&lt;/option&gt;&lt;option value=&quot;720&quot;&gt;720 short edge&lt;/option&gt;&lt;option value=&quot;1080&quot;&gt;1080 short edge&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
 &lt;label&gt;Fit&lt;select id=&quot;studio-fit&quot;&gt;&lt;option value=&quot;cover&quot;&gt;Fill frame&lt;/option&gt;&lt;option value=&quot;contain&quot;&gt;Fit entire image&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
 &lt;label&gt;Border&lt;select id=&quot;studio-border&quot;&gt;&lt;option value=&quot;&quot;&gt;None&lt;/option&gt;&lt;option value=&quot;#ffffff&quot;&gt;White&lt;/option&gt;&lt;option value=&quot;#115743&quot;&gt;Trust green&lt;/option&gt;&lt;option value=&quot;#d8ad60&quot;&gt;Gold&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
@@ -1042,143 +1149,647 @@ main #videoForm [role=status]:empty{display:none}
 &lt;div class=&quot;actions&quot; style=&quot;justify-content:space-between;align-items:center;margin:0 0 12px&quot;&gt;&lt;h3 id=&quot;reel-preview-title&quot; style=&quot;margin:0&quot;&gt;Slideshow preview&lt;/h3&gt;&lt;form method=&quot;dialog&quot; style=&quot;margin:0&quot;&gt;&lt;button type=&quot;submit&quot; aria-label=&quot;Close preview&quot;&gt;&amp;times;&lt;/button&gt;&lt;/form&gt;&lt;/div&gt;
 &lt;video id=&quot;reel-preview&quot; controls playsinline preload=&quot;auto&quot; style=&quot;display:block;width:100%;max-height:62vh;background:#111;margin-bottom:12px&quot;&gt;&lt;/video&gt;
 &lt;button id=&quot;reel-download&quot; type=&quot;button&quot; disabled&gt;Download Slideshow&lt;/button&gt;&lt;/dialog&gt;
-&lt;canvas id=&quot;art&quot; hidden style=&quot;width:100%;max-height:520px;object-fit:contain;margin-top:16px&quot;&gt;&lt;/canvas&gt;&lt;p id=&quot;studioStatus&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;/section&gt;&lt;section id=&quot;cloud&quot;&gt;&lt;h2&gt;Cloud Publishing &amp; Integration Setup&lt;/h2&gt;&lt;p class=&quot;notice&quot;&gt;This tab previews publishing requests. Upload program photos from Upload Photos, or open YouTube Studio from YouTube Videos.&lt;/p&gt;&lt;label&gt;Program&lt;/label&gt;&lt;select class=&quot;programSelect&quot; id=&quot;cloudProgram&quot;&gt;&lt;/select&gt;&lt;label&gt;Media file (processed version)&lt;/label&gt;&lt;input id=&quot;cloudFile&quot; type=&quot;file&quot;&gt;&lt;label&gt;Platform&lt;/label&gt;&lt;select id=&quot;cloudPlatform&quot;&gt;&lt;option&gt;Google Drive&lt;/option&gt;&lt;option&gt;YouTube&lt;/option&gt;&lt;option&gt;Instagram&lt;/option&gt;&lt;option&gt;Facebook&lt;/option&gt;&lt;/select&gt;&lt;label&gt;Title&lt;/label&gt;&lt;input id=&quot;cloudTitle&quot;&gt;&lt;label&gt;Description&lt;/label&gt;&lt;textarea id=&quot;cloudDescription&quot;&gt;&lt;/textarea&gt;&lt;label&gt;Visibility&lt;/label&gt;&lt;select id=&quot;cloudVisibility&quot;&gt;&lt;option&gt;private&lt;/option&gt;&lt;option&gt;unlisted&lt;/option&gt;&lt;option&gt;public&lt;/option&gt;&lt;/select&gt;&lt;label&gt;Schedule (local time)&lt;/label&gt;&lt;input id=&quot;cloudSchedule&quot; type=&quot;datetime-local&quot;&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; id=&quot;cloudConsent&quot;&gt; Consent and publication rights confirmed&lt;/label&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button onclick=&quot;cloudPlan('upload')&quot;&gt;Preview request (no upload)&lt;/button&gt;&lt;button onclick=&quot;cloudPlan('schedule')&quot;&gt;Prepare scheduled post&lt;/button&gt;&lt;/div&gt;&lt;label&gt;Remote file/video ID&lt;/label&gt;&lt;input id=&quot;remoteId&quot;&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button class=&quot;danger&quot; onclick=&quot;cloudPlan('delete')&quot;&gt;Prepare deletion request&lt;/button&gt;&lt;button onclick=&quot;cloudPlan('analytics')&quot;&gt;Prepare analytics request&lt;/button&gt;&lt;/div&gt;&lt;pre id=&quot;cloudOutput&quot; style=&quot;white-space:pre-wrap;overflow-wrap:anywhere&quot;&gt;&lt;/pre&gt;&lt;/section&gt;&lt;/div&gt;&lt;/main&gt;
+&lt;canvas id=&quot;art&quot; hidden style=&quot;width:100%;max-height:520px;object-fit:contain;margin-top:16px&quot;&gt;&lt;/canvas&gt;&lt;p id=&quot;studioStatus&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;/section&gt;&lt;article&gt;&lt;h3&gt;Audio from Another Video&lt;/h3&gt;&lt;label&gt;Reference Video URL &lt;input id=&quot;media-audio-reference&quot; type=&quot;url&quot; placeholder=&quot;https://…&quot;&gt;&lt;/label&gt;&lt;button type=&quot;button&quot; id=&quot;media-audio-link&quot; class=&quot;secondary&quot;&gt;Open Reference&lt;/button&gt;&lt;label&gt;Authorized audio file &lt;input id=&quot;media-audio-file&quot; type=&quot;file&quot; accept=&quot;audio/*&quot;&gt;&lt;/label&gt;&lt;label&gt;&lt;input id=&quot;media-audio-rights&quot; type=&quot;checkbox&quot;&gt; I have permission to reuse this audio&lt;/label&gt;&lt;label&gt;Music volume (%) &lt;input id=&quot;media-audio-volume&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;60&quot;&gt;&lt;/label&gt;&lt;p&gt;The selected audio file plays in the generated Story / Reel.&lt;/p&gt;&lt;/article&gt;&lt;/div&gt;&lt;div class=&quot;subpane&quot; hidden&gt;&lt;div id=&quot;reference-youtube-upload&quot;&gt;&lt;/div&gt;&lt;section id=&quot;videos&quot;&gt;&lt;h2&gt;YouTube Video Preparation&lt;/h2&gt;&lt;p&gt;&lt;a  href=&quot;https://studio.youtube.com/channel/UCArUc8vHzOs3uQyhDwbl5eA/videos/upload?filter=%5B%5D&amp;amp;sort=%7B%22columnType%22%3A%22date%22%2C%22sortOrder%22%3A%22DESCENDING%22%7D&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;Open YouTube Studio upload&lt;/a&gt;&lt;/p&gt;&lt;p class=&quot;muted&quot;&gt;Save the title and description here, then upload the video file with the YouTube Studio link above.&lt;/p&gt;&lt;form id=&quot;videoForm&quot;&gt;&lt;div class=&quot;grid&quot;&gt;&lt;label&gt;Program *&lt;select class=&quot;programSelect&quot; name=&quot;program&quot; required&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Video title *&lt;input name=&quot;title&quot; required maxlength=&quot;100&quot;&gt;&lt;/label&gt;&lt;label&gt;Description&lt;textarea name=&quot;description&quot;&gt;&lt;/textarea&gt;&lt;/label&gt;&lt;label&gt;Tags / hashtags&lt;input name=&quot;tags&quot; value=&quot;#SarvahitCharitableTrust #SocialWork&quot;&gt;&lt;/label&gt;&lt;div&gt;&lt;label&gt;Playlist&lt;input name=&quot;playlist&quot;&gt;&lt;/label&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Category&lt;select name=&quot;category&quot;&gt;&lt;option&gt;Nonprofits &amp; Activism&lt;/option&gt;&lt;option&gt;Education&lt;/option&gt;&lt;option&gt;People &amp; Blogs&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Format&lt;select name=&quot;format&quot;&gt;&lt;option&gt;Normal video&lt;/option&gt;&lt;option&gt;Shorts&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Visibility&lt;select name=&quot;visibility&quot;&gt;&lt;option&gt;Private&lt;/option&gt;&lt;option&gt;Unlisted&lt;/option&gt;&lt;option&gt;Public&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;&lt;label&gt;Audience *&lt;select name=&quot;audience&quot; required&gt;&lt;option value=&quot;&quot;&gt;Select audience&lt;/option&gt;&lt;option&gt;Made for kids&lt;/option&gt;&lt;option&gt;Not made for kids&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Video file (local preview only)&lt;input type=&quot;file&quot; id=&quot;videoFile&quot; accept=&quot;video/*&quot;&gt;&lt;/label&gt;&lt;label&gt;Custom thumbnail&lt;input type=&quot;file&quot; accept=&quot;image/*&quot; id=&quot;thumbFile&quot;&gt;&lt;/label&gt;&lt;label&gt;Publish Date &amp;amp; Time (IST)&lt;input type=&quot;datetime-local&quot; name=&quot;publishDate&quot;&gt;&lt;/label&gt;&lt;label&gt;&lt;span&gt;Logo Width (&lt;output id=&quot;draftLogoWidth&quot; for=&quot;draftLogoWidthInput&quot;&gt;18%&lt;/output&gt;)&lt;/span&gt;&lt;input id=&quot;draftLogoWidthInput&quot; type=&quot;range&quot; name=&quot;logoWidth&quot; min=&quot;8&quot; max=&quot;30&quot; value=&quot;18&quot; oninput=&quot;this.previousElementSibling.querySelector(&amp;quot;output&amp;quot;).value=this.value+&amp;quot;%&amp;quot;&quot;&gt;&lt;/label&gt;&lt;/div&gt;&lt;video id=&quot;videoPreview&quot; controls style=&quot;width:100%;max-height:300px;display:none&quot;&gt;&lt;/video&gt;&lt;div class=&quot;checks&quot;&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;watermark&quot; checked&gt; Apply Trust watermark&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;consent&quot; required&gt; Publication consent confirmed&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;actions studio-publish-actions&quot;&gt;&lt;button class=&quot;btn btn-light form-save-draft&quot;&gt;Save Draft&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-primary&quot; onclick=&quot;window.preparedVideoToPublishing?.(this.form)&quot;&gt;Continue to YouTube Publishing&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-primary&quot; onclick=&quot;const values=new FormData(this.form);showMediaView(4,0);document.getElementById(&amp;quot;studio-social-caption&amp;quot;).value=[values.get(&amp;quot;title&amp;quot;),values.get(&amp;quot;description&amp;quot;),values.get(&amp;quot;tags&amp;quot;)].filter(Boolean).join(&amp;quot;\n\n&amp;quot;);document.getElementById(&amp;quot;studio-social-program&amp;quot;).value=values.get(&amp;quot;program&amp;quot;)&quot;&gt;Send to Social Media&lt;/button&gt;&lt;/div&gt;&lt;p id=&quot;videoDraftStatus&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;/form&gt;&lt;/section&gt;&lt;/div&gt;&lt;div class=&quot;subpane&quot; hidden&gt;&lt;article id=&quot;studio-thumbnail-editor&quot;&gt;&lt;h3&gt;Thumbnail Design&lt;/h3&gt;&lt;form id=&quot;studio-thumbnail-editor-form&quot;&gt;
+&lt;div class=&quot;grid&quot;&gt;
+&lt;label&gt;Program&lt;select name=&quot;program&quot; class=&quot;programSelect&quot;&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;label&gt;Template&lt;select name=&quot;template&quot;&gt;&lt;option&gt;Program Poster&lt;/option&gt;&lt;option&gt;Photo Only&lt;/option&gt;&lt;option&gt;Social Announcement&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;label&gt;Image Size&lt;select name=&quot;imageSize&quot;&gt;&lt;option value=&quot;1080,1080&quot;&gt;1080 × 1080&lt;/option&gt;&lt;option value=&quot;1080,1350&quot;&gt;1080 × 1350&lt;/option&gt;&lt;option value=&quot;1080,1920&quot;&gt;1080 × 1920&lt;/option&gt;&lt;option value=&quot;1280,720&quot;&gt;1280 × 720&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;label&gt;Photo&lt;input name=&quot;photo&quot; type=&quot;file&quot; accept=&quot;image/jpeg,image/png,image/webp&quot;&gt;&lt;/label&gt;
+&lt;label&gt;Poster Text&lt;input name=&quot;posterText&quot; maxlength=&quot;180&quot; placeholder=&quot;Enter Poster Text&quot;&gt;&lt;/label&gt;
+&lt;label&gt;Watermark Position&lt;select name=&quot;position&quot;&gt;&lt;option value=&quot;br&quot;&gt;Bottom Right&lt;/option&gt;&lt;option value=&quot;bl&quot;&gt;Bottom Left&lt;/option&gt;&lt;option value=&quot;tr&quot;&gt;Top Right&lt;/option&gt;&lt;option value=&quot;tl&quot;&gt;Top Left&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;label&gt;&lt;span&gt;Watermark Opacity (&lt;output for=&quot;studio-thumbnail-opacity&quot;&gt;40%&lt;/output&gt;)&lt;/span&gt;&lt;input name=&quot;opacity&quot; id=&quot;studio-thumbnail-opacity&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;40&quot;&gt;&lt;/label&gt;
+&lt;label&gt;&lt;span&gt;Logo Width (&lt;output for=&quot;studio-thumbnail-logo-width&quot;&gt;15%&lt;/output&gt;)&lt;/span&gt;&lt;input name=&quot;logoWidth&quot; id=&quot;studio-thumbnail-logo-width&quot; type=&quot;range&quot; min=&quot;8&quot; max=&quot;50&quot; value=&quot;15&quot;&gt;&lt;/label&gt;
+&lt;/div&gt;
+&lt;div class=&quot;preview studio-photo-preview&quot;&gt;&lt;span id=&quot;studio-thumbnail-placeholder&quot;&gt;Photo preview&lt;/span&gt;&lt;canvas id=&quot;studio-thumbnail-canvas&quot; aria-label=&quot;Edited photo preview&quot; hidden&gt;&lt;/canvas&gt;&lt;/div&gt;
+&lt;div class=&quot;checks&quot;&gt;&lt;label&gt;&lt;input name=&quot;crop&quot; type=&quot;checkbox&quot;&gt; Crop &amp;amp; Resize&lt;/label&gt;&lt;label&gt;&lt;input name=&quot;addLogo&quot; type=&quot;checkbox&quot;&gt; Add Logo&lt;/label&gt;&lt;label&gt;&lt;input name=&quot;color&quot; type=&quot;checkbox&quot;&gt; Color Adjustment&lt;/label&gt;&lt;label&gt;&lt;input name=&quot;faceBlur&quot; type=&quot;checkbox&quot;&gt; Face Blur&lt;/label&gt;&lt;label&gt;&lt;input name=&quot;compression&quot; type=&quot;checkbox&quot;&gt; Compression&lt;/label&gt;&lt;label&gt;&lt;input name=&quot;duplicate&quot; type=&quot;checkbox&quot;&gt; Duplicate Check&lt;/label&gt;&lt;label&gt;&lt;input name=&quot;watermark&quot; type=&quot;checkbox&quot; checked&gt; Apply Trust watermark&lt;/label&gt;&lt;/div&gt;
+&lt;p class=&quot;muted&quot; id=&quot;studio-thumbnail-blur-hint&quot; hidden&gt;After selecting Preview, click each face you want to blur.&lt;/p&gt;
+&lt;div class=&quot;actions studio-publish-actions&quot;&gt;&lt;button class=&quot;btn btn-light&quot; type=&quot;submit&quot;&gt;Preview&lt;/button&gt;&lt;button class=&quot;btn btn-light&quot; id=&quot;studio-thumbnail-download&quot; type=&quot;button&quot;&gt;Download&lt;/button&gt;&lt;button class=&quot;btn btn-light&quot; id=&quot;studio-thumbnail-save&quot; type=&quot;button&quot;&gt;Save Draft&lt;/button&gt;&lt;/div&gt;
+&lt;p role=&quot;status&quot; id=&quot;studio-thumbnail-editor-status&quot;&gt;&lt;/p&gt;&lt;/form&gt;
+&lt;details id=&quot;studio-thumbnail-drafts&quot; hidden&gt;&lt;summary&gt;Thumbnail Drafts&lt;/summary&gt;&lt;ul id=&quot;studio-thumbnail-draft-list&quot;&gt;&lt;/ul&gt;&lt;/details&gt;&lt;/article&gt;&lt;div class=&quot;actions studio-publish-actions&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;secondary&quot; onclick=&quot;showMediaView(3, 1); document.getElementById(&#39;cloud-upload-kind&#39;)?.querySelector(&#39;option[value=youtube-thumbnail]&#39;) &amp;&amp; window.selectMediaUpload?.(&#39;youtube-thumbnail&#39;)&quot;&gt;Upload a YouTube Thumbnail&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;subpane&quot; hidden&gt;&lt;div id=&quot;reference-youtube-manager&quot;&gt;&lt;div class=&quot;scroll&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Title&lt;/th&gt;&lt;th&gt;Platform&lt;/th&gt;&lt;th&gt;URL&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;th&gt;Actions&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;studio-youtube-videos&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;p class=&quot;notice&quot;&gt;Deleting a video requires confirmation and an authorized YouTube channel connection.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;media-reference-view&quot; hidden&gt;&lt;h2&gt;Social Media Studio&lt;/h2&gt;&lt;div class=&quot;subtabs&quot;&gt;&lt;button data-sub=&quot;0&quot; type=&quot;button&quot;&gt;Create Post&lt;/button&gt;&lt;button data-sub=&quot;1&quot; type=&quot;button&quot;&gt;Scheduled&lt;/button&gt;&lt;button data-sub=&quot;2&quot; type=&quot;button&quot;&gt;Published&lt;/button&gt;&lt;button data-sub=&quot;3&quot; type=&quot;button&quot;&gt;Failed Posts&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;subpane&quot; data-pane=&quot;0&quot;&gt;&lt;article class=&quot;studio-social-card&quot;&gt;&lt;h3&gt;Social Media Publishing&lt;/h3&gt;&lt;div class=&quot;checks&quot; id=&quot;studio-social-platforms&quot;&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; value=&quot;Facebook Page&quot;/&gt; Facebook Page&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; value=&quot;Instagram Professional&quot;/&gt; Instagram Professional&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; value=&quot;X / Twitter&quot;/&gt; X / Twitter&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; value=&quot;LinkedIn Organization&quot;/&gt; LinkedIn Organization&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; value=&quot;Threads&quot;/&gt; Threads&lt;/label&gt;&lt;label&gt;&lt;input id=&quot;studio-social-watermark&quot; checked type=&quot;checkbox&quot;/&gt; Apply Trust watermark&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;grid&quot;&gt;&lt;label&gt;Program &lt;select class=&quot;programSelect&quot; id=&quot;studio-social-program&quot;&gt;&lt;option value=&quot;&quot;&gt;Select Program&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Media Type &lt;select id=&quot;studio-social-type&quot;&gt;&lt;option&gt;Photo&lt;/option&gt;&lt;option&gt;Video&lt;/option&gt;&lt;option&gt;Text&lt;/option&gt;&lt;option&gt;Carousel&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Choose Media&lt;input id=&quot;studio-social-media&quot; accept=&quot;image/*,video/*&quot; multiple=&quot;&quot; type=&quot;file&quot;/&gt;&lt;/label&gt;&lt;label&gt;Publishing Mode &lt;select id=&quot;studio-social-mode&quot;&gt;&lt;option&gt;Publish Now&lt;/option&gt;&lt;option&gt;Schedule Post&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Schedule (IST)&lt;input id=&quot;studio-social-schedule&quot; placeholder=&quot;Enter Schedule (IST)&quot; type=&quot;datetime-local&quot;/&gt;&lt;/label&gt;&lt;label&gt;&lt;span&gt;Logo Width (&lt;output id=&quot;studio-social-width-value&quot; for=&quot;studio-social-width&quot;&gt;15%&lt;/output&gt;)&lt;/span&gt;&lt;input id=&quot;studio-social-width&quot; max=&quot;50&quot; min=&quot;5&quot; oninput=&quot;document.getElementById(&amp;quot;studio-social-width-value&amp;quot;).value=this.value+&amp;quot;%&amp;quot;&quot; type=&quot;range&quot; value=&quot;15&quot;&gt;&lt;/label&gt;&lt;/div&gt;&lt;label&gt;Caption &amp;amp; Hashtags&lt;textarea id=&quot;studio-social-caption&quot; placeholder=&quot;Enter caption and hashtags&quot;&gt;&lt;/textarea&gt;&lt;/label&gt;&lt;div class=&quot;preview studio-social-preview&quot; id=&quot;studio-social-preview&quot;&gt;Platform-specific post preview&lt;/div&gt;&lt;div class=&quot;checks&quot;&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; value=&quot;Approval required&quot;/&gt; Approval required&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; value=&quot;Beneficiary consent confirmed&quot;/&gt; Beneficiary consent confirmed&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button class=&quot;btn btn-light&quot; data-action=&quot;Preview&quot; type=&quot;button&quot;&gt;Preview&lt;/button&gt;&lt;button class=&quot;btn btn-light&quot; data-action=&quot;Save Draft&quot; type=&quot;button&quot;&gt;Save Draft&lt;/button&gt;&lt;button class=&quot;btn btn-primary&quot; disabled data-action=&quot;Publish / Schedule&quot; type=&quot;button&quot;&gt;Publish / Schedule&lt;/button&gt;&lt;/div&gt;&lt;p id=&quot;studio-social-feedback&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;p class=&quot;notice&quot;&gt;Platform connections are required to publish, schedule or apply a watermark to posted media.&lt;/p&gt;&lt;/article&gt;&lt;/div&gt;&lt;div class=&quot;subpane&quot; data-pane=&quot;1&quot; hidden=&quot;&quot;&gt;&lt;div class=&quot;scroll&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Post&lt;/th&gt;&lt;th&gt;Platform&lt;/th&gt;&lt;th&gt;Schedule&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td colspan=&quot;4&quot;&gt;No scheduled posts.&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;subpane&quot; data-pane=&quot;2&quot; hidden=&quot;&quot;&gt;&lt;div class=&quot;scroll&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Post&lt;/th&gt;&lt;th&gt;Platform&lt;/th&gt;&lt;th&gt;URL&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td colspan=&quot;4&quot;&gt;No published posts.&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;subpane&quot; data-pane=&quot;3&quot; hidden=&quot;&quot;&gt;&lt;div class=&quot;scroll&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Post&lt;/th&gt;&lt;th&gt;Platform&lt;/th&gt;&lt;th&gt;Error&lt;/th&gt;&lt;th&gt;Retry&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td colspan=&quot;4&quot;&gt;No failed posts.&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;media-reference-view&quot; hidden&gt;&lt;h2&gt;Media Library&lt;/h2&gt;&lt;section id=&quot;library&quot;&gt;&lt;h2&gt;Media Library&lt;/h2&gt;&lt;article class=&quot;studio-library-card&quot;&gt;&lt;h3&gt;Central Media Library&lt;/h3&gt;&lt;div class=&quot;grid&quot;&gt;&lt;label&gt;Search&lt;input id=&quot;search&quot; placeholder=&quot;Enter Search&quot; oninput=&quot;render()&quot;&gt;&lt;/label&gt;&lt;label&gt;Media Type&lt;select id=&quot;filter&quot; onchange=&quot;render()&quot;&gt;&lt;option value=&quot;all&quot;&gt;All&lt;/option&gt;&lt;option value=&quot;photo&quot;&gt;Photos&lt;/option&gt;&lt;option value=&quot;poster&quot;&gt;Posters&lt;/option&gt;&lt;option value=&quot;thumbnail&quot;&gt;Thumbnails&lt;/option&gt;&lt;option value=&quot;video&quot;&gt;Video links and drafts&lt;/option&gt;&lt;option value=&quot;content&quot;&gt;Content&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Program&lt;select id=&quot;studio-library-program&quot; class=&quot;programSelect&quot; onchange=&quot;render()&quot;&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Status&lt;select id=&quot;studio-library-state&quot; onchange=&quot;render()&quot;&gt;&lt;option value=&quot;&quot;&gt;All&lt;/option&gt;&lt;option&gt;Draft&lt;/option&gt;&lt;option&gt;Saved&lt;/option&gt;&lt;option&gt;Backed up&lt;/option&gt;&lt;option&gt;Pending&lt;/option&gt;&lt;option&gt;Hidden&lt;/option&gt;&lt;option&gt;Public&lt;/option&gt;&lt;option&gt;Private&lt;/option&gt;&lt;option&gt;Unlisted&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;actions studio-publish-actions&quot;&gt;&lt;button class=&quot;btn btn-light&quot; type=&quot;button&quot; onclick=&quot;refreshStudioLibrary(this)&quot;&gt;Refresh&lt;/button&gt;&lt;/div&gt;&lt;p id=&quot;studio-library-status&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;div class=&quot;scroll&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Media&lt;/th&gt;&lt;th&gt;Program&lt;/th&gt;&lt;th&gt;Storage / URL&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;mediaList&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;p class=&quot;notice&quot;&gt;Drive backups store images. The video library displays platform links and metadata.&lt;/p&gt;&lt;/article&gt;&lt;article class=&quot;studio-library-card&quot;&gt;&lt;h3&gt;Brand Kit&lt;/h3&gt;&lt;form id=&quot;studio-brand-kit&quot; onsubmit=&quot;saveStudioBrandKit(event)&quot;&gt;&lt;div class=&quot;grid&quot;&gt;&lt;label&gt;Trust Logo&lt;input name=&quot;brandLogo&quot; type=&quot;file&quot; accept=&quot;image/png,image/jpeg,image/webp&quot;&gt;&lt;/label&gt;&lt;label&gt;Primary Color&lt;input name=&quot;primaryColor&quot; type=&quot;color&quot; value=&quot;#126a51&quot;&gt;&lt;/label&gt;&lt;label&gt;Watermark&lt;select name=&quot;watermark&quot;&gt;&lt;option value=&quot;br&quot;&gt;Bottom right · 40%&lt;/option&gt;&lt;option value=&quot;bl&quot;&gt;Bottom left · 40%&lt;/option&gt;&lt;option value=&quot;tr&quot;&gt;Top right · 40%&lt;/option&gt;&lt;option value=&quot;tl&quot;&gt;Top left · 40%&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;actions studio-publish-actions&quot;&gt;&lt;button class=&quot;btn btn-light&quot; type=&quot;submit&quot;&gt;Save Draft&lt;/button&gt;&lt;/div&gt;&lt;p id=&quot;studio-brand-status&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;/form&gt;&lt;/article&gt;&lt;/section&gt;&lt;/div&gt;&lt;div class=&quot;media-reference-view&quot; hidden&gt;&lt;h2&gt;Publishing Calendar&lt;/h2&gt;&lt;article class=&quot;studio-campaign-card&quot;&gt;&lt;h3&gt;Publishing &amp;amp; Campaign Calendar&lt;/h3&gt;&lt;div class=&quot;media-calendar-controls&quot;&gt;&lt;label for=&quot;media-calendar-month&quot;&gt;Month&lt;select id=&quot;media-calendar-month&quot;&gt;&lt;/select&gt;&lt;/label&gt;&lt;label for=&quot;media-calendar-year&quot;&gt;Year&lt;input id=&quot;media-calendar-year&quot; type=&quot;number&quot; min=&quot;1900&quot; max=&quot;9999&quot; step=&quot;1&quot; required&gt;&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;calendar&quot; id=&quot;media-calendar&quot;&gt;&lt;/div&gt;&lt;form id=&quot;studio-campaign-form&quot;&gt;&lt;div class=&quot;grid&quot;&gt;&lt;label&gt;Campaign Name&lt;input name=&quot;campaignName&quot; type=&quot;text&quot; maxlength=&quot;150&quot; placeholder=&quot;Enter Campaign Name&quot; required&gt;&lt;/label&gt;&lt;label&gt;Schedule Date (IST)&lt;input name=&quot;schedule&quot; type=&quot;datetime-local&quot;&gt;&lt;/label&gt;&lt;label&gt;Platform&lt;select name=&quot;platform&quot;&gt;&lt;option&gt;Facebook Page&lt;/option&gt;&lt;option&gt;Instagram Professional&lt;/option&gt;&lt;option&gt;X / Twitter&lt;/option&gt;&lt;option&gt;LinkedIn Organization&lt;/option&gt;&lt;option&gt;Threads&lt;/option&gt;&lt;option&gt;YouTube&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button type=&quot;submit&quot; class=&quot;btn btn-light&quot;&gt;Save Draft&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-primary&quot; disabled aria-describedby=&quot;studio-campaign-schedule-note&quot;&gt;Schedule Post&lt;/button&gt;&lt;/div&gt;&lt;p id=&quot;studio-campaign-schedule-note&quot; class=&quot;muted&quot;&gt;Automatic scheduling requires a connected publishing service.&lt;/p&gt;&lt;p id=&quot;studio-campaign-feedback&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;/form&gt;&lt;/article&gt;&lt;/div&gt;&lt;div class=&quot;media-reference-view&quot; hidden&gt;&lt;h2&gt;Analytics &amp;amp; Reports&lt;/h2&gt;&lt;div id=&quot;reference-analytics&quot;&gt;&lt;article&gt;&lt;h3&gt;Platform Performance&lt;/h3&gt;&lt;form id=&quot;media-report-form&quot;&gt;&lt;div class=&quot;grid&quot;&gt;&lt;label&gt;From&lt;input name=&quot;from&quot; type=&quot;date&quot;&gt;&lt;/label&gt;&lt;label&gt;To&lt;input name=&quot;to&quot; type=&quot;date&quot;&gt;&lt;/label&gt;&lt;label&gt;Platform&lt;select name=&quot;platform&quot;&gt;&lt;option&gt;All&lt;/option&gt;&lt;option&gt;Facebook Page&lt;/option&gt;&lt;option&gt;Instagram Professional&lt;/option&gt;&lt;option&gt;X / Twitter&lt;/option&gt;&lt;option&gt;LinkedIn Organization&lt;/option&gt;&lt;option&gt;Threads&lt;/option&gt;&lt;option&gt;YouTube&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;stats media-report-stats&quot;&gt;&lt;div&gt;&lt;strong&gt;—&lt;/strong&gt;Reach&lt;/div&gt;&lt;div&gt;&lt;strong id=&quot;media-report-views&quot;&gt;—&lt;/strong&gt;Views&lt;/div&gt;&lt;div&gt;&lt;strong&gt;—&lt;/strong&gt;Engagement&lt;/div&gt;&lt;div&gt;&lt;strong id=&quot;media-report-followers&quot;&gt;—&lt;/strong&gt;Followers gained&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;scroll&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Platform&lt;/th&gt;&lt;th&gt;Reach&lt;/th&gt;&lt;th&gt;Views&lt;/th&gt;&lt;th&gt;Engagement&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;media-report-performance&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button class=&quot;btn btn-light&quot; type=&quot;submit&quot;&gt;Refresh&lt;/button&gt;&lt;button class=&quot;btn btn-primary&quot; type=&quot;button&quot; id=&quot;media-report-export&quot;&gt;Download Excel&lt;/button&gt;&lt;/div&gt;&lt;p id=&quot;media-report-feedback&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;/form&gt;&lt;/article&gt;&lt;article&gt;&lt;h3&gt;Audit &amp;amp; Approval History&lt;/h3&gt;&lt;div class=&quot;scroll&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Date&lt;/th&gt;&lt;th&gt;User&lt;/th&gt;&lt;th&gt;Action&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;media-report-audit&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;4&quot;&gt;No activity loaded.&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/article&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;media-reference-view&quot; hidden&gt;&lt;h2&gt;Cloud &amp;amp; Integration&lt;/h2&gt;&lt;section id=&quot;cloud&quot;&gt;&lt;h2&gt;Cloud Publishing &amp; Integration Setup&lt;/h2&gt;&lt;article class=&quot;card media-service-card&quot; id=&quot;studio-connected-services&quot;&gt;&lt;h3&gt;Connected Accounts &amp;amp; Services&lt;/h3&gt;&lt;div class=&quot;media-service-list&quot; id=&quot;studio-service-list&quot; aria-live=&quot;polite&quot;&gt;&lt;div class=&quot;media-service-row&quot; data-provider=&quot;drive&quot;&gt;&lt;strong&gt;Google Drive (photos only)&lt;/strong&gt;&lt;span class=&quot;media-service-status&quot;&gt;Not connected&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-light&quot; disabled&gt;Connect&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;media-service-row&quot;&gt;&lt;strong&gt;Google Photos&lt;/strong&gt;&lt;span class=&quot;media-service-status&quot;&gt;Not configured&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-light&quot; disabled&gt;Connect&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;media-service-row&quot; data-provider=&quot;youtube&quot;&gt;&lt;strong&gt;YouTube&lt;/strong&gt;&lt;span class=&quot;media-service-status&quot;&gt;Not connected&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-light&quot; disabled&gt;Connect&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;media-service-row&quot; data-provider=&quot;analytics&quot;&gt;&lt;strong&gt;YouTube Analytics&lt;/strong&gt;&lt;span class=&quot;media-service-status&quot;&gt;Not connected&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-light&quot; disabled&gt;Connect&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;media-service-row&quot;&gt;&lt;strong&gt;Facebook Page&lt;/strong&gt;&lt;span class=&quot;media-service-status&quot;&gt;Not configured&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-light&quot; disabled&gt;Connect&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;media-service-row&quot;&gt;&lt;strong&gt;Instagram Professional&lt;/strong&gt;&lt;span class=&quot;media-service-status&quot;&gt;Not configured&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-light&quot; disabled&gt;Connect&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;media-service-row&quot;&gt;&lt;strong&gt;X / Twitter&lt;/strong&gt;&lt;span class=&quot;media-service-status&quot;&gt;Not configured&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-light&quot; disabled&gt;Connect&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;media-service-row&quot;&gt;&lt;strong&gt;LinkedIn Organization&lt;/strong&gt;&lt;span class=&quot;media-service-status&quot;&gt;Not configured&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-light&quot; disabled&gt;Connect&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;media-service-row&quot;&gt;&lt;strong&gt;Threads&lt;/strong&gt;&lt;span class=&quot;media-service-status&quot;&gt;Not configured&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-light&quot; disabled&gt;Connect&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;media-service-row&quot;&gt;&lt;strong&gt;OpenAI API&lt;/strong&gt;&lt;span class=&quot;media-service-status&quot;&gt;Not configured&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-light&quot; disabled&gt;Connect&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;media-service-row&quot;&gt;&lt;strong&gt;FFmpeg Worker&lt;/strong&gt;&lt;span class=&quot;media-service-status&quot;&gt;Not configured&lt;/span&gt;&lt;a class=&quot;btn btn-light&quot; href=&quot;GOOGLE-MEDIA-SETUP.md#worker&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;Configure&lt;/a&gt;&lt;/div&gt;&lt;div class=&quot;media-service-row&quot;&gt;&lt;strong&gt;Publishing Scheduler&lt;/strong&gt;&lt;span class=&quot;media-service-status&quot;&gt;Not configured&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-light&quot; disabled&gt;Connect&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;p class=&quot;notice media-service-notice&quot;&gt;API permissions, account approvals, secure tokens and temporary video storage require live backend configuration.&lt;/p&gt;&lt;/article&gt;&lt;/section&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/main&gt;
 &lt;script&gt;
-const $=id=&gt;document.getElementById(id), tabs={dashboard:'Dashboard',programs:'Manage Programs',watermark:'Watermark Settings',photos:'Upload Photos',library:'Media Library',production:'Production Studio',social:'Social Content',cloud:'Cloud Publishing &amp; Setup',videos:'YouTube Videos',gallery:'Public Gallery Preview',history:'Activity History'};let state={programs:[],media:[],history:[]},logo='',db;let publishedVideoCount='—';window.setPublishedVideoCount=count=&gt;{publishedVideoCount=count;render()};const uid=()=&gt;crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random();function go(id){document.querySelectorAll('section').forEach(s=&gt;s.classList.toggle('active',s.id===id));document.querySelectorAll('nav button').forEach(b=&gt;b.classList.toggle('active',b.dataset.tab===id));render()}Object.entries(tabs).forEach(([id,n])=&gt;{let b=document.createElement('button');b.textContent=n;b.dataset.tab=id;b.onclick=()=&gt;go(id);$('nav').append(b)});function esc(s){return String(s??'').replace(/[&amp;&lt;&gt;&quot;']/g,c=&gt;({'&amp;':'&amp;amp;','&lt;':'&amp;lt;','&gt;':'&amp;gt;','&quot;':'&amp;quot;',&quot;'&quot;:'&amp;#39;'}[c]))}function log(s){state.history.unshift({text:s,date:new Date().toLocaleString(),at:new Date().toISOString()})}function save(){if(!db)return Promise.resolve();return new Promise((resolve,reject)=&gt;{let t=db.transaction('data','readwrite');t.objectStore('data').put(state,'state');t.oncomplete=resolve;t.onerror=()=&gt;reject(t.error);t.onabort=()=&gt;reject(t.error)})}function persist(){save().catch(e=&gt;showMediaAdminError('Local save failed: '+e.message));render()}function renderSavedPrograms(){
-  const select = $('savedProgram');
+const referenceNav = document.querySelector(&#39;#media-reference-nav&#39;);
+const views = [...document.querySelectorAll(&#39;.media-reference-view&#39;)];
+const destinations = {
+  dashboard: [0], programs: [0], social: [1, 0], history: [1, 2],
+  watermark: [2, 0], photos: [2, 1], gallery: [2, 3],
+  production: [3, 0], videos: [3, 1], library: [5], cloud: [8]
+};
+function showMediaView(index, pane) {
+  const view = views[index];
+  views.forEach((entry, i) =&gt; entry.hidden = i !== index);
+  [...referenceNav.children].forEach((button, i) =&gt; {
+    button.classList.toggle(&#39;active&#39;, i === index);
+    if (i === index) button.setAttribute(&#39;aria-current&#39;, &#39;true&#39;);
+    else button.removeAttribute(&#39;aria-current&#39;);
+  });
+  const choices = [...view.querySelectorAll(&#39;.subtabs button&#39;)];
+  if (pane === undefined) pane = Math.max(0, choices.findIndex(button =&gt; button.classList.contains(&#39;active&#39;)));
+  choices.forEach((button, i) =&gt; {
+    button.classList.toggle(&#39;active&#39;, i === pane);
+    button.setAttribute(&#39;aria-pressed&#39;, String(i === pane));
+  });
+  view.querySelectorAll(&#39;.subpane&#39;).forEach((entry, i) =&gt; entry.hidden = i !== pane);
+  if (index === 0) document.querySelector(&#39;#nav [data-tab=programs]&#39;).click();
+  if (index === 2 &amp;&amp; pane === 0) { render(); renderPhotoEditorDrafts(); }
+  if (index === 3 &amp;&amp; pane === 2) { render(); renderThumbnailEditorDrafts(); }
+  if (index === 2 &amp;&amp; pane === 1) document.querySelector(&#39;#nav [data-tab=photos]&#39;).click();
+  if (index === 3 &amp;&amp; pane === 1) {
+    const kind = document.getElementById(&#39;cloud-upload-kind&#39;);
+    window.selectMediaUpload?.(kind?.value.startsWith(&#39;youtube&#39;) ? kind.value : &#39;youtube-video&#39;);
+  }
+  if (index === 3 &amp;&amp; (pane === 1 || pane === 3)) window.refreshYouTubeStudio?.();
+  if (index === 1 &amp;&amp; pane === 2) renderContentHistory();
+  if (index === 4) { render(); restoreSocialDraft(); updateSocialSchedule(); }
+  if (index === 5) { render(); loadStudioBrandKit(); void window.refreshYouTubeStudio?.(); }
+  if (index === 7) window.refreshMediaReport?.();
+  if (index === 8) window.refreshGoogleMedia?.(&#39;cloud&#39;);
+}
+referenceNav.addEventListener(&#39;click&#39;, event =&gt; {
+  const button = event.target.closest(&#39;[data-tab]&#39;);
+  if (button) showMediaView(Number(button.dataset.tab));
+});
+views.forEach((view, index) =&gt; {
+  view.querySelector(&#39;.subtabs&#39;)?.addEventListener(&#39;click&#39;, event =&gt; {
+    const button = event.target.closest(&#39;[data-sub]&#39;);
+    if (button) showMediaView(index, Number(button.dataset.sub));
+  });
+});
+
+const socialStudio = document.querySelector(&#39;.studio-social-card&#39;);
+const socialControl = name =&gt; document.getElementById(&#39;studio-social-&#39; + name);
+const socialInputs = [...socialStudio.querySelectorAll(&#39;select, textarea, input:not([type=file])&#39;)];
+const socialDraftKey = &#39;sarvahit-social-studio-draft&#39;;
+function countStudioSocialDraft() {
+  try { return sessionStorage.getItem(socialDraftKey) ? 1 : 0; } catch { return 0; }
+}
+let socialDraft;
+try { socialDraft = JSON.parse(sessionStorage.getItem(socialDraftKey)); } catch {}
+const restoreSocialDraft = () =&gt; {
+  if (!Array.isArray(socialDraft)) return;
+  socialInputs.forEach((input, index) =&gt; {
+    if (socialDraft[index] === undefined) return;
+    if (input.type === &#39;checkbox&#39;) input.checked = socialDraft[index];
+    else input.value = socialDraft[index];
+  });
+  socialControl(&#39;width&#39;).dispatchEvent(new Event(&#39;input&#39;));
+  socialDraft = null;
+};
+const updateSocialSchedule = () =&gt; {
+  socialControl(&#39;schedule&#39;).disabled = socialControl(&#39;mode&#39;).value !== &#39;Schedule Post&#39;;
+};
+socialControl(&#39;mode&#39;).addEventListener(&#39;change&#39;, updateSocialSchedule);
+updateSocialSchedule();
+let socialPreviewUrls = [];
+socialStudio.querySelector(&#39;[data-action=&quot;Preview&quot;]&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+  const preview = socialControl(&#39;preview&#39;);
+  preview.replaceChildren();
+  socialPreviewUrls.forEach(url =&gt; URL.revokeObjectURL(url));
+  socialPreviewUrls = [];
+  const selected = [...socialControl(&#39;platforms&#39;).querySelectorAll(&#39;input:checked&#39;)]
+    .filter(input =&gt; input.id !== &#39;studio-social-watermark&#39;).map(input =&gt; input.value);
+  const caption = document.createElement(&#39;p&#39;);
+  caption.textContent = socialControl(&#39;caption&#39;).value.trim();
+  const platforms = document.createElement(&#39;strong&#39;);
+  platforms.textContent = selected.join(&#39; · &#39;);
+  if (selected.length) preview.append(platforms);
+  for (const file of socialControl(&#39;media&#39;).files) {
+    const video = file.type.startsWith(&#39;video/&#39;);
+    if (!video &amp;&amp; !file.type.startsWith(&#39;image/&#39;)) continue;
+    const media = document.createElement(video ? &#39;video&#39; : &#39;img&#39;);
+    const url = URL.createObjectURL(file);
+    socialPreviewUrls.push(url);
+    media.src = url;
+    if (video) { media.controls = true; media.preload = &#39;metadata&#39;; }
+    else media.alt = file.name;
+    preview.append(media);
+  }
+  if (caption.textContent) preview.append(caption);
+  if (!preview.childElementCount) preview.textContent = &#39;Add a caption or choose media to preview the post.&#39;;
+});
+socialStudio.querySelector(&#39;[data-action=&quot;Save Draft&quot;]&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+  const feedback = socialControl(&#39;feedback&#39;);
+  try {
+    sessionStorage.setItem(socialDraftKey, JSON.stringify(socialInputs.map(input =&gt; input.type === &#39;checkbox&#39; ? input.checked : input.value)));
+    feedback.textContent = &#39;Draft saved for this browser session. Choose media again if you reopen the studio.&#39;;
+  } catch { feedback.textContent = &#39;This browser could not save the draft.&#39;; }
+});
+
+
+const studioTemplateOptions = [...document.querySelectorAll(&#x27;[name=&quot;studio-content-template&quot;]&#x27;)];
+const studioUseTemplates = $(&#x27;studio-use-templates&#x27;);
+studioTemplateOptions.forEach(option =&gt; option.addEventListener(&#x27;change&#x27;, () =&gt; {
+  studioUseTemplates.hidden = !studioTemplateOptions.some(option =&gt; option.checked);
+}));
+studioUseTemplates.addEventListener(&#x27;click&#x27;, () =&gt; {
+  const templates = studioTemplateOptions.filter(option =&gt; option.checked).map(option =&gt; option.value);
+  const instructions = $(&#x27;studio-content-instructions&#x27;);
+  const existing = instructions.value.trim().split(&#x27;\n&#x27;).filter(Boolean);
+  instructions.value = [...new Set([...existing, ...templates])].join(&#x27;\n&#x27;);
+  showMediaView(1, 0);
+  instructions.focus();
+});
+function generateStudioContent() {
+  const program = state.programs.find(item =&gt; item.id === $(&#39;socialProgram&#39;).value);
+  const instructions = $(&#39;studio-content-instructions&#39;).value.trim();
+  const type = $(&#39;studio-content-type&#39;).value;
+  const feedback = $(&#39;studio-content-feedback&#39;);
+  if (!program &amp;&amp; !instructions) {
+    feedback.textContent = &#39;Select a program or enter details.&#39;;
+    return;
+  }
+  if (!program) {
+    $(&#39;caption&#39;).value = instructions;
+  } else if (type === &#39;Poster Text&#39; || type === &#39;YouTube Title&#39;) {
+    $(&#39;caption&#39;).value = [program.name, instructions].filter(Boolean).join(&#39; · &#39;);
+  } else {
+    caption();
+    const english = $(&#39;language&#39;).value === &#39;English&#39;;
+    const tone = $(&#39;studio-content-tone&#39;).value;
+    const opener = english &amp;&amp; tone === &#39;Friendly&#39; ? &#39;Come see what our community did together.&#39; :
+      english &amp;&amp; tone === &#39;Inspirational&#39; ? &#39;Every act of kindness can make a difference.&#39; : &#39;&#39;;
+    const base = type === &#39;Video Script&#39; ? program.name + &#39;\n\n&#39; + $(&#39;caption&#39;).value : $(&#39;caption&#39;).value;
+    $(&#39;caption&#39;).value = [opener, base, instructions].filter(Boolean).join(&#39;\n\n&#39;);
+  }
+  feedback.textContent = &#39;&#39;;
+}
+async function saveStudioContent() {
+  const feedback = $(&#39;studio-content-feedback&#39;);
+  const text = $(&#39;caption&#39;).value.trim();
+  if (!text) { feedback.textContent = &#39;Enter content before saving.&#39;; return; }
+  if (!db) { feedback.textContent = &#39;Browser storage is unavailable.&#39;; return; }
+  const entry = { id: uid(), text, language: $(&#39;language&#39;).value, status: &#39;Draft&#39; };
+  (state.contentDrafts ||= []).unshift(entry);
+  try {
+    await save();
+    renderContentHistory();
+    feedback.textContent = &#39;Draft saved.&#39;;
+  } catch (error) {
+    state.contentDrafts = state.contentDrafts.filter(draft =&gt; draft.id !== entry.id);
+    feedback.textContent = &#39;Draft could not be saved: &#39; + error.message;
+  }
+}
+function renderContentHistory() {
+  const rows = (state.contentDrafts || []).map(entry =&gt; {
+    const row = document.createElement(&#39;tr&#39;);
+    const cell = document.createElement(&#39;td&#39;);
+    const open = document.createElement(&#39;button&#39;);
+    open.type = &#39;button&#39;;
+    open.className = &#39;btn btn-light&#39;;
+    open.textContent = entry.text.split(&#39;\n&#39;)[0].slice(0,100);
+    open.addEventListener(&#39;click&#39;, () =&gt; {
+      showMediaView(1,0);
+      $(&#39;caption&#39;).value = entry.text;
+      $(&#39;language&#39;).value = entry.language;
+    });
+    cell.append(open);
+    row.append(cell, studioNode(&#39;td&#39;,entry.language), studioNode(&#39;td&#39;,entry.status));
+    return row;
+  });
+  $(&#39;studio-content-history&#39;).replaceChildren(...rows);
+}
+
+
+
+function initStudioImageEditor(prefix, draftKey, filename) {
+  const control = suffix =&gt; document.getElementById(prefix + &#39;-&#39; + suffix);
+  const photoEditor = control(&#39;editor-form&#39;);
+  const editorFields = photoEditor.elements;
+  const editorCanvas = control(&#39;canvas&#39;);
+  const editorStatus = control(&#39;editor-status&#39;);
+  let editorSource, editorDraftId, editorSpots = [], editorBusy = false;
+  function syncPhotoEditorLabels() {
+    for (const input of photoEditor.querySelectorAll(&#39;input[type=range]&#39;)) {
+      photoEditor.querySelector(&#39;output[for=&quot;&#39; + input.id + &#39;&quot;]&#39;).value = input.value + &#39;%&#39;;
+    }
+    control(&#39;blur-hint&#39;).hidden = !editorFields.faceBlur.checked;
+  }
+  photoEditor.addEventListener(&#39;input&#39;, syncPhotoEditorLabels);
+  editorFields.photo.addEventListener(&#39;change&#39;, () =&gt; {
+    editorSource = undefined;
+    editorDraftId = undefined;
+    editorSpots = [];
+    editorCanvas.hidden = true;
+    control(&#39;placeholder&#39;).hidden = false;
+  });
+  for (const field of [editorFields.imageSize, editorFields.crop, editorFields.template]) {
+    field.addEventListener(&#39;change&#39;, () =&gt; { editorSpots = []; });
+  }
+  function photoEditorSettings() {
+    return Object.fromEntries([...editorFields].filter(input =&gt; input.name &amp;&amp; input.type !== &#39;file&#39;)
+      .map(input =&gt; [input.name, input.type === &#39;checkbox&#39; ? input.checked : input.value]));
+  }
+  async function renderPhotoEditor(settings) {
+    const file = editorFields.photo.files[0];
+    editorSource ||= file ? await read(file) : &#39;&#39;;
+    if (!editorSource) throw Error(&#39;Select a photo first.&#39;);
+    const image = await load(editorSource);
+    const [w, h] = settings.imageSize.split(&#39;,&#39;).map(Number);
+    const canvas = editorCanvas;
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext(&#39;2d&#39;);
+    ctx.fillStyle = settings.template === &#39;Social Announcement&#39; ? &#39;#173f35&#39; : &#39;#f0f6f2&#39;;
+    ctx.fillRect(0, 0, w, h);
+    const program = state.programs.find(item =&gt; item.id === settings.program);
+    const headline = settings.template === &#39;Photo Only&#39; ? &#39;&#39; : settings.posterText.trim() || program?.name || &#39;&#39;;
+    const imageHeight = headline ? Math.round(h * .82) : h;
+    ctx.filter = settings.color ? &#39;contrast(1.08) saturate(1.18) brightness(1.04)&#39; : &#39;none&#39;;
+    if (settings.crop) cover(ctx, image, 0, 0, w, imageHeight);
+    else {
+      const scale = Math.min(w / image.width, imageHeight / image.height);
+      const width = image.width * scale, height = image.height * scale;
+      ctx.drawImage(image, (w - width) / 2, (imageHeight - height) / 2, width, height);
+    }
+    ctx.filter = &#39;none&#39;;
+    if (settings.faceBlur) {
+      const radius = Math.round(Math.min(w, imageHeight) * .065);
+      const layer = document.createElement(&#39;canvas&#39;);
+      layer.width = w;
+      layer.height = imageHeight;
+      layer.getContext(&#39;2d&#39;).drawImage(canvas, 0, 0);
+      for (const [x, y] of editorSpots) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(x * w, y * h, radius, 0, 2 * Math.PI);
+        ctx.clip();
+        ctx.filter = &#39;blur(&#39; + Math.max(12, Math.round(radius * .42)) + &#39;px)&#39;;
+        ctx.drawImage(layer, 0, 0);
+        ctx.restore();
+      }
+    }
+    if (headline) {
+      ctx.fillStyle = settings.template === &#39;Social Announcement&#39; ? &#39;#fff&#39; : &#39;#173f35&#39;;
+      ctx.font = &#39;700 &#39; + Math.round(w * .046) + &#39;px system-ui&#39;;
+      ctx.textBaseline = &#39;middle&#39;;
+      ctx.fillText(headline, w * .05, imageHeight + (h - imageHeight) / 2, w * .9);
+    }
+    if (settings.watermark || settings.addLogo) {
+      if (!logo) throw Error(&#39;Load the Trust logo under Watermark Settings.&#39;);
+      const brand = await load(logo);
+      const width = Math.min(w * Number(settings.logoWidth) / 100, h * .8 * brand.width / brand.height);
+      const height = width * brand.height / brand.width;
+      ctx.globalAlpha = Number(settings.opacity) / 100;
+      ctx.drawImage(brand, settings.position.endsWith(&#39;r&#39;) ? w * .98 - width : w * .02,
+        settings.position.startsWith(&#39;b&#39;) ? h * .98 - height : h * .02, width, height);
+      ctx.globalAlpha = 1;
+    }
+    canvas.hidden = false;
+    control(&#39;placeholder&#39;).hidden = true;
+  }
+  async function runPhotoEditor(action) {
+    if (editorBusy) return;
+    editorBusy = true;
+    const buttons = [...photoEditor.querySelectorAll(&#39;button&#39;)];
+    buttons.forEach(button =&gt; button.disabled = true);
+    editorStatus.textContent = &#39;Preparing photo…&#39;;
+    try {
+      const settings = photoEditorSettings();
+      await renderPhotoEditor(settings);
+      const mime = settings.compression ? &#39;image/jpeg&#39; : &#39;image/png&#39;;
+      const duplicate = settings.duplicate &amp;&amp; (state[draftKey] || []).some(draft =&gt;
+        draft.id !== editorDraftId &amp;&amp; draft.source === editorSource);
+      if (action === &#39;download&#39;) {
+        const blob = await new Promise(resolve =&gt; editorCanvas.toBlob(resolve, mime, .82));
+        if (!blob) throw Error(&#39;The browser could not export the photo.&#39;);
+        saveBlob(blob, filename + (mime === &#39;image/jpeg&#39; ? &#39;.jpg&#39; : &#39;.png&#39;));
+      }
+      if (action === &#39;save&#39;) {
+        if (!db) throw Error(&#39;Browser storage is unavailable.&#39;);
+        if (duplicate) throw Error(&#39;This photo already has a saved draft.&#39;);
+        const previous = state[draftKey] || [];
+        const id = editorDraftId || uid();
+        state[draftKey] = [{id, source: editorSource, settings, spots: [...editorSpots]}, ...previous.filter(draft =&gt; draft.id !== id)];
+        try { await save(); } catch (error) { state[draftKey] = previous; throw error; }
+        editorDraftId = id;
+        renderPhotoEditorDrafts();
+      }
+      editorStatus.textContent = duplicate ? &#39;This photo already has a saved draft.&#39; :
+        action === &#39;save&#39; ? &#39;Photo draft saved in this browser.&#39; : action === &#39;download&#39; ? &#39;Photo downloaded.&#39; : &#39;&#39;;
+    } catch (error) {
+      editorStatus.textContent = error.message;
+    } finally {
+      editorBusy = false;
+      buttons.forEach(button =&gt; button.disabled = false);
+    }
+  }
+  function renderPhotoEditorDrafts() {
+    const drafts = state[draftKey] || [];
+    control(&#39;drafts&#39;).hidden = !drafts.length;
+    control(&#39;draft-list&#39;).replaceChildren(...drafts.map(draft =&gt; {
+      const row = document.createElement(&#39;li&#39;);
+      const open = document.createElement(&#39;button&#39;);
+      open.type = &#39;button&#39;;
+      open.className = &#39;btn btn-light&#39;;
+      open.textContent = draft.settings.posterText || &#39;Photo draft&#39;;
+      open.addEventListener(&#39;click&#39;, () =&gt; {
+        if (editorBusy) return;
+        editorFields.photo.value = &#39;&#39;;
+        editorSource = draft.source;
+        editorDraftId = draft.id;
+        editorSpots = [...draft.spots];
+        for (const [name, value] of Object.entries(draft.settings)) {
+          if (editorFields[name].type === &#39;checkbox&#39;) editorFields[name].checked = value;
+          else editorFields[name].value = value;
+        }
+        syncPhotoEditorLabels();
+        void runPhotoEditor(&#39;preview&#39;);
+      });
+      row.append(open);
+      return row;
+    }));
+  }
+  photoEditor.addEventListener(&#39;submit&#39;, event =&gt; { event.preventDefault(); void runPhotoEditor(&#39;preview&#39;); });
+  control(&#39;download&#39;).addEventListener(&#39;click&#39;, () =&gt; runPhotoEditor(&#39;download&#39;));
+  control(&#39;save&#39;).addEventListener(&#39;click&#39;, () =&gt; runPhotoEditor(&#39;save&#39;));
+  editorCanvas.addEventListener(&#39;click&#39;, event =&gt; {
+    if (!editorFields.faceBlur.checked || editorBusy) return;
+    const bounds = editorCanvas.getBoundingClientRect();
+    editorSpots.push([(event.clientX - bounds.left) / bounds.width, (event.clientY - bounds.top) / bounds.height]);
+    void runPhotoEditor(&#39;preview&#39;);
+  });
+  return renderPhotoEditorDrafts;
+}
+const renderPhotoEditorDrafts = initStudioImageEditor(&#39;studio-photo&#39;, &#39;photoEditorDrafts&#39;, &#39;sarvahit-photo&#39;);
+const renderThumbnailEditorDrafts = initStudioImageEditor(&#39;studio-thumbnail&#39;, &#39;thumbnailEditorDrafts&#39;, &#39;sarvahit-thumbnail&#39;);
+const calendar = document.querySelector(&#39;#media-calendar&#39;);
+const calendarMonth = document.querySelector(&#39;#media-calendar-month&#39;);
+const calendarYear = document.querySelector(&#39;#media-calendar-year&#39;);
+const indiaDate = new Intl.DateTimeFormat(&#39;en-IN&#39;, { timeZone: &#39;Asia/Kolkata&#39;, month: &#39;numeric&#39;, year: &#39;numeric&#39; }).formatToParts();
+calendarYear.value = indiaDate.find(part =&gt; part.type === &#39;year&#39;).value;
+const monthName = new Intl.DateTimeFormat(&#39;en-IN&#39;, { month: &#39;long&#39;, timeZone: &#39;UTC&#39; });
+for (let month = 0; month &lt; 12; month++) {
+  calendarMonth.add(new Option(monthName.format(Date.UTC(2020, month, 1)), String(month)));
+}
+calendarMonth.value = String(Number(indiaDate.find(part =&gt; part.type === &#39;month&#39;).value) - 1);
+function renderMediaCalendar() {
+  if (!calendarYear.reportValidity()) return;
+  const year = calendarYear.valueAsNumber;
+  const month = Number(calendarMonth.value);
+  const first = new Date(Date.UTC(year, month, 1));
+  const days = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+  const leading = (first.getUTCDay() + 6) % 7;
+  const heading = monthName.format(first) + &#39; &#39; + year;
+
+  calendar.setAttribute(&#39;aria-label&#39;, heading);
+  const cells = [&#39;Mon&#39;, &#39;Tue&#39;, &#39;Wed&#39;, &#39;Thu&#39;, &#39;Fri&#39;, &#39;Sat&#39;, &#39;Sun&#39;,
+    ...Array(leading).fill(&#39;&#39;), ...Array.from({ length: days }, (_, i) =&gt; i + 1)];
+  calendar.replaceChildren(...cells.map(day =&gt; {
+    const cell = document.createElement(&#39;span&#39;);
+    cell.textContent = day;
+    if (day === &#39;&#39;) cell.setAttribute(&#39;aria-hidden&#39;, &#39;true&#39;);
+    return cell;
+  }));
+}
+calendarMonth.addEventListener(&#39;change&#39;, renderMediaCalendar);
+calendarYear.addEventListener(&#39;change&#39;, renderMediaCalendar);
+renderMediaCalendar();
+const campaignForm = document.getElementById(&#39;studio-campaign-form&#39;);
+const campaignDraftKey = &#39;sarvahit-campaign-calendar-draft&#39;;
+const campaignFeedback = document.getElementById(&#39;studio-campaign-feedback&#39;);
+try {
+  const draft = JSON.parse(sessionStorage.getItem(campaignDraftKey));
+  for (const name of [&#39;campaignName&#39;, &#39;schedule&#39;, &#39;platform&#39;]) {
+    if (typeof draft?.[name] === &#39;string&#39;) campaignForm.elements[name].value = draft[name];
+  }
+} catch {}
+campaignForm.addEventListener(&#39;submit&#39;, event =&gt; {
+  event.preventDefault();
+  const draft = Object.fromEntries(new FormData(campaignForm));
+  draft.campaignName = draft.campaignName.trim();
+  if (!draft.campaignName) { campaignFeedback.textContent = &#39;Enter a campaign name.&#39;; return; }
+  try {
+    sessionStorage.setItem(campaignDraftKey, JSON.stringify(draft));
+    campaignFeedback.textContent = &#39;Campaign draft saved for this browser session.&#39;;
+  } catch { campaignFeedback.textContent = &#39;This browser could not save the campaign draft.&#39;; }
+});
+document.querySelector(&#39;#media-audio-link&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+  const input = document.querySelector(&#39;#media-audio-reference&#39;);
+  try {
+    const url = new URL(input.value);
+    if (![&#39;https:&#39;, &#39;http:&#39;].includes(url.protocol)) throw new Error();
+    input.setCustomValidity(&#39;&#39;);
+    window.open(url.href, &#39;_blank&#39;, &#39;noopener,noreferrer&#39;);
+  } catch {
+    input.setCustomValidity(&#39;Enter a valid video URL.&#39;);
+    input.reportValidity();
+  }
+});
+document.querySelector(&#39;#media-audio-reference&#39;).addEventListener(&#39;input&#39;, event =&gt; event.target.setCustomValidity(&#39;&#39;));
+&lt;/script&gt;&lt;script&gt;
+const $=id=&gt;document.getElementById(id), tabs={dashboard:&#39;Dashboard&#39;,programs:&#39;Manage Programs&#39;,watermark:&#39;Watermark Settings&#39;,photos:&#39;Upload Photos&#39;,library:&#39;Media Library&#39;,production:&#39;Production Studio&#39;,social:&#39;Social Content&#39;,cloud:&#39;Cloud Publishing &amp; Setup&#39;,videos:&#39;YouTube Videos&#39;,gallery:&#39;Public Gallery Preview&#39;,history:&#39;Activity History&#39;};let state={programs:[],media:[],history:[]},logo=&#39;&#39;,db;let publishedVideoCount=&#39;—&#39;;window.setPublishedVideoCount=count=&gt;{publishedVideoCount=count;render()};const uid=()=&gt;crypto.randomUUID?crypto.randomUUID():Date.now()+&#39;-&#39;+Math.random();function go(id){if(destinations[id])showMediaView(...destinations[id]);document.querySelectorAll(&#39;section&#39;).forEach(s=&gt;s.classList.toggle(&#39;active&#39;,s.id===id));document.querySelectorAll(&#39;#nav button&#39;).forEach(b=&gt;b.classList.toggle(&#39;active&#39;,b.dataset.tab===id));render()}Object.entries(tabs).forEach(([id,n])=&gt;{let b=document.createElement(&#39;button&#39;);b.textContent=n;b.dataset.tab=id;b.onclick=()=&gt;{render()};$(&#39;nav&#39;).append(b)});function esc(s){return String(s??&#39;&#39;).replace(/[&amp;&lt;&gt;&quot;&#39;]/g,c=&gt;({&#39;&amp;&#39;:&#39;&amp;amp;&#39;,&#39;&lt;&#39;:&#39;&amp;lt;&#39;,&#39;&gt;&#39;:&#39;&amp;gt;&#39;,&#39;&quot;&#39;:&#39;&amp;quot;&#39;,&quot;&#39;&quot;:&#39;&amp;#39;&#39;}[c]))}function log(s){state.history.unshift({text:s,date:new Date().toLocaleString(),at:new Date().toISOString()})}function save(){if(!db)return Promise.resolve();return new Promise((resolve,reject)=&gt;{let t=db.transaction(&#39;data&#39;,&#39;readwrite&#39;);t.objectStore(&#39;data&#39;).put(state,&#39;state&#39;);t.oncomplete=resolve;t.onerror=()=&gt;reject(t.error);t.onabort=()=&gt;reject(t.error)})}function persist(){save().catch(e=&gt;showMediaAdminError(&#39;Local save failed: &#39;+e.message));render()}function renderSavedPrograms(){
+  const select = $(&#39;savedProgram&#39;);
   const previous = select.value;
-  select.replaceChildren(...state.programs.map(program =&gt; new Option([program.name, program.date, program.location].filter(Boolean).join(' · '), program.id)));
-  if (!select.options.length) select.add(new Option('No saved programs', ''));
+  select.replaceChildren(...state.programs.map(program =&gt; new Option([program.name, program.date, program.location].filter(Boolean).join(&#39; · &#39;), program.id)));
+  if (!select.options.length) select.add(new Option(&#39;No saved programs&#39;, &#39;&#39;));
   if (state.programs.some(program =&gt; program.id === previous)) select.value = previous;
   select.disabled = !state.programs.length;
-  $('deleteSavedProgram').hidden = select.disabled;
+  $(&#39;deleteSavedProgram&#39;).hidden = select.disabled;
 }
-$('deleteSavedProgram').onclick = () =&gt; { if ($('savedProgram').value) removeProgram($('savedProgram').value); };
+$(&#39;deleteSavedProgram&#39;).onclick = () =&gt; { if ($(&#39;savedProgram&#39;).value) removeProgram($(&#39;savedProgram&#39;).value); };
 
-function studioNode(tag, text = '', className = '') {
+function studioNode(tag, text = &#39;&#39;, className = &#39;&#39;) {
   const node = document.createElement(tag);
   node.textContent = text;
   node.className = className;
   return node;
 }
-function studioButton(text, action, className = 'secondary') {
-  const button = studioNode('button', text, className === 'danger' ? 'btn btn-danger' : className === 'secondary' ? 'btn btn-light' : className);
-  button.type = 'button';
-  button.addEventListener('click', action);
+function studioButton(text, action, className = &#39;secondary&#39;) {
+  const button = studioNode(&#39;button&#39;, text, className === &#39;danger&#39; ? &#39;btn btn-danger&#39; : className === &#39;secondary&#39; ? &#39;btn btn-light&#39; : className);
+  button.type = &#39;button&#39;;
+  button.addEventListener(&#39;click&#39;, action);
   return button;
 }
 function studioCover(data, alt) {
-  const image = studioNode('img', '', 'studio-card-cover');
+  const image = studioNode(&#39;img&#39;, &#39;&#39;, &#39;studio-card-cover&#39;);
   image.src = data;
   image.alt = alt;
-  image.loading = 'lazy';
+  image.loading = &#39;lazy&#39;;
   return image;
 }
 function previewLibraryPhoto(media) {
-  const dialog = studioNode('dialog', '', 'studio-media-preview');
-  dialog.setAttribute('aria-label', media.title);
-  const header = studioNode('header');
-  header.append(studioNode('strong', media.title), studioButton('Close', () =&gt; dialog.close()));
+  const dialog = studioNode(&#39;dialog&#39;, &#39;&#39;, &#39;studio-media-preview&#39;);
+  dialog.setAttribute(&#39;aria-label&#39;, media.title);
+  const header = studioNode(&#39;header&#39;);
+  header.append(studioNode(&#39;strong&#39;, media.title), studioButton(&#39;Close&#39;, () =&gt; dialog.close()));
   dialog.append(header, studioCover(media.data, media.title));
-  dialog.addEventListener('close', () =&gt; dialog.remove(), { once: true });
+  dialog.addEventListener(&#39;close&#39;, () =&gt; dialog.remove(), { once: true });
   document.body.append(dialog);
   dialog.showModal();
 }
+
+let libraryYouTubeVideos = [];
+window.setStudioLibraryVideos = videos =&gt; {
+  libraryYouTubeVideos = videos;
+  renderMediaCards($(&#39;search&#39;).value.toLowerCase(), $(&#39;filter&#39;).value);
+};
 function renderMediaCards(query, filter) {
-  const cards = state.media.filter(media =&gt; (filter === 'all' || media.type === filter) &amp;&amp; media.title.toLowerCase().includes(query))
-    .map(media =&gt; {
-      const card = studioNode('article');
-      card.setAttribute('aria-label', media.title);
-      const actions = studioNode('div', '', 'media-actions');
-      if (media.type === 'photo' &amp;&amp; media.data) {
-        const open = studioButton('', () =&gt; previewLibraryPhoto(media), 'studio-card-cover');
-        open.setAttribute('aria-label', 'Preview ' + media.title);
-        open.append(studioCover(media.data, media.title));
-        card.append(open);
-        actions.append(studioButton('Preview', () =&gt; previewLibraryPhoto(media), 'media-preview-action'), studioButton('Download', () =&gt; downloadPhoto(media.id), 'media-download-action'),
-          studioButton(media.hidden ? 'Show' : 'Hide', () =&gt; toggle(media.id), 'media-visibility-action'));
-      } else {
-        card.append(studioNode('div', media.title));
+  const program = $(&#39;studio-library-program&#39;).value, status = $(&#39;studio-library-state&#39;).value;
+  const entries = [
+    ...state.media.map(item =&gt; ({ ...item, storage: item.driveUrl ? &#39;Google Drive&#39; : &#39;This browser&#39;,
+      status: item.hidden ? &#39;Hidden&#39; : item.drivePending ? &#39;Pending&#39; : item.driveUrl ? &#39;Backed up&#39; : item.type === &#39;video&#39; ? &#39;Draft&#39; : &#39;Saved&#39;, local: true })),
+    ...(state.photoEditorDrafts || []).map(item =&gt; ({ type:&#39;poster&#39;, title:item.settings.posterText || &#39;Photo draft&#39;, program:item.settings.program, status:&#39;Draft&#39;, storage:&#39;This browser&#39; })),
+    ...(state.thumbnailEditorDrafts || []).map(item =&gt; ({ type:&#39;thumbnail&#39;, title:item.settings.posterText || &#39;Thumbnail draft&#39;, program:item.settings.program, status:&#39;Draft&#39;, storage:&#39;This browser&#39; })),
+    ...(state.contentDrafts || []).map(item =&gt; ({ type:&#39;content&#39;, title:item.text.split(&#39;\n&#39;)[0], status:&#39;Draft&#39;, storage:&#39;This browser&#39; })),
+    ...libraryYouTubeVideos.map(item =&gt; ({ type:&#39;video&#39;, title:item.title, status:item.status ? item.status[0].toUpperCase()+item.status.slice(1) : &#39;—&#39;,
+      storage:&#39;YouTube&#39;, url:&#39;https://www.youtube.com/watch?v=&#39;+encodeURIComponent(item.id) }))
+  ];
+  const rows = entries.filter(item =&gt; {
+    const name = state.programs.find(entry =&gt; entry.id === item.program)?.name || &#39;&#39;;
+    return (filter === &#39;all&#39; || item.type === filter) &amp;&amp; (!program || item.program === program) &amp;&amp;
+      (!status || item.status === status) &amp;&amp; [item.title, name, item.filename].some(value =&gt; String(value || &#39;&#39;).toLowerCase().includes(query));
+  }).map(item =&gt; {
+    const row = studioNode(&#39;tr&#39;);
+    const media = studioNode(&#39;td&#39;);
+    const name = item.title || item.filename || &#39;Untitled&#39;;
+    if (item.local) {
+      const details = studioNode(&#39;details&#39;);
+      details.append(studioNode(&#39;summary&#39;, name));
+      const actions = studioNode(&#39;div&#39;, &#39;&#39;, &#39;media-actions&#39;);
+      if (item.type === &#39;photo&#39; &amp;&amp; item.data) {
+        actions.append(studioButton(&#39;Preview&#39;, () =&gt; previewLibraryPhoto(item)), studioButton(&#39;Download&#39;, () =&gt; downloadPhoto(item.id)),
+          studioButton(item.hidden ? &#39;Show&#39; : &#39;Hide&#39;, () =&gt; toggle(item.id)));
       }
-      actions.append(studioButton('Delete', () =&gt; removeMedia(media.id), 'danger'));
-      card.append(actions);
-      return card;
-    });
-  $('mediaList').replaceChildren(...(cards.length ? cards : [studioNode('p', 'No media found.')]));
+      actions.append(studioButton(&#39;Delete local record&#39;, () =&gt; removeMedia(item.id), &#39;danger&#39;));
+      details.append(actions);
+      media.append(details);
+    } else media.textContent = name;
+    const storage = studioNode(&#39;td&#39;);
+    let url;
+    try { url = new URL(item.url || item.driveUrl); } catch {}
+    if (url?.protocol === &#39;https:&#39; &amp;&amp; [&#39;www.youtube.com&#39;, &#39;drive.google.com&#39;].includes(url.hostname)) {
+      const anchor = studioNode(&#39;a&#39;, item.storage);
+      Object.assign(anchor, {href:url.href, target:&#39;_blank&#39;, rel:&#39;noopener noreferrer&#39;});
+      storage.append(anchor);
+    } else storage.textContent = item.storage;
+    row.append(media, studioNode(&#39;td&#39;, state.programs.find(entry =&gt; entry.id === item.program)?.name || &#39;—&#39;), storage, studioNode(&#39;td&#39;,item.status));
+    return row;
+  });
+  if (!rows.length) {
+    const row = studioNode(&#39;tr&#39;), cell = studioNode(&#39;td&#39;, &#39;No media found.&#39;);
+    cell.colSpan = 4;
+    row.append(cell);
+    rows.push(row);
+  }
+  $(&#39;mediaList&#39;).replaceChildren(...rows);
 }
+async function refreshStudioLibrary(button) {
+  if (photoUploadBusy) { $(&#39;studio-library-status&#39;).textContent = &#39;Wait for the photo upload to finish.&#39;; return; }
+  button.disabled = true;
+  try {
+    await reloadStudioRecords();
+    render();
+    await window.refreshYouTubeStudio?.();
+    $(&#39;studio-library-status&#39;).textContent = &#39;Media library refreshed.&#39;;
+  } catch (error) { $(&#39;studio-library-status&#39;).textContent = error.message; }
+  finally { button.disabled = false; }
+}
+function loadStudioBrandKit() {
+  const draft = state.brandKitDraft;
+  if (!draft) return;
+  const fields = $(&#39;studio-brand-kit&#39;).elements;
+  fields.primaryColor.value = draft.primaryColor;
+  fields.watermark.value = draft.watermark;
+  $(&#39;studio-brand-status&#39;).textContent = draft.logoName ? &#39;Draft logo: &#39; + draft.logoName : &#39;Brand Kit draft loaded.&#39;;
+}
+async function saveStudioBrandKit(event) {
+  event.preventDefault();
+  const form = event.currentTarget, fields = form.elements;
+  const submit = form.querySelector(&#39;button[type=submit]&#39;), message = $(&#39;studio-brand-status&#39;);
+  if (submit.disabled) return;
+  if (!db) { message.textContent = &#39;Browser storage is unavailable.&#39;; return; }
+  const file = fields.brandLogo.files[0], previous = state.brandKitDraft;
+  if (file &amp;&amp; (![&#39;image/png&#39;,&#39;image/jpeg&#39;,&#39;image/webp&#39;].includes(file.type) || file.size &gt; 5 * 1024 * 1024)) {
+    message.textContent = &#39;Choose a PNG, JPEG or WebP logo up to 5 MB.&#39;;
+    return;
+  }
+  submit.disabled = true;
+  try {
+    state.brandKitDraft = { primaryColor:fields.primaryColor.value, watermark:fields.watermark.value,
+      logoName:file?.name || previous?.logoName || &#39;&#39;, logoData:file ? await read(file) : previous?.logoData || &#39;&#39; };
+    await save();
+    fields.brandLogo.value = &#39;&#39;;
+    message.textContent = &#39;Brand Kit draft saved in this browser.&#39;;
+  } catch (error) {
+    state.brandKitDraft = previous;
+    message.textContent = &#39;Could not save Brand Kit: &#39; + error.message;
+  } finally { submit.disabled = false; }
+}
+
 function openGalleryProgram(program, photos, cover) {
-  const dialog = studioNode('dialog', '', 'studio-media-preview studio-program-preview');
-  dialog.setAttribute('aria-label', program.name);
-  const header = studioNode('header');
-  header.append(studioNode('h3', program.name), studioButton('Close', () =&gt; dialog.close()));
+  const dialog = studioNode(&#39;dialog&#39;, &#39;&#39;, &#39;studio-media-preview studio-program-preview&#39;);
+  dialog.setAttribute(&#39;aria-label&#39;, program.name);
+  const header = studioNode(&#39;header&#39;);
+  header.append(studioNode(&#39;h3&#39;, program.name), studioButton(&#39;Close&#39;, () =&gt; dialog.close()));
   dialog.append(header);
   if (cover) dialog.append(studioCover(cover, program.name));
-  for (const value of [program.description, program.location, program.date, photos.length + ' photos']) {
-    if (value) dialog.append(studioNode('p', value));
+  for (const value of [program.description, program.location, program.date, photos.length + &#39; photos&#39;]) {
+    if (value) dialog.append(studioNode(&#39;p&#39;, value));
   }
-  dialog.addEventListener('close', () =&gt; dialog.remove(), { once: true });
+  dialog.addEventListener(&#39;close&#39;, () =&gt; dialog.remove(), { once: true });
   document.body.append(dialog);
   dialog.showModal();
 }
 function renderGalleryCards() {
-  $('galleryList').replaceChildren(...state.programs.map(program =&gt; {
-    const photos = state.media.filter(media =&gt; media.program === program.id &amp;&amp; media.type === 'photo' &amp;&amp; !media.hidden);
-    const card = studioNode('article');
-    const cover = program.coverData || photos[0]?.data;
-    if (cover) card.append(studioCover(cover, program.name));
-    const trigger = studioButton('', () =&gt; openGalleryProgram(program, photos, cover), 'gallery-card-action');
-    trigger.setAttribute('aria-haspopup', 'dialog');
-    const title = studioNode('span');
-    title.append(studioNode('span', program.category, 'pill'), studioNode('strong', program.name));
-    trigger.append(title);
-    card.append(trigger);
-    return card;
-  }));
+  const rows = state.media.filter(photo =&gt; photo.type === &#39;photo&#39; &amp;&amp; !photo.hidden &amp;&amp; photo.gallery !== false).map(photo =&gt; {
+    const program = state.programs.find(item =&gt; item.id === photo.program);
+    const row = studioNode(&#39;tr&#39;), thumb = studioNode(&#39;td&#39;);
+    const open = studioButton(&#39;&#39;, () =&gt; {
+      if (program) openGalleryProgram(program, [photo], photo.data);
+    }, &#39;gallery-card-action&#39;);
+    open.setAttribute(&#39;aria-label&#39;, &#39;Preview &#39; + photo.title);
+    open.append(studioCover(photo.data, photo.title));
+    thumb.append(open);
+    row.append(thumb, studioNode(&#39;td&#39;, program?.name || &#39;—&#39;),
+      studioNode(&#39;td&#39;, photo.drivePending || photo.driveUrl ? &#39;Studio Gallery · Google Drive&#39; : &#39;Studio Gallery&#39;),
+      studioNode(&#39;td&#39;, photo.drivePending ? &#39;Drive upload pending&#39; : photo.driveUrl ? &#39;Backed up&#39; : &#39;Saved&#39;));
+    return row;
+  });
+  $(&#39;galleryList&#39;).replaceChildren(...rows);
 }
 function renderRecentPrograms(){
-  const month = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit' }).format(new Date());
-  const programs = state.programs.filter(program =&gt; String(program.date).startsWith(month + '-'))
+  const month = new Intl.DateTimeFormat(&#39;sv-SE&#39;, { timeZone: &#39;Asia/Kolkata&#39;, year: &#39;numeric&#39;, month: &#39;2-digit&#39; }).format(new Date());
+  const programs = state.programs.filter(program =&gt; String(program.date).startsWith(month + &#39;-&#39;))
     .sort((first, second) =&gt; second.date.localeCompare(first.date));
-  const recent = $('recent');
-  if (!programs.length) { recent.textContent = 'No programs this month.'; return; }
-  const list = document.createElement('ol');
+  const recent = $(&#39;recent&#39;);
+  if (!programs.length) { recent.textContent = &#39;No programs this month.&#39;; return; }
+  const list = document.createElement(&#39;ol&#39;);
   for (const program of programs) {
-    const row = document.createElement('li');
-    row.textContent = program.name + ' · ' + program.date;
+    const row = document.createElement(&#39;li&#39;);
+    row.textContent = program.name + &#39; · &#39; + program.date;
     list.append(row);
   }
   recent.replaceChildren(list);
 }
-function render(){document.querySelectorAll('.programSelect').forEach(s=&gt;{let v=s.value;s.innerHTML='&lt;option value=&quot;&quot;&gt;Select program&lt;/option&gt;'+state.programs.map(p=&gt;`&lt;option value=&quot;${esc(p.id)}&quot;&gt;${esc(p.name)}&lt;/option&gt;`).join('');s.value=v});$('stats').innerHTML=[['Programs',state.programs.length],['Photos',state.media.filter(m=&gt;m.type==='photo').length],['YouTube Videos',publishedVideoCount],['Video Drafts',state.media.filter(m=&gt;m.type==='video').length]].map(([n,v])=&gt;`&lt;div class=&quot;card stat&quot;&gt;&lt;small&gt;${n}&lt;/small&gt;&lt;strong&gt;${v}&lt;/strong&gt;&lt;/div&gt;`).join('');renderRecentPrograms();renderSavedPrograms();let q=$('search').value.toLowerCase(),f=$('filter').value;renderMediaCards(q, f);renderGalleryCards();renderStudioHistory()}function removeProgram(id){if(state.media.some(m=&gt;m.program===id))return showMediaAdminError('Delete associated media first.');if(confirm('Delete this local program?')){state.programs=state.programs.filter(p=&gt;p.id!==id);log('Program deleted');persist()}}function removeMedia(id){if(confirm('Delete this local record? This does not affect Google Drive or YouTube.')){state.media=state.media.filter(m=&gt;m.id!==id);log('Local media deleted');persist()}}function toggle(id){let m=state.media.find(m=&gt;m.id===id);m.hidden=!m.hidden;persist()}function downloadPhoto(id){let m=state.media.find(m=&gt;m.id===id);let a=document.createElement('a');a.href=m.data;a.download=m.title.replace(/\.[^.]+$/,'')+'-watermarked.jpg';a.click()}
-const driveCategory = $('programForm').elements.category;
-let customCategory = '';
+function render(){document.querySelectorAll(&#39;.programSelect&#39;).forEach(s=&gt;{let v=s.value;s.innerHTML=&#39;&lt;option value=&quot;&quot;&gt;Select program&lt;/option&gt;&#39;+state.programs.map(p=&gt;`&lt;option value=&quot;${esc(p.id)}&quot;&gt;${esc(p.name)}&lt;/option&gt;`).join(&#39;&#39;);s.value=v});$(&#39;stats&#39;).innerHTML=[[&#39;Programs&#39;,state.programs.length],[&#39;Photos&#39;,state.media.filter(m=&gt;m.type===&#39;photo&#39;).length],[&#39;YouTube Videos&#39;,publishedVideoCount],[&#39;Social Posts&#39;,0],[&#39;Drafts&#39;,state.media.filter(m=&gt;m.type===&#39;video&#39;).length+countStudioSocialDraft()],[&#39;Published&#39;,publishedVideoCount]].map(([n,v])=&gt;`&lt;div class=&quot;card stat&quot;&gt;&lt;strong&gt;${v}&lt;/strong&gt;&lt;small&gt;${n}&lt;/small&gt;&lt;/div&gt;`).join(&#39;&#39;);renderRecentPrograms();renderSavedPrograms();let q=$(&#39;search&#39;).value.toLowerCase(),f=$(&#39;filter&#39;).value;renderMediaCards(q, f);renderGalleryCards();renderStudioHistory()}function removeProgram(id){if(state.media.some(m=&gt;m.program===id))return showMediaAdminError(&#39;Delete associated media first.&#39;);if(confirm(&#39;Delete this local program?&#39;)){state.programs=state.programs.filter(p=&gt;p.id!==id);log(&#39;Program deleted&#39;);persist()}}function removeMedia(id){if(confirm(&#39;Delete this local record? This does not affect Google Drive or YouTube.&#39;)){state.media=state.media.filter(m=&gt;m.id!==id);log(&#39;Local media deleted&#39;);persist()}}function toggle(id){let m=state.media.find(m=&gt;m.id===id);m.hidden=!m.hidden;persist()}function downloadPhoto(id){let m=state.media.find(m=&gt;m.id===id);let a=document.createElement(&#39;a&#39;);a.href=m.data;a.download=m.title.replace(/\.[^.]+$/,&#39;&#39;)+&#39;-watermarked.jpg&#39;;a.click()}
+const driveCategory = $(&#39;programForm&#39;).elements.category;
+let customCategory = &#39;&#39;;
 window.setDriveProgramCategories = names =&gt; {
   const previous = driveCategory.value;
-  driveCategory.replaceChildren(new Option('Select Drive category', ''), ...names.map(name =&gt; new Option(name, name)), new Option(customCategory || 'Add new category…', '__new'));
+  driveCategory.replaceChildren(new Option(&#39;Select Drive category&#39;, &#39;&#39;), ...names.map(name =&gt; new Option(name, name)), new Option(customCategory || &#39;Add new category…&#39;, &#39;__new&#39;));
   if ([...driveCategory.options].some(option =&gt; option.value === previous)) driveCategory.value = previous;
 };
-driveCategory.addEventListener('change', () =&gt; {
-  if (driveCategory.value !== '__new') return;
-  customCategory = (prompt('New category name') || '').trim().slice(0, 120);
-  driveCategory.options[driveCategory.options.length - 1].text = customCategory || 'Add new category…';
-  if (!customCategory) driveCategory.value = '';
+driveCategory.addEventListener(&#39;change&#39;, () =&gt; {
+  if (driveCategory.value !== &#39;__new&#39;) return;
+  customCategory = (prompt(&#39;New category name&#39;) || &#39;&#39;).trim().slice(0, 120);
+  driveCategory.options[driveCategory.options.length - 1].text = customCategory || &#39;Add new category…&#39;;
+  if (!customCategory) driveCategory.value = &#39;&#39;;
 });
-$('programForm').onsubmit = async event =&gt; {
+$(&#39;programForm&#39;).onsubmit = async event =&gt; {
   event.preventDefault();
   const form = event.currentTarget;
-  const button = form.querySelector('button');
-  const message = $('programSaveStatus');
+  const button = form.querySelector(&#39;button&#39;);
+  const message = $(&#39;programSaveStatus&#39;);
   const program = Object.fromEntries(new FormData(form));
   program.id = uid();
-  if (program.category === '__new') program.category = customCategory;
+  if (program.category === &#39;__new&#39;) program.category = customCategory;
   delete program.cover;
   button.disabled = true;
-  button.textContent = 'Processing...';
-  message.style.color = '';
-  message.textContent = 'Saving program...';
+  button.textContent = &#39;Processing...&#39;;
+  message.style.color = &#39;&#39;;
+  message.textContent = &#39;Saving program...&#39;;
   try {
     const cover = form.elements.cover.files[0];
-    if (cover &amp;&amp; (!cover.type.startsWith('image/') || cover.size &gt; 5 * 1024 * 1024)) throw Error('Choose an image up to 5 MB.');
+    if (cover &amp;&amp; (!cover.type.startsWith(&#39;image/&#39;) || cover.size &gt; 5 * 1024 * 1024)) throw Error(&#39;Choose an image up to 5 MB.&#39;);
     if (cover) program.coverData = await read(cover);
     state.programs.push(program);
     try { await save(); }
@@ -1188,19 +1799,20 @@ $('programForm').onsubmit = async event =&gt; {
     }
     render();
     form.reset();
-    message.textContent = 'Program successfully saved.';
+    message.textContent = &#39;Program successfully saved.&#39;;
   } catch (error) {
-    message.style.color = '#a92328';
+    message.style.color = &#39;#a92328&#39;;
     message.textContent = error.message;
   } finally {
     button.disabled = false;
-    button.textContent = 'Save program locally';
+    button.textContent = &#39;Save program locally&#39;;
   }
-};const read=f=&gt;new Promise((r,j)=&gt;{let x=new FileReader();x.onload=()=&gt;r(x.result);x.onerror=j;x.readAsDataURL(f)}),load=s=&gt;new Promise((r,j)=&gt;{let i=new Image();i.onload=()=&gt;r(i);i.onerror=j;i.src=s});$('logoFile').onchange=async e=&gt;{if(e.target.files[0]){logo=await read(e.target.files[0]);$('mark').innerHTML='';let i=new Image();i.src=logo;$('mark').append(i)}};$('previewFile').onchange=async e=&gt;{if(e.target.files[0]){$('previewImg').src=await read(e.target.files[0]);$('previewImg').hidden=false;$('previewText').hidden=true}};function updateMark(){let o=$('opacity').value,z=$('logoSize').value,p=$('position').value,m=$('mark');$('opacityText').textContent=o;$('sizeText').textContent=z;m.style.opacity=o/100;m.style.width=z+'%';m.style.left=p.endsWith('l')?'2%':'auto';m.style.right=p.endsWith('r')?'2%':'auto';m.style.top=p.startsWith('t')?'2%':'auto';m.style.bottom=p.startsWith('b')?'2%':'auto'}function resetMark(){$('opacity').value=40;$('logoSize').value=18;$('position').value='br';updateMark()}let photoUploadBusy = false;
+};const read=f=&gt;new Promise((r,j)=&gt;{let x=new FileReader();x.onload=()=&gt;r(x.result);x.onerror=j;x.readAsDataURL(f)}),load=s=&gt;new Promise((r,j)=&gt;{let i=new Image();i.onload=()=&gt;r(i);i.onerror=j;i.src=s});$(&#39;logoFile&#39;).onchange=async e=&gt;{if(e.target.files[0]){logo=await read(e.target.files[0]);$(&#39;mark&#39;).innerHTML=&#39;&#39;;let i=new Image();i.src=logo;$(&#39;mark&#39;).append(i);i.addEventListener(&#39;load&#39;,updateMark,{once:true})}};$(&#39;previewFile&#39;).onchange=async e=&gt;{if(e.target.files[0]){const file=e.target.files[0];const src=await read(e.target.files[0]);let image;try{image=await load(src)}catch{if(e.target.files[0]===file)showMediaAdminError(&#39;The preview photo could not be opened.&#39;);return}if(e.target.files[0]!==file)return;const ratio=image.naturalWidth/image.naturalHeight;const frame=$(&#39;preview&#39;);frame.style.setProperty(&#39;--preview-ratio&#39;,ratio);frame.style.setProperty(&#39;--preview-width&#39;,Math.min(900,520*ratio)+&#39;px&#39;);const preview=$(&#39;previewImg&#39;);preview.onload=updateMark;preview.src=src;preview.hidden=false;$(&#39;previewText&#39;).hidden=true}};function updateMark(){document.getElementById(&#39;upload-logo-width&#39;).value=document.getElementById(&#39;logoSize&#39;).value;document.getElementById(&#39;upload-logo-width-value&#39;).value=document.getElementById(&#39;logoSize&#39;).value+&#39;%&#39;;let o=$(&#39;opacity&#39;).value,z=$(&#39;logoSize&#39;).value,p=$(&#39;position&#39;).value,m=$(&#39;mark&#39;);$(&#39;opacityText&#39;).textContent=o;$(&#39;sizeText&#39;).textContent=z;m.style.opacity=o/100;const picture=$(&#39;previewImg&#39;), badge=m.querySelector(&#39;img&#39;);const capped=picture.naturalWidth&amp;&amp;badge?.naturalHeight ? Math.min(Number(z),80*picture.naturalHeight/picture.naturalWidth*badge.naturalWidth/badge.naturalHeight) : z;m.style.width=capped+&#39;%&#39;;m.style.left=p.endsWith(&#39;l&#39;)?&#39;2%&#39;:&#39;auto&#39;;m.style.right=p.endsWith(&#39;r&#39;)?&#39;2%&#39;:&#39;auto&#39;;m.style.top=p.startsWith(&#39;t&#39;)?&#39;2%&#39;:&#39;auto&#39;;m.style.bottom=p.startsWith(&#39;b&#39;)?&#39;2%&#39;:&#39;auto&#39;}function resetMark(){$(&#39;opacity&#39;).value=40;$(&#39;logoSize&#39;).value=18;$(&#39;position&#39;).value=&#39;br&#39;;updateMark()}let photoUploadBusy = false;
 function setPhotoUploadBusy(busy) {
   photoUploadBusy = busy;
-  $('uploadProgramPhotos').disabled = busy;
-  $('retryPhotoUpload').disabled = busy;
+  $(&#39;uploadProgramPhotos&#39;).disabled = busy;
+  $(&#39;retryPhotoUpload&#39;).disabled = busy;
+  $(&#39;clearPhotoUpload&#39;).disabled = busy;
 }
 async function uploadPendingPhotos(photos) {
   let sent = 0, failed = 0, lastError = &quot;&quot;;
@@ -1219,220 +1831,240 @@ async function uploadPendingPhotos(photos) {
       failed++;
       lastError = error.message || &quot;Drive upload failed.&quot;;
     }
-    $('photoProgress').value = (sent + failed) / photos.length * 100;
-    $('photoStatus').textContent = &quot;Uploaded &quot; + sent + &quot; of &quot; + photos.length + &quot; photos to Google Drive.&quot;;
+    $(&#39;photoProgress&#39;).value = (sent + failed) / photos.length * 100;
+    $(&#39;photoStatus&#39;).textContent = &quot;Uploaded &quot; + sent + &quot; of &quot; + photos.length + &quot; photos to Google Drive.&quot;;
   }
   await save();
-  $('photoStatus').textContent = sent + &quot; uploaded to Google Drive.&quot; +
+  $(&#39;photoStatus&#39;).textContent = sent + &quot; uploaded to Google Drive.&quot; +
     (failed ? &quot; &quot; + failed + &quot; pending. &quot; + lastError + &quot; Use Retry pending uploads.&quot; : &quot;&quot;);
   render();
 }
 async function retryDrivePhotos() {
   if (photoUploadBusy) return;
-  const program = $('photoProgram').value;
+  const program = $(&#39;photoProgram&#39;).value;
   const pending = state.media.filter(photo =&gt; photo.program === program &amp;&amp; photo.drivePending);
-  if (!pending.length) { $('photoStatus').textContent = &quot;No pending uploads for the selected program.&quot;; return; }
-  if (!$('photoConsent').checked) { $('photoStatus').textContent = &quot;Confirm permission before retrying.&quot;; return; }
+  if (!pending.length) { $(&#39;photoStatus&#39;).textContent = &quot;No pending uploads for the selected program.&quot;; return; }
+  if (!$(&#39;photoConsent&#39;).checked) { $(&#39;photoStatus&#39;).textContent = &quot;Confirm permission before retrying.&quot;; return; }
   setPhotoUploadBusy(true);
   try { await uploadPendingPhotos(pending); }
-  catch (error) { $('photoStatus').style.color = '#a92328'; $('photoStatus').textContent = error.message; }
+  catch (error) { $(&#39;photoStatus&#39;).style.color = &#39;#a92328&#39;; $(&#39;photoStatus&#39;).textContent = error.message; }
   finally { setPhotoUploadBusy(false); }
 }
 async function processPhotos() {
   if (photoUploadBusy) return;
-  const program = $('photoProgram').value;
-  const files = [...$('photoFiles').files];
-  const applyMark = $('photoWatermark').checked;
-  if (!program || !files.length || (applyMark &amp;&amp; !logo) || !$('photoConsent').checked) {
-    $('photoStatus').textContent = &quot;Select a program and photos, confirm permission, and load a logo if the watermark is enabled.&quot;;
+  const program = $(&#39;photoProgram&#39;).value;
+  const files = [...$(&#39;photoFiles&#39;).files];
+  const applyMark = $(&#39;photoWatermark&#39;).checked;
+  const backup = $(&#39;photoDriveDestination&#39;).checked, gallery = $(&#39;photoGalleryDestination&#39;).checked;
+  if (!backup &amp;&amp; !gallery) { $(&#39;photoStatus&#39;).textContent = &#39;Select Google Drive photo backup or Studio Photo Gallery.&#39;; return; }
+  if (!program || !files.length || (applyMark &amp;&amp; !logo) || !$(&#39;photoConsent&#39;).checked) {
+    $(&#39;photoStatus&#39;).textContent = &quot;Select a program and photos, confirm permission, and load a logo if the watermark is enabled.&quot;;
     return;
   }
   setPhotoUploadBusy(true);
   const added = [];
   try {
-    $('photoProgress').value = 0;
-    $('photoStatus').style.color = '';
-    $('photoStatus').textContent = applyMark ? 'Applying watermark...' : 'Preparing photos...';
+    $(&#39;photoProgress&#39;).value = 0;
+    $(&#39;photoStatus&#39;).style.color = &#39;&#39;;
+    $(&#39;photoStatus&#39;).textContent = applyMark ? &#39;Applying watermark...&#39; : &#39;Preparing photos...&#39;;
     const l = applyMark ? await load(logo) : null;
     for (let i = 0; i &lt; files.length; i++) {
-      let f=files[i],im=await load(await read(f)),c=document.createElement('canvas'),scale=Math.min(1,2400/Math.max(im.width,im.height));c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);let ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);if(l){let w=c.width*$('logoSize').value/100,h=w*l.height/l.width;if(h&gt;c.height*.8){h=c.height*.8;w=h*l.width/l.height}let pos=$('position').value;ctx.globalAlpha=$('opacity').value/100;ctx.drawImage(l,pos.endsWith('r')?c.width*.98-w:c.width*.02,pos.startsWith('b')?c.height*.98-h:c.height*.02,w,h);}
-      added.push({ id: uid(), program, type: 'photo', title: f.name, data: c.toDataURL('image/jpeg', .9), watermarked: applyMark, drivePending: true });
+      let f=files[i],im=await load(await read(f)),c=document.createElement(&#39;canvas&#39;),scale=Math.min(1,2400/Math.max(im.width,im.height));c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);let ctx=c.getContext(&#39;2d&#39;);ctx.fillStyle=&#39;white&#39;;ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);if(l){let w=c.width*$(&#39;logoSize&#39;).value/100,h=w*l.height/l.width;if(h&gt;c.height*.8){h=c.height*.8;w=h*l.width/l.height}let pos=$(&#39;position&#39;).value;ctx.globalAlpha=$(&#39;opacity&#39;).value/100;ctx.drawImage(l,pos.endsWith(&#39;r&#39;)?c.width*.98-w:c.width*.02,pos.startsWith(&#39;b&#39;)?c.height*.98-h:c.height*.02,w,h);}
+      added.push({ id: uid(), program, type: &#39;photo&#39;, title: f.name, data: c.toDataURL(&#39;image/jpeg&#39;, .9), watermarked: applyMark, drivePending: backup, gallery });
     }
     state.media.push(...added);
     await save();
-    await uploadPendingPhotos(added);
-    $('photoFiles').value = &quot;&quot;;
+    if (backup) await uploadPendingPhotos(added);
+    else { $(&#39;photoProgress&#39;).value = 100; $(&#39;photoStatus&#39;).textContent = &#39;Photos added to the Studio gallery.&#39;; render(); }
+    $(&#39;photoFiles&#39;).value = &quot;&quot;;
   } catch (error) {
-    $('photoStatus').style.color = '#a92328';
-    $('photoStatus').textContent = &quot;Photo processing or local save failed: &quot; + error.message;
+    $(&#39;photoStatus&#39;).style.color = &#39;#a92328&#39;;
+    $(&#39;photoStatus&#39;).textContent = &quot;Photo processing or local save failed: &quot; + error.message;
   } finally {
     setPhotoUploadBusy(false);
   }
 }
-$('videoFile').onchange=e=&gt;{if(e.target.files[0]){let v=$('videoPreview');if(v.src.startsWith('blob:'))URL.revokeObjectURL(v.src);v.src=URL.createObjectURL(e.target.files[0]);v.style.display='block'}};$('videoForm').onsubmit = async event =&gt; {
+$(&#39;videoFile&#39;).onchange=e=&gt;{if(e.target.files[0]){let v=$(&#39;videoPreview&#39;);if(v.src.startsWith(&#39;blob:&#39;))URL.revokeObjectURL(v.src);v.src=URL.createObjectURL(e.target.files[0]);v.style.display=&#39;block&#39;}};$(&#39;videoForm&#39;).onsubmit = async event =&gt; {
    event.preventDefault();
    const form = event.currentTarget;
-   const button = form.querySelector('button[type=submit],button:not([type])');
-   const status = $('videoDraftStatus');
+   const button = form.querySelector(&#39;button[type=submit],button:not([type])&#39;);
+   const status = $(&#39;videoDraftStatus&#39;);
    const draft = Object.fromEntries(new FormData(form));
    delete draft.file;
    draft.id = uid();
-   draft.type = 'video';
-   draft.filename = $('videoFile').files[0]?.name || '';
-   draft.thumbnailName = $('thumbFile').files[0]?.name || '';
+   draft.type = &#39;video&#39;;
+   draft.filename = $(&#39;videoFile&#39;).files[0]?.name || &#39;&#39;;
+   draft.thumbnailName = $(&#39;thumbFile&#39;).files[0]?.name || &#39;&#39;;
    const previousLabel = button.textContent;
    button.disabled = true;
-   button.textContent = 'Processing...';
-   status.style.color = '';
-   status.textContent = 'Saving draft...';
+   button.textContent = &#39;Processing...&#39;;
+   status.style.color = &#39;&#39;;
+   status.textContent = &#39;Saving draft...&#39;;
    state.media.push(draft);
    try {
      await save();
      render();
-     status.textContent = 'Draft successfully saved in this browser.';
+     status.textContent = &#39;Draft successfully saved in this browser.&#39;;
    } catch (error) {
      state.media = state.media.filter(item =&gt; item.id !== draft.id);
-     status.style.color = '#a92328';
-     status.textContent = 'Draft could not be saved: ' + error.message;
+     status.style.color = &#39;#a92328&#39;;
+     status.textContent = &#39;Draft could not be saved: &#39; + error.message;
    } finally {
      button.disabled = false;
      button.textContent = previousLabel;
    }
  };
- function caption(){let p=state.programs.find(p=&gt;p.id===$('socialProgram').value);if(!p)return showMediaAdminError('Select program');let t={English:`Together for a better tomorrow. Sarvahit Charitable Trust organized ${p.name} at ${p.location}. Thank you to everyone who supported this initiative.`,Hindi:`एक बेहतर कल की ओर। सर्वहित चैरिटेबल ट्रस्ट ने ${p.location} में ${p.name} कार्यक्रम आयोजित किया। सभी सहयोगियों का धन्यवाद।`,Marathi:`उज्ज्वल उद्यासाठी एकत्र. सर्वहित चॅरिटेबल ट्रस्टने ${p.location} येथे ${p.name} कार्यक्रम आयोजित केला. सर्व सहकाऱ्यांचे मनःपूर्वक आभार.`};$('caption').value=t[$('language').value]+'\n\n#SarvahitCharitableTrust #SocialWork #TogetherForGood'}async function copyCaption(){try{await navigator.clipboard.writeText($('caption').value)}catch{ $('caption').select();showMediaAdminError('Select and copy the caption manually.')}}function exportData(){let data={...state,media:state.media.map(({data,...m})=&gt;m)};let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='sarvahit-media-metadata.json';a.click();setTimeout(()=&gt;URL.revokeObjectURL(a.href),1000)}try{let r=indexedDB.open('sarvahit-media-studio',1);r.onupgradeneeded=()=&gt;r.result.createObjectStore('data');r.onsuccess=()=&gt;{db=r.result;let g=db.transaction('data').objectStore('data').get('state');g.onsuccess=()=&gt;{if(g.result)state=g.result;render()}};r.onerror=()=&gt;showMediaAdminError('Browser storage unavailable; changes are temporary.')}catch(e){showMediaAdminError('Browser storage unavailable; changes are temporary.')}go('dashboard');
+ function caption(){let p=state.programs.find(p=&gt;p.id===$(&#39;socialProgram&#39;).value);if(!p)return showMediaAdminError(&#39;Select program&#39;);let t={English:`Together for a better tomorrow. Sarvahit Charitable Trust organized ${p.name} at ${p.location}. Thank you to everyone who supported this initiative.`,Hindi:`एक बेहतर कल की ओर। सर्वहित चैरिटेबल ट्रस्ट ने ${p.location} में ${p.name} कार्यक्रम आयोजित किया। सभी सहयोगियों का धन्यवाद।`,Marathi:`उज्ज्वल उद्यासाठी एकत्र. सर्वहित चॅरिटेबल ट्रस्टने ${p.location} येथे ${p.name} कार्यक्रम आयोजित केला. सर्व सहकाऱ्यांचे मनःपूर्वक आभार.`};$(&#39;caption&#39;).value=t[$(&#39;language&#39;).value]+&#39;\n\n#SarvahitCharitableTrust #SocialWork #TogetherForGood&#39;}async function copyCaption(){try{await navigator.clipboard.writeText($(&#39;caption&#39;).value)}catch{ $(&#39;caption&#39;).select();showMediaAdminError(&#39;Select and copy the caption manually.&#39;)}}function exportData(){let data={...state,media:state.media.map(({data,...m})=&gt;m)};let a=document.createElement(&#39;a&#39;);a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:&#39;application/json&#39;}));a.download=&#39;sarvahit-media-metadata.json&#39;;a.click();setTimeout(()=&gt;URL.revokeObjectURL(a.href),1000)}try{let r=indexedDB.open(&#39;sarvahit-media-studio&#39;,1);r.onupgradeneeded=()=&gt;r.result.createObjectStore(&#39;data&#39;);r.onsuccess=()=&gt;{db=r.result;let g=db.transaction(&#39;data&#39;).objectStore(&#39;data&#39;).get(&#39;state&#39;);g.onsuccess=()=&gt;{if(g.result)state=g.result;render()}};r.onerror=()=&gt;showMediaAdminError(&#39;Browser storage unavailable; changes are temporary.&#39;)}catch(e){showMediaAdminError(&#39;Browser storage unavailable; changes are temporary.&#39;)}go(&#39;dashboard&#39;);
 function showMediaAdminError(message){parent.showAdminError(message,document)}
 &lt;/script&gt;&lt;!-- Integration contract: authenticate admin server-side with Supabase JWT/RLS; private original media storage; Drive folder Year YYYY / program ID and name / Original Photos, Watermarked Photos, Original Videos, Watermarked Videos, Thumbnails; server-side OAuth tokens; resumable uploads; FFmpeg worker overlays transparent logo at 40% opacity bottom right; YouTube Data API upload/update/delete with explicit confirmation; persist provider IDs and audit trail; use authorized consent, retry and job status; never expose service keys. Keep originals and processed copies separate. --&gt; &lt;script&gt;
-function saveBlob(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=&gt;URL.revokeObjectURL(a.href),2000)}
+function saveBlob(blob,name){let a=document.createElement(&#39;a&#39;);a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=&gt;URL.revokeObjectURL(a.href),2000)}
 function cover(ctx,im,x,y,w,h){let r=Math.max(w/im.width,h/im.height);ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.drawImage(im,x+(w-im.width*r)/2,y+(h-im.height*r)/2,im.width*r,im.height*r);ctx.restore()}
-async function stamp(ctx,w,h,loadedLogo){if(!logo)throw Error('Upload original Trust logo in Watermark Settings first');let im=loadedLogo||await load(logo),a=w*.18,b=a*im.height/im.width;if(b&gt;h*.8){b=h*.8;a=b*im.width/im.height}ctx.save();ctx.globalAlpha=.4;ctx.drawImage(im,w*.98-a,h*.98-b,a,b);ctx.restore()}
-async function makeArt(){try{let fs=[...$('studioPhotos').files];if(!fs.length)throw Error('Choose photos');let c=$('art'),[w,h]=$('studioFormat').value.split(',').map(Number);c.width=w;c.height=h;let x=c.getContext('2d');x.fillStyle='#173f35';x.fillRect(0,0,w,h);let ims=await Promise.all(fs.slice(0,9).map(async f=&gt;load(await read(f))));let n=$('studioFormat').selectedIndex===3?ims.length:1,cols=Math.ceil(Math.sqrt(n)),rows=Math.ceil(n/cols);for(let i=0;i&lt;n;i++)cover(x,ims[i],i%cols*w/cols,Math.floor(i/cols)*h*.76/rows,w/cols,h*.76/rows);x.fillStyle='white';x.font=`bold ${Math.round(w*.042)}px sans-serif`;x.fillText($('studioTitle').value,w*.05,h*.84,w*.9);x.fillStyle='#e8d9ae';x.font=`${Math.round(w*.026)}px sans-serif`;x.fillText('SARVAHIT CHARITABLE TRUST',w*.05,h*.92,w*.68);await stamp(x,w,h);c.hidden=false;$('studioStatus').textContent='Artwork ready.'}catch(e){$('studioStatus').textContent=e.message}}
-function downloadArt(){if(!$('art').width||!logo)return; $('art').toBlob(b=&gt;saveBlob(b,'sarvahit-artwork.png'))}
-async function recordCanvas(canvas, draw, duration, audio, finished = () =&gt; false) {
-  if (!window.MediaRecorder || !canvas.captureStream) throw Error('Video recording is unavailable in this browser.');
+async function stamp(ctx,w,h,loadedLogo){if(!logo)throw Error(&#39;Upload original Trust logo in Watermark Settings first&#39;);let im=loadedLogo||await load(logo),a=w*.18,b=a*im.height/im.width;if(b&gt;h*.8){b=h*.8;a=b*im.width/im.height}ctx.save();ctx.globalAlpha=.4;ctx.drawImage(im,w*.98-a,h*.98-b,a,b);ctx.restore()}
+async function makeArt(){try{let fs=[...$(&#39;studioPhotos&#39;).files];if(!fs.length)throw Error(&#39;Choose photos&#39;);let c=$(&#39;art&#39;),[w,h]=$(&#39;studioFormat&#39;).value.split(&#39;,&#39;).map(Number);c.width=w;c.height=h;let x=c.getContext(&#39;2d&#39;);x.fillStyle=&#39;#173f35&#39;;x.fillRect(0,0,w,h);let ims=await Promise.all(fs.slice(0,9).map(async f=&gt;load(await read(f))));let n=$(&#39;studioFormat&#39;).selectedIndex===3?ims.length:1,cols=Math.ceil(Math.sqrt(n)),rows=Math.ceil(n/cols);for(let i=0;i&lt;n;i++)cover(x,ims[i],i%cols*w/cols,Math.floor(i/cols)*h*.76/rows,w/cols,h*.76/rows);x.fillStyle=&#39;white&#39;;x.font=`bold ${Math.round(w*.042)}px sans-serif`;x.fillText($(&#39;studioTitle&#39;).value,w*.05,h*.84,w*.9);x.fillStyle=&#39;#e8d9ae&#39;;x.font=`${Math.round(w*.026)}px sans-serif`;x.fillText(&#39;SARVAHIT CHARITABLE TRUST&#39;,w*.05,h*.92,w*.68);await stamp(x,w,h);c.hidden=false;$(&#39;studioStatus&#39;).textContent=&#39;Artwork ready.&#39;}catch(e){$(&#39;studioStatus&#39;).textContent=e.message}}
+function downloadArt(){if(!$(&#39;art&#39;).width||!logo)return; $(&#39;art&#39;).toBlob(b=&gt;saveBlob(b,&#39;sarvahit-artwork.png&#39;))}
+async function recordCanvas(canvas, draw, duration, audio, finished = () =&gt; false, startAudio) {
+  if (!window.MediaRecorder || !canvas.captureStream) throw Error(&#39;Video recording is unavailable in this browser.&#39;);
   await draw(0);
   const stream = canvas.captureStream(25);
   let recorder;
   try {
     if (audio) audio.getAudioTracks().forEach(track =&gt; stream.addTrack(track));
-    const mimeType = ['video/webm;codecs=vp8', 'video/webm;codecs=vp9', 'video/mp4'].find(type =&gt; MediaRecorder.isTypeSupported?.(type));
+    const mimeType = [&#39;video/webm;codecs=vp8&#39;, &#39;video/webm;codecs=vp9&#39;, &#39;video/mp4&#39;].find(type =&gt; MediaRecorder.isTypeSupported?.(type));
     recorder = new MediaRecorder(stream, { videoBitsPerSecond: 3500000, ...(mimeType ? { mimeType } : {}) });
     const chunks = [];
     let failure;
     recorder.ondataavailable = event =&gt; { if (event.data.size) chunks.push(event.data); };
-    recorder.onerror = event =&gt; { failure = event.error || Error('Video recording failed.'); };
+    recorder.onerror = event =&gt; { failure = event.error || Error(&#39;Video recording failed.&#39;); };
     const stopped = new Promise(resolve =&gt; { recorder.onstop = resolve; });
     recorder.start(500);
+    startAudio?.();
     const track = stream.getVideoTracks()[0];
     const start = performance.now();
-    while (performance.now() - start &lt; duration &amp;&amp; !failure &amp;&amp; !finished() &amp;&amp; recorder.state !== 'inactive') {
+    while (performance.now() - start &lt; duration &amp;&amp; !failure &amp;&amp; !finished() &amp;&amp; recorder.state !== &#39;inactive&#39;) {
       await draw(Math.min(duration - 1, performance.now() - start) / 1000);
       track.requestFrame?.();
       await new Promise(resolve =&gt; setTimeout(resolve, 40));
     }
-    if (recorder.state !== 'inactive') recorder.stop();
+    if (recorder.state !== &#39;inactive&#39;) recorder.stop();
     await stopped;
     if (failure) throw failure;
-    const blob = new Blob(chunks, { type: recorder.mimeType || chunks[0]?.type || 'video/webm' });
-    if (blob.size &lt; 2048) throw Error('The browser recorded too little video data. Keep Production Studio visible and regenerate the preview.');
+    const blob = new Blob(chunks, { type: recorder.mimeType || chunks[0]?.type || &#39;video/webm&#39; });
+    if (blob.size &lt; 2048) throw Error(&#39;The browser recorded too little video data. Keep Production Studio visible and regenerate the preview.&#39;);
     return blob;
   } finally {
-    if (recorder &amp;&amp; recorder.state !== 'inactive') recorder.stop();
+    if (recorder &amp;&amp; recorder.state !== &#39;inactive&#39;) recorder.stop();
     stream.getTracks().forEach(track =&gt; track.stop());
   }
 }
 let reelBusy = false;
-let reelPreviewUrl = '';
+let reelPreviewUrl = &#39;&#39;;
 let reelPreviewBlob;
 function clearReelPreview() {
-  const preview = $('reel-preview');
+  const preview = $(&#39;reel-preview&#39;);
   if (reelPreviewUrl) URL.revokeObjectURL(reelPreviewUrl);
-  reelPreviewUrl = '';
+  reelPreviewUrl = &#39;&#39;;
   reelPreviewBlob = undefined;
   preview.pause();
-  preview.removeAttribute('src');
+  preview.removeAttribute(&#39;src&#39;);
   preview.load();
-  if ($('reel-preview-panel').open) $('reel-preview-panel').close();
-  $('reel-download').disabled = true;
+  if ($(&#39;reel-preview-panel&#39;).open) $(&#39;reel-preview-panel&#39;).close();
+  $(&#39;reel-download&#39;).disabled = true;
 }
-$('reel-preview-panel').addEventListener('close', () =&gt; {
-  if (!$('reel-preview-panel').open) clearReelPreview();
+$(&#39;reel-preview-panel&#39;).addEventListener(&#39;close&#39;, () =&gt; {
+  if (!$(&#39;reel-preview-panel&#39;).open) clearReelPreview();
 });
-$('reel-preview').addEventListener('loadeddata', () =&gt; {
-  if (!reelPreviewBlob || !$('reel-preview').videoWidth) return;
-  $('reel-download').disabled = false;
-  if (!$('reel-preview-panel').open) $('reel-preview-panel').showModal();
-  $('studioStatus').style.color = '';
-  $('studioStatus').textContent = 'Slideshow successfully generated. Play it to check the effects before downloading.';
+$(&#39;reel-preview&#39;).addEventListener(&#39;loadeddata&#39;, () =&gt; {
+  if (!reelPreviewBlob || !$(&#39;reel-preview&#39;).videoWidth) return;
+  $(&#39;reel-download&#39;).disabled = false;
+  if (!$(&#39;reel-preview-panel&#39;).open) $(&#39;reel-preview-panel&#39;).showModal();
+  $(&#39;studioStatus&#39;).style.color = &#39;&#39;;
+  $(&#39;studioStatus&#39;).textContent = &#39;Slideshow successfully generated. Play it to check the effects before downloading.&#39;;
 });
-$('reel-preview').addEventListener('error', () =&gt; {
+$(&#39;reel-preview&#39;).addEventListener(&#39;error&#39;, () =&gt; {
   if (!reelPreviewBlob) return;
   clearReelPreview();
-  $('studioStatus').style.color = '#a92328';
-  $('studioStatus').textContent = 'The recorded video could not be played. Generate the preview again.';
+  $(&#39;studioStatus&#39;).style.color = &#39;#a92328&#39;;
+  $(&#39;studioStatus&#39;).textContent = &#39;The recorded video could not be played. Generate the preview again.&#39;;
 });
-$('reel-download').addEventListener('click', () =&gt; {
-  if (!reelPreviewBlob || $('reel-download').disabled) return;
-  saveBlob(reelPreviewBlob, 'sarvahit-slideshow.' + (reelPreviewBlob.type.includes('mp4') ? 'mp4' : 'webm'));
-  clearStudioInputs($('production'));
-  $('studioStatus').textContent = 'Slideshow download started.';
+$(&#39;reel-download&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+  if (!reelPreviewBlob || $(&#39;reel-download&#39;).disabled) return;
+  saveBlob(reelPreviewBlob, &#39;sarvahit-slideshow.&#39; + (reelPreviewBlob.type.includes(&#39;mp4&#39;) ? &#39;mp4&#39; : &#39;webm&#39;));
+  clearStudioInputs($(&#39;production&#39;));
+  $(&#39;media-audio-file&#39;).value = &#39;&#39;;
+  $(&#39;media-audio-rights&#39;).checked = false;
+  $(&#39;studioStatus&#39;).textContent = &#39;Slideshow download started.&#39;;
 });
-for (const id of ['studioFormat','studioPhotos','studio-resolution','studio-fit','studio-border','studio-overlay-text','reel-transition','reel-fx']) {
-  $(id).addEventListener('change', () =&gt; {
+for (const id of [&#39;studioFormat&#39;,&#39;studioPhotos&#39;,&#39;studio-resolution&#39;,&#39;studio-fit&#39;,&#39;studio-border&#39;,&#39;studio-overlay-text&#39;,&#39;reel-transition&#39;,&#39;reel-fx&#39;]) {
+  $(id).addEventListener(&#39;change&#39;, () =&gt; {
     if (!reelPreviewBlob || reelBusy) return;
     clearReelPreview();
-    $('studioStatus').textContent = 'Generate a new preview to apply these changes.';
+    $(&#39;studioStatus&#39;).textContent = &#39;Generate a new preview to apply these changes.&#39;;
   });
 }
 function updateReelOptions() {
-  const isStory = $('studioFormat').value === '1080,1920';
-  $('reel-options').hidden = !isStory;
-  $('make-reel').hidden = !isStory;
-  $('make-reel').disabled = !isStory || reelBusy;
+  const isStory = $(&#39;studioFormat&#39;).value === &#39;1080,1920&#39;;
+  $(&#39;reel-options&#39;).hidden = !isStory;
+  $(&#39;make-reel&#39;).hidden = !isStory;
+  $(&#39;make-reel&#39;).disabled = !isStory || reelBusy;
 }
 async function makeReel() {
-  if (reelBusy || $('studioFormat').value !== '1080,1920') return;
+  if (reelBusy || $(&#39;studioFormat&#39;).value !== &#39;1080,1920&#39;) return;
   reelBusy = true;
   clearReelPreview();
   updateReelOptions();
+  let audioContext;
   try {
-    const files = [...$('studioPhotos').files];
-    if (!files.length || !logo) throw Error('Choose photos and a Trust logo.');
+    const soundtrack = $(&quot;media-audio-file&quot;).files[0];
+    let audioSource, audioOutput;
+    if (soundtrack) {
+      if (!$(&quot;media-audio-rights&quot;).checked) throw Error(&quot;Confirm permission to reuse the selected audio.&quot;);
+      audioContext = new AudioContext();
+      await audioContext.resume();
+      audioSource = audioContext.createBufferSource();
+      audioSource.buffer = await audioContext.decodeAudioData(await soundtrack.arrayBuffer());
+      const volume = audioContext.createGain();
+      volume.gain.value = Number($(&quot;media-audio-volume&quot;).value) / 100;
+      audioOutput = audioContext.createMediaStreamDestination();
+      audioSource.connect(volume).connect(audioOutput);
+    }
+    const files = [...$(&#39;studioPhotos&#39;).files];
+    if (!files.length || !logo) throw Error(&#39;Choose photos and a Trust logo.&#39;);
     const images = await Promise.all(files.map(async file =&gt; load(await read(file))));
     const mark = await load(logo);
-    const transition = $('reel-transition').value;
-    const effect = $('reel-fx').value;
-    const canvas = document.createElement('canvas'), [w, height] = studioDimensions();
+    const transition = $(&#39;reel-transition&#39;).value;
+    const effect = $(&#39;reel-fx&#39;).value;
+    const canvas = document.createElement(&#39;canvas&#39;), [w, height] = studioDimensions();
     canvas.width = w; canvas.height = height;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext(&#39;2d&#39;);
     const draw = (image, x, y, progress, alpha = 1) =&gt; {
       ctx.save();
       ctx.globalAlpha = alpha;
-      const filters = {mono:'grayscale(100%)', warm:'sepia(30%) saturate(120%)', cool:'sepia(20%) hue-rotate(165deg)', vintage:'sepia(65%) contrast(85%)', bold:'contrast(145%) saturate(115%)'};
-      ctx.filter = filters[effect] || 'none';
-      const zoom = effect === 'zoom' ? 1 + progress * .12 : 1;
+      const filters = {mono:&#39;grayscale(100%)&#39;, warm:&#39;sepia(30%) saturate(120%)&#39;, cool:&#39;sepia(20%) hue-rotate(165deg)&#39;, vintage:&#39;sepia(65%) contrast(85%)&#39;, bold:&#39;contrast(145%) saturate(115%)&#39;};
+      ctx.filter = filters[effect] || &#39;none&#39;;
+      const zoom = effect === &#39;zoom&#39; ? 1 + progress * .12 : 1;
       studioFit(ctx, image, x - (zoom - 1) * w / 2, y - (zoom - 1) * height / 2, w * zoom, height * zoom);
       ctx.restore();
     };
-    $('studioStatus').style.color = '';
-    $('studioStatus').textContent = 'Processing slideshow...';
+    $(&#39;studioStatus&#39;).style.color = &#39;&#39;;
+    $(&#39;studioStatus&#39;).textContent = &#39;Processing slideshow...&#39;;
     const result = await recordCanvas(canvas, async time =&gt; {
       const index = Math.min(images.length - 1, Math.floor(time / 3));
       const progress = (time % 3) / 3;
-      const mix = index &amp;&amp; transition !== 'cut' ? Math.min(1, (time % 3) / .6) : 1;
-      ctx.fillStyle = '#111'; ctx.fillRect(0, 0, w, height);
-      if (mix &lt; 1 &amp;&amp; ['slide','up'].includes(transition)) {
-        const dx = transition === 'slide' ? w : 0;
-        const dy = transition === 'up' ? height : 0;
+      const mix = index &amp;&amp; transition !== &#39;cut&#39; ? Math.min(1, (time % 3) / .6) : 1;
+      ctx.fillStyle = &#39;#111&#39;; ctx.fillRect(0, 0, w, height);
+      if (mix &lt; 1 &amp;&amp; [&#39;slide&#39;,&#39;up&#39;].includes(transition)) {
+        const dx = transition === &#39;slide&#39; ? w : 0;
+        const dy = transition === &#39;up&#39; ? height : 0;
         draw(images[index - 1], -dx * mix, -dy * mix, 1);
         draw(images[index], dx * (1 - mix), dy * (1 - mix), progress);
-      } else if (mix &lt; 1 &amp;&amp; transition === 'dip') {
+      } else if (mix &lt; 1 &amp;&amp; transition === &#39;dip&#39;) {
         if (mix &lt; .5) draw(images[index - 1], 0, 0, 1, 1 - mix * 2);
         else draw(images[index], 0, 0, progress, mix * 2 - 1);
-      } else if (mix &lt; 1 &amp;&amp; ['wipe','iris'].includes(transition)) {
+      } else if (mix &lt; 1 &amp;&amp; [&#39;wipe&#39;,&#39;iris&#39;].includes(transition)) {
         draw(images[index - 1], 0, 0, 1);
         ctx.save();
         ctx.beginPath();
-        if (transition === 'wipe') ctx.rect(0, 0, w * mix, height);
+        if (transition === &#39;wipe&#39;) ctx.rect(0, 0, w * mix, height);
         else ctx.arc(w / 2, height / 2, Math.hypot(w / 2, height / 2) * mix, 0, 2 * Math.PI);
         ctx.clip();
         draw(images[index], 0, 0, progress);
@@ -1441,39 +2073,40 @@ async function makeReel() {
         if (mix &lt; 1) draw(images[index - 1], 0, 0, 1);
         draw(images[index], 0, 0, progress, mix);
       }
-      if (effect === 'vignette') {
+      if (effect === &#39;vignette&#39;) {
         const gradient = ctx.createRadialGradient(w / 2,height / 2,w * .2,w / 2,height / 2,height * .57);
-        gradient.addColorStop(0,'transparent');
-        gradient.addColorStop(1,'rgba(0,0,0,.62)');
+        gradient.addColorStop(0,&#39;transparent&#39;);
+        gradient.addColorStop(1,&#39;rgba(0,0,0,.62)&#39;);
         ctx.fillStyle = gradient;
         ctx.fillRect(0,0,w,height);
       }
       studioDecorate(ctx, w, height);
       await stamp(ctx, w, height, mark);
-    }, images.length * 3000);
+    }, images.length * 3000, audioOutput?.stream, undefined, () =&gt; audioSource?.start());
     reelPreviewBlob = result;
     reelPreviewUrl = URL.createObjectURL(result);
-    $('studioStatus').textContent = 'Checking the recorded preview…';
-    $('reel-preview').src = reelPreviewUrl;
-    $('reel-preview').load();
+    $(&#39;studioStatus&#39;).textContent = &#39;Checking the recorded preview…&#39;;
+    $(&#39;reel-preview&#39;).src = reelPreviewUrl;
+    $(&#39;reel-preview&#39;).load();
   } catch (error) {
-    $('studioStatus').style.color = '#a92328';
-    $('studioStatus').textContent = error.message;
+    $(&#39;studioStatus&#39;).style.color = &#39;#a92328&#39;;
+    $(&#39;studioStatus&#39;).textContent = error.message;
   } finally {
+    if (audioContext) void audioContext.close().catch(() =&gt; {});
     reelBusy = false;
     updateReelOptions();
   }
 }
 function studioDimensions() {
-  const [width, height] = $('studioFormat').value.split(',').map(Number);
-  const edge = Number($('studio-resolution').value);
+  const [width, height] = $(&#39;studioFormat&#39;).value.split(&#39;,&#39;).map(Number);
+  const edge = Number($(&#39;studio-resolution&#39;).value);
   const scale = edge ? edge / Math.min(width, height) : 1;
   return [Math.round(width * scale), Math.round(height * scale)];
 }
 function studioFit(ctx, image, x, y, width, height) {
   const sourceWidth = image.videoWidth || image.width;
   const sourceHeight = image.videoHeight || image.height;
-  const fit = $('studio-fit').value === 'contain' ? Math.min : Math.max;
+  const fit = $(&#39;studio-fit&#39;).value === &#39;contain&#39; ? Math.min : Math.max;
   const scale = fit(width / sourceWidth, height / sourceHeight);
   ctx.save();
   ctx.beginPath();
@@ -1483,8 +2116,8 @@ function studioFit(ctx, image, x, y, width, height) {
   ctx.restore();
 }
 function studioDecorate(ctx, width, height) {
-  const border = $('studio-border').value;
-  const caption = $('studio-overlay-text').value.trim();
+  const border = $(&#39;studio-border&#39;).value;
+  const caption = $(&#39;studio-overlay-text&#39;).value.trim();
   const edge = Math.min(width, height);
   ctx.save();
   if (border) {
@@ -1493,57 +2126,57 @@ function studioDecorate(ctx, width, height) {
     ctx.strokeRect(0, 0, width, height);
   }
   if (caption) {
-    ctx.fillStyle = 'rgba(0,0,0,.65)';
+    ctx.fillStyle = &#39;rgba(0,0,0,.65)&#39;;
     ctx.fillRect(width * .07, height * .76, width * .86, edge * .095);
-    ctx.fillStyle = '#fff';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.font = 'bold ' + Math.round(edge * .042) + 'px system-ui';
+    ctx.fillStyle = &#39;#fff&#39;;
+    ctx.textAlign = &#39;center&#39;;
+    ctx.textBaseline = &#39;middle&#39;;
+    ctx.font = &#39;bold &#39; + Math.round(edge * .042) + &#39;px system-ui&#39;;
     ctx.fillText(caption, width / 2, height * .76 + edge * .0475, width * .8);
   }
   ctx.restore();
 }
-function cloudPlan(action){let p=state.programs.find(p=&gt;p.id===$('cloudProgram').value);if(['upload','schedule'].includes(action)&amp;&amp;(!p||!$('cloudFile').files.length||!$('cloudConsent').checked))return showMediaAdminError('Select program, file and consent');if(action==='delete'&amp;&amp;(!$('remoteId').value||!confirm('Prepare deletion request only? No remote file will be deleted.')))return;let data={action,platform:$('cloudPlatform').value,programId:p?.id,programName:p?.name,year:p?.date?.slice(0,4),filename:$('cloudFile').files[0]?.name,title:$('cloudTitle').value,description:$('cloudDescription').value,visibility:$('cloudVisibility').value,schedule:$('cloudSchedule').value,remoteId:$('remoteId').value,consent:$('cloudConsent').checked};$('cloudOutput').textContent='Request preview only — not sent to any provider.\n'+JSON.stringify(data,null,2)}
 
 var defaultTrustLogo;
 function showStudioLogo(src) {
-  const mark = $('mark');
-  if (!src) { mark.textContent = 'Sarvahit Charitable Trust'; return; }
+  const mark = $(&#39;mark&#39;);
+  if (!src) { mark.textContent = &#39;Sarvahit Charitable Trust&#39;; return; }
   const image = new Image();
-  image.src = src; image.alt = '';
+  image.addEventListener(&#39;load&#39;, updateMark, { once: true });
+  image.src = src; image.alt = &#39;&#39;;
   mark.replaceChildren(image);
 }
 function renderStudioHistory() {
-  const fields = ['history-day','history-month','history-year'].map($);
+  const fields = [&#39;history-day&#39;,&#39;history-month&#39;,&#39;history-year&#39;].map($);
   if (fields.some(field =&gt; !field)) return;
   const [day, month, year] = fields.map(field =&gt; field.value);
   const logs = state.history.map(item =&gt; ({ item, date: new Date(item.at || item.date) }));
   const years = [...new Set(logs.map(log =&gt; log.date.getFullYear()).filter(Number.isFinite))].sort((a,b) =&gt; b-a);
-  fields[2].replaceChildren(new Option('All years','',true), ...years.map(value =&gt; new Option(value,value)));
-  fields[2].value = years.includes(Number(year)) ? year : '';
+  fields[2].replaceChildren(new Option(&#39;All years&#39;,&#39;&#39;,true), ...years.map(value =&gt; new Option(value,value)));
+  fields[2].value = years.includes(Number(year)) ? year : &#39;&#39;;
   const matching = logs.filter(({ date }) =&gt; {
     if (!day &amp;&amp; !month &amp;&amp; !year) return true;
     return (!day || date.getDate() === Number(day)) &amp;&amp; (!month || date.getMonth()+1 === Number(month)) &amp;&amp; (!year || date.getFullYear() === Number(year));
   });
-  $('historyList').replaceChildren(...matching.map(({ item, date }) =&gt; {
-    const row = document.createElement('p');
-    row.textContent = (Number.isNaN(date.getTime()) ? item.date : date.toLocaleDateString('en-GB') + ', ' + date.toLocaleTimeString()) + ' — ' + item.text;
+  $(&#39;historyList&#39;).replaceChildren(...matching.map(({ item, date }) =&gt; {
+    const row = document.createElement(&#39;p&#39;);
+    row.textContent = (Number.isNaN(date.getTime()) ? item.date : date.toLocaleDateString(&#39;en-GB&#39;) + &#39;, &#39; + date.toLocaleTimeString()) + &#39; — &#39; + item.text;
     return row;
   }));
-  if (!matching.length) $('historyList').textContent = 'No activity for this date filter.';
+  if (!matching.length) $(&#39;historyList&#39;).textContent = &#39;No activity for this date filter.&#39;;
 }
-for (const [id, total, label] of [['history-day',31,'All days'],['history-month',12,'All months']]) {
-  $(id).add(new Option(label,'',true));
-  for(let i=1;i&lt;=total;i++) $(id).add(new Option(String(i).padStart(2,'0'),i));
+for (const [id, total, label] of [[&#39;history-day&#39;,31,&#39;All days&#39;],[&#39;history-month&#39;,12,&#39;All months&#39;]]) {
+  $(id).add(new Option(label,&#39;&#39;,true));
+  for(let i=1;i&lt;=total;i++) $(id).add(new Option(String(i).padStart(2,&#39;0&#39;),i));
 }
-for (const id of ['history-day','history-month','history-year']) $(id).addEventListener('change', renderStudioHistory);
-$('studioFormat').addEventListener('change', updateReelOptions);
+for (const id of [&#39;history-day&#39;,&#39;history-month&#39;,&#39;history-year&#39;]) $(id).addEventListener(&#39;change&#39;, renderStudioHistory);
+$(&#39;studioFormat&#39;).addEventListener(&#39;change&#39;, updateReelOptions);
 updateReelOptions();
 renderStudioHistory();
-defaultTrustLogo = new URL('assets/SarvahitCharitableTrust_Logo.png', document.baseURI).href;
+defaultTrustLogo = new URL(&#39;assets/SarvahitCharitableTrust_Logo.png&#39;, document.baseURI).href;
 logo ||= defaultTrustLogo;
 showStudioLogo(logo);
-$('studio-logo-status').textContent = 'Website logo selected while the Drive logo is checked.';
+$(&#39;studio-logo-status&#39;).textContent = &#39;Website logo selected while the Drive logo is checked.&#39;;
 window.setStudioDriveLogo = (src) =&gt; {
   const previous = defaultTrustLogo;
   defaultTrustLogo = src;
@@ -1551,118 +2184,123 @@ window.setStudioDriveLogo = (src) =&gt; {
     logo = src;
     showStudioLogo(src);
   }
-  $('studio-logo-status').textContent = 'Default logo loaded from Google Drive.';
+  $(&#39;studio-logo-status&#39;).textContent = &#39;Default logo loaded from Google Drive.&#39;;
 };
 async function reloadStudioRecords() {
   if (!db) return;
   const saved = await new Promise((resolve, reject) =&gt; {
-    const query = db.transaction('data', 'readonly').objectStore('data').get('state');
+    const query = db.transaction(&#39;data&#39;, &#39;readonly&#39;).objectStore(&#39;data&#39;).get(&#39;state&#39;);
     query.onsuccess = () =&gt; resolve(query.result);
     query.onerror = () =&gt; reject(query.error);
   });
   if (!photoUploadBusy &amp;&amp; saved) state = saved;
 }
 function clearStudioInputs(panel) {
-  panel.querySelectorAll('form').forEach(form =&gt; form.reset());
-  for (const field of panel.querySelectorAll('input, select, textarea')) {
+  panel.querySelectorAll(&#39;form&#39;).forEach(form =&gt; form.reset());
+  for (const field of panel.querySelectorAll(&#39;input, select, textarea&#39;)) {
     if (field.form) continue;
-    if (field.matches('input[type=&quot;file&quot;]')) field.value = &quot;&quot;;
-    else if (field.matches('input[type=&quot;checkbox&quot;], input[type=&quot;radio&quot;]')) field.checked = field.defaultChecked;
-    else if (field.matches('select')) {
+    if (field.matches(&#39;input[type=&quot;file&quot;]&#39;)) field.value = &quot;&quot;;
+    else if (field.matches(&#39;input[type=&quot;checkbox&quot;], input[type=&quot;radio&quot;]&#39;)) field.checked = field.defaultChecked;
+    else if (field.matches(&#39;select&#39;)) {
       const index = Array.from(field.options).findIndex(option =&gt; option.defaultSelected);
       field.selectedIndex = Math.max(0, index);
     } else field.value = field.defaultValue;
   }
-  if (panel.id === 'photos') {
-    $('photoProgress').value = 0;
-    $('photoStatus').textContent = '';
+  if (panel.id === &#39;photos&#39;) {
+    $(&#39;photoProgress&#39;).value = 0;
+    $(&#39;photoStatus&#39;).textContent = &#39;&#39;;
+    $(&#39;logoSize&#39;).value = $(&#39;upload-logo-width&#39;).value;
+    updateMark();
   }
-  if (panel.id === 'videos') {
-    const preview = $('videoPreview');
+  if (panel.id === &#39;videos&#39;) {
+    const preview = $(&#39;videoPreview&#39;);
     preview.pause();
-    if (preview.src.startsWith('blob:')) URL.revokeObjectURL(preview.src);
-    preview.removeAttribute('src');
+    if (preview.src.startsWith(&#39;blob:&#39;)) URL.revokeObjectURL(preview.src);
+    preview.removeAttribute(&#39;src&#39;);
     preview.load();
-    preview.style.display = 'none';
-    $('videoDraftStatus').textContent = '';
+    preview.style.display = &#39;none&#39;;
+    $(&#39;videoDraftStatus&#39;).textContent = &#39;&#39;;
   }
-  if (panel.id === 'watermark') {
+  if (panel.id === &#39;watermark&#39;) {
     logo = defaultTrustLogo;
-    $('previewImg').removeAttribute('src');
-    $('previewImg').hidden = true;
-    $('previewText').hidden = false;
+    $(&#39;previewImg&#39;).removeAttribute(&#39;src&#39;);
+    $(&#39;preview&#39;).style.removeProperty(&#39;--preview-ratio&#39;);
+    $(&#39;preview&#39;).style.removeProperty(&#39;--preview-width&#39;);
+    $(&#39;previewImg&#39;).hidden = true;
+    $(&#39;previewText&#39;).hidden = false;
     showStudioLogo(logo);
     resetMark();
   }
-  if (panel.id === 'production') {
+  if (panel.id === &#39;production&#39;) {
     clearReelPreview();
-    const artwork = $('art');
-    artwork.getContext('2d').clearRect(0, 0, artwork.width, artwork.height);
+    const artwork = $(&#39;art&#39;);
+    artwork.getContext(&#39;2d&#39;).clearRect(0, 0, artwork.width, artwork.height);
     artwork.width = 0;
     artwork.hidden = true;
-    $('studioStatus').textContent = '';
+    $(&#39;studioStatus&#39;).textContent = &#39;&#39;;
     updateReelOptions();
   }
-  if (panel.id === 'cloud') $('cloudOutput').textContent = '';
+
   render();
 }
 
-for (const button of document.querySelectorAll('main section button:not(.btn)')) {
+for (const button of document.querySelectorAll(&#39;main section button:not(.btn)&#39;)) {
   const label = button.textContent.trim();
-  if (button.classList.contains('danger') || /^(Delete|Remove)\b/i.test(label)) button.classList.add('btn', 'btn-danger');
-  else if (button.classList.contains('secondary') || /^(Refresh|Clear|Cancel|Close|Download|Open|Copy|View|Back|Next|Previous|Reset|Hide|Show|Preview)\b/i.test(label)) button.classList.add('btn', 'btn-light');
-  else button.classList.add('btn', 'btn-primary');
-  button.classList.remove('secondary', 'danger');
+  if (button.classList.contains(&#39;danger&#39;) || /^(Delete|Remove)\b/i.test(label)) button.classList.add(&#39;btn&#39;, &#39;btn-danger&#39;);
+  else if (button.classList.contains(&#39;secondary&#39;) || /^(Refresh|Clear|Cancel|Close|Download|Open|Copy|View|Back|Next|Previous|Reset|Hide|Show|Preview)\b/i.test(label)) button.classList.add(&#39;btn&#39;, &#39;btn-light&#39;);
+  else button.classList.add(&#39;btn&#39;, &#39;btn-primary&#39;);
+  button.classList.remove(&#39;secondary&#39;, &#39;danger&#39;);
 }
 for (const tab of Object.keys(tabs)) {
+  if (tab === &#39;library&#39;) continue;
   const panel = $(tab);
-  const toolbar = document.createElement('div');
-  toolbar.className = 'studio-tab-actions';
-  const status = document.createElement('span');
-  status.setAttribute('role', 'status');
-  const refresh = document.createElement('button');
-  refresh.type = 'button';
-  refresh.className = 'btn btn-primary';
-  refresh.textContent = 'Refresh';
-  if (tab === 'photos') refresh.id = 'studio-refresh-folders';
-  refresh.addEventListener('click', async () =&gt; {
-    if (photoUploadBusy) { status.textContent = 'Wait for the photo upload to finish.'; return; }
+  const toolbar = document.createElement(&#39;div&#39;);
+  toolbar.className = &#39;studio-tab-actions&#39;;
+  const status = document.createElement(&#39;span&#39;);
+  status.setAttribute(&#39;role&#39;, &#39;status&#39;);
+  const refresh = document.createElement(&#39;button&#39;);
+  refresh.type = &#39;button&#39;;
+  refresh.className = &#39;btn btn-primary&#39;;
+  refresh.textContent = &#39;Refresh&#39;;
+  if (tab === &#39;photos&#39;) refresh.id = &#39;studio-refresh-folders&#39;;
+  refresh.addEventListener(&#39;click&#39;, async () =&gt; {
+    if (photoUploadBusy) { status.textContent = &#39;Wait for the photo upload to finish.&#39;; return; }
     refresh.disabled = true;
-    status.textContent = 'Refreshing…';
+    status.textContent = &#39;Refreshing…&#39;;
     try {
       await reloadStudioRecords();
       render();
       const sourceRefreshed = await window.refreshStudioSource?.(tab);
-      status.textContent = sourceRefreshed === false ? 'Could not refresh remote data.' : 'Refreshed.';
+      status.textContent = sourceRefreshed === false ? &#39;Could not refresh remote data.&#39; : &#39;Refreshed.&#39;;
     } catch (error) {
-      status.textContent = 'Refresh failed: ' + error.message;
+      status.textContent = &#39;Refresh failed: &#39; + error.message;
     } finally {
       refresh.disabled = false;
     }
   });
   toolbar.append(refresh);
-  if (panel.querySelector('input, select, textarea')) {
-    const clear = document.createElement('button');
-    clear.type = 'button';
-    clear.className = 'btn btn-light form-clear';
-    clear.textContent = 'Clear';
-    clear.addEventListener('click', () =&gt; {
-      if (photoUploadBusy) { status.textContent = 'Wait for the photo upload to finish.'; return; }
-      if (panel.id === 'production' &amp;&amp; reelBusy) { status.textContent = 'Wait for the preview to finish.'; return; }
-      if (tab === 'cloud' &amp;&amp; window.isCloudUploadBusy?.()) { status.textContent = 'Wait for the active upload to finish.'; return; }
+  if (tab !== &#39;photos&#39; &amp;&amp; panel.querySelector(&#39;input, select, textarea&#39;)) {
+    const clear = document.createElement(&#39;button&#39;);
+    clear.type = &#39;button&#39;;
+    clear.className = &#39;btn btn-light form-clear&#39;;
+    clear.textContent = &#39;Clear&#39;;
+    clear.addEventListener(&#39;click&#39;, () =&gt; {
+      if (photoUploadBusy) { status.textContent = &#39;Wait for the photo upload to finish.&#39;; return; }
+      if (panel.id === &#39;production&#39; &amp;&amp; reelBusy) { status.textContent = &#39;Wait for the preview to finish.&#39;; return; }
+      if (tab === &#39;cloud&#39; &amp;&amp; window.isCloudUploadBusy?.()) { status.textContent = &#39;Wait for the active upload to finish.&#39;; return; }
       clearStudioInputs(panel);
-      status.textContent = 'Inputs cleared.';
+      status.textContent = &#39;Inputs cleared.&#39;;
     });
     toolbar.append(clear);
   }
   toolbar.append(status);
-  const heading = panel.querySelector('h2');
-  const header = document.createElement('div');
-  header.className = 'studio-tab-header';
+  const heading = panel.querySelector(&#39;h2&#39;);
+  const header = document.createElement(&#39;div&#39;);
+  header.className = &#39;studio-tab-header&#39;;
   heading.before(header);
   header.append(heading, toolbar);
 }
-&lt;/script&gt;&lt;script src=&quot;public-location-fields.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/npm/tus-js-client@4.3.1/dist/tus.min.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;media-google-admin.js?v=dashboard-panels&quot;&gt;&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+&lt;/script&gt;&lt;script src=&quot;public-location-fields.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/npm/tus-js-client@4.3.1/dist/tus.min.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;media-google-admin.js?v=media-reference-v13&quot;&gt;&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
           </template>
         </section>
 
@@ -2024,7 +2662,7 @@ for (const tab of Object.keys(tabs)) {
     const PAYMENT_BUCKET = "payment-screenshots";
     const FINANCE_BUCKET = "trust-finance-private";
     const FINANCE_TABLE = "trust_financial_entries";
-    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbyQDqLvscCkRqZrEKqobLf5Q8KWmxVk1fGPg3DSEqXsEhjanofqdL2NSv3zdciywr7V/exec";
+    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbwAp5ZxJPx_YHR8N4mKle3bFvviqb6gpvc6-j3PYPs3WU14RjU-VlGjjJfN2aT7nrt0/exec";
     let adminAccessToken = sessionStorage.getItem("trustAdminAccessToken") || "";
     let portalRole = "";
     let portalIdentity = null;
@@ -3179,6 +3817,13 @@ for (const tab of Object.keys(tabs)) {
           if (!response.ok) throw new Error(result.error || "Google backend unavailable on this deployment.");
           return result;
         };
+        frame.contentWindow.downloadStudioReport = (performance, activity) => {
+          if (!window.XLSX) throw Error("Excel export could not load.");
+          const workbook = XLSX.utils.book_new();
+          XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet(performance), "Platform Performance");
+          XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet(activity), "Audit History");
+          XLSX.writeFile(workbook, "Sarvahit-Media-Analytics.xlsx");
+        };
         doc.dispatchEvent(new frame.contentWindow.Event("google-media-ready"));
         frame.contentWindow.refreshStudioSource = async (tab) => {
           const connectionRefreshed = await frame.contentWindow.refreshGoogleMedia?.(tab);
@@ -3191,11 +3836,37 @@ for (const tab of Object.keys(tabs)) {
             void loadStudioDriveFolders(doc);
           });
         }
+        const folderForm = doc.getElementById("reference-program-folder");
+        folderForm.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          if (!canManagePortal() || !adminAccessToken) return;
+          const submit = folderForm.querySelector("button");
+          const feedback = folderForm.querySelector("[role=status]");
+          if (submit.disabled) return;
+          submit.disabled = true;
+          feedback.textContent = "Creating Drive folder...";
+          try {
+            const { folderUrl } = await sendFinanceDriveUpload({
+              type: "media_program_folder", programName: folderForm.elements.programName.value, accessToken: adminAccessToken
+            });
+            const url = new URL(folderUrl);
+            if (url.origin !== "https://drive.google.com") throw new Error("Drive did not return a folder link.");
+            const link = doc.createElement("a");
+            Object.assign(link, { href: url.href, target: "_blank", rel: "noopener noreferrer", textContent: "Open program folder in Drive" });
+            feedback.replaceChildren("Folder ready. ", link);
+            void loadStudioDriveFolders(doc);
+          } catch (error) {
+            feedback.textContent = error.message;
+          } finally {
+            submit.disabled = false;
+          }
+        });
         frame.contentWindow.uploadProgramPhoto = async (photo) => {
           if (!canManagePortal() || !adminAccessToken) throw new Error("Sign in as an authorized admin to upload photos.");
           return sendFinanceDriveUpload({ ...photo, type: "media_photo_upload", accessToken: adminAccessToken });
         };
         loadStudioVideos(frame);
+        void loadStudioDriveFolders(doc);
         void sendFinanceDriveUpload({ type: "media_default_logo", accessToken: adminAccessToken }).then(result => {
           if (frame.isConnected && result.dataUrl) frame.contentWindow.setStudioDriveLogo(result.dataUrl);
         }).catch(() => {
