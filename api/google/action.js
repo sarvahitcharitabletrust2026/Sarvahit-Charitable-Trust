@@ -87,13 +87,21 @@ async function callback(req, res) {
   res.setHeader("Location", redirect.origin + "/admin.html?mediaOAuth=connected#media-social-panel");
   res.status(303).end();
 }
-async function analytics(token) {
+async function analytics(token, from, to) {
   const end = new Date(Date.now() - 2 * 86400000);
   const startDate = new Date(end.getTime() - 29 * 86400000);
   return googleQuery("https://youtubeanalytics.googleapis.com/v2/reports", {
-    ids: "channel==" + m.trustChannelId(), startDate: startDate.toISOString().slice(0, 10), endDate: end.toISOString().slice(0, 10),
+    ids: "channel==" + m.trustChannelId(), startDate: from || startDate.toISOString().slice(0, 10), endDate: to || end.toISOString().slice(0, 10),
     metrics: "views,estimatedMinutesWatched,subscribersGained", dimensions: "day", sort: "day"
   }, token);
+}
+function summarizeAnalytics(report) {
+  const rows = report.rows || [];
+  return {
+    views: rows.reduce((sum, item) => sum + Number(item[1]), 0),
+    minutes: rows.reduce((sum, item) => sum + Number(item[2]), 0),
+    subscribers: rows.reduce((sum, item) => sum + Number(item[3]), 0)
+  };
 }
 async function status(owner) {
   const rows = await m.connections(owner);
@@ -117,11 +125,7 @@ async function status(owner) {
     channel: channelResult.value ? { id: channelResult.value, name: youtubeRow.channel_name } : null,
     channelError: channelResult.reason?.message || null,
     analyticsError: report.reason?.message || null,
-    analytics: report.value ? {
-      views: (report.value.rows || []).reduce((sum, item) => sum + Number(item[1]), 0),
-      minutes: (report.value.rows || []).reduce((sum, item) => sum + Number(item[2]), 0),
-      subscribers: (report.value.rows || []).reduce((sum, item) => sum + Number(item[3]), 0)
-    } : null
+    analytics: report.value ? summarizeAnalytics(report.value) : null
   };
 }
 async function requireChannel(row, token) {
@@ -169,9 +173,19 @@ async function stage(owner, row, payload) {
     playlistName: String(payload.playlistName || "").trim().slice(0, 150),
     videoId: payload.videoId ? idValue(payload.videoId) : "",
     madeForKids: payload.madeForKids === true,
+    tags: String(payload.tags || "").slice(0, 400).split(",").map(tag => tag.trim()).filter(Boolean),
+    categoryId: ["29", "27", "22"].includes(payload.categoryId) ? payload.categoryId : "29",
+    format: payload.format === "shorts" ? "shorts" : "video",
+    publishAt: typeof payload.publishAt === "string" ? payload.publishAt.slice(0, 24) : "",
+    watermark: payload.watermark !== false,
+    logoWidth: Number.isInteger(payload.logoWidth) && payload.logoWidth >= 8 && payload.logoWidth <= 30 ? payload.logoWidth : 18,
     visibility: ["private","unlisted","public"].includes(payload.visibility) ? payload.visibility : "private"
   };
   if (request.kind.startsWith("drive") && !request.program) throw new PublicError("Enter the program name.");
+  if (request.kind === "youtube-video" && request.publishAt &&
+      (request.visibility !== "private" || !(Date.parse(request.publishAt) > Date.now()))) {
+    throw new PublicError("Choose Private visibility and a future publish date.");
+  }
   if (request.kind === "youtube-video" && (!request.title || typeof payload.madeForKids !== "boolean"))
     throw new PublicError("Enter the title and select the audience.");
   if (request.kind === "youtube-thumbnail" && !request.videoId) throw new PublicError("Select a video first.");
@@ -203,6 +217,16 @@ async function queue(owner, payload, retry) {
 async function perform(owner, action, payload, res) {
   if (action === "connect") return start(owner, payload.provider, res);
   if (action === "status") return status(owner);
+  if (action === "analytics-report") {
+    const { from, to } = payload;
+    const validDate = value => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+      Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
+    if (!validDate(from) || !validDate(to) || from > to) throw new PublicError("Select a valid date range.");
+    const row = await m.connection(owner, "analytics");
+    if (!row) return { analytics: null };
+    const report = await analytics(await m.access(row), from, to);
+    return { analytics: summarizeAnalytics(report) };
+  }
   if (action === "history") {
     const [jobs, activeJobs, events] = await Promise.all([
       db("media_upload_jobs", "?owner_id=eq." + owner + "&select=id,status,stage,result,error,created_at,request&order=created_at.desc&limit=25"),
@@ -239,7 +263,7 @@ async function perform(owner, action, payload, res) {
   if (action === "queue" || action === "retry") return queue(owner, payload, action === "retry");
   const providers = {
     "drive-list": "drive", "drive-trash": "drive", "drive-programs": "drive", "drive-picker": "drive",
-    "youtube-list": "youtube", "youtube-edit": "youtube", "youtube-delete": "youtube"
+    "youtube-list": "youtube", "youtube-playlist-items": "youtube", "youtube-edit": "youtube", "youtube-delete": "youtube", "youtube-playlist-create": "youtube"
   };
   const provider = action === "stage" ? m.uploadProvider(payload.kind) : Object.hasOwn(providers, action) && providers[action];
   if (!provider) throw new PublicError("Unknown media action.");
@@ -302,17 +326,73 @@ async function perform(owner, action, payload, res) {
     return { ok: true };
   }
   const channelId = await requireChannel(row, token);
+  if (action === "youtube-playlist-create") {
+    const title = String(payload.title || "").trim().slice(0, 150);
+    const privacyStatus = payload.visibility;
+    if (!title || !["public", "unlisted", "private"].includes(privacyStatus)) {
+      throw new PublicError("Enter a playlist name and visibility.");
+    }
+    const playlist = await google(youtube + "/playlists?part=snippet,status", token, "POST", {
+      snippet: { title, description: String(payload.description || "").slice(0, 5000) },
+      status: { privacyStatus }
+    });
+    await m.audit(owner, action, { id: playlist.id, channelId });
+    return { id: playlist.id, title };
+  }
+  if (action === "youtube-playlist-items") {
+    const playlistId = idValue(payload.id);
+    const playlist = await googleQuery(youtube + "/playlists", { part: "snippet", id: playlistId }, token);
+    if (playlist.items?.[0]?.snippet?.channelId !== channelId) {
+      throw new PublicError("Select a playlist owned by the connected channel.", 403);
+    }
+    const data = await googleQuery(youtube + "/playlistItems", {
+      part: "contentDetails", playlistId, maxResults: "50",
+      ...(payload.page ? { pageToken: String(payload.page) } : {})
+    }, token);
+    return { ids: (data.items || []).map(item => item.contentDetails.videoId), nextPage: data.nextPageToken };
+  }
   if (action === "youtube-list") {
     const info = await googleQuery(youtube + "/channels", { part: "contentDetails", id: channelId }, token);
     const uploads = info.items?.[0]?.contentDetails?.relatedPlaylists?.uploads;
     if (!uploads) throw new PublicError("No channel uploads playlist was returned.", 502);
-    const [videos, playlists] = await Promise.all([
-      googleQuery(youtube + "/playlistItems", { part: "snippet", playlistId: uploads, maxResults: "50", ...(payload.page ? { pageToken: String(payload.page) } : {}) }, token),
-      googleQuery(youtube + "/playlists", { part: "snippet", mine: "true", maxResults: "50" }, token)
-    ]);
+    const videos = await googleQuery(youtube + "/playlistItems", {
+      part: "snippet,status", playlistId: uploads, maxResults: "50",
+      ...(payload.page ? { pageToken: String(payload.page) } : {})
+    }, token);
+    const items = (videos.items || []).filter(item => item.snippet?.resourceId?.videoId);
+    const playlists = [];
+    let pageToken;
+    if (!payload.dashboard || !payload.page) {
+      do {
+        const result = await googleQuery(youtube + "/playlists", {
+          part: "snippet", channelId, maxResults: "50", ...(pageToken ? { pageToken } : {})
+        }, token);
+        playlists.push(...(result.items || []));
+        pageToken = result.nextPageToken;
+      } while (payload.dashboard && pageToken);
+    }
+    const metadata = new Map();
+    const categories = new Map();
+    if (payload.dashboard && items.length) {
+      const result = await googleQuery(youtube + "/videos", {
+        part: "snippet,status", id: items.map(item => item.snippet.resourceId.videoId).join(",")
+      }, token);
+      for (const video of result.items || []) metadata.set(video.id, video);
+      const ids = [...new Set([...metadata.values()].map(video => video.snippet?.categoryId).filter(Boolean))];
+      if (ids.length) {
+        const result = await googleQuery(youtube + "/videoCategories", { part: "snippet", id: ids.join(",") }, token).catch(() => null);
+        for (const category of result?.items || []) categories.set(category.id, category.snippet?.title);
+      }
+    }
     return {
-      videos: (videos.items || []).map(item => ({ id: item.snippet.resourceId.videoId, title: item.snippet.title, description: item.snippet.description })),
-      playlists: (playlists.items || []).map(item => ({ id: item.id, title: item.snippet.title })),
+      videos: items.map(item => {
+        const id = item.snippet.resourceId.videoId;
+        const video = metadata.get(id);
+        return { id, title: item.snippet.title, description: item.snippet.description,
+          status: video?.status?.privacyStatus || item.status?.privacyStatus || null,
+          category: video?.snippet?.categoryId || "", categoryName: categories.get(video?.snippet?.categoryId) || "" };
+      }),
+      playlists: playlists.map(item => ({ id: item.id, title: item.snippet.title })),
       nextPage: videos.nextPageToken
     };
   }

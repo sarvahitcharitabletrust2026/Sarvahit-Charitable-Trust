@@ -149,6 +149,140 @@
     if (!window.googleMediaRequest) throw new Error("Open the deployed HTTPS Admin Portal and sign in as an admin.");
     return window.googleMediaRequest({ action, ...payload });
   };
+  const inventoryForm = $("studio-inventory-filters");
+  const inventoryMessage = $("studio-inventory-status");
+  const inventoryRows = $("studio-inventory-rows");
+  const { category: inventoryCategory, program: inventoryProgram, playlist: inventoryPlaylist } = inventoryForm.elements;
+  const categoryNames = { "22": "People & Blogs", "27": "Education", "29": "Nonprofits & Activism" };
+  let driveInventory = null, youtubeInventory = null, inventoryPlaylists = [];
+  let inventoryVersion = 0, playlistVersion = 0, playlistVideos = null;
+
+  async function inventoryPages(action, payload, key) {
+    const entries = [];
+    let page;
+    do {
+      const result = await request(action, { ...payload, page });
+      entries.push(...result[key]);
+      page = result.nextPage;
+    } while (page);
+    return entries;
+  }
+
+  async function loadDriveInventory() {
+    const folders = [{ id: "", program: "" }];
+    const programs = new Set();
+    const items = new Map();
+    const visited = new Set();
+    const folderType = "application/vnd.google-apps.folder";
+    while (folders.length) {
+      const { id, program } = folders.shift();
+      if (visited.has(id)) continue;
+      visited.add(id);
+      for (const file of await inventoryPages("drive-list", { parent: id }, "files")) {
+        if (file.mimeType === folderType) {
+          const name = program || (/^\d{4}$/.test(file.name) ? "" : file.name);
+          if (name) programs.add(name);
+          folders.push({ id: file.id, program: name });
+        } else {
+          items.set(file.id, { title: file.name, program, source: "Google Drive",
+            category: file.mimeType?.startsWith("image/") ? "Photos" : file.mimeType?.startsWith("video/") ? "Videos" : "Other files" });
+        }
+      }
+    }
+    return { programs: [...programs], items: [...items.values()] };
+  }
+
+  async function loadYouTubeInventory() {
+    const first = await request("youtube-list", { dashboard: true });
+    const videos = new Map(first.videos.map(video => [video.id, video]));
+    let page = first.nextPage;
+    while (page) {
+      const result = await request("youtube-list", { dashboard: true, page });
+      for (const video of result.videos) videos.set(video.id, video);
+      page = result.nextPage;
+    }
+    return { videos: [...videos.values()].map(video => ({
+      ...video, source: "YouTube", program: "", category: video.categoryName || (video.category ? categoryNames[video.category] || "YouTube category " + video.category : "Uncategorized")
+    })), playlists: first.playlists };
+  }
+
+  function fillInventoryFilter(select, title, options) {
+    const selected = select.value;
+    select.replaceChildren(new Option(title, ""), ...options.map(([value, label]) => new Option(label, value)));
+    if ([...select.options].some(option => option.value === selected)) select.value = selected;
+  }
+
+  function renderInventory() {
+    const items = [...(driveInventory?.items || []), ...(youtubeInventory || [])];
+    const visible = items.filter(item =>
+      (!inventoryCategory.value || item.category === inventoryCategory.value) &&
+      (!inventoryProgram.value || item.program === inventoryProgram.value) &&
+      (!inventoryPlaylist.value || item.source === "YouTube" && playlistVideos?.has(item.id)));
+    inventoryRows.replaceChildren(...visible.map(item => {
+      const row = element("tr");
+      for (const value of [item.title, item.source, item.category, item.program || "—"]) row.append(element("td", value));
+      return row;
+    }));
+    $("studio-inventory-empty").hidden = visible.length > 0;
+    const photos = visible.filter(item => item.source === "Google Drive" && item.category === "Photos").length;
+    const videos = visible.filter(item => item.source === "YouTube");
+    window.setStudioDashboardTotals?.({
+      programs: driveInventory ? inventoryProgram.value || inventoryCategory.value || inventoryPlaylist.value ?
+        new Set(visible.map(item => item.program).filter(Boolean)).size : driveInventory.programs.length : null,
+      photos: driveInventory ? photos : null,
+      videos: youtubeInventory ? videos.length : null,
+      published: youtubeInventory ? videos.filter(video => video.status === "public" || video.status === "unlisted").length : null
+    });
+  }
+
+  async function refreshInventory(state) {
+    const version = ++inventoryVersion;
+    ++playlistVersion;
+    inventoryPlaylist.value = "";
+    playlistVideos = null;
+    feedback(inventoryMessage, "Loading connected Drive and YouTube media...");
+    const [driveResult, youtubeResult] = await Promise.allSettled([
+      state.drive ? loadDriveInventory() : null,
+      state.channel ? loadYouTubeInventory() : null
+    ]);
+    if (version !== inventoryVersion) return;
+    driveInventory = driveResult.value || null;
+    youtubeInventory = youtubeResult.value?.videos || null;
+    inventoryPlaylists = youtubeResult.value?.playlists || [];
+    const categories = new Set([...(driveInventory?.items || []), ...(youtubeInventory || [])].map(item => item.category));
+    fillInventoryFilter(inventoryCategory, "All categories", [...categories].sort().map(name => [name, name]));
+    fillInventoryFilter(inventoryProgram, "All programs", (driveInventory?.programs || []).sort().map(name => [name, name]));
+    fillInventoryFilter(inventoryPlaylist, "All playlists", inventoryPlaylists.map(item => [item.id, item.title]));
+    const issues = [[driveResult, "Google Drive", state.drive], [youtubeResult, "YouTube", state.channel]]
+      .flatMap(([result, name, active]) => !active ? [name + " is not connected."] :
+        result.status === "rejected" ? [name + ": " + result.reason.message] : []);
+    feedback(inventoryMessage, issues.join(" "), driveResult.status === "rejected" || youtubeResult.status === "rejected");
+    renderInventory();
+  }
+
+  inventoryForm.addEventListener("submit", event => {
+    event.preventDefault();
+    void run(() => status(), inventoryMessage);
+  });
+  inventoryCategory.addEventListener("change", renderInventory);
+  inventoryProgram.addEventListener("change", renderInventory);
+  inventoryPlaylist.addEventListener("change", async () => {
+    const version = ++playlistVersion;
+    const id = inventoryPlaylist.value;
+    playlistVideos = null;
+    renderInventory();
+    if (!id) { feedback(inventoryMessage, ""); return; }
+    feedback(inventoryMessage, "Loading playlist videos...");
+    try {
+      const ids = await inventoryPages("youtube-playlist-items", { id }, "ids");
+      if (version !== playlistVersion) return;
+      playlistVideos = new Set(ids);
+      feedback(inventoryMessage, "");
+      renderInventory();
+    } catch (error) {
+      if (version === playlistVersion) feedback(inventoryMessage, error.message, true);
+    }
+  });
   async function run(fn, target = message) {
     if (busy) return;
     busy = true;
@@ -193,6 +327,7 @@
       verifiedConnection = null;
       connected = false;
       renderConnections({}, error.message);
+      void refreshInventory({});
       updateUploadAvailability();
       throw error;
     }
@@ -200,6 +335,7 @@
     connected = state.connected === true;
     updateUploadAvailability();
     renderConnections(state);
+    void refreshInventory(state);
     if (state.drive) {
       try {
         const { names } = await request("drive-programs");

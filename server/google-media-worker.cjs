@@ -21,11 +21,16 @@ function guardedUrl(value) {
 }
 async function runFfmpeg(job, input, directory) {
   const photo = job.request.kind === "drive-photo";
-  const logo = m.required("MEDIA_WATERMARK_FILE");
-  const target = path.join(directory, photo ? "watermarked.jpg" : "watermarked.mp4");
-  const filter = "[1:v]format=rgba,colorchannelmixer=aa=0.4[logo];[logo][0:v]scale2ref=w=iw*0.18:h=ow/mdar[wm][base];[base][wm]overlay=W-w-W*0.02:H-h-H*0.02:format=auto[out]";
-  const args = ["-nostdin","-loglevel","error","-threads","2","-filter_complex_threads","1","-i",input,"-i",logo,
-    "-filter_complex",filter,"-map","[out]"];
+  const target = path.join(directory, photo ? "processed.jpg" : "processed.mp4");
+  const args = ["-nostdin", "-loglevel", "error", "-threads", "2", "-filter_complex_threads", "1", "-i", input];
+  if (job.request.watermark !== false) {
+    const width = job.request.logoWidth;
+    const scale = Number.isInteger(width) && width >= 8 && width <= 30 ? width / 100 : 0.18;
+    const filter = "[1:v]format=rgba,colorchannelmixer=aa=0.4[logo];[logo][0:v]scale2ref=w=iw*" + scale + ":h=ow/mdar[wm][base];[base][wm]overlay=W-w-W*0.02:H-h-H*0.02:format=auto[out]";
+    args.push("-i", m.required("MEDIA_WATERMARK_FILE"), "-filter_complex", filter, "-map", "[out]");
+  } else {
+    args.push("-map", "0:v:0");
+  }
   if (photo) args.push("-frames:v","1","-q:v","2");
   else args.push("-map","0:a?","-c:v","libx264","-threads","2","-preset","fast","-crf","20", "-pix_fmt","yuv420p","-c:a","aac","-b:a","192k","-movflags","+faststart");
   try { await exec(process.env.FFMPEG_PATH || "ffmpeg", [...args, target], { timeout: 2 * 60 * 60 * 1000 }); }
@@ -155,8 +160,8 @@ async function processJob(job) {
         metadata = { name: (filename || "Media") + (mime === "image/jpeg" ? ".jpg" : ".mp4"), parents: [destination], appProperties: { mediaJob: job.id } };
       } else {
         url = "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status";
-        metadata = { snippet: { title: request.title, description: request.description, categoryId: "29" },
-          status: { privacyStatus: request.visibility, selfDeclaredMadeForKids: request.madeForKids } };
+        metadata = { snippet: { title: request.title, description: request.description, categoryId: request.categoryId || "29", ...(request.tags?.length ? { tags: request.tags } : {}) },
+          status: { privacyStatus: request.visibility, ...(request.publishAt ? { publishAt: request.publishAt } : {}), selfDeclaredMadeForKids: request.madeForKids } };
       }
       const media = await resumable({ url, token, target, mime, metadata, onRemoteStart: async () => {
         await update({ stage: "Uploading to Google" });
