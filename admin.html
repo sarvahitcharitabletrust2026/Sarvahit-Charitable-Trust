@@ -545,6 +545,11 @@
     .financial-checklist-heading #financial-checklist-status { margin: 0; }
     #donation-report-panel .donation-table .donation-centered { text-align: center; vertical-align: middle; }
     .dashboard-panel-note { margin: 0; }
+    .panel-dashboard-summary { margin: 12px 0; }
+    .panel-dashboard-summary h3 { margin: 0 0 8px; }
+    .panel-dashboard-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 10px; }
+    .panel-dashboard-card { border: 1px solid #bed0c7; border-radius: 8px; background: #eef5f0; padding: 9px 12px; }
+    .panel-dashboard-card strong { display: block; color: var(--green); font-size: 1.2rem; }
     .dashboard-panel-note + .dashboard-panel-content:not([hidden]) > form { margin-top: 14px; }
     .panel:has(.dashboard-section-toggle[aria-expanded="false"]) > .dashboard-section-intro .dashboard-panel-actions { display: none; }
     .panel:has(.dashboard-section-toggle[aria-expanded="false"]) > .dashboard-section-intro { margin-bottom: 0; }
@@ -887,12 +892,18 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
             <h2 id="media-social-title">Media &amp; Social Management</h2>
           </div>
           <p class="dashboard-section-intro">Manage program media, prepare watermarked content, and open your publishing destinations.</p>
+          <div class="panel-dashboard-summary">
+            <h3>Media Dashboard</h3>
+            <div class="panel-dashboard-cards" id="media-dashboard-summary" aria-live="polite"></div>
+          </div>
+          <div class="dashboard-panel-content" id="media-management-content">
           <div class="team-admin-actions media-destinations">
             <a class="btn btn-light" href="https://drive.google.com/drive/folders/1s_N4J6ed4EDn_cj7UpqBb3pDjcA4VAdv" target="_blank" rel="noopener noreferrer">Program Photos Folder</a>
             <a class="btn btn-light" href="https://drive.google.com/file/d/1UWrgO3w4EcsO-GG9YUjRubZfDGYgB-g7/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Trust Watermark</a>
             <a class="btn btn-light" href="https://studio.youtube.com/channel/UCArUc8vHzOs3uQyhDwbl5eA/videos/upload?filter=%5B%5D&amp;sort=%7B%22columnType%22%3A%22date%22%2C%22sortOrder%22%3A%22DESCENDING%22%7D" target="_blank" rel="noopener noreferrer">YouTube Studio Upload</a>
           </div>
           <div id="media-studio-container"></div>
+          </div>
           <template id="media-studio-template">
             <iframe class="media-studio-frame" title="Sarvahit Media Studio" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-downloads allow-popups allow-popups-to-escape-sandbox" allow="clipboard-write" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Sarvahit Media Studio V02&lt;/title&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;trust-portal.css&quot;&gt;&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;&lt;style&gt;
 *{box-sizing:border-box}body{margin:0;background:#f3f6f4;color:#20382f;font:15px system-ui,sans-serif}header{background:#173f35;color:white;padding:24px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px}header small{color:#e8d9ae;letter-spacing:2px}h1,h2,h3{margin:0 0 12px}h1{font-size:26px}h2{font-size:22px}p{line-height:1.6}main{max-width:1400px;margin:auto;display:grid;grid-template-columns:240px 1fr;gap:24px;padding:24px}nav,section,.card{background:white;border:1px solid #dce5df;border-radius:14px;padding:22px;box-shadow:0 3px 12px #173f3508}nav{align-self:start;position:sticky;top:16px}nav button{display:block;width:100%;text-align:left;background:transparent;color:#345448;margin:4px 0}nav button.active,nav button:hover{background:#e0eee5;color:#173f35}button{border:0;border-radius:8px;padding:11px 16px;background:#173f35;color:white;font:inherit;font-weight:600;cursor:pointer}button.secondary{background:#e8efeb;color:#173f35}button.danger{background:#a52d2d}button:hover{filter:brightness(1.08)}section{display:none}section.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.stat strong{display:block;font-size:30px;color:#176547}.muted,small{color:#64786d}.notice{background:#fff6df;border:1px solid #e7d5a5;padding:12px;border-radius:8px;margin-bottom:18px}label{display:block;font-weight:600;margin:12px 0 6px}input,select,textarea{width:100%;padding:11px;border:1px solid #c9d7ce;border-radius:8px;background:white;font:inherit;color:inherit}input[type=checkbox]{width:auto}input[type=range]{padding:0}textarea{min-height:90px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.drop{border:2px dashed #a9c3b4;border-radius:12px;padding:20px;background:#f6faf7}.media{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:20px}.media article{border:1px solid #dce5df;border-radius:12px;overflow:hidden;background:white}.media article&gt;div{padding:14px}.media img,.media video{width:100%;aspect-ratio:4/3;object-fit:cover;background:#e4eee7}.preview{position:relative;background:linear-gradient(140deg,#a8c8b3,#345c49);min-height:240px;border-radius:12px;overflow:hidden;display:grid;place-items:center;color:white}.preview img{width:100%;display:block}.preview .mark{position:absolute;right:2%;bottom:2%;width:18%;opacity:.4;text-align:center;font-weight:bold;font-size:12px}.mark img{width:100%}.pill{background:#e3efe7;border-radius:20px;padding:5px 10px;font-size:12px}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.row&gt;*{flex:1}progress{width:100%;accent-color:#176547}footer{text-align:center;padding:20px;color:#64786d} @media(max-width:800px){main{display:block;padding:12px}nav{position:static;display:flex;overflow:auto;gap:5px;margin-bottom:12px;padding:8px}nav button{white-space:nowrap;width:auto}.stats{grid-template-columns:repeat(2,1fr)}header{padding:18px}section{padding:16px}}@media(max-width:480px){.grid:not(.stats){grid-template-columns:1fr}h1{font-size:20px}}
@@ -2330,6 +2341,10 @@ for (const tab of Object.keys(tabs)) {
         <section class="panel admin-only" id="beneficiary-institutions-panel">
           <h2>Beneficiary &amp; Institution Management</h2>
           <p class="dashboard-section-intro">Use this section to register institutions the Trust supports, track donations and follow-ups, and upload related photos and documents.</p>
+          <div class="panel-dashboard-summary">
+            <h3>Dashboard</h3>
+            <div class="panel-dashboard-cards" id="institution-dashboard-summary" aria-live="polite"></div>
+          </div>
           <iframe id="beneficiary-institutions-frame" title="Beneficiary &amp; Institution Management"
             style="width:100%;height:min(820px,85vh);border:0"></iframe>
         </section>
@@ -2937,6 +2952,30 @@ for (const tab of Object.keys(tabs)) {
         };
       });
     }
+    function renderPanelSummary(targetId, cards) {
+      const target = document.getElementById(targetId);
+      target.replaceChildren(...cards.map(([label, value]) => {
+        const card = document.createElement("div");
+        card.className = "panel-dashboard-card";
+        const caption = document.createElement("span");
+        caption.textContent = label;
+        const count = document.createElement("strong");
+        count.textContent = value;
+        card.append(caption, count);
+        return card;
+      }));
+    }
+    function renderInstitutionSummary(records) {
+      const verified = records?.donations?.filter(item => item.status === "Verified") || [];
+      const supported = new Set(verified.map(item => item.institution));
+      const assistance = verified.reduce((sum, item) => sum + Number(item.cash || 0) + Number(item.material || 0), 0);
+      renderPanelSummary("institution-dashboard-summary", [
+        ["Total Institutions", records?.institutions?.length || 0],
+        ["Supported Institutions", records?.institutions?.filter(item => supported.has(item.id)).length || 0],
+        ["Total Assistance", "₹" + assistance.toLocaleString("en-IN")],
+        ["Pending Follow-ups", records?.followups?.filter(item => item.status !== "Completed").length || 0]
+      ]);
+    }
     async function institutionRecordsRequest(body = {}) {
       const response = await fetch(SUPABASE_URL + "/rest/v1/rpc/trust_institution_records", {
         method: "POST",
@@ -2992,6 +3031,9 @@ for (const tab of Object.keys(tabs)) {
         }
       } catch (error) {
         reply.error = error?.message || "The institution action failed.";
+      }
+      if (reply.result && institutionAdminAuthorized() && ["load", "save"].includes(message.action)) {
+        renderInstitutionSummary(reply.result.records);
       }
       event.source.postMessage(reply, event.origin === "null" ? "*" : event.origin);
     });
@@ -3939,12 +3981,26 @@ for (const tab of Object.keys(tabs)) {
           }).build().setVisible(true);
       });
     }
+    let mediaSummaryObserver;
     function openMediaStudio() {
       if (!canManagePortal() || mediaStudioContainer.firstElementChild) return;
       const frame = document.getElementById("media-studio-template").content.firstElementChild.cloneNode();
       frame.addEventListener("load", () => {
         const doc = frame.contentDocument;
         const body = doc.body;
+        const mediaStats = doc.querySelector("#dashboard > #stats");
+        if (mediaStats) {
+          const sync = () => renderPanelSummary("media-dashboard-summary", Array.from(mediaStats.children, card => [
+            card.querySelector("small")?.textContent || "", card.querySelector("strong")?.textContent || ""
+          ]));
+          const title = mediaStats.previousElementSibling;
+          if (title?.matches("h3")) title.hidden = true;
+          mediaStats.style.display = "none";
+          mediaSummaryObserver?.disconnect();
+          mediaSummaryObserver = new MutationObserver(sync);
+          mediaSummaryObserver.observe(mediaStats, { childList: true, subtree: true, characterData: true });
+          sync();
+        }
         clearStudioPopupLock?.();
         const locked = new Set();
         const unlock = () => {
@@ -4053,6 +4109,9 @@ for (const tab of Object.keys(tabs)) {
     }
     document.getElementById("admin-logout").addEventListener("click", () => {
       institutionFrame.removeAttribute("src");
+      mediaSummaryObserver?.disconnect();
+      document.getElementById("media-dashboard-summary").replaceChildren();
+      document.getElementById("institution-dashboard-summary").replaceChildren();
       clearStudioPopupLock?.();
       clearStudioPopupLock = null;
       mediaStudioResize?.disconnect();
@@ -5097,18 +5156,18 @@ for (const tab of Object.keys(tabs)) {
         { id: "donation-report-panel", title: "donation-panel-title", table: "donation-list" },
         { id: "team-admin-panel", count: true },
         { id: "partners-admin-panel", count: true },
-        { id: "beneficiary-institutions-panel", content: "#beneficiary-institutions-frame", onExpand: () => {
+        { id: "beneficiary-institutions-panel", content: "#beneficiary-institutions-frame", eager: true, onExpand: () => {
           if (institutionAdminAuthorized() && !institutionFrame.hasAttribute("src")) {
-            institutionFrame.src = "beneficiary-institutions.html?v=institution-form-4";
+            institutionFrame.src = "beneficiary-institutions.html?v=institution-form-9";
           }
         } },
         { id: "volunteer-panel", count: true, list: "volunteer-list" },
-        { id: "media-social-panel", onExpand: openMediaStudio },
+        { id: "media-social-panel", content: "#media-management-content", eager: true, onExpand: openMediaStudio },
         { id: "legal-admin", content: "#legal-records-content", onExpand: () => window.loadLegalRecords?.(false) },
         { id: "financial-documents-panel", content: "#financial-documents-details" },
         { id: "reviews-panel", title: "reviews-panel-title", count: true, list: "review-list" }
       ];
-      for (const { id, title, count, table, list, content, onExpand } of panels) {
+      for (const { id, title, count, table, list, content, eager, onExpand } of panels) {
         const panel = title ? document.getElementById(title).closest("section") : document.getElementById(id);
         panel.id = id;
         let heading = panel.querySelector(".expense-report-heading") || panel.firstElementChild;
@@ -5163,7 +5222,7 @@ for (const tab of Object.keys(tabs)) {
           toggle.setAttribute("aria-expanded", String(expanded));
           if (table) panel.classList.toggle("report-pending-only", !expanded);
           else body.hidden = !expanded;
-          if (expanded) onExpand?.();
+          if (expanded || eager) onExpand?.();
           if (expanded && list) requestAnimationFrame(() => sizeListForFiveEntries(document.getElementById(list)));
         };
         toggle.addEventListener("click", () => {
