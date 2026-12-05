@@ -2329,6 +2329,7 @@ for (const tab of Object.keys(tabs)) {
 
         <section class="panel admin-only" id="beneficiary-institutions-panel">
           <h2>Beneficiary &amp; Institution Management</h2>
+          <p class="dashboard-section-intro">Use this section to register institutions the Trust supports, track donations and follow-ups, and upload related photos and documents.</p>
           <iframe id="beneficiary-institutions-frame" title="Beneficiary &amp; Institution Management"
             style="width:100%;height:min(820px,85vh);border:0"></iframe>
         </section>
@@ -5098,7 +5099,7 @@ for (const tab of Object.keys(tabs)) {
         { id: "partners-admin-panel", count: true },
         { id: "beneficiary-institutions-panel", content: "#beneficiary-institutions-frame", onExpand: () => {
           if (institutionAdminAuthorized() && !institutionFrame.hasAttribute("src")) {
-            institutionFrame.src = "beneficiary-institutions.html?v=shared-records-3";
+            institutionFrame.src = "beneficiary-institutions.html?v=institution-form-4";
           }
         } },
         { id: "volunteer-panel", count: true, list: "volunteer-list" },
