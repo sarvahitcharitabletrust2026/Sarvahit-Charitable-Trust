@@ -2743,7 +2743,7 @@ for (const tab of Object.keys(tabs)) {
     const PAYMENT_BUCKET = "payment-screenshots";
     const FINANCE_BUCKET = "trust-finance-private";
     const FINANCE_TABLE = "trust_financial_entries";
-    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbxEp7tXQnQj_lWXbZF_f5U9R_H7svBVVyWt91oMn26IEF5hDbnkFAjBUgB6Et2ZRUUi/exec";
+    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbwbPztU0fNGlms53ABJ8UjwaYJAzCycugQXJ-9MoXLHnowj6QTO300LWjlX8FmnDIR_/exec";
     let adminAccessToken = sessionStorage.getItem("trustAdminAccessToken") || "";
     let portalRole = "";
     let portalIdentity = null;
@@ -2922,20 +2922,30 @@ for (const tab of Object.keys(tabs)) {
     }
     const institutionFrame = document.getElementById("beneficiary-institutions-frame");
     const institutionAdminAuthorized = () => Boolean(adminAccessToken && portalRole === "admin");
-    function institutionStorage(action, state) {
+    function loadLegacyInstitutionRecords() {
       return new Promise((resolve, reject) => {
         const open = indexedDB.open("sct-institution-reference", 1);
         open.onupgradeneeded = () => open.result.createObjectStore("data");
         open.onerror = () => reject(open.error);
         open.onsuccess = () => {
           const db = open.result;
-          const transaction = db.transaction("data", action === "save" ? "readwrite" : "readonly");
-          const store = transaction.objectStore("data");
-          const request = action === "save" ? store.put(state, "state") : store.get("state");
-          transaction.oncomplete = () => { db.close(); resolve(action === "load" ? request.result : null); };
+          const transaction = db.transaction("data", "readonly");
+          const request = transaction.objectStore("data").get("state");
+          transaction.oncomplete = () => { db.close(); resolve(request.result); };
           transaction.onabort = () => { db.close(); reject(transaction.error); };
         };
       });
+    }
+    async function institutionRecordsRequest(body = {}) {
+      const response = await fetch(SUPABASE_URL + "/rest/v1/rpc/trust_institution_records", {
+        method: "POST",
+        headers: { apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + adminAccessToken, "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.code === "PGRST202" ?
+        "Shared institution storage requires the updated supabase-all-in-one.sql script in Supabase." : result.message);
+      return result;
     }
     window.addEventListener("message", async (event) => {
       const message = event.data;
@@ -2944,8 +2954,27 @@ for (const tab of Object.keys(tabs)) {
       const reply = { channel: "sarvahit-institution-response", id: message.id };
       try {
         if (!institutionAdminAuthorized()) throw new Error("Sign in to the Admin Portal as an administrator.");
-        if (message.action === "load" || message.action === "save") {
-          reply.result = await institutionStorage(message.action, message.state);
+        if (message.action === "load") {
+          reply.result = await institutionRecordsRequest();
+          if (!reply.result.revision) {
+            const legacy = await loadLegacyInstitutionRecords().catch(() => null);
+            if (legacy && (legacy.institutions.length || legacy.donations.length || legacy.followups.length || legacy.files.length)) {
+              const records = { ...legacy, files: legacy.files.filter(file => file.url).map(({ blob, ...file }) => file) };
+              if (institutionAdminAuthorized()) {
+                try {
+                  reply.result = await institutionRecordsRequest({ expected_revision: 0, new_records: records });
+                } catch (error) {
+                  reply.result = await institutionRecordsRequest();
+                  if (!reply.result.revision) throw error;
+                }
+              }
+            }
+          }
+        } else if (message.action === "save") {
+          reply.result = await institutionRecordsRequest({ expected_revision: message.revision, new_records: message.state });
+        } else if (message.action === "export") {
+          if (!Array.isArray(message.rows) || !message.rows.length) throw new Error("No institution records to export.");
+          writeStyledReport(message.rows, "Institutions", "Sarvahit-Institution-Report.xlsx");
         } else if (message.action === "upload") {
           const { file, details } = message;
           if (!(file instanceof File) || !file.size || file.size > 20 * 1024 * 1024) {
@@ -5069,7 +5098,7 @@ for (const tab of Object.keys(tabs)) {
         { id: "partners-admin-panel", count: true },
         { id: "beneficiary-institutions-panel", content: "#beneficiary-institutions-frame", onExpand: () => {
           if (institutionAdminAuthorized() && !institutionFrame.hasAttribute("src")) {
-            institutionFrame.src = "beneficiary-institutions.html?v=drive-bridge-2";
+            institutionFrame.src = "beneficiary-institutions.html?v=shared-records-3";
           }
         } },
         { id: "volunteer-panel", count: true, list: "volunteer-list" },
