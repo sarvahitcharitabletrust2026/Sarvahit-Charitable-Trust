@@ -1,0 +1,342 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Beneficiary & Institution Management</title><link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet"><style>    :root {
+      --ink: #172026;
+      --muted: #5b6770;
+      --paper: #fbfaf7;
+      --panel: #ffffff;
+      --green: #126a51;
+      --green-dark: #0c4b3b;
+      --gold: #d89a2b;
+      --line: #e6e0d6;
+      --danger: #9b1c1c;
+      --shadow: 0 18px 50px rgba(20, 30, 36, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Hind", system-ui, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
+      background: var(--green-dark);
+      color: #fff;
+      padding: 10px 20px;
+    }
+
+    .topbar-inner,
+    .wrap {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+    }
+
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .topbar-actions { display: flex; align-items: center; gap: 12px; }
+    .topbar-actions [hidden] { display: none !important; }
+    .admin-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+    }
+
+    .admin-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #fff;
+    }
+
+    .btn {
+      min-height: 42px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 9px 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 800;
+      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn:hover,
+    .btn:focus {
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus {
+      background: var(--green-dark);
+    }
+
+    .btn-light {
+      background: #fff;
+      color: var(--green-dark);
+      border-color: var(--line);
+    }
+
+    .btn-light:hover,
+    .btn-light:focus { background: #fff6df; border-color: var(--gold); color: var(--green-dark); }
+    button:not(.btn):not(.entry-dialog-close):not(.rating-star) { border-radius: 8px; transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s ease; }
+    button:not(.btn):not(.entry-dialog-close):not(.rating-star):hover { background: var(--green); color: #fff; border-color: var(--green); }
+
+    button.btn.form-save-draft, main section button.btn.form-save-draft {
+      background: #2d7965; border-color: #2d7965; color: #fff;
+    }
+    button.btn.form-save-draft:is(:hover, :focus), main section button.btn.form-save-draft:is(:hover, :focus) {
+      background: var(--green-dark); border-color: var(--green-dark); color: #fff;
+    }
+    button.btn.form-clear, main section button.btn.form-clear {
+      background: #fff0ce; border-color: #d9bb7f; color: #684710;
+    }
+    button.btn.form-clear:is(:hover, :focus), main section button.btn.form-clear:is(:hover, :focus) {
+      background: #f5e1b6; border-color: #d9bb7f; color: #684710;
+    }
+
+    .btn-danger {
+      background: #fff4f4;
+      color: var(--danger);
+      border-color: #e4b8b8;
+    }
+
+    .btn-danger:hover,
+    .btn-danger:focus {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    main {
+      padding: 48px 20px 70px;
+    }
+
+    h1,
+    h2 {
+      font-family: "Poppins", system-ui, sans-serif;
+      line-height: 1.15;
+      margin: 0 0 14px;
+    }
+
+    h1 {
+      font-size: clamp(34px, 5vw, 54px);
+    }
+
+    h2 {
+      font-size: 26px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    .login-card h1 { color: #0c4b3b; font: 700 28px/1.5 system-ui, sans-serif; white-space: nowrap; }
+
+    .login-card {
+      max-width: 460px;
+      margin: 34px auto 0;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .form-grid > *,
+    input,
+    select,
+    textarea { min-width: 0; }
+
+    label {
+      display: grid;
+      gap: 6px;
+      font-weight: 800;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      min-height: 46px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font: inherit;
+      color: var(--ink);
+      background: #fff;
+    }
+
+    textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    .message {
+      display: none;
+      margin-top: 14px;
+      padding: 11px 13px;
+      border-radius: 8px;
+      background: #e8f4ee;
+      color: var(--green-dark);
+      font-weight: 800;
+    }
+
+    .message.error {
+      background: #fff4f4;
+      color: var(--danger);
+    }
+
+body{background:#fbfaf7}main{padding:24px 20px;max-width:1440px;margin:auto}.shell{display:grid;grid-template-columns:230px minmax(0,1fr);gap:14px}nav,section,article{border:1px solid #e6e0d6;border-radius:8px;background:#fff;padding:15px}nav{align-self:start;position:sticky;top:12px}nav button,.subtabs button{font:inherit;font-weight:700;border:1px solid transparent;border-radius:8px;background:#eef4ef;color:#0c4b3b;padding:9px 12px;cursor:pointer}nav button{display:block;width:100%;text-align:left;margin:5px 0}nav button.active,.subtabs button.active{background:#126a51;color:white}h2,h3{font-family:Poppins,system-ui,sans-serif;color:#0c4b3b}h2{font-size:21px}h3{font-size:16px;margin:0 0 12px}article{background:#edf5f0;margin-bottom:14px;border-color:#cbdcd4}label{margin-bottom:10px}input,select,textarea{border-color:#bacfc3;background:white}input[type=checkbox]{width:auto;min-height:0;accent-color:#126a51}input[type=range]{padding:0;accent-color:#126a51}.actions,.subtabs,.checks{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.actions{justify-content:flex-end}.btn{background:#126a51;color:white}.btn.soft{background:#daeae1;color:#0c4b3b;border-color:#779786}.checks label{display:flex;align-items:center;background:white;border:1px solid #bacfc3;border-radius:8px;padding:8px 12px;margin:0}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.stats div{background:white;border:1px solid #bacfc3;border-radius:8px;padding:12px}.stats strong{display:block;color:#126a51;font-size:26px}.stats span{display:block}.scroll{overflow:auto;max-height:220px}table{border-collapse:collapse;width:100%;background:white}th,td{padding:9px;border:1px solid #d7e4da;text-align:left}th{background:#dcebe3;color:#0c4b3b;position:sticky;top:0}.preview{min-height:150px;display:grid;place-items:center;background:white;border:1px solid #bacfc3;border-radius:8px;color:#5b6770;overflow:hidden}.preview img{max-height:300px;max-width:100%}.dark{background:#172026;color:white}.timeline{display:flex;gap:4px;margin:10px 0}.timeline span{flex:1;background:#d0e4d8;padding:10px;text-align:center;border-radius:5px}.notice{background:#fff8df;border:1px solid #e6d4a5;padding:10px;border-radius:8px}.account{display:flex;align-items:center;gap:10px;border-bottom:1px solid #d7e4da;padding:10px 0;flex-wrap:wrap}.account strong{flex:1}.status{color:#9b1c1c;font-size:14px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:15px}.calendar span{background:white;border:1px solid #d7e4da;padding:8px;text-align:center}dialog{border:1px solid #e6e0d6;border-radius:8px;max-width:460px;padding:24px}dialog::backdrop{background:#17202699;backdrop-filter:blur(3px)}[hidden]{display:none!important}@media(max-width:800px){.shell{grid-template-columns:1fr}nav{position:static;display:flex;overflow:auto}nav button{width:auto;white-space:nowrap}.form-grid{grid-template-columns:1fr}main{padding:12px}.timeline span{padding:4px}}
+.btn.btn-danger{background:#fff4f4;color:#9b1c1c}.btn.btn-light{background:white;color:#0c4b3b}.heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.heading h2{margin:0}.scroll{max-height:310px}td:last-child{white-space:nowrap}button:disabled{opacity:.6;cursor:wait}dialog{width:min(760px,94vw);max-width:none;max-height:85vh;overflow:auto}dialog .actions{position:static;bottom:auto;background:white;padding:8px}small{color:var(--muted)}.good{color:#126a51}.bad{color:#9b1c1c}a{color:#126a51;text-decoration:underline} .topbar a{color:white} .stats div{min-width:0} .stats strong{overflow-wrap:anywhere} .shell{grid-template-columns:1fr;gap:10px}nav{position:static;display:flex;gap:6px;padding:8px;overflow:auto}nav button{width:auto;flex:1;text-align:center;white-space:nowrap;margin:0;padding:7px 12px}main{padding:14px 20px}.actions{margin:7px 0;gap:6px}section,article{padding:12px}article{margin-bottom:9px}label{margin-bottom:5px}.form-grid{gap:8px 12px}h3{margin-bottom:7px}.btn{min-height:36px;padding:5px 12px}.stats div{padding:8px 12px}.stats strong{font-size:22px}dialog{width:min(900px,94vw)}@media(max-width:600px){nav button{flex:0 0 auto}main{padding:10px}}
+/* Consistent action palette; preserve navigation and dismiss controls. */
+.btn.btn-primary, .btn:not([class*="btn-"]):not(.form-clear):not(.form-save-draft){background:#126a51;color:#fff;border-color:#126a51}
+.btn.btn-primary:hover,.btn.btn-primary:focus-visible{background:#0c4b3b;border-color:#0c4b3b;color:#fff}
+.btn.btn-danger:hover{background:#fce1e1;color:#9b1c1c;border-color:#e4b8b8}
+
+/* Keep every modal title and close control outside the scrolling content. */
+#modal[open]{display:flex;flex-direction:column;overflow:hidden;max-height:85vh;box-sizing:border-box;padding:0;}
+#modal > .heading{flex:0 0 auto;background:#fff;padding:16px 24px;border-bottom:1px solid var(--line);margin:0;}
+#modal > .heading h3{margin:0;}
+#modal > .modal-scroll-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:12px 24px 24px;overscroll-behavior:contain;}
+#modal .actions{position:static;bottom:auto;}
+@media(max-width:600px){#modal > .heading{padding:12px;}#modal > .modal-scroll-body{padding:10px 12px 16px;}}
+
+/* Match the saved admin Financial Document and Partner form styling. */
+#modal{width:min(92vw,880px);max-height:90vh;border-radius:17px;background:#f0f6f2;color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow)}
+#modal > .heading{background:var(--green-dark);color:#fff;padding:15px 20px;border:0;flex-wrap:nowrap}
+#modal > .heading h3{color:#fff;font-family:Poppins,system-ui,sans-serif;font-weight:700;font-size:20px;line-height:1.4}
+#modal > .heading .btn{background:transparent;color:#fff;border:0;min-height:32px;padding:0 10px;font-size:25px;box-shadow:none}
+#modal > .heading .btn:hover{background:rgba(255,255,255,.15)}
+#modal > .modal-scroll-body{padding:18px 24px 24px;scrollbar-gutter:stable;background:#f0f6f2}
+#modal form article{background:#f5faf7;border:1px solid #dce7df;border-radius:8px;padding:14px;margin:0 0 16px}
+#modal form article:nth-of-type(even){background:#fcfaf5}
+#modal form article h3{color:#0c4b3b;font-weight:700;font-size:17px;margin:0 0 10px}
+#modal form .form-grid{gap:12px 14px}
+#modal form label{font-weight:700;gap:6px;margin:0;line-height:1.5}
+#modal form input:not([type=checkbox]):not([type=radio]),#modal form select,#modal form textarea{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:46px;font-weight:400;font-family:Hind,system-ui,sans-serif}
+#modal form input:focus,#modal form select:focus,#modal form textarea:focus{outline:2px solid #82a992;outline-offset:1px}
+#modal form .actions{background:transparent;padding:0;margin:12px 0 0;gap:10px;justify-content:flex-end;position:static}
+#modal form .actions .btn{min-height:42px;padding:10px 16px;font-size:14px}
+@media(max-width:600px){#modal > .heading{padding:12px 14px}#modal > .modal-scroll-body{padding:12px}#modal > .heading h3{font-size:17px}}
+
+/* V11: uploaded admin.html partner and financial form palette. */
+#modal, #modal > .modal-scroll-body {background:#f0f6f2;}
+#modal form article {background:#f5faf7;border:1px solid #dce7df;box-shadow:none;}
+#modal form article:nth-of-type(even){background:#fcfaf5;}
+#modal :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea){background:#fff;border:1px solid #778f82;box-shadow:0 1px 2px #17382a14;border-radius:8px;}
+#modal :is(input,select,textarea):disabled{background:#e8efeb;color:#53675e;}
+#modal :is(input,select,textarea):focus{border-color:#126a51;outline:2px solid #82a992;outline-offset:1px;}
+#modal input[type=file]::file-selector-button{background:#daeae1;border:1px solid #779786;border-radius:6px;color:#0c4b3b;padding:4px 10px;font:inherit;font-weight:700;cursor:pointer;}
+#modal input:is([type=checkbox],[type=radio]){appearance:none;width:20px;height:20px;min-width:20px;min-height:0;padding:0;flex-shrink:0;vertical-align:middle;border:1.5px solid #47765f;border-radius:50%;background:#fff;box-shadow:none;cursor:pointer;}
+#modal input:is([type=checkbox],[type=radio]):checked{background:#126a51;border-color:#126a51;}
+#modal[open]{max-height:90vh;}
+
+/* Match admin panel background; separate fields on every main tab. */
+.shell section {background:#f4f8f5;}
+.shell section :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea) {background:#fff;border:1px solid #779786;box-shadow:0 1px 2px rgba(12,75,59,.08);font-weight:400;}
+.shell section :is(input,select,textarea):focus {border-color:#126a51;outline:2px solid #82a992;outline-offset:1px;}
+</style><body><main><p class="notice">Institution records are saved in this browser. Photos and documents are uploaded to Google Drive.</p><div class="shell" style="margin-top:14px"><nav id="nav"></nav><section><div class="heading"><h2 id="title"></h2><div class="actions"><button class="btn institution-refresh" onclick="run(this,async()=>{await load();render()},'Refreshed')">Refresh</button><button class="btn institution-export" onclick="run(this,exportList,'Report downloaded')">Download Excel (CSV)</button></div></div><div id="content"></div></section></div></main><dialog id="modal"></dialog><dialog id="notice"><div class="heading"><h3 id="msgTitle"></h3><button class="btn btn-light" onclick="notice.close()">×</button></div><p id="msg"></p></dialog><script>
+const $=id=>document.getElementById(id), modal=$('modal'),notice=$('notice'); const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); const today=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'}); const uid=()=>crypto.randomUUID?.()||Date.now()+'-'+Math.random(); const money=n=>'₹'+Number(n||0).toLocaleString('en-IN'); const fy=d=>{let y=+d.slice(0,4)-( +d.slice(5,7)<4?1:0);return y+'–'+String(y+1).slice(-2)}; let state={institutions:[],donations:[],followups:[],files:[],categories:['School','Blind School','Orphanage','Old Age Home','Special Education School','Deaf & Hard of Hearing School','Government School','Tribal & Rural School','Children Care Centre','Hospital & Health Centre','NGO & Charitable Trust','Animal Shelter','Women Welfare Centre','Other Institution']},page='Dashboard',q='',cat='',year='',status='';
+const tabs=['Dashboard','Institution Directory','Donation & Support History','Upcoming Support & Follow-ups']; const labels=['Dashboard','Institutions','Donations','Follow-ups'];
+function institutionRequest(action, payload = {}) {
+  return new Promise((resolve, reject) => {
+    const id = uid();
+    const origin = location.origin;
+    const cleanup = () => {
+      clearTimeout(timeout);
+      window.removeEventListener('message', receive);
+    };
+    const receive = event => {
+      const reply = event.data;
+      if (event.source !== parent || event.origin !== origin ||
+          reply?.channel !== 'sarvahit-institution-response' || reply.id !== id) return;
+      cleanup();
+      if (reply.error) reject(new Error(reply.error));
+      else resolve(reply.result);
+    };
+    const timeout = setTimeout(() => {
+      cleanup();
+      reject(new Error('The Admin Portal did not respond. Refresh the portal and reopen this section.'));
+    }, action === 'upload' ? 100000 : 10000);
+    window.addEventListener('message', receive);
+    parent.postMessage({channel: 'sarvahit-institution-request', id, action, ...payload},
+      origin === 'null' ? '*' : origin);
+  });
+}
+async function load() {
+  const saved = await institutionRequest('load');
+  if (saved) state = saved;
+}
+function save() {
+  return institutionRequest('save', {state});
+}
+function popup(text,error=false){$('msgTitle').textContent=error?'Action failed':'Successful';$('msgTitle').className=error?'bad':'good';$('msg').textContent=text;if(!notice.open)notice.showModal()}notice.addEventListener('click',e=>{if(e.target===notice)notice.close()});async function run(b,fn,msg){let old=b.textContent,snapshot=structuredClone(state);b.disabled=true;b.textContent='Processing...';try{await new Promise(r=>setTimeout(r,60));await fn();if(msg)popup(msg)}catch(e){state=snapshot;render();popup(e.message,true)}finally{b.disabled=false;b.textContent=old}}
+const btn=(label,code,cls='btn-primary')=>`<button type="button" class="btn ${cls}" onclick="${code}">${label}</button>`;const opts=(arr,v='')=>arr.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');const field=(label,name,type='text',required=false,value='')=>`<label>${label}${required?' *':''}<input name="${name}" type="${type}" ${required?'required':''} value="${esc(value)}" ${type==='number'?'min="0" step="any"':''}></label>`;const select=(label,name,arr,v='')=>`<label>${label}<select name="${name}" required>${opts(arr,v)}</select></label>`;const area=(label,name,v='')=>`<label class="full">${label}<textarea name="${name}">${esc(v)}</textarea></label>`;const group=(title,body)=>`<article><h3>${title}</h3><div class="form-grid">${body}</div></article>`;const actions=(body)=>`<div class="actions">${body}</div>`;const table=(headers,rows)=>`<div class="scroll"><table><thead><tr>${headers.map(x=>'<th>'+x+'</th>').join('')}</tr></thead><tbody>${rows.length?rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join(''):'<tr><td colspan="'+headers.length+'">No records found.</td></tr>'}</tbody></table></div>`;const inst=id=>state.institutions.find(x=>x.id===id);const records=id=>state.donations.filter(x=>x.institution===id&&x.status==='Verified');const total=rs=>rs.reduce((s,x)=>s+Number(x.cash||0)+Number(x.material||0),0);const stats=items=>'<div class="stats">'+items.map(([k,v])=>`<div><span>${k}</span><strong>${v}</strong></div>`).join('')+'</div>';function go(p){page=p;q=cat=year=status='';render()}function filter(k,v){if(k==='q')q=v;if(k==='cat')cat=v;if(k==='year')year=v;if(k==='status')status=v;render()}function filtered(){return state.institutions.filter(x=>(!cat||x.category===cat)&&(!status||x.status===status)&&(!year||records(x.id).some(d=>fy(d.date)===year))&&Object.values(x).join(' ').toLowerCase().includes(q.toLowerCase()))}function filters(){return `<div class="form-grid"><label>Search<input value="${esc(q)}" onchange="filter('q',this.value)" placeholder="Name, contact, location"></label><label>Category<select onchange="filter('cat',this.value)"><option value="">All Categories</option>${opts(state.categories,cat)}</select></label><label>Financial Year<select onchange="filter('year',this.value)"><option value="">All Years</option>${opts([...new Set(state.donations.map(x=>fy(x.date)))].sort().reverse(),year)}</select></label><label>Status<select onchange="filter('status',this.value)"><option value="">All Status</option>${opts(['Active','Draft','Under Verification','Archived'],status)}</select></label></div>`}function render(){ $('nav').innerHTML=tabs.map((x,i)=>`<button class="${x===page?'active':''}" onclick="go(tabs[${i}])">${labels[i]}</button>`).join('');$('title').textContent=page;let c=$('content'),verified=state.donations.filter(x=>x.status==='Verified');if(page==='Dashboard'){c.innerHTML=stats([['Total Institutions',state.institutions.length],['Supported Institutions',state.institutions.filter(x=>records(x.id).length).length],['Total Assistance',money(total(verified))],['Pending Follow-ups',state.followups.filter(x=>x.status!=='Completed').length]])+group('Quick Actions',btn('Add New Institution',"newInstitution()",'btn-primary')+btn('Add Donation',"donationForm()",'btn-primary')+btn('Add Follow-up','followForm()','btn-primary'));}else if(page==='Add New Institution'){c.innerHTML=institutionForm()}else if(page==='Institution Directory'){c.innerHTML=filters()+actions(btn('Add New Institution',"newInstitution()",'btn-primary'))+actions(btn('Photos / Documents',"go('Institution Documents')")+btn('Manage Categories',"go('Category Management')"))+table(['ID / Institution','Category / Location','Contact','Last Support','Lifetime Value','Status','Actions'],filtered().map(x=>{let r=records(x.id).sort((a,b)=>b.date.localeCompare(a.date));return [esc(x.code)+'<br><b>'+esc(x.name)+'</b>',esc(x.category)+'<br>'+esc(x.city)+', '+esc(x.state),esc(x.contact)+'<br><a href="tel:'+esc(x.mobile)+'">'+esc(x.mobile)+'</a><br>'+esc(x.email),esc(r[0]?.date||'—'),money(total(r)),esc(x.status),btn('View',`profile('${x.id}')`)+btn('Edit',`edit('${x.id}')`)+btn('Add Donation',`donationForm('${x.id}')`)+btn(x.status==='Archived'?'Restore':'Archive',`archive(this,'${x.id}')`,x.status==='Archived'?'btn-primary':'btn-danger')]}))}else if(page==='Donation & Support History'){c.innerHTML=filters()+actions(btn('Add Donation','donationForm()','btn-primary'))+actions(btn('Reports & Analytics',"go('Reports & Analytics')"))+donationTable(state.donations.filter(x=>filtered().some(i=>i.id===x.institution)&&(!year||fy(x.date)===year)))}else if(page==='Upcoming Support & Follow-ups'){c.innerHTML=actions(btn('Add Follow-up','followForm()','btn-primary'))+table(['Institution','Date','Discussion','Assigned Member','Status','Action'],state.followups.map(x=>[esc(inst(x.institution)?.name),esc(x.date),esc(x.notes),esc(x.assigned),esc(x.status==='Completed'?'Completed':x.date<today()?'Overdue':'Planned'),x.status==='Completed'?'—':btn('Complete',`complete(this,'${x.id}')`)]))}else if(page==='Institution Documents'){c.innerHTML=actions(btn('Add Photos / Documents','fileForm()','btn-primary'))+table(['Institution','File','Folder path','Storage','Action'],state.files.map(x=>[esc(inst(x.institution)?.name),esc(x.name),esc(x.path),x.url?'Google Drive':'Local browser',btn(x.url?'Open in Drive':'Download',`downloadFile(this,'${x.id}')`)]))}else if(page==='Reports & Analytics'){c.innerHTML=filters()+stats([['Selected Institutions',filtered().length],['Verified Assistance',money(total(verified.filter(x=>filtered().some(i=>i.id===x.institution)&&(!year||fy(x.date)===year))))]])+table(['Financial Year','Financial Support','Material Value','Total'],[...new Set(verified.map(x=>fy(x.date)))].filter(y=>!year||y===year).sort().map(y=>{let r=verified.filter(x=>fy(x.date)===y&&filtered().some(i=>i.id===x.institution));return [y,money(r.reduce((s,x)=>s+Number(x.cash||0),0)),money(r.reduce((s,x)=>s+Number(x.material||0),0)),money(total(r))]}))}else if(page==='Category Management'){c.innerHTML='<form onsubmit="addCategory(event)"><label>New Category<input name="category" required></label>'+actions('<button class="btn">Add Category</button>')+'</form>'+table(['Category','Action'],state.categories.map((x,i)=>[esc(x),btn('Delete',`deleteCategory(this,${i})`,'btn-danger')]))}else{c.innerHTML=''} if(!tabs.includes(page)){c.insertAdjacentHTML('afterbegin',actions(btn('Back',page==='Reports & Analytics'?"go('Donation & Support History')":"go('Institution Directory')",'btn-light')))} }
+function newInstitution(){show('Add New Institution',institutionForm())}function institutionForm(x={}){return `<form onsubmit="saveInstitution(event,'${x.id||''}')">`+group('Basic Institution Information',field('Institution Name','name','text',true,x.name)+select('Institution Category','category',state.categories,x.category)+select('Institution Type','type',['Charitable','Government','Private','Government Aided','Non-Profit'],x.type)+field('Registration Number','registration','text',false,x.registration)+field('Establishment Year','established','number',false,x.established)+field('Total Beneficiaries','beneficiaries','number',false,x.beneficiaries)+select('Institution Status','status',['Active','Under Verification','Archived'],x.status))+group('Contact Person Details',field('Contact Person','contact','text',true,x.contact)+field('Designation','designation','text',true,x.designation)+field('Mobile Number','mobile','tel',true,x.mobile)+field('Alternate Mobile','alternate','tel',false,x.alternate)+field('WhatsApp','whatsapp','tel',false,x.whatsapp)+field('Email','email','email',false,x.email)+field('Official Website','website','url',false,x.website))+group('Address & Location',area('Full Address','address',x.address)+field('Country','country','text',true,x.country||'India')+field('State','state','text',true,x.state)+field('District','district','text',true,x.district)+field('City / Taluka','city','text',true,x.city)+field('PIN Code','pin','text',false,x.pin)+field('Google Maps Link','maps','url',false,x.maps))+group('Requirements & Internal Information',select('Support Priority','priority',['Normal','High','Urgent'],x.priority)+field('Referred By','reference','text',false,x.reference)+field('Assigned Member','assigned','text',false,x.assigned)+field('First Contact Date','first','date',false,x.first)+field('Next Follow-up','next','date',false,x.next)+area('Required Assistance','requirements',x.requirements)+area('Internal Remarks','notes',x.notes))+actions('<button type="reset" class="btn form-clear">Clear</button><button class="btn form-save-draft" name="draft" formnovalidate>Save Draft</button><button class="btn btn-primary">Save Institution</button>')+'</form>'}function edit(id){show('Edit Institution',institutionForm(inst(id)))}function show(title,body){modal.innerHTML='<div class="heading"><h3>'+title+'</h3>'+btn('×','modal.close()','btn-light')+'</div><div class="modal-scroll-body">'+body+'</div>';if(!modal.open)modal.showModal();modal.querySelector('.modal-scroll-body').scrollTop=0}async function saveInstitution(e,id){e.preventDefault();let x=Object.fromEntries(new FormData(e.target)),draft=e.submitter.name==='draft';await run(e.submitter,async()=>{if(!x.name.trim())throw Error('Institution name required');if(!draft&&!/^\d{10}$/.test(x.mobile))throw Error('Enter 10 digit mobile number');if(x.pin&&!/^\d{6}$/.test(x.pin))throw Error('Enter 6 digit PIN');if(state.institutions.some(i=>i.id!==id&&i.name.toLowerCase()===x.name.toLowerCase()&&i.city.toLowerCase()===x.city.toLowerCase()))throw Error('Possible duplicate institution');let old=inst(id);x.id=id||uid();x.code=old?.code||'SCT-INS-'+String(state.institutions.length+1).padStart(4,'0');if(draft)x.status='Draft';state.institutions=state.institutions.filter(i=>i.id!==x.id).concat(x);await save();if(modal.open)modal.close();go('Institution Directory')},draft?'Draft saved locally':'Institution saved locally')}function archive(b,id){if(!confirm('Change archive status? History will be retained.'))return;run(b,async()=>{let x=inst(id);x.status=x.status==='Archived'?'Active':'Archived';await save();render()},'Status updated')}
+function profile(id){let x=inst(id),r=records(id);show('Institution Profile',stats([['Lifetime Assistance',money(total(r))],['Support Records',r.length],['Supported Years',new Set(r.map(d=>fy(d.date))).size]])+'<article>'+Object.entries(x).filter(([k])=>k!=='id').map(([k,v])=>'<b>'+esc(k)+':</b> '+esc(v)+'<br>').join('')+'</article>'+actions(btn('Reports & Analytics',"go('Reports & Analytics')"))+donationTable(state.donations.filter(d=>d.institution===id))+actions(btn('Add Donation',`donationForm('${id}')`,'btn-primary')))}function instSelect(id){return '<label class="full">Institution *<select name="institution" required><option value="">Select institution</option>'+state.institutions.filter(x=>x.status!=='Archived'&&x.status!=='Draft').map(x=>`<option value="${x.id}" ${id===x.id?'selected':''}>${esc(x.name)}</option>`).join('')+'</select></label>'}function donationForm(id){show('Add Donation & Support Record','<form onsubmit="saveDonation(event)">'+group('Donation Details',instSelect(id)+field('Donation Date','date','date',true,today())+field('Program Name','program')+select('Donation Type','type',['Financial','Material','Both'])+field('Financial Donation (₹)','cash','number')+field('Material Value (₹)','material','number')+field('Item Name','item')+field('Quantity','quantity','number')+select('Payment Mode','payment',['Bank Transfer','UPI','Cheque','Cash','Not Applicable'])+field('Voucher / Expense Reference','voucher')+field('Beneficiaries Supported','beneficiaries','number')+field('Received By','received')+area('Purpose / Description','notes'))+actions('<button type="reset" class="btn form-clear">Clear</button><button class="btn form-save-draft" name="draft">Save Draft</button><button class="btn">Save & Verify</button>')+'</form>')}function saveDonation(e){e.preventDefault();run(e.submitter,async()=>{let x=Object.fromEntries(new FormData(e.target));if(!inst(x.institution)||!x.date)throw Error('Select institution and date');if(x.type==='Financial'&&(+x.cash<=0||+x.material>0)||x.type==='Material'&&(+x.cash>0||!x.item.trim()||+x.quantity<=0)||x.type==='Both'&&(+x.cash<=0||!x.item.trim()||+x.quantity<=0))throw Error('Enter values matching donation type');x.id=uid();x.status=e.submitter.name==='draft'?'Draft':'Verified';state.donations.push(x);await save();modal.close();go('Donation & Support History')},'Donation record saved locally')}function donationTable(r){return table(['Institution','Date / FY','Purpose','Financial','Material','Status','Action'],r.map(x=>[esc(inst(x.institution)?.name),esc(x.date)+'<br>'+fy(x.date),esc(x.program||x.notes),money(x.cash),money(x.material),esc(x.status),x.status==='Draft'?btn('Verify',`verify(this,'${x.id}')`):'—']))}function verify(b,id){run(b,async()=>{state.donations.find(x=>x.id===id).status='Verified';await save();if(modal.open)modal.close();render()},'Verified locally')}
+function followForm(){show('Add Follow-up','<form onsubmit="saveFollow(event)">'+group('Follow-up Details',instSelect()+field('Next Follow-up Date','date','date',true,today())+select('Contact Method','method',['Call','WhatsApp','Email','Visit'])+field('Assigned Member','assigned')+field('Estimated Budget','budget','number')+area('Discussion / Requirements','notes'))+actions('<button class="btn">Save Follow-up</button>')+'</form>')}function saveFollow(e){e.preventDefault();run(e.submitter,async()=>{state.followups.push({...Object.fromEntries(new FormData(e.target)),id:uid(),status:'Planned'});await save();modal.close();go('Upcoming Support & Follow-ups')},'Follow-up saved locally')}function complete(b,id){run(b,async()=>{state.followups.find(x=>x.id===id).status='Completed';await save();render()},'Follow-up completed')}
+function fileForm(){show('Add Photos / Documents','<form onsubmit="saveFiles(event)">'+group('File Information',instSelect()+field('Record Date','date','date',true,today())+select('File Category','kind',['Photos','Documents'])+'<label class="full">Choose Files<input type="file" name="files" multiple required accept="image/*,.pdf,.doc,.docx,.xlsx,.csv,.txt"></label>')+actions('<button class="btn">Upload to Google Drive</button>')+'</form>')}function saveFiles(event) {
+  event.preventDefault();
+  const form = event.target;
+  run(event.submitter, async () => {
+    const data = new FormData(form);
+    const institution = inst(data.get('institution'));
+    const date = data.get('date');
+    const kind = data.get('kind');
+    const files = data.getAll('files');
+    if (!institution || !date || !files.length) throw Error('Choose an institution, date and file.');
+    for (const file of files) {
+      if (!file.size || file.size > 20 * 1024 * 1024) throw Error('Choose files between 1 byte and 20 MB.');
+      if (kind === 'Photos' && !file.type.startsWith('image/')) throw Error('Choose image files for Photos.');
+    }
+    const uploaded = [];
+    for (const file of files) {
+      const result = await institutionRequest('upload', {file, details: {date, kind, category: institution.category, institution: institution.code + ' - ' + institution.name}});
+      uploaded.push({id: result.fileId, institution: institution.id, name: result.fileName, path: result.path, url: result.url});
+    }
+    for (const record of uploaded) {
+      if (!state.files.some(file => file.id === record.id)) state.files.push(record);
+    }
+    await save();
+    modal.close();
+    go('Institution Documents');
+  }, 'Files uploaded to Google Drive');
+}
+function dl(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}function downloadFile(b,id){const file=state.files.find(x=>x.id===id);if(file?.url){window.open(file.url,'_blank','noopener,noreferrer');return}run(b,async()=>{let x=state.files.find(x=>x.id===id);dl(x.blob,x.name)},'Download started')}function addCategory(e){e.preventDefault();run(e.submitter,async()=>{let x=e.target.category.value.trim();if(!x||state.categories.some(c=>c.toLowerCase()===x.toLowerCase()))throw Error('Category is empty or already exists');state.categories.push(x);await save();render()},'Category added')}function deleteCategory(b,i){run(b,async()=>{if(state.institutions.some(x=>x.category===state.categories[i]))throw Error('Category is in use');state.categories.splice(i,1);await save();render()},'Category deleted')}
+function exportList(){let rows=[['Institution ID','Name','Category','Contact','Mobile','Email','Address','City','District','State','FY','Date','Financial','Material','Status']];for(let x of filtered()){let r=records(x.id).filter(d=>!year||fy(d.date)===year);for(let d of r.length?r:[{}])rows.push([x.code,x.name,x.category,x.contact,x.mobile,x.email,x.address,x.city,x.district,x.state,d.date?fy(d.date):'',d.date||'',d.cash||0,d.material||0,x.status])}let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\r\n');dl(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),'institution-report.csv')}
+(async()=>{try{if(parent===window) {document.querySelector('main').textContent='Open this module from the signed-in Admin Portal.';return;}await load();render()}catch(e){popup(e.message || 'Could not open the institution module.',true)}})();</script></body></html>
