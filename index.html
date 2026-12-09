@@ -2933,7 +2933,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     // Paste your deployed Google Apps Script Web App URL here.
     // The gallery will show one photo at a time for each work-wise folder.
     const GOOGLE_DRIVE_GALLERY_API_URL = "https://script.google.com/macros/s/AKfycby-g5wS4xmG9Y0zrGXkJIe-dKmI8QkXGGlHbNGp4Gav6QknLYVry0td3KvFm7VeGDGXGQ/exec";
-    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbzxXlyAGwVg84Mrq95jLSB91Chr4lgOoo7J8pyvMt5aIZiTZ8NAC1FXteu50c6qqtaq/exec";
+    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbyYfTsnVNOVtTnDx5H1K8ZQcfMn_bu34o4sVNWq5R7Uwf2JCHXHIlfC8Ww2uaCOFjAN/exec";
     const GOOGLE_DRIVE_TEAM_API_URL = GOOGLE_DRIVE_UPLOAD_URL;
     const volunteerCount = document.getElementById("volunteer-count");
     const impactStrip = document.querySelector(".impact-strip");
@@ -4676,34 +4676,59 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
 
     const volunteerForm = document.getElementById("volunteer-form");
     let volunteerRegistrationId;
+    let volunteerMessageTimer;
+    const volunteerMessage = document.getElementById("save-message");
+    function showVolunteerMessage(text, temporary = false) {
+      clearTimeout(volunteerMessageTimer);
+      volunteerMessage.textContent = text;
+      volunteerMessage.style.display = "block";
+      if (temporary) volunteerMessageTimer = setTimeout(() => {
+        volunteerMessage.style.display = "none";
+        updateVolunteerCount().catch(() => {});
+      }, 7000);
+    }
+
+    async function completeVolunteerEmailVerification(token) {
+      openModal("volunteer-window");
+      showVolunteerMessage("Verifying your email...");
+      try {
+        const result = await sendDriveUpload({ type: "volunteer_verify", token });
+        showVolunteerMessage(result.message, true);
+      } catch (error) {
+        showVolunteerMessage(error.message || "Unable to verify your email. Reopen your verification link to try again.");
+      }
+    }
     volunteerForm?.addEventListener("reset", () => { volunteerRegistrationId = undefined; });
     volunteerForm?.querySelector('[name="date_of_birth"]')?.setAttribute("max",
       new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Kolkata" }).format(new Date()));
-    if (location.hash === "#volunteer-window") openModal("volunteer-window");
+    if (location.hash.startsWith("#volunteer-verify=")) {
+      const token = new URLSearchParams(location.hash.slice(1)).get("volunteer-verify");
+      history.replaceState(history.state, "", location.pathname + location.search);
+      completeVolunteerEmailVerification(token);
+    } else if (location.hash === "#volunteer-window") {
+      openModal("volunteer-window");
+    }
     volunteerForm?.addEventListener("submit", async (event) => {
       event.preventDefault();
       const form = event.currentTarget;
       const data = Object.fromEntries(new FormData(form).entries());
-      const saveMessage = document.getElementById("save-message");
 
       const button = event.submitter || form.querySelector('[type="submit"]');
       if (button.disabled) return;
       button.disabled = true;
       const originalLabel = button.textContent;
       button.textContent = "Processing...";
-      saveMessage.style.display = "none";
+      clearTimeout(volunteerMessageTimer);
+      volunteerMessage.style.display = "none";
       try {
         volunteerRegistrationId ||= crypto.randomUUID();
         const result = await addVolunteer(data, volunteerRegistrationId);
         form.reset();
-        saveMessage.textContent = result.verificationPending
+        showVolunteerMessage(result.verificationPending
           ? "Check your email and select Verify Email to complete your registration. Your Volunteer ID will be emailed after verification."
-          : "Your volunteer email is already verified. Check your inbox for your Volunteer ID.";
-        saveMessage.style.display = "block";
-        updateVolunteerCount().catch(() => {});
+          : "Your volunteer email is already verified. Check your inbox for your Volunteer ID.", true);
       } catch (error) {
-        saveMessage.textContent = "Volunteer registration failed: " + (error.message || "Please try again.");
-        saveMessage.style.display = "block";
+        showVolunteerMessage("Volunteer registration failed: " + (error.message || "Please try again."));
       } finally {
         button.disabled = false;
         button.textContent = originalLabel;
