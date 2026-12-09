@@ -36,6 +36,14 @@
       min-width: 0;
     }
 
+    #volunteer-list { display: block; max-height: 24rem; overflow: auto; }
+    .volunteer-table { width: 100%; min-width: 390px; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
+    .volunteer-table th, .volunteer-table td { padding: 10px 14px; border-bottom: 1px solid #dce8e1; text-align: left; overflow-wrap: anywhere; }
+    .volunteer-table th { position: sticky; top: 0; background: #dcebe3; color: #103e31; z-index: 1; }
+    .volunteer-table th:last-child, .volunteer-table td:last-child { text-align: center; }
+    .volunteer-table td { background: #fff; }
+    .volunteer-pending { display: block; color: #634807; }
+    #volunteer-panel .dashboard-panel-actions select { background: #fff; color: #154d3d; min-width: 110px; }
     .volunteer-list {
       display: grid;
       gap: 6px;
@@ -2357,7 +2365,7 @@ for (const tab of Object.keys(tabs)) {
 
         <section class="panel trustee-report" id="volunteer-panel">
           <div class="expense-report-heading"><h2>Volunteer Data</h2></div>
-          <div class="dashboard-section-intro"><p>Click a name to view volunteer details. Download the complete volunteer list as an Excel file.</p><div class="dashboard-panel-actions"><button class="btn btn-primary" type="button" id="export-volunteers">Download Excel</button><button class="btn btn-primary" type="button" id="refresh-volunteers">Refresh</button></div></div>
+          <div class="dashboard-section-intro"><p>Click a name to view volunteer details. Excel exports the selected State and City.</p><div class="dashboard-panel-actions"><select id="volunteer-filter-state" aria-label="Filter volunteers by State"><option value="">All States</option></select><select id="volunteer-filter-city" aria-label="Filter volunteers by City"><option value="">All Cities</option></select><button class="btn btn-primary" type="button" id="export-volunteers">Download Excel</button><button class="btn btn-primary" type="button" id="refresh-volunteers">Refresh</button></div></div>
           <div class="volunteer-list" id="volunteer-list"></div>
         </section>
 
@@ -2751,7 +2759,6 @@ for (const tab of Object.keys(tabs)) {
     }, { passive: false });
     const SUPABASE_URL = "https://oqumyvitsaflllgihlgi.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_tGTPBACxYOVNqQsQubUeaQ_GII9Q_Jt";
-    const SUPABASE_TABLE = "volunteer_registrations";
     const SUPABASE_REVIEW_TABLE = "trusted_reviews";
     const SUPABASE_STATS_TABLE = "trust_impact_stats";
     const SUPABASE_DONATION_TABLE = "donation_records";
@@ -2759,7 +2766,7 @@ for (const tab of Object.keys(tabs)) {
     const PAYMENT_BUCKET = "payment-screenshots";
     const FINANCE_BUCKET = "trust-finance-private";
     const FINANCE_TABLE = "trust_financial_entries";
-    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbwbPztU0fNGlms53ABJ8UjwaYJAzCycugQXJ-9MoXLHnowj6QTO300LWjlX8FmnDIR_/exec";
+    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbwRukRUmb_453QIrJgUsyzc5E5aVp1pZevb0zZYCgOw_AIne5g-4-KrYPmi55z4d1ZG/exec";
     let adminAccessToken = sessionStorage.getItem("trustAdminAccessToken") || "";
     let portalRole = "";
     let portalIdentity = null;
@@ -3015,6 +3022,11 @@ for (const tab of Object.keys(tabs)) {
         } else if (message.action === "export") {
           if (!Array.isArray(message.rows) || !message.rows.length) throw new Error("No institution records to export.");
           writeStyledReport(message.rows, "Institutions", "Sarvahit-Institution-Report.xlsx");
+        } else if (message.action === "delete") {
+          reply.result = (await sendFinanceDriveUpload({
+            type: "beneficiary_institution_delete", accessToken: adminAccessToken,
+            collection: message.collection, entryId: message.entryId, revision: message.revision
+          })).workspace;
         } else if (message.action === "upload") {
           const { file, details } = message;
           if (!(file instanceof File) || !file.size || file.size > 20 * 1024 * 1024) {
@@ -3032,7 +3044,7 @@ for (const tab of Object.keys(tabs)) {
       } catch (error) {
         reply.error = error?.message || "The institution action failed.";
       }
-      if (reply.result && institutionAdminAuthorized() && ["load", "save"].includes(message.action)) {
+      if (reply.result && institutionAdminAuthorized() && ["load", "save", "delete"].includes(message.action)) {
         renderInstitutionSummary(reply.result.records);
       }
       event.source.postMessage(reply, event.origin === "null" ? "*" : event.origin);
@@ -3639,14 +3651,6 @@ for (const tab of Object.keys(tabs)) {
       await loadFinanceEntries();
     }
 
-    function getLocalVolunteers() {
-      return JSON.parse(localStorage.getItem("trustVolunteers") || "[]");
-    }
-
-    function saveLocalVolunteers(volunteers) {
-      localStorage.setItem("trustVolunteers", JSON.stringify(volunteers));
-    }
-
     function getReviews() {
       return JSON.parse(localStorage.getItem(TRUST_REVIEWS_KEY) || "[]");
     }
@@ -3679,18 +3683,32 @@ for (const tab of Object.keys(tabs)) {
       });
     }
 
-    async function loadVolunteers() {
-      if (!supabaseEnabled()) return getLocalVolunteers();
-      const rows = await supabaseRequest(`${SUPABASE_TABLE}?select=*&order=created_at.desc`);
+    async function loadVolunteers(id) {
+      const rows = [];
+      const pageSize = 100;
+      const token = adminAccessToken;
+      for (let offset = 0; ; offset += pageSize) {
+        if (!token || token !== adminAccessToken) throw new Error("Sign in to view volunteer data.");
+        const query = id ? "?id=eq." + encodeURIComponent(id) : "?order=created_at.desc,id.asc&limit=" + pageSize + "&offset=" + offset;
+        const page = await supabaseRequest("rpc/trust_portal_volunteers" + query);
+        rows.push(...page);
+        if (id || page.length < pageSize) break;
+      }
       return rows.map((row) => ({
         id: row.id,
         name: row.name,
         phone: row.phone,
         email: row.email,
         city: row.city,
+        state: row.state,
+        gender: row.gender,
+        status: row.registration_status,
         interest: row.interest,
         availability: row.availability,
-        joinedAt: row.created_at
+        joinedAt: row.created_at,
+        volunteerId: row.volunteer_code,
+        dob: row.date_of_birth,
+        photoId: row.passport_photo_id
       }));
     }
 
@@ -4197,19 +4215,6 @@ for (const tab of Object.keys(tabs)) {
       }
     }
 
-    async function deleteVolunteer(volunteer, index) {
-      if (!canDeleteVolunteers() || !volunteer) return;
-      if (!supabaseEnabled()) {
-        const volunteers = getLocalVolunteers();
-        volunteers.splice(index, 1);
-        saveLocalVolunteers(volunteers);
-        return;
-      }
-      await supabaseRequest(`${SUPABASE_TABLE}?id=eq.${encodeURIComponent(volunteer.id)}`, {
-        method: "DELETE"
-      });
-    }
-
     function escapeHtml(value) {
       return String(value || "").replace(/[&<>"']/g, (char) => ({
         "&": "&amp;",
@@ -4327,6 +4332,12 @@ for (const tab of Object.keys(tabs)) {
     function showVolunteerDetails(volunteer) {
       showEntryDetails(volunteer.name, `
         <div class="entry-detail-grid">
+          <p><strong>Volunteer ID</strong> ${escapeHtml(volunteer.volunteerId || "-")}</p>
+          <p><strong>Gender</strong> ${escapeHtml(volunteer.gender === "male" ? "Male" : volunteer.gender === "female" ? "Female" : "-")}</p>
+          <p><strong>State</strong> ${escapeHtml(volunteer.state || "-")}</p>
+          <p><strong>Registration Status</strong> ${escapeHtml(volunteer.status || "-")}</p>
+          <p><strong>Date of Birth</strong> ${escapeHtml(volunteer.dob || "-")}</p>
+          ${volunteer.photoId ? '<p><a target="_blank" rel="noopener noreferrer" href="https://drive.google.com/open?id=' + encodeURIComponent(volunteer.photoId) + '">Open Passport Photo in Drive</a></p>' : ""}
           <p><strong>Mobile:</strong> ${escapeHtml(volunteer.phone || "—")}</p>
           <p><strong>Email:</strong> ${escapeHtml(volunteer.email || "—")}</p>
           <p><strong>City:</strong> ${escapeHtml(volunteer.city || "—")}</p>
@@ -4342,25 +4353,51 @@ for (const tab of Object.keys(tabs)) {
       `);
     }
 
+
+    const volunteerState = document.getElementById("volunteer-filter-state");
+    const volunteerCity = document.getElementById("volunteer-filter-city");
+    let volunteerRenderVersion = 0;
+
+    function volunteerMatchesState(volunteer) {
+      return !volunteerState.value || volunteer.state === volunteerState.value;
+    }
+
+    function filterVolunteers(volunteers) {
+      return volunteers.filter(volunteer => volunteerMatchesState(volunteer) &&
+        (!volunteerCity.value || volunteer.city === volunteerCity.value));
+    }
+
+    function populateVolunteerFilter(select, label, values) {
+      const previous = select.value;
+      const options = [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b));
+      select.replaceChildren(new Option(label, ""), ...options.map(value => new Option(value, value)));
+      if (options.includes(previous)) select.value = previous;
+    }
+
     async function renderVolunteers() {
       const list = document.getElementById("volunteer-list");
+      const version = ++volunteerRenderVersion;
+      const token = adminAccessToken;
       list.innerHTML = "<p>Loading volunteer data...</p>";
       try {
         const volunteers = await loadVolunteers();
+        if (version !== volunteerRenderVersion || token !== adminAccessToken) return;
         applyDashboardCount("volunteer-panel", volunteers.length);
-        list.innerHTML = volunteers.length
-          ? volunteers.map((volunteer, index) => `
-              <article class="volunteer-card">
-                <div class="volunteer-card-header">
-                  <button class="entry-name" type="button" data-open-volunteer="${index}">${escapeHtml(volunteer.name)}</button>
-                  ${canDeleteVolunteers() ? `<button class="btn btn-danger" type="button" data-delete-volunteer="${index}">Delete</button>` : ""}
-                </div>
-              </article>
-            `).join("")
-          : "<p>No volunteer registered yet.</p>";
-        sizeListForFiveEntries(list);
+        populateVolunteerFilter(volunteerState, "All States", volunteers.map(volunteer => volunteer.state));
+        populateVolunteerFilter(volunteerCity, "All Cities", volunteers.filter(volunteerMatchesState).map(volunteer => volunteer.city));
+        const rows = filterVolunteers(volunteers);
+        list.innerHTML = `<table class="volunteer-table">
+          <thead><tr><th scope="col">Name</th><th scope="col">City</th><th scope="col">Action</th></tr></thead>
+          <tbody>${rows.length ? rows.map(volunteer => `<tr>
+            <td><button class="entry-name" type="button" data-open-volunteer="${escapeHtml(volunteer.id)}">${escapeHtml(volunteer.name)}${volunteer.volunteerId ? " (" + escapeHtml(volunteer.volunteerId) + ")" : ""}</button>
+              ${volunteer.status === "Pending verification" ? '<small class="volunteer-pending">Pending verification</small>' : ''}</td>
+            <td>${escapeHtml(volunteer.city || "-")}</td>
+            <td>${canDeleteVolunteers() ? `<button class="btn btn-danger" type="button" data-delete-volunteer="${escapeHtml(volunteer.id)}">Delete</button>` : ""}</td>
+          </tr>`).join("") : '<tr><td colspan="3">No volunteers match the selected filters.</td></tr>'}</tbody></table>`;
       } catch (error) {
-        list.innerHTML = "<p>Could not load volunteer data. Please check Supabase settings.</p>";
+        if (version === volunteerRenderVersion && token === adminAccessToken) {
+          list.innerHTML = "<p>Could not load volunteer data. Check the Supabase migration and refresh.</p>";
+        }
       }
     }
 
@@ -4371,11 +4408,18 @@ for (const tab of Object.keys(tabs)) {
       button.textContent = "Preparing…";
       try {
         if (!window.XLSX) throw new Error("Excel export is unavailable. Reload the admin page and try again.");
-        const volunteers = await loadVolunteers();
+        const token = adminAccessToken;
+        const volunteers = filterVolunteers(await loadVolunteers());
+        if (token !== adminAccessToken) return;
         if (!volunteers.length) { showAdminError("There is no volunteer data to download yet."); return; }
         const rows = volunteers.map((volunteer, index) => ({
           "Sr.No": index + 1,
           "Full Name": volunteer.name || "",
+          "Volunteer ID": volunteer.volunteerId || "",
+          "Date of Birth": volunteer.dob || "",
+          "Gender": volunteer.gender || "",
+          "State": volunteer.state || "",
+          "Registration Status": volunteer.status || "",
           "Mobile Number": String(volunteer.phone || ""),
           "Email": volunteer.email || "",
           "City": volunteer.city || "",
@@ -5125,6 +5169,8 @@ for (const tab of Object.keys(tabs)) {
       }, "Notice saved successfully.");
     });
 
+    volunteerState.addEventListener("change", () => { volunteerCity.value = ""; renderVolunteers(); });
+    volunteerCity.addEventListener("change", renderVolunteers);
     document.getElementById("refresh-volunteers").addEventListener("click", renderVolunteers);
     document.getElementById("export-volunteers").addEventListener("click", (event) => {
       const button = event.currentTarget;
@@ -5158,7 +5204,7 @@ for (const tab of Object.keys(tabs)) {
         { id: "partners-admin-panel", count: true },
         { id: "beneficiary-institutions-panel", content: "#beneficiary-institutions-frame", eager: true, onExpand: () => {
           if (institutionAdminAuthorized() && !institutionFrame.hasAttribute("src")) {
-            institutionFrame.src = "beneficiary-institutions.html?v=institution-form-9";
+            institutionFrame.src = "beneficiary-institutions.html?v=institution-delete-1";
           }
         } },
         { id: "volunteer-panel", count: true, list: "volunteer-list" },
@@ -5386,21 +5432,27 @@ for (const tab of Object.keys(tabs)) {
     document.getElementById("expense-month").addEventListener("change", renderExpenseReport);
     document.getElementById("export-expenses").addEventListener("click", (event) => runAdminAction(event.currentTarget, selectedExpenseExcel));
 
+
     document.getElementById("volunteer-list").addEventListener("click", async (event) => {
       const nameButton = event.target.closest("[data-open-volunteer]");
       if (nameButton) {
-        const volunteers = await loadVolunteers();
-        showVolunteerDetails(volunteers[Number(nameButton.dataset.openVolunteer)]);
+        const token = adminAccessToken;
+        try {
+          const [volunteer] = await loadVolunteers(nameButton.dataset.openVolunteer);
+          if (volunteer && token === adminAccessToken) showVolunteerDetails(volunteer);
+        } catch (error) {
+          showAdminError("Could not open volunteer details.");
+        }
         return;
       }
       const button = event.target.closest("[data-delete-volunteer]");
-      if (!button || !canDeleteVolunteers()) return;
-      const index = Number(button.dataset.deleteVolunteer);
+      if (!button || !canDeleteVolunteers() || !confirm("Delete this volunteer registration?")) return;
       await runAdminAction(button, async () => {
-        const volunteers = await loadVolunteers();
-        if (!volunteers[index] || !canDeleteVolunteers()) return false;
-        await deleteVolunteer(volunteers[index], index);
+        const removed = await supabaseRequest("rpc/trust_delete_volunteer", {
+          method: "POST", body: JSON.stringify({ volunteer_id: button.dataset.deleteVolunteer })
+        });
         await renderVolunteers();
+        return removed;
       }, "Volunteer deleted successfully.");
     });
 

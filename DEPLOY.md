@@ -8,3 +8,18 @@
 6. Verify the Drive folder, Trust YouTube channel and analytics statuses. If an existing Drive folder returns an access error after consent, drive.file requires that the app be granted access to that specific folder (for example via Google Picker) or that the configured folder was created by the app. Test a private upload after the worker is ready.
 
 Deploy and test against your production Google account and configured Trust channel. No provider access was verified against production from this workspace.
+
+## Beneficiary deletion and volunteer registration
+
+1. Run the Volunteer IDs, passport photos and birthday email scheduling section at the end of supabase-all-in-one.sql in the existing Supabase project. If the institution workspace has not been set up, run the Beneficiary and institution records section as well.
+2. Update the active Drive upload Apps Script project with google-drive-upload.gs. Keep SUPABASE_SERVICE_ROLE_KEY in Script Properties. The deployment owner needs write access to the volunteer passport photo folder and permission to trash files in the beneficiary folder. Keep the passport photo folder restricted to authorized Trust staff.
+3. From the Trust Google account, run installVolunteerBirthdayTrigger once in Apps Script and authorize Drive, email and trigger permissions. If the manifest lists scopes manually, include https://www.googleapis.com/auth/script.scriptapp in addition to the existing Drive, external request and send mail scopes. The daily trigger runs during the 9 to 10 a.m. India time window and sends the placeholder wish for the following day.
+4. Deploy a new version of the existing Apps Script web app, keeping its current URL. Deploy the updated index.html, volunteer.html, admin.html and beneficiary-institutions.html together.
+5. Verify with test data. Register a volunteer with and without a photo, check the ID and DOB in Admin, and delete a test institution attachment. Use a test volunteer with tomorrow's month and day to verify the birthday email from the Trust account.
+
+## Volunteer email verification and privacy
+
+1. Run the Volunteer email verification and role-based mobile visibility section at the end of supabase-all-in-one.sql after the Volunteer IDs migration. Deploy the updated admin.html with this migration because the volunteer panel now uses the role-filtered RPC.
+2. Update and redeploy google-drive-upload.gs under the same web app URL. Keep public access to the registration and verification endpoints and use the Trust account as the execution owner for sending both emails. Deploy index.html with the Apps Script update.
+3. Register test volunteers and verify the first message links to a confirmation page. Select Verify Email, then confirm the second message shows the name and unique Volunteer ID. Check that pending volunteers do not appear in the public count or birthday job.
+4. Sign in as Admin and as a trustee. Check that a female volunteer mobile number appears only for Admin, including in Excel. Filter by State and City before downloading Excel and compare the rows with the dashboard. Existing entries with an unknown gender have admin-only mobile numbers until their gender is recorded.

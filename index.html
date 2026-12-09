@@ -2692,7 +2692,10 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
                 Email
                 <input name="email" type="email" autocomplete="email" required />
               </label>
-              <label>Country<select name="country" autocomplete="country-name" required><option value="">Select country</option><option selected>India</option></select></label>
+              <label>Date of Birth <input type="date" name="date_of_birth" autocomplete="bday" required /></label>
+            <label>Gender <select name="gender" required><option value="">Select Gender</option><option value="male">Male</option><option value="female">Female</option></select></label>
+            <label>Passport Photo (optional, JPG or PNG, up to 5 MB) <input type="file" name="passport_photo" accept="image/jpeg,image/png" /></label>
+            <label>Country<select name="country" autocomplete="country-name" required><option value="">Select country</option><option selected>India</option></select></label>
               <label>State<select name="state" autocomplete="address-level1" required><option value="">Select state</option></select></label>
               <label>City<select name="city" autocomplete="address-level2" required><option value="">Select city</option></select></label>
               <div data-location-status role="status" hidden></div>
@@ -2920,7 +2923,6 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     }, { passive: false });
     const SUPABASE_URL = "https://oqumyvitsaflllgihlgi.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_tGTPBACxYOVNqQsQubUeaQ_GII9Q_Jt";
-    const SUPABASE_TABLE = "volunteer_registrations";
     const SUPABASE_REVIEW_TABLE = "trusted_reviews";
     const SUPABASE_PUBLIC_REVIEW_VIEW = "trust_public_reviews";
     const SUPABASE_STATS_TABLE = "trust_impact_stats";
@@ -2931,7 +2933,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     // Paste your deployed Google Apps Script Web App URL here.
     // The gallery will show one photo at a time for each work-wise folder.
     const GOOGLE_DRIVE_GALLERY_API_URL = "https://script.google.com/macros/s/AKfycby-g5wS4xmG9Y0zrGXkJIe-dKmI8QkXGGlHbNGp4Gav6QknLYVry0td3KvFm7VeGDGXGQ/exec";
-    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbwbPztU0fNGlms53ABJ8UjwaYJAzCycugQXJ-9MoXLHnowj6QTO300LWjlX8FmnDIR_/exec";
+    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbwRukRUmb_453QIrJgUsyzc5E5aVp1pZevb0zZYCgOw_AIne5g-4-KrYPmi55z4d1ZG/exec";
     const GOOGLE_DRIVE_TEAM_API_URL = GOOGLE_DRIVE_UPLOAD_URL;
     const volunteerCount = document.getElementById("volunteer-count");
     const impactStrip = document.querySelector(".impact-strip");
@@ -3332,67 +3334,23 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
       return JSON.parse(localStorage.getItem("trustVolunteers") || "[]");
     }
 
-    function saveVolunteers(volunteers) {
-      localStorage.setItem("trustVolunteers", JSON.stringify(volunteers));
-    }
-
-    async function loadVolunteers() {
-      if (!supabaseEnabled()) {
-        return getVolunteers();
-      }
-
-      const rows = await supabaseRequest(`${SUPABASE_TABLE}?select=*&order=created_at.desc`);
-      return rows.map((row) => ({
-        id: row.id,
-        name: row.name,
-        phone: row.phone,
-        email: row.email,
-        city: row.city,
-        interest: row.interest,
-        availability: row.availability,
-        joinedAt: row.created_at
-      }));
-    }
-
-    async function addVolunteer(data) {
-      if (!supabaseEnabled()) {
-        const volunteers = getVolunteers();
-        volunteers.push({
-          ...data,
-          joinedAt: new Date().toISOString()
+    async function addVolunteer(data, registrationId) {
+      const photo = data.passport_photo;
+      delete data.passport_photo;
+      let passportPhoto;
+      if (photo?.size) {
+        if (!["image/jpeg", "image/png"].includes(photo.type) || photo.size > 5 * 1024 * 1024) {
+          throw new Error("Choose a JPG or PNG photo up to 5 MB.");
+        }
+        const base64 = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error("Could not read the passport photo."));
+          reader.onload = () => resolve(String(reader.result).split(",")[1]);
+          reader.readAsDataURL(photo);
         });
-        saveVolunteers(volunteers);
-        return;
+        passportPhoto = { mimeType: photo.type, base64 };
       }
-
-      await supabaseRequest(SUPABASE_TABLE, {
-        method: "POST",
-        headers: { Prefer: "return=minimal" },
-        body: JSON.stringify({
-          name: data.name,
-          phone: data.phone,
-          email: data.email,
-          city: data.city,
-          state: data.state?.trim() || null,
-          country: data.country?.trim() || null,
-          pin_code: data.pin_code?.trim() || null,
-          interest: data.interest,
-          availability: data.availability
-        })
-      });
-    }
-
-    async function deleteVolunteer(volunteer, index) {
-      if (!supabaseEnabled()) {
-        const volunteers = getVolunteers();
-        volunteers.splice(index, 1);
-        saveVolunteers(volunteers);
-        return;
-      }
-
-      await supabaseRequest(`${SUPABASE_TABLE}?id=eq.${encodeURIComponent(volunteer.id)}`, {
-        method: "DELETE"
-      });
+      return sendDriveUpload({ type: "volunteer_register", registrationId, volunteer: data, passportPhoto });
     }
 
     async function updateVolunteerCount() {
@@ -4716,26 +4674,39 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
       }
     });
 
-    document.getElementById("volunteer-form")?.addEventListener("submit", async (event) => {
+    const volunteerForm = document.getElementById("volunteer-form");
+    let volunteerRegistrationId;
+    volunteerForm?.addEventListener("reset", () => { volunteerRegistrationId = undefined; });
+    volunteerForm?.querySelector('[name="date_of_birth"]')?.setAttribute("max",
+      new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Kolkata" }).format(new Date()));
+    if (location.hash === "#volunteer-window") openModal("volunteer-window");
+    volunteerForm?.addEventListener("submit", async (event) => {
       event.preventDefault();
       const form = event.currentTarget;
       const data = Object.fromEntries(new FormData(form).entries());
       const saveMessage = document.getElementById("save-message");
 
+      const button = event.submitter || form.querySelector('[type="submit"]');
+      if (button.disabled) return;
+      button.disabled = true;
+      const originalLabel = button.textContent;
+      button.textContent = "Processing...";
+      saveMessage.style.display = "none";
       try {
-        await addVolunteer(data);
+        volunteerRegistrationId ||= crypto.randomUUID();
+        const result = await addVolunteer(data, volunteerRegistrationId);
         form.reset();
-        saveMessage.textContent = supabaseEnabled()
-          ? "Volunteer registered successfully. Data saved in Supabase."
-          : "Volunteer registered successfully. Supabase is not configured yet, so data is saved in this browser.";
+        saveMessage.textContent = result.verificationPending
+          ? "Check your email and select Verify Email to complete your registration. Your Volunteer ID will be emailed after verification."
+          : "Your volunteer email is already verified. Check your inbox for your Volunteer ID.";
         saveMessage.style.display = "block";
-        setTimeout(() => {
-          saveMessage.style.display = "none";
-        }, 3000);
         updateVolunteerCount().catch(() => {});
       } catch (error) {
-        saveMessage.textContent = "Volunteer registration failed: " + (error.message || "Please check Supabase settings and try again.");
+        saveMessage.textContent = "Volunteer registration failed: " + (error.message || "Please try again.");
         saveMessage.style.display = "block";
+      } finally {
+        button.disabled = false;
+        button.textContent = originalLabel;
       }
     });
 
