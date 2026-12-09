@@ -23,3 +23,7 @@ Deploy and test against your production Google account and configured Trust chan
 2. Update and redeploy google-drive-upload.gs under the same web app URL. Keep public access to the registration and verification endpoints and use the Trust account as the execution owner for sending both emails. Deploy index.html with the Apps Script update.
 3. Register test volunteers and verify the first message links to a confirmation page. Select Verify Email, then confirm the second message shows the name and unique Volunteer ID. Check that pending volunteers do not appear in the public count or birthday job.
 4. Sign in as Admin and as a trustee. Check that a female volunteer mobile number appears only for Admin, including in Excel. Filter by State and City before downloading Excel and compare the rows with the dashboard. Existing entries with an unknown gender have admin-only mobile numbers until their gender is recorded.
+
+## New volunteer ID sequence and birthday template
+
+Run the Volunteer IDs for new registrations section at the end of supabase-all-in-one.sql. New IDs start at SCT_001. Existing IDs stay valid. Redeploy google-drive-upload.gs to activate the birthday template. The existing daily trigger continues sending the day before each birthday.

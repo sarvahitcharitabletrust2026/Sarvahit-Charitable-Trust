@@ -40,7 +40,8 @@
     .volunteer-table { width: 100%; min-width: 390px; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
     .volunteer-table th, .volunteer-table td { padding: 10px 14px; border-bottom: 1px solid #dce8e1; text-align: left; overflow-wrap: anywhere; }
     .volunteer-table th { position: sticky; top: 0; background: #dcebe3; color: #103e31; z-index: 1; }
-    .volunteer-table th:last-child, .volunteer-table td:last-child { text-align: center; }
+    .volunteer-table th + th, .volunteer-table td + td { border-left: 1px solid #dce8e1; }
+    .volunteer-table th:nth-child(n+2), .volunteer-table td:nth-child(n+2) { text-align: center; }
     .volunteer-table td { background: #fff; }
     .volunteer-pending { display: block; color: #634807; }
     #volunteer-panel .dashboard-section-intro { flex-wrap: wrap; }
@@ -2774,7 +2775,7 @@ for (const tab of Object.keys(tabs)) {
     const PAYMENT_BUCKET = "payment-screenshots";
     const FINANCE_BUCKET = "trust-finance-private";
     const FINANCE_TABLE = "trust_financial_entries";
-    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbxVyPCoiA1HpYMrcK_rv3RvRhGxffrBlGKfFcZX9UxAJu5A0YC6LdhTmSrGSVanPxOB/exec";
+    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbzxXlyAGwVg84Mrq95jLSB91Chr4lgOoo7J8pyvMt5aIZiTZ8NAC1FXteu50c6qqtaq/exec";
     let adminAccessToken = sessionStorage.getItem("trustAdminAccessToken") || "";
     let portalRole = "";
     let portalIdentity = null;
