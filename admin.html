@@ -38,12 +38,14 @@
 
     #volunteer-list { display: block; max-height: 24rem; overflow: auto; }
     .volunteer-table { width: 100%; min-width: 390px; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
-    .volunteer-table th, .volunteer-table td { padding: 10px 14px; border-bottom: 1px solid #dce8e1; text-align: left; overflow-wrap: anywhere; }
+    .volunteer-table th, .volunteer-table td { padding: 5px 12px; border-bottom: 1px solid #dce8e1; text-align: left; overflow-wrap: anywhere; }
     .volunteer-table th { position: sticky; top: 0; background: #dcebe3; color: #103e31; z-index: 1; }
     .volunteer-table th + th, .volunteer-table td + td { border-left: 1px solid #dce8e1; }
     .volunteer-table th:nth-child(n+2), .volunteer-table td:nth-child(n+2) { text-align: center; }
     .volunteer-table td { background: #fff; }
     .volunteer-pending { display: block; color: #634807; }
+    #volunteer-panel .volunteer-table :is(.entry-name, .btn) { min-height: 30px; padding-block: 3px; }
+    .volunteer-verified { color: #176147; font-weight: 700; }
     #volunteer-panel .dashboard-section-intro { flex-wrap: wrap; }
     #volunteer-panel .dashboard-panel-actions { flex: 0 0 auto; flex-wrap: nowrap; max-width: 100%; }
     #volunteer-panel .dashboard-panel-actions .btn { flex: 0 0 auto; white-space: nowrap; }
@@ -717,7 +719,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         </div>
 
         <dialog class="entry-dialog finance-dialog" id="finance-entry-dialog" aria-labelledby="finance-dialog-title">
-          <div class="financial-document-header"><div><h2 id="finance-dialog-title">Trust Financial Ledger</h2><p>Only authorized finance admins can add expenses. Records stay private until approved.</p></div><button class="entry-dialog-close" type="button" id="finance-dialog-close" aria-label="Close form">&times;</button></div>
+          <div class="financial-document-header"><div><h2 id="finance-dialog-title">Trust Financial Ledger</h2><p>Trustees can submit expenses for approval. Only approved expenses appear in public totals.</p></div><button class="entry-dialog-close" type="button" id="finance-dialog-close" aria-label="Close form">&times;</button></div>
           <div class="finance-dialog-body"><form id="finance-entry-form"><input type="hidden" name="id" /><div class="form-grid">
             <label>Date<input name="entry_date" type="date" required /></label>
             <label>Amount (INR)<input name="amount" type="text" inputmode="numeric" pattern="[0-9]+" data-integer-amount required /></label>
@@ -2781,7 +2783,7 @@ for (const tab of Object.keys(tabs)) {
     let portalIdentity = null;
     const canManagePortal = () => ["admin", "founder"].includes(portalRole);
     const canDeleteVolunteers = () => portalRole === "admin";
-    const canOpenFinanceLedger = () => ["admin", "founder", "secretary", "treasurer"].includes(portalRole);
+    const canOpenFinanceLedger = () => ["admin", "founder", "secretary", "treasurer", "trustee"].includes(portalRole);
     const portalRoleLabel = (role) => ({ admin: "Admin", founder: "Founder & President", secretary: "Secretary", treasurer: "Treasurer", trustee: "Trustee" }[role] || "Trustee");
     const financeSubmitLabel = () => canManagePortal() ? "Save as Draft" : "Submit for Approval";
     let financeEntries = [];
@@ -3519,6 +3521,7 @@ for (const tab of Object.keys(tabs)) {
       }
       const open80G = event.target.closest("[data-open-eighty-g]");
       if (open80G) {
+        if (portalRole !== "admin") return;
         active80GDonation = allDonations.find((item) => item.id === open80G.dataset.openEightyG);
         if (!active80GDonation) return;
         document.getElementById("80g-donor-name").textContent = (active80GDonation.donor_name || "Donor") + " · " + formatCurrency(active80GDonation.amount);
@@ -3634,7 +3637,7 @@ for (const tab of Object.keys(tabs)) {
       if (file) record.attachment_drive_file_id = null;
       await supabaseRequest(data.id ? FINANCE_TABLE + "?id=eq." + encodeURIComponent(data.id) : FINANCE_TABLE, { method: data.id ? "PATCH" : "POST", body: JSON.stringify(record) });
       let driveUploadWarning = "";
-      if (file) {
+      if (file && portalRole === "admin") {
         try {
           const driveFile = await uploadDriveProof(file, record);
           record.attachment_drive_url = driveFile.fileUrl;
@@ -3849,7 +3852,7 @@ for (const tab of Object.keys(tabs)) {
 
             <td class="${certificateFailed ? "certificate-delivery-failed" : ""}">${isManualDonation || !certificateNumber ? escapeHtml(certificateNumber || "—") : `<button class="certificate-details-button" type="button" data-certificate-index="${allDonations.indexOf(donation)}" aria-label="${escapeHtml(certificateLabel + " for " + certificateNumber)}">${escapeHtml(certificateNumber)}</button>`}</td>
             <td class="donation-centered">${escapeHtml(appreciationStatus)}${donation.appreciation_certificate_url ? `<br><a href="${escapeHtml(donation.appreciation_certificate_url)}" target="_blank" rel="noopener">View</a>` : ""}</td>
-            <td class="donation-centered">${eightyGEligible ? `${eightyGStatus === "Done" ? (donation.eighty_g_certificate_url ? `<a href="${escapeHtml(donation.eighty_g_certificate_url)}" target="_blank" rel="noopener">Done</a>` : escapeHtml(eightyGStatus)) : `<button class="btn btn-light" type="button" data-open-eighty-g="${escapeHtml(donation.id || "")}">${escapeHtml(eightyGStatus)}</button>`}` : escapeHtml(eightyGStatus)}</td>
+            <td class="donation-centered">${eightyGEligible ? `${eightyGStatus === "Done" ? (donation.eighty_g_certificate_url ? `<a href="${escapeHtml(donation.eighty_g_certificate_url)}" target="_blank" rel="noopener">Done</a>` : escapeHtml(eightyGStatus)) : portalRole === "admin" ? `<button class="btn btn-light" type="button" data-open-eighty-g="${escapeHtml(donation.id || "")}">${escapeHtml(eightyGStatus)}</button>` : escapeHtml(eightyGStatus)}` : escapeHtml(eightyGStatus)}</td>
             <td class="donation-centered">${screenshotUrl ? `<a href="${escapeHtml(screenshotUrl)}" target="_blank" rel="noopener">View</a>` : "Unavailable"}</td>
             ${!canManagePortal() ? "" : `<td><div class="finance-actions">${isManualDonation && donation.workflow_status === "pending" ? `<button class="btn btn-primary" type="button" data-approve-ledger-donation="${escapeHtml(donation.id || "")}">Approve</button>` : ""}${donation.entry_type !== "donation" && donation.payment_status === "submitted" ? `<button class="btn btn-primary" type="button" data-publish-donation="${escapeHtml(donation.id || "")}">Verify &amp; Approve</button><button class="btn btn-danger" type="button" data-cancel-donation="${escapeHtml(donation.id || "")}">Cancel</button>` : ""}${donation.entry_type !== "donation" && donation.payment_status === "published" && donation.certificate_delivery?.length && !donation.certificate_delivery.every((channel) => ["sent", "already sent"].includes(donation.certificate_delivery_status?.[channel])) ? `<button class="btn btn-primary" type="button" data-send-certificate="${escapeHtml(donation.id || "")}">Send Certificate</button>` : ""}<button class="btn btn-danger" type="button" data-delete-donation="${escapeHtml(donation.id || donation.certificate_id || donation.certificateId || "")}" data-donation-source="${donation.entry_type === "donation" ? "ledger" : "online"}">Delete</button></div></td>`}
           </tr>`;
@@ -4399,9 +4402,9 @@ for (const tab of Object.keys(tabs)) {
           <thead><tr><th scope="col">Name</th><th scope="col">City</th><th scope="col">Action</th></tr></thead>
           <tbody>${rows.length ? rows.map(volunteer => `<tr>
             <td><button class="entry-name" type="button" data-open-volunteer="${escapeHtml(volunteer.id)}">${escapeHtml(volunteer.name)}${volunteer.volunteerId ? " (" + escapeHtml(volunteer.volunteerId) + ")" : ""}</button>
-              ${volunteer.status === "Pending verification" ? '<small class="volunteer-pending">Pending verification</small>' : ''}</td>
+              ${canDeleteVolunteers() && volunteer.status === "Pending verification" ? '<small class="volunteer-pending">Pending verification</small>' : ''}</td>
             <td>${escapeHtml(volunteer.city || "-")}</td>
-            <td>${canDeleteVolunteers() ? `<button class="btn btn-danger" type="button" data-delete-volunteer="${escapeHtml(volunteer.id)}">Delete</button>` : ""}</td>
+            <td>${canDeleteVolunteers() ? `<button class="btn btn-danger" type="button" data-delete-volunteer="${escapeHtml(volunteer.id)}">Delete</button>` : volunteer.status === "Verified" ? '<span class="volunteer-verified">Verified</span>' : '<span class="volunteer-pending">Pending</span>'}</td>
           </tr>`).join("") : '<tr><td colspan="3">No volunteers match the selected filters.</td></tr>'}</tbody></table>`;
       } catch (error) {
         if (version === volunteerRenderVersion && token === adminAccessToken) {
