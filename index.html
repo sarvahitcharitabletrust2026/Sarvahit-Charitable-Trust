@@ -2692,10 +2692,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
                 Email
                 <input name="email" type="email" autocomplete="email" required />
               </label>
-              <label>Date of Birth <input type="date" name="date_of_birth" autocomplete="bday" required /></label>
-            <label>Gender <select name="gender" required><option value="">Select Gender</option><option value="male">Male</option><option value="female">Female</option></select></label>
-            <label>Passport Photo (optional, JPG or PNG, up to 5 MB) <input type="file" name="passport_photo" accept="image/jpeg,image/png" /></label>
-            <label>Country<select name="country" autocomplete="country-name" required><option value="">Select country</option><option selected>India</option></select></label>
+              <label>Country<select name="country" autocomplete="country-name" required><option value="">Select country</option><option selected>India</option></select></label>
               <label>State<select name="state" autocomplete="address-level1" required><option value="">Select state</option></select></label>
               <label>City<select name="city" autocomplete="address-level2" required><option value="">Select city</option></select></label>
               <div data-location-status role="status" hidden></div>
@@ -2825,6 +2822,9 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
               Email
               <input name="email" type="email" autocomplete="email" required />
             </label>
+            <label>Date of Birth <input type="date" name="date_of_birth" autocomplete="bday" required /></label>
+            <label>Gender <select name="gender" required><option value="">Select Gender</option><option value="male">Male</option><option value="female">Female</option><option value="transgender">Transgender</option></select></label>
+            <label>Photo <input type="file" name="passport_photo" accept="image/jpeg,image/png" /></label>
             <label>Country<select name="country" autocomplete="country-name" required><option value="">Select country</option><option selected>India</option></select></label>
             <label>State<select name="state" autocomplete="address-level1" required><option value="">Select state</option></select></label>
             <label>City<select name="city" autocomplete="address-level2" required><option value="">Select city</option></select></label>
@@ -2933,7 +2933,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     // Paste your deployed Google Apps Script Web App URL here.
     // The gallery will show one photo at a time for each work-wise folder.
     const GOOGLE_DRIVE_GALLERY_API_URL = "https://script.google.com/macros/s/AKfycby-g5wS4xmG9Y0zrGXkJIe-dKmI8QkXGGlHbNGp4Gav6QknLYVry0td3KvFm7VeGDGXGQ/exec";
-    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbwRukRUmb_453QIrJgUsyzc5E5aVp1pZevb0zZYCgOw_AIne5g-4-KrYPmi55z4d1ZG/exec";
+    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbxVyPCoiA1HpYMrcK_rv3RvRhGxffrBlGKfFcZX9UxAJu5A0YC6LdhTmSrGSVanPxOB/exec";
     const GOOGLE_DRIVE_TEAM_API_URL = GOOGLE_DRIVE_UPLOAD_URL;
     const volunteerCount = document.getElementById("volunteer-count");
     const impactStrip = document.querySelector(".impact-strip");

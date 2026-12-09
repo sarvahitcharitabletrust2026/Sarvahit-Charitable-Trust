@@ -43,7 +43,15 @@
     .volunteer-table th:last-child, .volunteer-table td:last-child { text-align: center; }
     .volunteer-table td { background: #fff; }
     .volunteer-pending { display: block; color: #634807; }
-    #volunteer-panel .dashboard-panel-actions select { background: #fff; color: #154d3d; min-width: 110px; }
+    #volunteer-panel .dashboard-section-intro { flex-wrap: wrap; }
+    #volunteer-panel .dashboard-panel-actions { flex: 0 0 auto; flex-wrap: nowrap; max-width: 100%; }
+    #volunteer-panel .dashboard-panel-actions .btn { flex: 0 0 auto; white-space: nowrap; }
+    @media (max-width: 640px) {
+      #volunteer-panel .dashboard-panel-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+      #volunteer-panel .volunteer-filters { grid-column: 1 / -1; }
+    }
+    #volunteer-panel .volunteer-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; flex: 0 1 280px; min-width: min(100%, 220px); }
+    #volunteer-panel .volunteer-filters select { width: 100%; min-width: 0; background: #fff; color: #154d3d; }
     .volunteer-list {
       display: grid;
       gap: 6px;
@@ -2365,7 +2373,7 @@ for (const tab of Object.keys(tabs)) {
 
         <section class="panel trustee-report" id="volunteer-panel">
           <div class="expense-report-heading"><h2>Volunteer Data</h2></div>
-          <div class="dashboard-section-intro"><p>Click a name to view volunteer details. Excel exports the selected State and City.</p><div class="dashboard-panel-actions"><select id="volunteer-filter-state" aria-label="Filter volunteers by State"><option value="">All States</option></select><select id="volunteer-filter-city" aria-label="Filter volunteers by City"><option value="">All Cities</option></select><button class="btn btn-primary" type="button" id="export-volunteers">Download Excel</button><button class="btn btn-primary" type="button" id="refresh-volunteers">Refresh</button></div></div>
+          <div class="dashboard-section-intro"><p>Click a name to view volunteer details. Excel exports the selected State and City.</p><div class="dashboard-panel-actions"><div class="volunteer-filters"><select id="volunteer-filter-state" aria-label="Filter volunteers by State"><option value="">All States</option></select><select id="volunteer-filter-city" aria-label="Filter volunteers by City"><option value="">All Cities</option></select></div><button class="btn btn-primary" type="button" id="export-volunteers">Download Excel</button><button class="btn btn-primary" type="button" id="refresh-volunteers">Refresh</button></div></div>
           <div class="volunteer-list" id="volunteer-list"></div>
         </section>
 
@@ -2766,7 +2774,7 @@ for (const tab of Object.keys(tabs)) {
     const PAYMENT_BUCKET = "payment-screenshots";
     const FINANCE_BUCKET = "trust-finance-private";
     const FINANCE_TABLE = "trust_financial_entries";
-    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbwRukRUmb_453QIrJgUsyzc5E5aVp1pZevb0zZYCgOw_AIne5g-4-KrYPmi55z4d1ZG/exec";
+    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbxVyPCoiA1HpYMrcK_rv3RvRhGxffrBlGKfFcZX9UxAJu5A0YC6LdhTmSrGSVanPxOB/exec";
     let adminAccessToken = sessionStorage.getItem("trustAdminAccessToken") || "";
     let portalRole = "";
     let portalIdentity = null;
@@ -4333,7 +4341,7 @@ for (const tab of Object.keys(tabs)) {
       showEntryDetails(volunteer.name, `
         <div class="entry-detail-grid">
           <p><strong>Volunteer ID</strong> ${escapeHtml(volunteer.volunteerId || "-")}</p>
-          <p><strong>Gender</strong> ${escapeHtml(volunteer.gender === "male" ? "Male" : volunteer.gender === "female" ? "Female" : "-")}</p>
+          <p><strong>Gender</strong> ${escapeHtml(({ male: "Male", female: "Female", transgender: "Transgender" })[volunteer.gender] || "-")}</p>
           <p><strong>State</strong> ${escapeHtml(volunteer.state || "-")}</p>
           <p><strong>Registration Status</strong> ${escapeHtml(volunteer.status || "-")}</p>
           <p><strong>Date of Birth</strong> ${escapeHtml(volunteer.dob || "-")}</p>
