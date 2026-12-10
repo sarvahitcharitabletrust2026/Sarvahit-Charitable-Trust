@@ -869,21 +869,34 @@
       font: 700 clamp(28px, 3.5vw, 42px)/1.12 "Poppins", system-ui, sans-serif;
       letter-spacing: 0;
     }
-    .partners-heading { display: grid; grid-template-columns: 1.3fr 1fr; align-items: start; gap: 24px; }
-    .partner-network h3 { margin: 0 0 12px; color: var(--green-dark); }
-    .partner-network dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; }
-    .partner-network dl div { padding: 12px; border: 1px solid #83b49c; border-radius: 12px; background: #e3f2e8; box-shadow: 0 3px 10px rgba(18, 106, 81, .12); }
-    .partner-network dt { color: var(--green-dark); font-size: 18.2px; font-weight: 600; overflow-wrap: anywhere; }
-    .partner-network dd { margin: 0; color: var(--green-dark); font-size: 31.2px; font-weight: 700; }
-    #open-partners-directory[hidden] { display: none; }
+    [data-partner-directory][hidden] { display: none; }
     .partners-toolbar { display: flex; justify-content: flex-end; margin-block: 12px; }
+    .partner-group-toolbar { justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .partner-group-toolbar h3 { margin: 0; color: var(--green-dark); }
+    .public-review-dialog.partner-application { width: min(860px, calc(100% - 32px)); max-height: min(86vh, 760px); padding: 0; background: #f0f6f2; border-radius: 14px; }
+    .partner-application .modal-head { background: var(--green-dark); color: #fff; padding: 15px 20px; }
+    .partner-application .modal-close { border: 0; background: transparent; color: #fff; font-size: 28px; }
+    .partner-application [data-partner-verification] { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .partner-verification-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: end; }
+    .partner-verification-row > label { min-width: 0; }
+    .partner-verification-row :is(input, .btn) { min-height: 50px; }
+    .partner-verification-row > .btn { white-space: nowrap; }
+    .partner-verification-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .partner-application [role="status"] { margin: 0; }
+    .partner-application [role="status"]:empty { display: none; }
+    @media (max-width: 600px) {
+      .partner-verification-row { grid-template-columns: minmax(0, 1fr); }
+      .partner-application .modal-head h2 { font-size: 20px; }
+    }
+    .partner-application [hidden] { display: none !important; }
+    .partner-application [data-partner-form] > fieldset { padding: 16px; }
+    .partner-application fieldset { margin: 0 0 14px; min-width: 0; border: 1px solid #83b49c; border-radius: 12px; }
     .partners-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; padding-block: 6px 12px; }
     .partners-grid > p { grid-column: 1 / -1; }
     .partners-grid .partner-card { min-width: 0; overflow-wrap: anywhere; }
     #partners-directory { width: min(94vw, 1180px); background: linear-gradient(145deg, #e5f2e9, #fcf7ea); border-radius: 20px; }
     @media (max-width: 1000px) { .partners-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (max-width: 700px) {
-      .partners-heading { grid-template-columns: 1fr; }
       #partners .section-head { margin-bottom: 0; }
       .partners-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
       .partner-logo { max-width: 100%; }
@@ -2280,7 +2293,9 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
       </div>
       <div class="dropdown-menu" id="get-involved-menu" hidden>
             <a href="#donor-window" class="involved-option" data-open-modal="donor-window">Donation</a>
-            <a href="#volunteer-window" class="involved-option" data-open-modal="volunteer-window">Be a Volunteer</a>
+            <a href="#volunteer-window" class="involved-option" data-open-modal="volunteer-window">Become a Volunteer</a>
+            <a href="#collaboration-application" class="involved-option" data-partner-application="collaboration">Become a Collaboration Partner</a>
+            <a href="#supporter-application" class="involved-option" data-partner-application="supporter">Become a Supporter</a>
           </div>
       <div class="dropdown-menu" id="legal-menu" hidden></div>
     </nav>
@@ -2535,18 +2550,11 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
 
     <section id="partners">
       <div class="wrap">
-        <div class="partners-heading">
           <div class="section-head"><h2>Partners and Supporters</h2><p>Working with organisations and community supporters to reach more people.</p></div>
-          <div class="partner-network">
-            <h3>Our Collaboration Network</h3>
-            <dl>
-              <div><dt>Partner Organizations</dt><dd id="partner-total">—</dd></div>
-              <div><dt>Active Collaborations</dt><dd id="partner-active">—</dd></div>
-            </dl>
-          </div>
-        </div>
-        <div class="partners-toolbar"><button class="btn btn-primary" id="open-partners-directory" type="button" aria-haspopup="dialog" hidden></button></div>
-        <div class="partners-grid" id="partners-grid" aria-label="Partner cards"><p>Our partner information will appear here.</p></div>
+        <div class="partners-toolbar partner-group-toolbar"><h3>Collaboration Partners</h3><button class="btn btn-primary" data-partner-directory="collaboration" type="button" aria-haspopup="dialog" hidden>View all partners</button></div>
+        <div class="partners-grid" id="partners-grid" aria-label="Collaboration Partners"></div>
+        <div class="partners-toolbar partner-group-toolbar"><h3>Supporters</h3><button class="btn btn-primary" data-partner-directory="supporter" type="button" aria-haspopup="dialog" hidden>View all supporters</button></div>
+        <div class="partners-grid" id="supporters-grid" aria-label="Supporters"></div>
       </div>
     </section>
 
@@ -2614,6 +2622,52 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
   
 </main>
 
+  <dialog class="public-review-dialog partner-application" id="collaboration-application" aria-labelledby="collaboration-application-title">
+    <div class="modal-head">
+      <h2 id="collaboration-application-title">Become a Collaboration Partner</h2>
+      <form method="dialog"><button class="modal-close" aria-label="Close application">&times;</button></form>
+    </div>
+    <div class="modal-body">
+      <form class="form-grid" data-partner-verification="collaboration">
+        <div class="partner-verification-row">
+          <label>Email address<input name="email" type="email" maxlength="254" autocomplete="email" required></label>
+          <button class="btn btn-primary" type="button" data-send-partner-code>Send verification code</button>
+        </div>
+        <div class="partner-verification-row" data-partner-code-step hidden>
+          <label>Verification code<input name="code" required disabled maxlength="36" pattern="[a-fA-F0-9]{8}(?:-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}" autocomplete="one-time-code"></label>
+          <div class="partner-verification-actions">
+            <button class="btn btn-primary" type="submit">Verify Email</button>
+            <button class="btn btn-light" type="button" data-resend-partner-code>Resend code</button>
+          </div>
+        </div>
+        <p role="status"></p>
+      </form>
+      <p id="collaboration-verified-email" hidden></p><form data-partner-form="collaboration" hidden><input name="contact_email" type="hidden"><input name="verification_code" type="hidden"><fieldset><legend>Organization Details</legend><div class="form-grid"><label>Organization / Individual Name<input name="name" maxlength="100" required></label><label>Category<select name="category" required><option>NGO</option><option>Company</option><option>Government</option><option>Educational Institution</option><option>Community Organization</option><option>Individual Supporter</option><option>Other</option></select></label><label>Official Website<input name="website_url" type="url" maxlength="500" placeholder="https://example.org"></label><label>Logo (PNG, JPEG or WebP)<input name="logo" type="file" accept="image/png,image/jpeg,image/webp"></label></div></fieldset><fieldset><legend>Contact Details</legend><div class="form-grid"><label>Contact Person<input name="contact_person" maxlength="100" required></label><label>Designation<input name="contact_designation" maxlength="100" required></label><label>Mobile Number<input name="contact_phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required></label><label>Alternate Mobile<input name="alternate_phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10"></label></div></fieldset><fieldset><legend>Address &amp; Location</legend><div class="form-grid"><label>Country<input name="country" value="India" maxlength="100" required></label><label>State<input name="state" maxlength="100" required></label><label>City<input name="city" maxlength="100" required></label><label>Full Address<input name="full_address" maxlength="500" required></label></div></fieldset><fieldset><legend>Engagement Details</legend><div class="form-grid"><label>Proposed Start Date<input name="partnership_start_date" type="date" required></label><label>Supporting Document (PDF)<input name="supporting_document" type="file" accept="application/pdf"></label></div><label>Purpose / Collaboration Details<textarea name="description" maxlength="220" required></textarea></label></fieldset><label><input type="checkbox" required> I confirm the information provided is accurate.</label><p role="status"></p><button class="btn btn-primary" type="submit">Submit Application</button></form>
+    </div>
+  </dialog>
+  <dialog class="public-review-dialog partner-application" id="supporter-application" aria-labelledby="supporter-application-title">
+    <div class="modal-head">
+      <h2 id="supporter-application-title">Become a Supporter</h2>
+      <form method="dialog"><button class="modal-close" aria-label="Close application">&times;</button></form>
+    </div>
+    <div class="modal-body">
+      <form class="form-grid" data-partner-verification="supporter">
+        <div class="partner-verification-row">
+          <label>Email address<input name="email" type="email" maxlength="254" autocomplete="email" required></label>
+          <button class="btn btn-primary" type="button" data-send-partner-code>Send verification code</button>
+        </div>
+        <div class="partner-verification-row" data-partner-code-step hidden>
+          <label>Verification code<input name="code" required disabled maxlength="36" pattern="[a-fA-F0-9]{8}(?:-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}" autocomplete="one-time-code"></label>
+          <div class="partner-verification-actions">
+            <button class="btn btn-primary" type="submit">Verify Email</button>
+            <button class="btn btn-light" type="button" data-resend-partner-code>Resend code</button>
+          </div>
+        </div>
+        <p role="status"></p>
+      </form>
+      <p id="supporter-verified-email" hidden></p><form data-partner-form="supporter" hidden><input name="contact_email" type="hidden"><input name="verification_code" type="hidden"><fieldset><legend>Organization Details</legend><div class="form-grid"><label>Organization / Individual Name<input name="name" maxlength="100" required></label><label>Category<select name="category" required><option>NGO</option><option>Company</option><option>Government</option><option>Educational Institution</option><option>Community Organization</option><option>Individual Supporter</option><option>Other</option></select></label><label>Official Website<input name="website_url" type="url" maxlength="500" placeholder="https://example.org"></label><label>Logo (PNG, JPEG or WebP)<input name="logo" type="file" accept="image/png,image/jpeg,image/webp"></label></div></fieldset><fieldset><legend>Contact Details</legend><div class="form-grid"><label>Contact Person<input name="contact_person" maxlength="100" required></label><label>Designation<input name="contact_designation" maxlength="100" required></label><label>Mobile Number<input name="contact_phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required></label><label>Alternate Mobile<input name="alternate_phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10"></label></div></fieldset><fieldset><legend>Address &amp; Location</legend><div class="form-grid"><label>Country<input name="country" value="India" maxlength="100" required></label><label>State<input name="state" maxlength="100" required></label><label>City<input name="city" maxlength="100" required></label><label>Full Address<input name="full_address" maxlength="500" required></label></div></fieldset><fieldset><legend>Engagement Details</legend><div class="form-grid"><label>Proposed Start Date<input name="partnership_start_date" type="date" required></label><label>Supporting Document (PDF)<input name="supporting_document" type="file" accept="application/pdf"></label></div><label>Purpose / Collaboration Details<textarea name="description" maxlength="220" required></textarea></label></fieldset><fieldset><legend>Supporter Membership Payment</legend><p>Minimum ₹5,000. Membership lasts one year from activation after payment verification and approval.</p><div class="form-grid"><label>Amount (₹)<input type="number" name="payment_amount" min="5000" max="999999999" value="5000" step="0.01" required></label><label>Payment Mode<select name="payment_mode" required><option>UPI</option><option>Bank Transfer</option></select></label><label>Transaction ID<input name="transaction_id" maxlength="100" required></label><label>Payment Proof<input name="payment_proof" type="file" accept="application/pdf,image/png,image/jpeg,image/webp" required></label></div></fieldset><label><input type="checkbox" required> I confirm the information provided is accurate.</label><p role="status"></p><button class="btn btn-primary" type="submit">Submit Application</button></form>
+    </div>
+  </dialog>
   <dialog class="public-review-dialog" id="partners-directory" aria-labelledby="partners-directory-title">
     <div class="public-review-dialog-header">
       <h2 id="partners-directory-title">Partners and Supporters</h2>
@@ -2933,7 +2987,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     // Paste your deployed Google Apps Script Web App URL here.
     // The gallery will show one photo at a time for each work-wise folder.
     const GOOGLE_DRIVE_GALLERY_API_URL = "https://script.google.com/macros/s/AKfycby-g5wS4xmG9Y0zrGXkJIe-dKmI8QkXGGlHbNGp4Gav6QknLYVry0td3KvFm7VeGDGXGQ/exec";
-    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbyYfTsnVNOVtTnDx5H1K8ZQcfMn_bu34o4sVNWq5R7Uwf2JCHXHIlfC8Ww2uaCOFjAN/exec";
+    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbxMIMN-z5jnkMgAWEldXVd5g27X0tef3rS_d4M2WnJMGon1Xpo8bVND135ytwuPvCgQ/exec";
     const GOOGLE_DRIVE_TEAM_API_URL = GOOGLE_DRIVE_UPLOAD_URL;
     const volunteerCount = document.getElementById("volunteer-count");
     const impactStrip = document.querySelector(".impact-strip");
@@ -2992,7 +3046,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         navTransparency: "Transparency",
         navGetInvolved: "Get Involved",
         navDonation: "Donation",
-        navVolunteer: "Be a Volunteer",
+        navVolunteer: "Become a Volunteer",
         navGallery: "Gallery",
         navBlog: "Blog",
         navReviews: "Reviews",
@@ -3396,7 +3450,9 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
 
     const partnersGrid = document.getElementById("partners-grid");
     const partnersDirectory = document.getElementById("partners-directory");
-    const partnersDirectoryButton = document.getElementById("open-partners-directory");
+    const supportersGrid = document.getElementById("supporters-grid");
+    const partnerDirectoryButtons = document.querySelectorAll("[data-partner-directory]");
+    const publicPartnerGroups = { collaboration: [], supporter: [] };
     const partnersDirectoryGrid = document.getElementById("partners-directory-grid");
 
     function sizePartnersDirectory() {
@@ -3414,18 +3470,21 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     }
 
     const partnersDirectoryResize = new ResizeObserver(sizePartnersDirectory);
-    partnersDirectoryButton.addEventListener("click", () => {
+    partnerDirectoryButtons.forEach(button => button.addEventListener("click", () => {
+      const type = button.dataset.partnerDirectory;
+      document.getElementById("partners-directory-title").textContent = type === "supporter" ? "Supporters" : "Collaboration Partners";
+      partnersDirectoryGrid.innerHTML = publicPartnerGroups[type].map(renderPartnerCard).join("");
       partnersDirectory.showModal();
       partnersDirectoryGrid.scrollTop = 0;
       sizePartnersDirectory();
       partnersDirectoryResize.observe(partnersDirectoryGrid);
       Array.from(partnersDirectoryGrid.children).slice(0, 10).forEach((card) => partnersDirectoryResize.observe(card));
-    });
+    }));
     partnersDirectory.addEventListener("close", () => partnersDirectoryResize.disconnect());
 
     function renderPartnerCard(partner) {
       const site = safePartnerUrl(partner.website_url);
-      const logo = safePartnerUrl(partner.logo_url);
+      const logo = /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(partner.logo_url || "") ? partner.logo_url : safePartnerUrl(partner.logo_url);
       return `<article class="partner-card">${logo ? `<img class="partner-logo" loading="lazy" src="${escapeHtml(logo)}" alt="${escapeHtml(partner.name)} logo" />` : ""}<h3>${escapeHtml(partner.name)}</h3>${partner.category ? `<p>${escapeHtml(partner.category)}</p>` : ""}${partner.city ? `<p>${escapeHtml(partner.city)}</p>` : ""}${site ? `<a href="${escapeHtml(site)}" target="_blank" rel="noopener">Visit partner →</a>` : ""}</article>`;
     }
 
@@ -3444,30 +3503,181 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
       try {
         const fields = "name,website_url,category,city,logo_url";
         const query = "&is_published=eq.true&order=sort_order.asc,name.asc";
-        let partners;
-        let activeCount = "—";
+        let records;
         try {
-          partners = await supabaseRequest(PARTNER_TABLE + "?select=" + fields + ",partnership_start_date,partnership_end_date" + query);
-          const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Kolkata" }).format(new Date());
-          activeCount = partners.filter((partner) =>
-            (!partner.partnership_start_date || partner.partnership_start_date <= today)
-            && (!partner.partnership_end_date || partner.partnership_end_date >= today)
-          ).length;
+          records = await supabaseRequest(PARTNER_TABLE + "?select=" + fields + ",partner_type" + query);
         } catch {
-          partners = await supabaseRequest(PARTNER_TABLE + "?select=" + fields + query);
+          records = await supabaseRequest(PARTNER_TABLE + "?select=" + fields + query);
         }
-        document.getElementById("partner-total").textContent = partners.length;
-        document.getElementById("partner-active").textContent = activeCount;
-        if (!partners.length) return;
-        const cards = partners.map(renderPartnerCard);
-        partnersGrid.innerHTML = cards.slice(0, 10).join("");
-        partnersDirectoryGrid.innerHTML = cards.join("");
-        partnersDirectoryButton.textContent = "View all partners (" + partners.length + ")";
-        partnersDirectoryButton.hidden = false;
+        publicPartnerGroups.collaboration = records.filter(record => record.partner_type !== "supporter");
+        publicPartnerGroups.supporter = records.filter(record => record.partner_type === "supporter");
+        for (const button of partnerDirectoryButtons) {
+          const type = button.dataset.partnerDirectory;
+          const group = publicPartnerGroups[type];
+          const grid = type === "supporter" ? supportersGrid : partnersGrid;
+          grid.innerHTML = group.slice(0, 5).map(renderPartnerCard).join("") || "<p>No published records yet.</p>";
+          button.textContent = "View all " + (type === "supporter" ? "supporters" : "partners") + " (" + group.length + ")";
+          button.hidden = !group.length;
+        }
       } catch {
-        partnersGrid.textContent = "Partner information is temporarily unavailable.";
+        partnersGrid.textContent = supportersGrid.textContent = "Information is temporarily unavailable.";
       }
     }
+
+    document.querySelectorAll("[data-partner-application]").forEach(link => link.addEventListener("click", event => {
+      event.preventDefault();
+      if (link.classList.contains("is-disabled")) return;
+      closeInvolvementMenu();
+      document.getElementById(link.dataset.partnerApplication + "-application").showModal();
+    }));
+
+    document.querySelectorAll("[data-partner-verification]").forEach(verification => {
+      const type = verification.dataset.partnerVerification;
+      const application = document.querySelector('[data-partner-form="' + type + '"]');
+      const emailField = verification.elements.email;
+      const codeField = verification.elements.code;
+      const status = verification.querySelector('[role="status"]');
+      const send = verification.querySelector('[data-send-partner-code]');
+      const verify = verification.querySelector('[type="submit"]');
+      const resend = verification.querySelector('[data-resend-partner-code]');
+      const codeStep = verification.querySelector('[data-partner-code-step]');
+      const verifiedEmail = document.getElementById(type + "-verified-email");
+      const resendTimes = new Map();
+      let sentEmail = "";
+      let resendTimer;
+      let busy = false;
+      const currentEmail = () => emailField.value.trim().toLowerCase();
+
+      function updateCodeControls() {
+        clearTimeout(resendTimer);
+        const codeSent = Boolean(sentEmail) && sentEmail === currentEmail();
+        const seconds = Math.ceil(((resendTimes.get(currentEmail()) || 0) - Date.now()) / 1000);
+        send.hidden = codeSent;
+        codeStep.hidden = !codeSent;
+        codeField.disabled = verify.disabled = !codeSent || busy;
+        send.disabled = resend.disabled = busy || seconds > 0;
+        emailField.readOnly = busy;
+        resend.textContent = seconds > 0 ? "Resend in " + seconds + "s" : "Resend code";
+        if (seconds > 0) resendTimer = setTimeout(updateCodeControls, 1000);
+      }
+
+      async function checkEmail(sendCode) {
+        if (busy) return;
+        const email = currentEmail();
+        busy = true;
+        updateCodeControls();
+        status.textContent = sendCode ? "Sending verification code…" : "Verifying email…";
+        let focus;
+        try {
+          if (sendCode) {
+            await sendDriveUpload({type: "partner_email_code", email});
+            const isResend = sentEmail === email;
+            sentEmail = email;
+            resendTimes.set(email, Date.now() + 60000);
+            codeField.value = "";
+            status.textContent = isResend ? "A new code was sent. Enter the latest code from your email." : "Check your email and enter the verification code.";
+            focus = codeField;
+          } else {
+            const code = codeField.value.trim().toLowerCase();
+            const valid = await supabaseRequest("rpc/check_trust_partner_email_code", {
+              method: "POST", body: JSON.stringify({ email_address: email, verification_code: code })
+            });
+            if (!valid) throw new Error("The code is incorrect or expired. Request a new code and try again.");
+            application.elements.contact_email.value = email;
+            application.elements.verification_code.value = code;
+            verifiedEmail.textContent = "Verified email: " + email;
+            verification.hidden = true;
+            verifiedEmail.hidden = application.hidden = false;
+            focus = application.elements.name;
+          }
+        } catch (error) {
+          status.textContent = error.message || "Email verification is temporarily unavailable.";
+        } finally {
+          busy = false;
+          updateCodeControls();
+          focus?.focus();
+        }
+      }
+
+      const sendCode = () => {
+        if (emailField.reportValidity()) void checkEmail(true);
+      };
+      send.addEventListener("click", sendCode);
+      resend.addEventListener("click", sendCode);
+      emailField.addEventListener("input", () => {
+        codeField.value = "";
+        status.textContent = "";
+        updateCodeControls();
+      });
+      verification.addEventListener("submit", event => {
+        event.preventDefault();
+        if (!verify.disabled) void checkEmail(false);
+        else if (!send.hidden && !send.disabled) sendCode();
+      });
+      application.addEventListener("partner-verification-reset", event => {
+        resendTimes.delete(sentEmail);
+        sentEmail = "";
+        verification.reset();
+        status.textContent = event.detail;
+        verification.hidden = false;
+        application.hidden = verifiedEmail.hidden = true;
+        updateCodeControls();
+        emailField.focus();
+      });
+      updateCodeControls();
+    });
+
+    function readPartnerAttachment(file, allowedTypes, maxBytes) {
+      if (!file?.size) return Promise.resolve(null);
+      if (!allowedTypes.includes(file.type) || file.size > maxBytes) {
+        throw new Error("Check the attachment type and size. Logos allow up to 512 KB and other files allow up to 2 MB each.");
+      }
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error("Could not read the selected attachment."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.querySelectorAll("[data-partner-form]").forEach(form => form.addEventListener("submit", async event => {
+      event.preventDefault();
+      const status = form.querySelector('[role="status"]');
+      const button = form.querySelector('[type="submit"]');
+      const data = Object.fromEntries(new FormData(form));
+      const imageTypes = ["image/png", "image/jpeg", "image/webp"];
+      button.disabled = true;
+      status.textContent = "Submitting application…";
+      try {
+        const [logo, documentFile, proof] = await Promise.all([
+          readPartnerAttachment(data.logo, imageTypes, 512 * 1024),
+          readPartnerAttachment(data.supporting_document, ["application/pdf"], 2 * 1024 * 1024),
+          readPartnerAttachment(data.payment_proof, ["application/pdf", ...imageTypes], 2 * 1024 * 1024)
+        ]);
+        const application = { partner_type: form.dataset.partnerForm };
+        for (const [key, value] of Object.entries(data)) {
+          if (typeof value === "string") application[key] = value.trim();
+        }
+        Object.assign(application, {
+          logo_url: logo, supporting_document_data: documentFile,
+          supporting_document_name: documentFile ? data.supporting_document.name : null,
+          payment_proof: proof
+        });
+        await supabaseRequest("rpc/submit_trust_partner_application", {
+          method: "POST", body: JSON.stringify({ application })
+        });
+        form.reset();
+        form.dispatchEvent(new CustomEvent("partner-verification-reset", { detail: "Application submitted for admin review." }));
+      } catch (error) {
+        if (error.message.includes("Verification code expired")) {
+          form.dispatchEvent(new CustomEvent("partner-verification-reset", { detail: "Verification expired. Verify your email again to submit." }));
+          return;
+        }
+        status.textContent = "Could not submit the application. Check your entries and attachment limits, then try again.";
+      } finally {
+        button.disabled = false;
+      }
+    }));
 
     async function loadNotice() {
       let notice = JSON.parse(localStorage.getItem(TRUST_NOTICE_KEY) || "{}");

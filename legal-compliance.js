@@ -140,6 +140,7 @@
   function listOptions(select, all) {
     const selected = select.value;
     const options = new Set([...catalog.keys(), ...categories, ...records.map(row => row.category)]);
+    if (all && selected) options.add(selected);
     select.replaceChildren(...(all ? [new Option("All Categories", "")] : []), ...Array.from(options, value => new Option(value)));
     select.value = selected;
   }
@@ -161,7 +162,7 @@
   async function run(task, status = legalStatus) {
     status.textContent = "";
     try { await task(); }
-    catch (error) { status.textContent = error.message || "The legal document operation failed."; }
+    catch (error) { status.textContent = error.message || "The legal document operation failed."; return false; }
   }
   async function signedUrl(row, download = false) {
     if (!/^[0-9a-f-]{36}\.(pdf|jpg|jpeg|png)$/.test(row.storage_path || "")) throw new Error("No file has been uploaded.");
@@ -326,7 +327,7 @@
     const request = ++requestId;
     loadingToken = token;
     try {
-      await run(async () => {
+      return await run(async () => {
         legalStatus.textContent = "Loading legal documents…";
         const result = await supabaseRequest(adminPage
           ? "trust_legal_documents?select=*&status=neq.Archived&order=order.asc,id.asc"

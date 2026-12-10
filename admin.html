@@ -23,8 +23,8 @@
       display: grid;
     }
 
-    .portal-identity { display: none; margin: 0 0 14px; color: var(--green-dark); font-family: "Poppins", system-ui, sans-serif; font-size: 24px; font-weight: 800; text-align: center; }
-    .dashboard.is-visible .portal-identity { display: block; }
+    .admin-header { position: sticky; top: 0; z-index: 30; background: var(--paper); }
+    .portal-identity { margin: 0; padding: 5px 16px; color: var(--green-dark); font-family: "Poppins", system-ui, sans-serif; font-size: clamp(15px, 2vw, 24px); font-weight: 800; text-align: center; overflow-wrap: anywhere; }
     .dashboard > div:first-child h1 { font-size: clamp(28px, 3vw, 36px); }
     .finance-pending-entry td { background: #fff8df; font-weight: 700; }
     .finance-pending-entry td:first-child { border-left: 4px solid var(--gold); }
@@ -595,15 +595,18 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
 <link rel="stylesheet" href="legal-compliance.css">
 </head>
 <body>
+  <header class="admin-header">
   <div class="topbar">
     <div class="topbar-inner">
       <strong class="admin-brand">
         <img class="admin-logo" src="https://drive.google.com/thumbnail?id=1I_lCkSE4CkeuXxuXMg8KVJZI_jCKUKDu&amp;sz=w512" alt="Sarvahit Charitable Trust logo" onerror="this.onerror=null;this.src='assets/SarvahitCharitableTrust_Logo.png'" />
         <span>Sarvahit Charitable Trust Admin | sarvahitcharitabletrust2026@gmail.com</span>
       </strong>
-      <div class="topbar-actions"><button class="btn btn-light" type="button" id="admin-logout" hidden>Sign out</button><a class="btn btn-light" href="index.html">Back to Website</a></div>
+      <div class="topbar-actions"><button class="btn btn-light" type="button" id="admin-refresh" hidden>Refresh</button><button class="btn btn-light" type="button" id="admin-logout" hidden>Sign out</button><a class="btn btn-light" href="index.html">Back to Website</a></div>
     </div>
   </div>
+    <p class="portal-identity" id="portal-identity" aria-live="polite" hidden></p>
+  </header>
 
   <main>
     <div class="wrap">
@@ -638,7 +641,6 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
 
       <section class="dashboard" id="dashboard">
         <div>
-          <p class="portal-identity" id="portal-identity" aria-live="polite"></p>
           <h1 id="dashboard-title">Admin Dashboard</h1>
           <p id="dashboard-subtitle">Update home page impact data, notice format, and manage volunteer registrations.</p>
 
@@ -2369,8 +2371,13 @@ for (const tab of Object.keys(tabs)) {
         </section>
         <section class="panel admin-only" id="partners-admin-panel">
           <div class="expense-report-heading"><h2>Partners and Supporters</h2></div>
-          <div class="dashboard-section-intro"><p>Display Order sets the Sr. No. and the order of partners on the website.</p><div class="dashboard-panel-actions"><button class="btn btn-primary" type="button" id="add-partner">Add New Partner</button></div></div>
-          <div class="table-wrap" id="partner-table-scroll" tabindex="0" role="region" aria-label="Partners and Supporters table"><table class="donation-table partner-admin-table"><thead><tr><th>Sr. No.</th><th>Logo</th><th>Organization Name</th><th>Partner Category</th><th>Contact Details</th><th>City / State</th><th>Partnership Start Date</th><th>Actions</th></tr></thead><tbody id="partner-admin-list"><tr><td colspan="8">Login to load partners.</td></tr></tbody></table></div>
+          <div class="dashboard-section-intro"><p>Review applications and choose which published profiles appear on the homepage.</p><div class="dashboard-panel-actions"><button class="btn btn-primary" type="button" id="refresh-partners">Refresh</button><button class="btn btn-primary" type="button" id="add-partner">Add New Partner</button></div></div>
+          <div class="form-grid">
+            <label>Record type<select id="partner-type-filter"><option value="">All records</option><option value="collaboration">Collaboration Partners</option><option value="supporter">Supporters</option></select></label>
+            <label>Status<select id="partner-status-filter"><option value="">All statuses</option><option>Pending</option><option>Approved</option><option>Published</option><option>Rejected</option><option>Expired</option><option>Draft</option></select></label>
+            <label>Search<input id="partner-search" type="search" placeholder="Search name or email"></label>
+          </div>
+          <div class="table-wrap" id="partner-table-scroll" tabindex="0" role="region" aria-label="Partners and Supporters table"><table class="donation-table partner-admin-table"><thead><tr><th>Sr. No.</th><th>Logo</th><th>Organization Name</th><th>Partner Category</th><th>Contact Details</th><th>City / State</th><th>Partnership Start Date</th><th>Type</th><th>Status</th><th>Payment</th><th>Expiry</th><th>Home display</th><th>Actions</th></tr></thead><tbody id="partner-admin-list"><tr><td colspan="13">Login to load partners.</td></tr></tbody></table></div>
           <div class="message" id="partner-admin-message" role="status"></div>
         </section>
 
@@ -2416,6 +2423,7 @@ for (const tab of Object.keys(tabs)) {
       <form id="partner-form">
         <input name="id" type="hidden" />
         <fieldset><legend>Partner Information</legend>
+          <label>Record type<select name="partner_type"><option value="collaboration">Collaboration Partner</option><option value="supporter">Supporter</option></select></label>
           <label>Organization / Partner Name *<input name="name" maxlength="100" required /></label>
           <label>Partner Category *<select name="category" required><option value="">Select category</option><option>NGO</option><option>Company</option><option>Government</option><option>Educational Institution</option><option>Community Organization</option><option>Individual Supporter</option><option>Other</option></select></label>
           <label>Organization Logo URL<input name="logo_url" type="url" placeholder="https://example.com/logo.png" /></label>
@@ -2777,7 +2785,7 @@ for (const tab of Object.keys(tabs)) {
     const PAYMENT_BUCKET = "payment-screenshots";
     const FINANCE_BUCKET = "trust-finance-private";
     const FINANCE_TABLE = "trust_financial_entries";
-    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbyYfTsnVNOVtTnDx5H1K8ZQcfMn_bu34o4sVNWq5R7Uwf2JCHXHIlfC8Ww2uaCOFjAN/exec";
+    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbxMIMN-z5jnkMgAWEldXVd5g27X0tef3rS_d4M2WnJMGon1Xpo8bVND135ytwuPvCgQ/exec";
     let adminAccessToken = sessionStorage.getItem("trustAdminAccessToken") || "";
     let portalRole = "";
     let portalIdentity = null;
@@ -2854,7 +2862,8 @@ for (const tab of Object.keys(tabs)) {
       const selected = select.value;
       const years = [...new Set(financeEntries.filter((entry) => entry.entry_type === "expense").map((entry) => financeDate(entry).getFullYear()))].sort((a, b) => b - a);
       select.innerHTML = '<option value="all">All Years</option>' + years.map((year) => '<option value="' + year + '">' + year + '</option>').join("");
-      if (["all", ...years.map(String)].includes(selected)) select.value = selected;
+      if (/^\d{4}$/.test(selected) && !years.includes(Number(selected))) select.add(new Option(selected, selected));
+      select.value = selected || "all";
     }
     let expenseRenderVersion = 0;
     async function renderExpenseReport() {
@@ -3123,6 +3132,7 @@ for (const tab of Object.keys(tabs)) {
       } catch (error) {
         body.innerHTML = '<tr><td colspan="10">Could not load profiles. Refresh after checking the Drive service.</td></tr>';
         showTeamAdminMessage(error.message || "Could not load team profiles.", true);
+        return false;
       }
     }
     async function saveTeamAdminRow(index, removePhoto = false) {
@@ -3196,7 +3206,7 @@ for (const tab of Object.keys(tabs)) {
       finally { restore(); }
     });
     const partnerDetailFields = ["category", "about_organization", "contact_person", "contact_designation", "contact_email", "contact_phone", "full_address", "city", "state", "country", "collaboration_type", "partnership_start_date", "partnership_end_date"];
-    const partnerListFields = ["id", "name", "logo_url", "website_url", "description", "sort_order", "is_published", "featured", "partner_permission", "supporting_document_name", ...partnerDetailFields];
+    const partnerListFields = ["id", "name", "logo_url", "website_url", "description", "sort_order", "is_published", "featured", "partner_permission", "supporting_document_name", "partner_type", "application_status", "alternate_phone", "payment_amount", "payment_mode", "transaction_id", "payment_verified", "membership_expires_on", ...partnerDetailFields];
     let partnerRecords = [];
     const partnerTableScroll = document.getElementById("partner-table-scroll");
     const partnerTable = partnerTableScroll.querySelector("table");
@@ -3218,20 +3228,74 @@ for (const tab of Object.keys(tabs)) {
       partnerRecords = partners;
       applyDashboardCount("partners-admin-panel", partners.length);
       const body = document.getElementById("partner-admin-list");
-      body.innerHTML = partners.length ? partners.map((partner) => {
+      const type = document.getElementById("partner-type-filter").value;
+      const status = document.getElementById("partner-status-filter").value;
+      const query = document.getElementById("partner-search").value.trim().toLowerCase();
+      const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Kolkata" }).format(new Date());
+      const rows = partners.map(partner => {
+        const expired = partner.membership_expires_on && partner.membership_expires_on <= today;
+        const state = expired ? "expired" : partner.application_status || (partner.is_published ? "published" : "draft");
+        return {partner, status: state[0].toUpperCase() + state.slice(1)};
+      }).filter(row => (!type || row.partner.partner_type === type)
+        && (!status || row.status === status)
+        && (!query || [row.partner.name, row.partner.contact_email].some(value => value?.toLowerCase().includes(query))));
+      body.innerHTML = rows.length ? rows.map(({partner, status}) => {
         const contact = [partner.contact_person, partner.contact_designation].filter(Boolean).map(escapeHtml).join("<br>");
         const location = [partner.city, partner.state].filter(Boolean).join(", ");
         const logo = partner.logo_url ? '<img class="partner-table-logo" src="' + escapeHtml(partner.logo_url) + '" alt="' + escapeHtml(partner.name) + ' logo" />' : "—";
         const id = escapeHtml(partner.id);
-        return '<tr><td>' + escapeHtml(String(partner.sort_order)) + '</td><td>' + logo + '</td><td>' + escapeHtml(partner.name) + '</td><td>' + escapeHtml(partner.category || "—") + '</td><td>' + '<button class="certificate-details-button" type="button" aria-haspopup="dialog" data-view-partner="' + id + '" aria-label="View contact details for ' + escapeHtml(partner.name) + '">' + (contact || '&mdash;') + '</button>' + '</td><td>' + escapeHtml(location || "—") + '</td><td>' + escapeHtml(partner.partnership_start_date || "—") + '</td><td><div class="finance-actions"><button class="btn btn-primary" type="button" data-edit-partner="' + id + '">Edit</button><button class="btn btn-danger" type="button" data-delete-partner="' + id + '">Delete</button></div></td></tr>';
-      }).join("") : '<tr><td colspan="8">No partners added yet.</td></tr>';
+        const supporter = partner.partner_type === "supporter";
+        const action = (name, label, css = "btn-primary") =>
+          '<button class="btn ' + css + '" type="button" data-partner-review="' + name + '" data-partner-id="' + id + '">' + label + '</button>';
+        const view = '<button class="btn btn-light" type="button" data-view-partner="' + id + '">View</button>';
+        let actions = view;
+        if (status === "Pending") {
+          if (supporter && !partner.payment_verified) actions += action("verify", "Verify payment");
+          else actions += action("approve", "Approve");
+          actions += action("reject", "Reject", "btn-danger");
+        } else if (status === "Approved") {
+          actions += action("publish", "Publish") + action("reject", "Reject", "btn-danger");
+        } else if (!partner.application_status || status === "Published") {
+          actions += '<button class="btn btn-primary" type="button" data-edit-partner="' + id + '">Edit</button><button class="btn btn-danger" type="button" data-delete-partner="' + id + '">Delete</button>';
+        }
+        const homeEnabled = status === "Published";
+        const home = homeEnabled && partner.is_published;
+        const visibility = '<input type="checkbox" aria-label="Show ' + escapeHtml(partner.name) + ' on homepage" data-partner-visibility="' + id + '"' +
+          (home ? ' checked' : '') + (homeEnabled ? '' : ' disabled') + '>';
+        const payment = supporter && partner.payment_amount != null ?
+          (partner.payment_verified ? "Verified" : "Unverified") + " · " + formatCurrency(partner.payment_amount) : "—";
+        return '<tr><td>' + escapeHtml(String(partner.sort_order)) + '</td><td>' + logo + '</td><td>' + escapeHtml(partner.name) + '</td><td>' + escapeHtml(partner.category || "—") + '</td><td>' + '<button class="certificate-details-button" type="button" aria-haspopup="dialog" data-view-partner="' + id + '" aria-label="View contact details for ' + escapeHtml(partner.name) + '">' + (contact || '&mdash;') + '</button>' + '</td><td>' + escapeHtml(location || "—") + '</td><td>' + escapeHtml(partner.partnership_start_date || "—") + '</td><td>' + (supporter ? 'Supporter' : 'Collaboration Partner') +
+          '</td><td>' + status + '</td><td>' + escapeHtml(payment) + '</td><td>' +
+          escapeHtml(partner.membership_expires_on || '—') + '</td><td>' + visibility +
+          '</td><td><div class="finance-actions">' + actions + '</div></td></tr>';
+      }).join("") : '<tr><td colspan="13">No matching records.</td></tr>';
     }
     async function loadPartners() {
       const body = document.getElementById("partner-admin-list");
-      body.innerHTML = '<tr><td colspan="8">Loading partners.</td></tr>';
+      body.innerHTML = '<tr><td colspan="13">Loading partners and supporters.</td></tr>';
       try { renderPartners(await supabaseRequest(PARTNER_TABLE + "?select=" + partnerListFields.join(",") + "&order=sort_order.asc,name.asc,id.asc")); }
-      catch { body.innerHTML = '<tr><td colspan="8">Could not load partners.</td></tr>'; }
+      catch { body.innerHTML = '<tr><td colspan="13">Could not load partners and supporters.</td></tr>'; return false; }
     }
+    for (const id of ["partner-type-filter", "partner-status-filter", "partner-search"]) {
+      document.getElementById(id).addEventListener("input", () => renderPartners(partnerRecords));
+    }
+    document.getElementById("refresh-partners").addEventListener("click", event =>
+      runAdminAction(event.currentTarget, loadPartners, "Partners and supporters refreshed."));
+    async function reviewPartner(id, action) {
+      await supabaseRequest("rpc/review_trust_partner_application", {
+        method: "POST", body: JSON.stringify({ partner_id: id, review_action: action })
+      });
+      if (await loadPartners() === false) throw new Error("The record was updated. Refresh the list to see its new status.");
+    }
+    document.getElementById("partner-admin-list").addEventListener("change", async event => {
+      const input = event.target.closest("[data-partner-visibility]");
+      if (!input) return;
+      const checked = input.checked;
+      input.disabled = true;
+      try { await reviewPartner(input.dataset.partnerVisibility, checked ? "show" : "hide"); }
+      catch (error) { input.checked = !checked; showAdminError(error.message); }
+      finally { input.disabled = false; }
+    });
     const partnerDialog = document.getElementById("partner-dialog");
     const partnerForm = document.getElementById("partner-form");
     const partnerDocument = document.getElementById("partner-document");
@@ -3311,6 +3375,8 @@ for (const tab of Object.keys(tabs)) {
       fields.is_published.checked = partner?.is_published ?? true;
       fields.featured.checked = Boolean(partner?.featured);
       fields.partner_permission.checked = Boolean(partner?.partner_permission);
+      fields.partner_type.value = partner?.partner_type || "collaboration";
+      fields.partner_type.disabled = Boolean(partner?.application_status);
       partnerDocument.hidden = !partner?.supporting_document_name;
       partnerDocument.textContent = partner?.supporting_document_name ? "Download " + partner.supporting_document_name : "Download current document";
       document.getElementById("partner-dialog-title").textContent = partner ? "Edit Partner" : "Add New Partner";
@@ -3347,6 +3413,7 @@ for (const tab of Object.keys(tabs)) {
       if (data.partnership_start_date && data.partnership_end_date && data.partnership_end_date < data.partnership_start_date) throw new Error("End date must be on or after the start date.");
       const record = { name, website_url, description, sort_order, logo_url: logoUrl || (previous?.logo_url?.startsWith("data:image/") ? previous.logo_url : null), is_published: !draft && Boolean(data.is_published), featured: Boolean(data.featured), partner_permission: Boolean(data.partner_permission) };
       for (const field of partnerDetailFields) record[field] = data[field].trim() || null;
+      if (!previous?.application_status) record.partner_type = data.partner_type;
       const attachments = [];
       const logo = form.elements.logo_file.files[0];
       if (logo) {
@@ -3432,7 +3499,37 @@ for (const tab of Object.keys(tabs)) {
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       } catch (error) { showAdminError(error.message || "Could not download document."); }
     });
-    document.getElementById("partner-admin-list").addEventListener("click", async (event) => {
+    function partnerAttachmentButton(id, field, label) {
+      return '<button class="btn btn-light" type="button" data-partner-id="' + escapeHtml(id) +
+        '" data-partner-attachment="' + field + '">' + label + '</button>';
+    }
+    async function handlePartnerAdminClick(event) {
+      const review = event.target.closest("[data-partner-review]");
+      if (review) {
+        const action = review.dataset.partnerReview;
+        if (action === "reject" && !confirm("Reject this application?")) return;
+        await runAdminAction(review, () => reviewPartner(review.dataset.partnerId, action), "Application updated successfully.");
+        return;
+      }
+      const attachment = event.target.closest("[data-partner-attachment]");
+      if (attachment) {
+        await runAdminAction(attachment, async () => {
+          const field = attachment.dataset.partnerAttachment === "payment_proof" ? "payment_proof" : "supporting_document_data";
+          const [record] = await supabaseRequest(PARTNER_TABLE + "?select=" + field + "&id=eq." + encodeURIComponent(attachment.dataset.partnerId));
+          const data = record?.[field];
+          const match = /^(?:data:(application\/pdf|image\/(?:png|jpeg|webp));base64,)?([A-Za-z0-9+/=]+)$/.exec(data || "");
+          if (!match) throw new Error("The requested attachment is unavailable.");
+          const mime = match[1] || "application/pdf";
+          const file = new Blob([Uint8Array.from(atob(match[2]), character => character.charCodeAt(0))], {type: mime});
+          const url = URL.createObjectURL(file);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = (field === "payment_proof" ? "payment-proof" : "supporting-document") + "." + mime.split("/")[1];
+          link.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
+        return;
+      }
       const view = event.target.closest("[data-view-partner]");
       if (view) {
         const partner = partnerRecords.find((item) => item.id === view.dataset.viewPartner);
@@ -3445,11 +3542,18 @@ for (const tab of Object.keys(tabs)) {
           ["Address", partner.full_address],
           ["City", partner.city],
           ["State", partner.state],
-          ["Country", partner.country]
+          ["Country", partner.country],
+          ["Purpose", partner.description],
+          ["Alternate Mobile", partner.alternate_phone],
+          ["Payment Mode", partner.payment_mode],
+          ["Transaction ID", partner.transaction_id]
         ];
         showEntryDetails(partner.name, '<div class="entry-detail-grid">' + details.map(([label, value]) =>
           '<p><strong>' + label + ':</strong> ' + escapeHtml(value || "-") + '</p>'
-        ).join("") + "</div>");
+        ).join("") + '</div><div class="finance-actions">' +
+          (partner.supporting_document_name ? partnerAttachmentButton(partner.id, "supporting_document_data", "Supporting document") : "") +
+          (partner.transaction_id ? partnerAttachmentButton(partner.id, "payment_proof", "Payment proof") : "") +
+          "</div>");
         return;
       }
       const edit = event.target.closest("[data-edit-partner]"); const remove = event.target.closest("[data-delete-partner]");
@@ -3462,7 +3566,9 @@ for (const tab of Object.keys(tabs)) {
           }, "Partner removed successfully.");
         }
       } catch (error) { showAdminError(error.message || "Could not save partner."); }
-    });
+    }
+    document.getElementById("partner-admin-list").addEventListener("click", handlePartnerAdminClick);
+    document.getElementById("entry-detail-content").addEventListener("click", handlePartnerAdminClick);
     async function sendDonationCertificate(record) {
       const channels = Array.isArray(record.certificate_delivery) ? record.certificate_delivery : [];
       if (!channels.length) return {};
@@ -3799,20 +3905,24 @@ for (const tab of Object.keys(tabs)) {
         .filter(Number.isFinite)
         .sort((a, b) => b - a);
       select.innerHTML = '<option value="all">All Years</option>' + years.map((year) => `<option value="${year}">${year}</option>`).join("");
-      if (["all", ...years.map(String)].includes(selected)) select.value = selected;
+      if (/^\d{4}$/.test(selected) && !years.includes(Number(selected))) select.add(new Option(selected, selected));
+      select.value = selected || "all";
     }
 
     let renderedDonationDetails = [];
 
     let donationRenderVersion = 0;
+    let donationRequestVersion = 0;
     async function renderDonationReport(reload = false) {
-      const version = ++donationRenderVersion;
+      let version = ++donationRenderVersion;
       const list = document.getElementById("donation-list");
       if (!allDonations.length) list.innerHTML = '<tr><td colspan="14">Loading donation data...</td></tr>';
       try {
         if (reload || !allDonations.length) {
+          const request = ++donationRequestVersion;
           const donations = await loadDonations();
-          if (version !== donationRenderVersion) return;
+          if (request !== donationRequestVersion) return;
+          version = ++donationRenderVersion;
           allDonations = donations;
           populateDonationYears();
         }
@@ -3863,6 +3973,7 @@ for (const tab of Object.keys(tabs)) {
       } catch (error) {
         if (version !== donationRenderVersion) return;
         list.innerHTML = '<tr><td colspan="14">Could not load donation data. Check that the finance setup is current and sign in with a finance admin account.</td></tr>';
+        return false;
       }
     }
 
@@ -4381,7 +4492,7 @@ for (const tab of Object.keys(tabs)) {
 
     function populateVolunteerFilter(select, label, values) {
       const previous = select.value;
-      const options = [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b));
+      const options = [...new Set([...values, previous].filter(Boolean))].sort((a, b) => a.localeCompare(b));
       select.replaceChildren(new Option(label, ""), ...options.map(value => new Option(value, value)));
       if (options.includes(previous)) select.value = previous;
     }
@@ -4409,6 +4520,7 @@ for (const tab of Object.keys(tabs)) {
       } catch (error) {
         if (version === volunteerRenderVersion && token === adminAccessToken) {
           list.innerHTML = "<p>Could not load volunteer data. Check the Supabase migration and refresh.</p>";
+        return false;
         }
       }
     }
@@ -4463,6 +4575,7 @@ for (const tab of Object.keys(tabs)) {
         sizeListForFiveEntries(list);
       } catch (error) {
         list.innerHTML = "<p>Could not load reviews. Please check Supabase settings.</p>";
+        return false;
       }
     }
 
@@ -4507,6 +4620,8 @@ for (const tab of Object.keys(tabs)) {
       document.getElementById("dashboard-title").textContent = canManagePortal() ? "Admin Dashboard" : "Trustee Dashboard";
       document.getElementById("dashboard-subtitle").textContent = canManagePortal() ? "Update home page impact data, reports, team profiles, partners, and volunteer registrations." : "View reports and review volunteer data.";
       document.getElementById("admin-logout").hidden = false;
+      document.getElementById("portal-identity").hidden = false;
+      document.getElementById("admin-refresh").hidden = false;
       if (canManagePortal()) { await loadStatsForm(); await loadNoticeForm(); await loadTeamAdmin(); await loadPartners(); await renderReviews(); }
       document.getElementById("financial-doc-new").hidden = !canManagePortal();
       docYear.querySelector('option[value="archived"]')?.remove();
@@ -4526,6 +4641,8 @@ for (const tab of Object.keys(tabs)) {
       syncDashboardPanelControls();
       document.getElementById("dashboard").removeAttribute("data-permission");
       document.getElementById("admin-logout").hidden = true;
+      document.getElementById("admin-refresh").hidden = true;
+      document.getElementById("portal-identity").hidden = true;
       document.getElementById("login-panel").style.display = "block";
     });
 
@@ -4655,6 +4772,7 @@ for (const tab of Object.keys(tabs)) {
         }
       } catch {
         if (request === docRequest) recordSummaryNote.textContent = "Published finance totals are temporarily unavailable.";
+        return false;
       }
     }
 
@@ -4725,7 +4843,7 @@ for (const tab of Object.keys(tabs)) {
       const archived = year === "archived";
       const checklist = docChecklist.closest(".financial-checklist");
       resetFinancialRecordHeader(year);
-      if (!permanent && !archived) void loadFinancialRecordTotals(Number(year), request);
+      const totals = !permanent && !archived ? loadFinancialRecordTotals(Number(year), request) : null;
       docMessage.textContent = "Loading financial documents…";
       docRecords = [];
       docList.replaceChildren();
@@ -4746,8 +4864,10 @@ for (const tab of Object.keys(tabs)) {
           renderFinancialChecklist(progress[0]?.completed || []);
           checklist.hidden = false;
         }
+        return await totals;
       } catch (error) {
         if (request === docRequest) docMessage.textContent = "Could not load financial documents. " + error.message;
+        return false;
       }
     }
 
@@ -5295,12 +5415,53 @@ for (const tab of Object.keys(tabs)) {
     }
     installDashboardPanelControls();
 
-    let refreshingDashboardReports = false;
+    let dashboardReportPoll;
+    document.getElementById("admin-refresh").addEventListener("click", (event) => {
+      if (!portalRole) return;
+      const role = portalRole;
+      return runAdminAction(event.currentTarget, async () => {
+        await dashboardReportPoll;
+        if (role !== portalRole) return false;
+        const sections = [
+          ["Donation Received", () => renderDonationReport(true)],
+          ["Expense Report", loadFinanceEntries],
+          ["Volunteers", renderVolunteers],
+          ["Financial & Compliance Records", loadFinancialDocuments],
+          ["Legal & Statutory Compliance", () => window.loadLegalRecords?.()]
+        ];
+        if (canManagePortal()) {
+          sections.push(
+            ["Impact Data", loadStatsForm], ["Notice Format", loadNoticeForm],
+            ["Core Team", loadTeamAdmin], ["Partners & Supporters", loadPartners], ["Reviews", renderReviews]
+          );
+          const frame = mediaStudioContainer.firstElementChild;
+          const media = frame?.contentWindow;
+          if (media?.refreshStudioSource) {
+            sections.push(
+              ["YouTube videos", () => loadStudioVideos(frame)],
+              ["Drive folders", () => loadStudioDriveFolders(frame.contentDocument)],
+              ["Media integrations", async () => {
+                if (await media.refreshGoogleMedia?.("dashboard") === false) return false;
+                await media.refreshYouTubeStudio?.();
+              }]
+            );
+          }
+          const institutions = institutionFrame.contentWindow;
+          if (institutions?.refreshInstitutionRecords) {
+            sections.push(["Beneficiary & Institution Management", () => institutions.refreshInstitutionRecords()]);
+          }
+        }
+        const results = await Promise.allSettled(sections.map(async ([, refresh]) => refresh()));
+        if (role !== portalRole) return false;
+        const failed = sections.filter((_, index) => results[index].status === "rejected" || results[index].value === false);
+        if (failed.length) throw new Error("Could not refresh: " + failed.map(([name]) => name).join(", ") + ".");
+      }, "Dashboard data refreshed successfully.");
+    });
     window.setInterval(async () => {
-      if (document.hidden || !adminAccessToken || refreshingDashboardReports) return;
-      refreshingDashboardReports = true;
-      try { await Promise.allSettled([renderDonationReport(true), loadFinanceEntries()]); }
-      finally { refreshingDashboardReports = false; }
+      if (document.hidden || !portalRole || dashboardReportPoll || document.getElementById("admin-refresh").disabled) return;
+      dashboardReportPoll = Promise.allSettled([renderDonationReport(true), loadFinanceEntries()]);
+      try { await dashboardReportPoll; }
+      finally { dashboardReportPoll = null; }
     }, 20000);
     document.getElementById("donation-year").addEventListener("change", () => renderDonationReport(false));
     document.getElementById("donation-month").addEventListener("change", () => renderDonationReport(false));
