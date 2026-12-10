@@ -504,9 +504,23 @@
       background: #fff6df;
       border-color: var(--gold);
     }
-    #partner-admin-list .finance-actions { flex-direction: row; flex-wrap: nowrap; width: max-content; gap: 6px; }
+    #partner-admin-list .finance-actions { display:flex; flex-direction:row; flex-wrap:nowrap; justify-content:center; align-items:center; width:max-content; margin-inline:auto; gap:6px; }
+    .partner-admin-table :is(th, td):last-child { width:1%; text-align:center; }
+    .partner-admin-table th:last-child { background:#eaf2ed; }
+    .partner-admin-table td:last-child { background:#fff; }
+    .partner-admin-table :is(th, td):nth-last-child(2) { min-width:96px; text-align:center; }
+    .partner-admin-table td:nth-last-child(2) input { display:block; margin-inline:auto; }
+    .partner-status { display:inline-block; border-radius:999px; padding:3px 9px; font-weight:700; white-space:nowrap; background:#e9eeeb; color:#344c42; }
+    .partner-status-published, .partner-status-approved, .partner-action-approve, .partner-action-publish { background:#d7eee0; color:#14543d; border-color:#a3ccb4; }
+    .partner-status-pending, .partner-action-verify { background:#fff1cd; color:#714700; border-color:#e6ca7d; }
+    .partner-status-rejected, .partner-action-reject { background:#fae4e4; color:#8b2525; border-color:#e4b3b3; }
+    .partner-status-expired { background:#f0e6f4; color:#603671; }
+    .partner-action-rejection-email { background:#e4edf8; color:#224e79; border-color:#b9cbe1; }
+    .partner-email-status { display:block; font-size:12px; white-space:nowrap; margin-top:4px; color:#496155; }
     #partner-admin-list .finance-actions .btn { flex: none; white-space: nowrap; }
-    .partner-admin-table :is(th, td):last-child { min-width: 116px; }
+    #partner-admin-list .partner-view-action { background:#e4edf8; color:#224e79; border-color:#b9cbe1; }
+    #partner-admin-list .partner-edit-action { background:#d7eee0; color:#14543d; border-color:#a3ccb4; }
+    #partner-admin-list .partner-delete-action { background:#fae4e4; color:#8b2525; border-color:#e4b3b3; }
     :is(#finance-entry-dialog, #cash-donation-dialog) { padding: 0; background: #f0f6f2; max-height: min(90vh, 800px); }
     :is(#finance-entry-dialog, #cash-donation-dialog)[open] { display: flex; flex-direction: column; overflow: hidden; }
     .finance-dialog > .financial-document-header { flex: 0 0 auto; }
@@ -564,6 +578,25 @@
     .financial-checklist-heading #financial-checklist-status { margin: 0; }
     #donation-report-panel .donation-table .donation-centered { text-align: center; vertical-align: middle; }
     .dashboard-panel-note { margin: 0; }
+    #partners-admin-panel .partner-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 12px; }
+    #partners-admin-panel .partner-filters > label { min-width: 0; }
+    @media (max-width: 640px) { #partners-admin-panel .partner-filters { grid-template-columns: minmax(0, 1fr); } }
+    #partner-reject-dialog { width:min(680px, calc(100% - 32px)); padding:0; overflow:hidden; background:#f0f6f2; border:1px solid #c5d8cf; border-radius:14px; }
+    #partner-reject-dialog[open] { display:flex; flex-direction:column; }
+    #partner-reject-dialog .entry-dialog-header { padding:14px 20px; margin:0; background:#126a51; color:#fff; }
+    #partner-reject-dialog .entry-dialog-header h2, #partner-reject-dialog .entry-dialog-close { color:#fff; }
+    #partner-reject-dialog .entry-dialog-close { background:transparent; border-color:transparent; }
+    #partner-reject-dialog #partner-reject-form { min-height:0; overflow:auto; padding:20px 24px 24px; }
+    #partner-reject-form textarea { resize:vertical; }
+    #partner-reject-form [type="submit"] { background:#9c3036; border-color:#9c3036; color:#fff; }
+    #partner-reject-form [type="submit"]:hover { background:#7b222a; }
+    #partner-reject-form { display:grid; gap:14px; padding:16px 20px; }
+    #partner-reject-form label { display:grid; gap:6px; }
+    #partner-reject-form [hidden] { display:none; }
+    .partner-reject-actions, .partner-attachment-actions { display:flex; flex-wrap:wrap; gap:10px; }
+    .partner-reject-actions { justify-content:flex-end; }
+    .partner-attachment-actions { padding-block:12px; }
+    .partner-attachment-actions .btn { min-height:42px; }
     .panel-dashboard-summary { margin: 12px 0; }
     .panel-dashboard-summary h3 { margin: 0 0 8px; }
     .panel-dashboard-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 10px; }
@@ -2372,13 +2405,16 @@ for (const tab of Object.keys(tabs)) {
         <section class="panel admin-only" id="partners-admin-panel">
           <div class="expense-report-heading"><h2>Partners and Supporters</h2></div>
           <div class="dashboard-section-intro"><p>Review applications and choose which published profiles appear on the homepage.</p><div class="dashboard-panel-actions"><button class="btn btn-primary" type="button" id="refresh-partners">Refresh</button><button class="btn btn-primary" type="button" id="add-partner">Add New Partner</button></div></div>
-          <div class="form-grid">
+          <div class="panel-dashboard-summary"><div class="panel-dashboard-cards" id="partners-dashboard-summary" aria-live="polite"></div></div>
+          <div class="dashboard-panel-content">
+          <div class="form-grid partner-filters">
             <label>Record type<select id="partner-type-filter"><option value="">All records</option><option value="collaboration">Collaboration Partners</option><option value="supporter">Supporters</option></select></label>
             <label>Status<select id="partner-status-filter"><option value="">All statuses</option><option>Pending</option><option>Approved</option><option>Published</option><option>Rejected</option><option>Expired</option><option>Draft</option></select></label>
             <label>Search<input id="partner-search" type="search" placeholder="Search name or email"></label>
           </div>
           <div class="table-wrap" id="partner-table-scroll" tabindex="0" role="region" aria-label="Partners and Supporters table"><table class="donation-table partner-admin-table"><thead><tr><th>Sr. No.</th><th>Logo</th><th>Organization Name</th><th>Partner Category</th><th>Contact Details</th><th>City / State</th><th>Partnership Start Date</th><th>Type</th><th>Status</th><th>Payment</th><th>Expiry</th><th>Home display</th><th>Actions</th></tr></thead><tbody id="partner-admin-list"><tr><td colspan="13">Login to load partners.</td></tr></tbody></table></div>
           <div class="message" id="partner-admin-message" role="status"></div>
+          </div>
         </section>
 
         <section class="panel trustee-report" id="volunteer-panel">
@@ -2416,6 +2452,15 @@ for (const tab of Object.keys(tabs)) {
         <form method="dialog"><button class="entry-dialog-close" aria-label="Close certificate details">&times;</button></form>
       </div>
       <div id="certificate-delivery-details"></div>
+    </dialog>
+    <dialog class="entry-dialog finance-dialog" id="partner-reject-dialog" aria-labelledby="partner-reject-title">
+      <div class="entry-dialog-header"><h2 id="partner-reject-title">Reject Application</h2><button class="entry-dialog-close" type="button" data-close-partner-reject aria-label="Close">&times;</button></div>
+      <form id="partner-reject-form">
+        <label>Reason for Rejection *<select name="reason" required><option value="">Select a reason</option><option>Incomplete application</option><option>Supporting documents could not be verified</option><option>Does not meet eligibility requirements</option><option data-supporter-reason>Payment verification failed</option><option>Other</option></select></label>
+        <label>Additional Remarks<textarea name="remarks" maxlength="1000" rows="3" placeholder="Enter details for the applicant"></textarea></label>
+        <label data-partner-refund>Payment / Refund Status *<select name="refundStatus"><option>Not applicable</option><option>Payment not received</option><option>Refund pending</option><option>Refund initiated</option><option>Refund completed</option></select></label>
+        <div class="partner-reject-actions"><button class="btn btn-light" type="button" data-close-partner-reject>Cancel</button><button class="btn btn-danger" type="submit">Reject &amp; Send Email</button></div>
+      </form>
     </dialog>
     <dialog class="entry-dialog finance-dialog" id="partner-dialog" aria-labelledby="partner-dialog-title">
       <div class="entry-dialog-header"><div><h2 id="partner-dialog-title">Add New Partner</h2><p>Create a partner logo card for the public website.</p></div><button class="entry-dialog-close" type="button" id="partner-dialog-close" aria-label="Close form">&times;</button></div>
@@ -2785,7 +2830,7 @@ for (const tab of Object.keys(tabs)) {
     const PAYMENT_BUCKET = "payment-screenshots";
     const FINANCE_BUCKET = "trust-finance-private";
     const FINANCE_TABLE = "trust_financial_entries";
-    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbxMIMN-z5jnkMgAWEldXVd5g27X0tef3rS_d4M2WnJMGon1Xpo8bVND135ytwuPvCgQ/exec";
+    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbxFObUXBUUHpNS2bD0BfbAK0eGmtSjwgjX1WdEu3RX2hwzVhglx6vZWPYMdl_e8PnZZ/exec";
     let adminAccessToken = sessionStorage.getItem("trustAdminAccessToken") || "";
     let portalRole = "";
     let portalIdentity = null;
@@ -3206,7 +3251,7 @@ for (const tab of Object.keys(tabs)) {
       finally { restore(); }
     });
     const partnerDetailFields = ["category", "about_organization", "contact_person", "contact_designation", "contact_email", "contact_phone", "full_address", "city", "state", "country", "collaboration_type", "partnership_start_date", "partnership_end_date"];
-    const partnerListFields = ["id", "name", "logo_url", "website_url", "description", "sort_order", "is_published", "featured", "partner_permission", "supporting_document_name", "partner_type", "application_status", "alternate_phone", "payment_amount", "payment_mode", "transaction_id", "payment_verified", "membership_expires_on", ...partnerDetailFields];
+    const partnerListFields = ["id", "name", "logo_url", "website_url", "description", "sort_order", "is_published", "featured", "partner_permission", "supporting_document_name", "partner_type", "application_status", "postal_code", "collaboration_purpose", "alternate_phone", "payment_amount", "payment_mode", "transaction_id", "payment_verified", "membership_expires_on", "approval_email_sent_at", "registration_id", "rejection_reason", "rejection_remarks", "rejection_refund_status", "rejection_email_sent_at", ...partnerDetailFields];
     let partnerRecords = [];
     const partnerTableScroll = document.getElementById("partner-table-scroll");
     const partnerTable = partnerTableScroll.querySelector("table");
@@ -3226,7 +3271,11 @@ for (const tab of Object.keys(tabs)) {
 
     function renderPartners(partners) {
       partnerRecords = partners;
-      applyDashboardCount("partners-admin-panel", partners.length);
+      renderPanelSummary("partners-dashboard-summary", [
+        ["Collaboration Partners", partners.filter(record => record.partner_type === "collaboration").length],
+        ["Supporters", partners.filter(record => record.partner_type === "supporter").length],
+        ["Pending Applications", partners.filter(record => record.application_status === "pending").length]
+      ]);
       const body = document.getElementById("partner-admin-list");
       const type = document.getElementById("partner-type-filter").value;
       const status = document.getElementById("partner-status-filter").value;
@@ -3246,8 +3295,8 @@ for (const tab of Object.keys(tabs)) {
         const id = escapeHtml(partner.id);
         const supporter = partner.partner_type === "supporter";
         const action = (name, label, css = "btn-primary") =>
-          '<button class="btn ' + css + '" type="button" data-partner-review="' + name + '" data-partner-id="' + id + '">' + label + '</button>';
-        const view = '<button class="btn btn-light" type="button" data-view-partner="' + id + '">View</button>';
+          '<button class="btn ' + css + ' partner-action-' + name + '" type="button" data-partner-review="' + name + '" data-partner-id="' + id + '">' + label + '</button>';
+        const view = '<button class="btn btn-light partner-view-action" type="button" data-view-partner="' + id + '">View</button>';
         let actions = view;
         if (status === "Pending") {
           if (supporter && !partner.payment_verified) actions += action("verify", "Verify payment");
@@ -3256,7 +3305,14 @@ for (const tab of Object.keys(tabs)) {
         } else if (status === "Approved") {
           actions += action("publish", "Publish") + action("reject", "Reject", "btn-danger");
         } else if (!partner.application_status || status === "Published") {
-          actions += '<button class="btn btn-primary" type="button" data-edit-partner="' + id + '">Edit</button><button class="btn btn-danger" type="button" data-delete-partner="' + id + '">Delete</button>';
+          actions += '<button class="btn btn-primary partner-edit-action" type="button" data-edit-partner="' + id + '">Edit</button><button class="btn btn-danger partner-delete-action" type="button" data-delete-partner="' + id + '">Delete</button>';
+        }
+        const approvedApplication = ["approved", "published"].includes(partner.application_status);
+        const emailStatus = approvedApplication ? '<small class="partner-email-status">' +
+          (partner.approval_email_sent_at ? "Approval email sent" : "Approval email pending") + '</small>' : ""; 
+        if (status === "Rejected") {
+          if (partner.rejection_reason && !partner.rejection_email_sent_at) actions += action("rejection-email", "Send rejection email", "btn-light");
+          actions += '<button class="btn btn-danger partner-delete-action" type="button" data-delete-partner="' + id + '">Delete</button>';
         }
         const homeEnabled = status === "Published";
         const home = homeEnabled && partner.is_published;
@@ -3265,7 +3321,7 @@ for (const tab of Object.keys(tabs)) {
         const payment = supporter && partner.payment_amount != null ?
           (partner.payment_verified ? "Verified" : "Unverified") + " · " + formatCurrency(partner.payment_amount) : "—";
         return '<tr><td>' + escapeHtml(String(partner.sort_order)) + '</td><td>' + logo + '</td><td>' + escapeHtml(partner.name) + '</td><td>' + escapeHtml(partner.category || "—") + '</td><td>' + '<button class="certificate-details-button" type="button" aria-haspopup="dialog" data-view-partner="' + id + '" aria-label="View contact details for ' + escapeHtml(partner.name) + '">' + (contact || '&mdash;') + '</button>' + '</td><td>' + escapeHtml(location || "—") + '</td><td>' + escapeHtml(partner.partnership_start_date || "—") + '</td><td>' + (supporter ? 'Supporter' : 'Collaboration Partner') +
-          '</td><td>' + status + '</td><td>' + escapeHtml(payment) + '</td><td>' +
+          '</td><td><span class="partner-status partner-status-' + status.toLowerCase() + '">' + status + '</span>' + emailStatus + '</td><td>' + escapeHtml(payment) + '</td><td>' +
           escapeHtml(partner.membership_expires_on || '—') + '</td><td>' + visibility +
           '</td><td><div class="finance-actions">' + actions + '</div></td></tr>';
       }).join("") : '<tr><td colspan="13">No matching records.</td></tr>';
@@ -3281,7 +3337,62 @@ for (const tab of Object.keys(tabs)) {
     }
     document.getElementById("refresh-partners").addEventListener("click", event =>
       runAdminAction(event.currentTarget, loadPartners, "Partners and supporters refreshed."));
+    const partnerRejectDialog = document.getElementById("partner-reject-dialog");
+    const partnerRejectForm = document.getElementById("partner-reject-form");
+    function openPartnerReject(partner) {
+      partnerRejectForm.reset();
+      partnerRejectForm.elements.remarks.required = false;
+      partnerRejectForm.dataset.partnerId = partner.id;
+      const supporter = partner.partner_type === "supporter";
+      const refund = partnerRejectForm.elements.refundStatus;
+      refund.closest("label").hidden = refund.disabled = !supporter;
+      refund.required = supporter;
+      const paymentReason = partnerRejectForm.querySelector("[data-supporter-reason]");
+      paymentReason.hidden = paymentReason.disabled = !supporter;
+      partnerRejectDialog.showModal();
+    }
+    partnerRejectForm.elements.reason.addEventListener("change", () => {
+      partnerRejectForm.elements.remarks.required = partnerRejectForm.elements.reason.value === "Other";
+    });
+    partnerRejectDialog.querySelectorAll("[data-close-partner-reject]").forEach(button =>
+      button.addEventListener("click", () => partnerRejectDialog.close()));
+    partnerRejectForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      const values = Object.fromEntries(new FormData(partnerRejectForm));
+      const partnerId = partnerRejectForm.dataset.partnerId;
+      partnerRejectDialog.close();
+      await runAdminAction(null, async () => {
+        try {
+          await sendFinanceDriveUpload({type: "partner_rejection_email", partnerId, reject: true, ...values, accessToken: adminAccessToken});
+        } finally {
+          await loadPartners();
+        }
+      }, "Application rejected and rejection email sent.");
+    });
     async function reviewPartner(id, action) {
+      if (action === "rejection-email") {
+        try {
+          await sendFinanceDriveUpload({type: "partner_rejection_email", partnerId: id, accessToken: adminAccessToken});
+        } finally {
+          await loadPartners();
+        }
+        return;
+      }
+      if (action === "approve") {
+        try {
+          await supabaseRequest("rpc/review_trust_partner_application", {
+            method: "POST", body: JSON.stringify({ partner_id: id, review_action: "approve" })
+          });
+          try {
+            await sendFinanceDriveUpload({ type: "partner_approval_email", partnerId: id, accessToken: adminAccessToken });
+          } catch (error) {
+            throw new Error("Application approved. Approval email could not be confirmed. " + error.message);
+          }
+        } finally {
+          await loadPartners();
+        }
+        return;
+      }
       await supabaseRequest("rpc/review_trust_partner_application", {
         method: "POST", body: JSON.stringify({ partner_id: id, review_action: action })
       });
@@ -3500,15 +3611,20 @@ for (const tab of Object.keys(tabs)) {
       } catch (error) { showAdminError(error.message || "Could not download document."); }
     });
     function partnerAttachmentButton(id, field, label) {
-      return '<button class="btn btn-light" type="button" data-partner-id="' + escapeHtml(id) +
+      return '<button class="btn btn-primary" type="button" data-partner-id="' + escapeHtml(id) +
         '" data-partner-attachment="' + field + '">' + label + '</button>';
     }
     async function handlePartnerAdminClick(event) {
       const review = event.target.closest("[data-partner-review]");
       if (review) {
         const action = review.dataset.partnerReview;
-        if (action === "reject" && !confirm("Reject this application?")) return;
-        await runAdminAction(review, () => reviewPartner(review.dataset.partnerId, action), "Application updated successfully.");
+        if (action === "reject") {
+          const partner = partnerRecords.find(record => record.id === review.dataset.partnerId);
+          if (partner) openPartnerReject(partner);
+          return;
+        }
+        await runAdminAction(review, () => reviewPartner(review.dataset.partnerId, action),
+          action === "approve" ? "Application approved and approval email sent." : "Application updated successfully.");
         return;
       }
       const attachment = event.target.closest("[data-partner-attachment]");
@@ -3543,23 +3659,28 @@ for (const tab of Object.keys(tabs)) {
           ["City", partner.city],
           ["State", partner.state],
           ["Country", partner.country],
-          ["Purpose", partner.description],
+          ["Short Description", partner.description],
+          ["About Organization", partner.about_organization],
+          ["Purpose / Collaboration Details", partner.collaboration_purpose || partner.description],
+          ["PIN / Postal Code", partner.postal_code],
           ["Alternate Mobile", partner.alternate_phone],
           ["Payment Mode", partner.payment_mode],
-          ["Transaction ID", partner.transaction_id]
+          ["Transaction ID", partner.transaction_id],
+          ...(partner.registration_id ? [["Registration ID", partner.registration_id]] : []),
+          ...(partner.rejection_reason ? [["Rejection Reason", partner.rejection_reason], ["Additional Remarks", partner.rejection_remarks], ["Payment / Refund Status", partner.rejection_refund_status]] : [])
         ];
         showEntryDetails(partner.name, '<div class="entry-detail-grid">' + details.map(([label, value]) =>
           '<p><strong>' + label + ':</strong> ' + escapeHtml(value || "-") + '</p>'
-        ).join("") + '</div><div class="finance-actions">' +
+        ).join("") + '</div><div class="partner-attachment-actions">' +
           (partner.supporting_document_name ? partnerAttachmentButton(partner.id, "supporting_document_data", "Supporting document") : "") +
-          (partner.transaction_id ? partnerAttachmentButton(partner.id, "payment_proof", "Payment proof") : "") +
+          (partner.transaction_id ? partnerAttachmentButton(partner.id, "payment_proof", "Download payment proof") : "") +
           "</div>");
         return;
       }
       const edit = event.target.closest("[data-edit-partner]"); const remove = event.target.closest("[data-delete-partner]");
       try {
         if (edit) { openPartnerForm(partnerRecords.find((partner) => partner.id === edit.dataset.editPartner)); }
-        if (remove && confirm("Remove this partner from the website?")) {
+        if (remove && confirm("Permanently delete this partner or supporter record?")) {
           await runAdminAction(remove, async () => {
             await supabaseRequest(`${PARTNER_TABLE}?id=eq.${encodeURIComponent(remove.dataset.deletePartner)}`, { method: "DELETE" });
             await loadPartners();
@@ -5333,7 +5454,7 @@ for (const tab of Object.keys(tabs)) {
         { id: "expense-report", table: "expense-list" },
         { id: "donation-report-panel", title: "donation-panel-title", table: "donation-list" },
         { id: "team-admin-panel", count: true },
-        { id: "partners-admin-panel", count: true },
+        { id: "partners-admin-panel" },
         { id: "beneficiary-institutions-panel", content: "#beneficiary-institutions-frame", eager: true, onExpand: () => {
           if (institutionAdminAuthorized() && !institutionFrame.hasAttribute("src")) {
             institutionFrame.src = "beneficiary-institutions.html?v=institution-delete-1";
