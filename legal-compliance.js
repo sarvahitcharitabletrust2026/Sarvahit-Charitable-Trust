@@ -133,6 +133,7 @@
   };
   function button(label, action, className) {
     const control = node("button", label, className);
+    if (adminPage) control.dataset.portalAction = label.toLowerCase();
     control.type = "button";
     control.addEventListener("click", action);
     return control;

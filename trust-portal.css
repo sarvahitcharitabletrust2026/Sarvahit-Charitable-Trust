@@ -221,3 +221,41 @@
       color: var(--danger);
     }
 
+/* Shared action styles for admin tables and embedded panels. */
+button:is([data-portal-action="view"], [data-portal-action="publish"], [data-portal-action="history"], [data-portal-action="send certificate"], [data-portal-action="send rejection email"]) {
+  --portal-action-surface: #e4edf8; --portal-action-ink: #224e79; --portal-action-border: #b9cbe1;
+}
+button:is([data-portal-action="approve"], [data-portal-action="verify & approve"], [data-portal-action="save"], [data-portal-action="restore"], [data-portal-action="download"], [data-portal-action="download excel"], [data-portal-action="refresh"]) {
+  --portal-action-surface: #d7eee0; --portal-action-ink: #14543d; --portal-action-border: #a3ccb4;
+}
+button[data-portal-action="edit"] {
+  --portal-action-surface: #eee3f8; --portal-action-ink: #60377c; --portal-action-border: #ccb5e0;
+}
+button:is([data-portal-action="verify"], [data-portal-action="verify payment"]) {
+  --portal-action-surface: #fff1cd; --portal-action-ink: #714700; --portal-action-border: #e6ca7d;
+}
+button:is([data-portal-action="reject"], [data-portal-action="archive"], [data-portal-action="unpublish"]) {
+  --portal-action-surface: #ffe8d9; --portal-action-ink: #8d391a; --portal-action-border: #e5baa7;
+}
+button:is([data-portal-action="delete"], [data-portal-action="remove"]) {
+  --portal-action-surface: #fae4e4; --portal-action-ink: #8b2525; --portal-action-border: #e4b3b3;
+}
+button[data-portal-action="cancel"] {
+  --portal-action-surface: #fff; --portal-action-ink: #234a3b; --portal-action-border: #b9c8bf;
+}
+button:is([data-portal-action="view"], [data-portal-action="edit"], [data-portal-action="delete"], [data-portal-action="remove"], [data-portal-action="approve"], [data-portal-action="verify & approve"], [data-portal-action="reject"], [data-portal-action="publish"], [data-portal-action="unpublish"], [data-portal-action="verify"], [data-portal-action="verify payment"], [data-portal-action="save"], [data-portal-action="cancel"], [data-portal-action="archive"], [data-portal-action="restore"], [data-portal-action="download"], [data-portal-action="history"], [data-portal-action="refresh"], [data-portal-action="download excel"], [data-portal-action="send certificate"], [data-portal-action="send rejection email"]):not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px !important;
+  padding: 5px 10px !important;
+  border: 1px solid var(--portal-action-border) !important;
+  border-radius: 8px !important;
+  background: var(--portal-action-surface) !important;
+  color: var(--portal-action-ink) !important;
+  font: 700 13px/1.3 "Hind", system-ui, sans-serif !important;
+  box-shadow: none !important;
+  white-space: nowrap;
+}
+button[data-portal-action]:not(:disabled):is(:hover, :focus-visible) { filter: brightness(.94); }
+button[data-portal-action]:disabled { opacity: .55; cursor: not-allowed; }

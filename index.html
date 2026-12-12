@@ -925,7 +925,7 @@
       .partner-application .modal-head h2 { font-size: 20px; }
     }
     .partner-application-actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
-    .partner-application-actions .btn { margin-inline-start:auto; }
+    .partner-form-buttons { display:flex; flex-wrap:wrap; gap:8px; margin-inline-start:auto; }
     .partner-application [data-resend-partner-code]:disabled { background:#d8ebe2; color:#164b3b; opacity:1; box-shadow:none; }
     .partner-submit-success { padding:14px; border-radius:8px; background:#dcefe4; color:#14533f; }
     .partner-required { color:#9b1c1c; }
@@ -2322,11 +2322,11 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         <a href="#home">Home</a>
         <a href="#about">About</a>
         <a href="#work">Work</a>
-        <a href="#partners">Partners</a>
         <button class="involvement-toggle" id="get-involved-toggle" type="button" aria-expanded="false" aria-controls="get-involved-menu"><span>Get Involved</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></button>
         <button class="involvement-toggle" id="legal-nav-toggle" type="button" aria-expanded="false" aria-controls="legal-menu"><span>Legal Documents</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></button>
         <a href="#gallery">Gallery</a>
         <a href="#blog">Blog</a>
+        <a href="#partners">Partners</a>
         <a href="#reviews">Reviews</a>
         <a href="#contact">Contact</a>
       </div>
@@ -2491,7 +2491,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
             <p>Once you have made your donation, kindly send the payment screenshot through WhatsApp or email. For a donation receipt, please provide your name, contact number, and address.</p>
             <p>Email: <a href="mailto:sarvahitcharitabletrust2026@gmail.com">sarvahitcharitabletrust2026@gmail.com</a></p>
           </div>
-          <a class="btn btn-light" href="tel:+919665335057">Call for Donation</a>
+          <a class="btn btn-light" href="tel:+918459860170">Call for Donation</a>
         </div>
         <div class="donation-box">
           <h3>Bank Account Details</h3>
@@ -2556,6 +2556,26 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
       </div>
     </section>
 
+    <section id="partners">
+      <div class="wrap">
+          <div class="section-head"><h2>Partners and Supporters</h2><p>Working with organisations and community supporters to reach more people.</p></div>
+        <section class="partner-group" aria-labelledby="collaboration-group-title">
+          <div class="partners-toolbar partner-group-toolbar">
+            <h3 id="collaboration-group-title">Collaboration Partners</h3>
+            <button class="btn btn-primary" data-partner-directory="collaboration" type="button" aria-haspopup="dialog" hidden>View all partners</button>
+          </div>
+          <div class="partners-grid" id="partners-grid"></div>
+        </section>
+        <section class="partner-group" aria-labelledby="supporter-group-title">
+          <div class="partners-toolbar partner-group-toolbar">
+            <h3 id="supporter-group-title">Supporters</h3>
+            <button class="btn btn-primary" data-partner-directory="supporter" type="button" aria-haspopup="dialog" hidden>View all supporters</button>
+          </div>
+          <div class="partners-grid" id="supporters-grid"></div>
+        </section>
+      </div>
+    </section>
+
     <section id="team">
       <div class="wrap">
         <div class="section-head">
@@ -2589,25 +2609,6 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
       </div>
     </section>
 
-    <section id="partners">
-      <div class="wrap">
-          <div class="section-head"><h2>Partners and Supporters</h2><p>Working with organisations and community supporters to reach more people.</p></div>
-        <section class="partner-group" aria-labelledby="collaboration-group-title">
-          <div class="partners-toolbar partner-group-toolbar">
-            <h3 id="collaboration-group-title">Collaboration Partners</h3>
-            <button class="btn btn-primary" data-partner-directory="collaboration" type="button" aria-haspopup="dialog" hidden>View all partners</button>
-          </div>
-          <div class="partners-grid" id="partners-grid"></div>
-        </section>
-        <section class="partner-group" aria-labelledby="supporter-group-title">
-          <div class="partners-toolbar partner-group-toolbar">
-            <h3 id="supporter-group-title">Supporters</h3>
-            <button class="btn btn-primary" data-partner-directory="supporter" type="button" aria-haspopup="dialog" hidden>View all supporters</button>
-          </div>
-          <div class="partners-grid" id="supporters-grid"></div>
-        </section>
-      </div>
-    </section>
 
     <section id="reviews">
       <div class="wrap">
@@ -2657,7 +2658,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         <div class="contact-grid">
           <div class="contact-box">
             <h3>Phone</h3>
-            <p><a href="tel:+919665335057">+91 9665335057</a></p>
+            <p><a href="tel:+918459860170">+91 8459860170</a></p>
           </div>
           <div class="contact-box">
             <h3>Email</h3>
@@ -2693,7 +2694,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         </div>
         <p role="status"></p>
       </form>
-      <p id="collaboration-verified-email" hidden></p><form data-partner-form="collaboration" hidden><input name="contact_email" type="hidden"><input name="verification_code" type="hidden"><fieldset><legend>Organization Details</legend><div class="form-grid"><label><span>Organization / Individual Name <span class="partner-required" aria-hidden="true">*</span></span><input name="name" maxlength="100" required></label><label><span>Category <span class="partner-required" aria-hidden="true">*</span></span><select name="category" required><option>NGO</option><option>Company</option><option>Government</option><option>Educational Institution</option><option>Community Organization</option><option>Individual Supporter</option><option>Other</option></select></label><label>Official Website<input name="website_url" type="url" maxlength="500" placeholder="https://example.org"></label><label>Organization Logo URL<input name="logo_url" type="url" maxlength="500" placeholder="https://example.org/logo.png"></label><label>Browse logo (PNG, JPEG or WebP)<input name="logo" type="file" accept="image/png,image/jpeg,image/webp"></label><label class="full"><span>Short Description <span class="partner-required" aria-hidden="true">*</span></span><textarea name="description" maxlength="220" required></textarea></label><label class="full">About Organization<textarea name="about_organization" maxlength="2000"></textarea></label></div></fieldset><fieldset><legend>Contact Details</legend><div class="form-grid"><label><span>Contact Person <span class="partner-required" aria-hidden="true">*</span></span><input name="contact_person" maxlength="100" required pattern="\p{L}[\p{L}\p{M} ]*"></label><label><span>Designation <span class="partner-required" aria-hidden="true">*</span></span><input placeholder="e.g. Founder / Director / President" name="contact_designation" maxlength="100" required pattern="\p{L}[\p{L}\p{M} ]*"></label><label><span>Mobile Number <span class="partner-required" aria-hidden="true">*</span></span><input name="contact_phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required></label><label>Alternate Mobile<input name="alternate_phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10"></label></div></fieldset><fieldset><legend>Address &amp; Location</legend><div class="form-grid"><label><span>Country <span class="partner-required" aria-hidden="true">*</span></span><select name="country" required><option value="India">India</option></select></label><label><span>State <span class="partner-required" aria-hidden="true">*</span></span><select name="state" required><option value="">Select state</option></select></label><label><span>City <span class="partner-required" aria-hidden="true">*</span></span><select name="city" required><option value="">Select city</option></select></label><label><span>PIN / Postal Code <span class="partner-required" aria-hidden="true">*</span></span><input name="postal_code" maxlength="12" autocomplete="postal-code" pattern="[A-Za-z0-9]+(?:(?: |-)[A-Za-z0-9]+)*" required></label><label class="full"><span>Full Address <span class="partner-required" aria-hidden="true">*</span></span><input name="full_address" maxlength="500" required></label><span class="full" data-location-status role="status" hidden></span></div></fieldset><fieldset><legend>Engagement Details</legend><div class="form-grid"><label><span>Proposed Start Date <span class="partner-required" aria-hidden="true">*</span></span><input name="partnership_start_date" type="date" required></label><label>Supporting Document (PDF)<input name="supporting_document" type="file" accept="application/pdf"></label><label class="full"><span>Purpose / Collaboration Details <span class="partner-required" aria-hidden="true">*</span></span><textarea name="collaboration_purpose" maxlength="2000" required></textarea></label></div></fieldset><div class="partner-application-actions"><label><input type="checkbox" required> I confirm the information provided is accurate. <span class="partner-required" aria-hidden="true">*</span></label><button class="btn btn-primary" type="submit">Submit Application</button></div><p data-partner-submit-status role="status"></p></form><p class="partner-submit-success" data-partner-success role="status" tabindex="-1" hidden>Application submitted successfully. We will email you after admin approval.</p>
+      <p id="collaboration-verified-email" hidden></p><form data-partner-form="collaboration" hidden><input name="contact_email" type="hidden"><input name="verification_code" type="hidden"><fieldset><legend>Organization Details</legend><div class="form-grid"><label><span>Organization / Individual Name <span class="partner-required" aria-hidden="true">*</span></span><input name="name" maxlength="100" required></label><label><span>Category <span class="partner-required" aria-hidden="true">*</span></span><select name="category" required><option>NGO</option><option>Company</option><option>Government</option><option>Educational Institution</option><option>Community Organization</option><option>Individual Supporter</option><option>Other</option></select></label><label>Official Website<input name="website_url" type="url" maxlength="500" placeholder="https://example.org"></label><label>Organization Logo URL<input name="logo_url" type="url" maxlength="500" placeholder="https://example.org/logo.png"></label><label>Browse logo (PNG, JPEG or WebP)<input name="logo" type="file" accept="image/png,image/jpeg,image/webp"></label><label class="full"><span>Short Description <span class="partner-required" aria-hidden="true">*</span></span><textarea name="description" maxlength="220" required></textarea></label><label class="full">About Organization<textarea name="about_organization" maxlength="2000"></textarea></label></div></fieldset><fieldset><legend>Contact Details</legend><div class="form-grid"><label><span>Contact Person <span class="partner-required" aria-hidden="true">*</span></span><input name="contact_person" maxlength="100" required pattern="\p{L}[\p{L}\p{M} ]*"></label><label><span>Designation <span class="partner-required" aria-hidden="true">*</span></span><input placeholder="e.g. Founder / Director / President" name="contact_designation" maxlength="100" required pattern="\p{L}[\p{L}\p{M} ]*"></label><label><span>Mobile Number <span class="partner-required" aria-hidden="true">*</span></span><input name="contact_phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required></label><label>Alternate Mobile<input name="alternate_phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10"></label></div></fieldset><fieldset><legend>Address &amp; Location</legend><div class="form-grid"><label><span>Country <span class="partner-required" aria-hidden="true">*</span></span><select name="country" required><option value="India">India</option></select></label><label><span>State <span class="partner-required" aria-hidden="true">*</span></span><select name="state" required><option value="">Select state</option></select></label><label><span>City <span class="partner-required" aria-hidden="true">*</span></span><select name="city" required><option value="">Select city</option></select></label><label><span>PIN / Postal Code <span class="partner-required" aria-hidden="true">*</span></span><input name="postal_code" maxlength="12" autocomplete="postal-code" pattern="[A-Za-z0-9]+(?:(?: |-)[A-Za-z0-9]+)*" required></label><label class="full"><span>Full Address <span class="partner-required" aria-hidden="true">*</span></span><input name="full_address" maxlength="500" required></label><span class="full" data-location-status role="status" hidden></span></div></fieldset><fieldset><legend>Engagement Details</legend><div class="form-grid"><label><span>Proposed Start Date <span class="partner-required" aria-hidden="true">*</span></span><input name="partnership_start_date" type="date" required></label><label>Supporting Document (PDF)<input name="supporting_document" type="file" accept="application/pdf"></label><label class="full"><span>Purpose / Collaboration Details <span class="partner-required" aria-hidden="true">*</span></span><textarea name="collaboration_purpose" maxlength="2000" required></textarea></label></div></fieldset><div class="partner-application-actions"><label><input type="checkbox" required> I confirm the information provided is accurate. <span class="partner-required" aria-hidden="true">*</span></label><div class="partner-form-buttons"><button class="btn btn-light" type="button" data-clear-partner-form>Clear</button><button class="btn btn-primary" type="submit">Submit Application</button></div></div><p data-partner-submit-status role="status"></p></form><p class="partner-submit-success" data-partner-success role="status" tabindex="-1" hidden>Application submitted successfully. We will email you after admin approval.</p>
     </div>
   </dialog>
   <dialog class="public-review-dialog partner-application" id="supporter-application" aria-labelledby="supporter-application-title">
@@ -2716,7 +2717,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         </div>
         <p role="status"></p>
       </form>
-      <p id="supporter-verified-email" hidden></p><form data-partner-form="supporter" hidden><input name="contact_email" type="hidden"><input name="verification_code" type="hidden"><fieldset><legend>Organization Details</legend><div class="form-grid"><label><span>Organization / Individual Name <span class="partner-required" aria-hidden="true">*</span></span><input name="name" maxlength="100" required></label><label><span>Category <span class="partner-required" aria-hidden="true">*</span></span><select name="category" required><option>NGO</option><option>Company</option><option>Government</option><option>Educational Institution</option><option>Community Organization</option><option>Individual Supporter</option><option>Other</option></select></label><label>Official Website<input name="website_url" type="url" maxlength="500" placeholder="https://example.org"></label><label>Organization Logo URL<input name="logo_url" type="url" maxlength="500" placeholder="https://example.org/logo.png"></label><label>Browse logo (PNG, JPEG or WebP)<input name="logo" type="file" accept="image/png,image/jpeg,image/webp"></label><label class="full"><span>Short Description <span class="partner-required" aria-hidden="true">*</span></span><textarea name="description" maxlength="220" required></textarea></label><label class="full">About Organization<textarea name="about_organization" maxlength="2000"></textarea></label></div></fieldset><fieldset><legend>Contact Details</legend><div class="form-grid"><label><span>Contact Person <span class="partner-required" aria-hidden="true">*</span></span><input name="contact_person" maxlength="100" required pattern="\p{L}[\p{L}\p{M} ]*"></label><label><span>Designation <span class="partner-required" aria-hidden="true">*</span></span><input placeholder="e.g. Founder / Director / President" name="contact_designation" maxlength="100" required pattern="\p{L}[\p{L}\p{M} ]*"></label><label><span>Mobile Number <span class="partner-required" aria-hidden="true">*</span></span><input name="contact_phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required></label><label>Alternate Mobile<input name="alternate_phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10"></label></div></fieldset><fieldset><legend>Address &amp; Location</legend><div class="form-grid"><label><span>Country <span class="partner-required" aria-hidden="true">*</span></span><select name="country" required><option value="India">India</option></select></label><label><span>State <span class="partner-required" aria-hidden="true">*</span></span><select name="state" required><option value="">Select state</option></select></label><label><span>City <span class="partner-required" aria-hidden="true">*</span></span><select name="city" required><option value="">Select city</option></select></label><label><span>PIN / Postal Code <span class="partner-required" aria-hidden="true">*</span></span><input name="postal_code" maxlength="12" autocomplete="postal-code" pattern="[A-Za-z0-9]+(?:(?: |-)[A-Za-z0-9]+)*" required></label><label class="full"><span>Full Address <span class="partner-required" aria-hidden="true">*</span></span><input name="full_address" maxlength="500" required></label><span class="full" data-location-status role="status" hidden></span></div></fieldset><fieldset><legend>Engagement Details</legend><div class="form-grid"><label><span>Proposed Start Date <span class="partner-required" aria-hidden="true">*</span></span><input name="partnership_start_date" type="date" required></label><label>Supporting Document (PDF)<input name="supporting_document" type="file" accept="application/pdf"></label><label class="full"><span>Purpose / Collaboration Details <span class="partner-required" aria-hidden="true">*</span></span><textarea name="collaboration_purpose" maxlength="2000" required></textarea></label></div></fieldset><fieldset><legend>Supporter Membership Payment</legend><p>Annual contribution is fixed at ₹5,000. Membership lasts one year from approval after payment verification.</p><div class="form-grid"><label><span>Amount (₹) <span class="partner-required" aria-hidden="true">*</span></span><input type="text" name="payment_amount" value="5000" readonly></label><label><span>Payment Mode <span class="partner-required" aria-hidden="true">*</span></span><select name="payment_mode" required><option>UPI</option><option>Bank Transfer</option></select></label><label><span>Transaction ID <span class="partner-required" aria-hidden="true">*</span></span><input name="transaction_id" maxlength="100" required></label><label><span>Payment Proof <span class="partner-required" aria-hidden="true">*</span></span><input name="payment_proof" type="file" accept="application/pdf,image/png,image/jpeg,image/webp" required></label></div></fieldset><div class="partner-application-actions"><label><input type="checkbox" required> I confirm the information provided is accurate. <span class="partner-required" aria-hidden="true">*</span></label><button class="btn btn-primary" type="submit">Submit Application</button></div><p data-partner-submit-status role="status"></p></form><p class="partner-submit-success" data-partner-success role="status" tabindex="-1" hidden>Application submitted successfully. We will email you after admin approval.</p>
+      <p id="supporter-verified-email" hidden></p><form data-partner-form="supporter" hidden><input name="contact_email" type="hidden"><input name="verification_code" type="hidden"><fieldset><legend>Organization Details</legend><div class="form-grid"><label><span>Organization / Individual Name <span class="partner-required" aria-hidden="true">*</span></span><input name="name" maxlength="100" required></label><label><span>Category <span class="partner-required" aria-hidden="true">*</span></span><select name="category" required><option>NGO</option><option>Company</option><option>Government</option><option>Educational Institution</option><option>Community Organization</option><option>Individual Supporter</option><option>Other</option></select></label><label>Official Website<input name="website_url" type="url" maxlength="500" placeholder="https://example.org"></label><label>Organization Logo URL<input name="logo_url" type="url" maxlength="500" placeholder="https://example.org/logo.png"></label><label>Browse logo (PNG, JPEG or WebP)<input name="logo" type="file" accept="image/png,image/jpeg,image/webp"></label><label class="full"><span>Short Description <span class="partner-required" aria-hidden="true">*</span></span><textarea name="description" maxlength="220" required></textarea></label><label class="full">About Organization<textarea name="about_organization" maxlength="2000"></textarea></label></div></fieldset><fieldset><legend>Contact Details</legend><div class="form-grid"><label><span>Contact Person <span class="partner-required" aria-hidden="true">*</span></span><input name="contact_person" maxlength="100" required pattern="\p{L}[\p{L}\p{M} ]*"></label><label><span>Designation <span class="partner-required" aria-hidden="true">*</span></span><input placeholder="e.g. Founder / Director / President" name="contact_designation" maxlength="100" required pattern="\p{L}[\p{L}\p{M} ]*"></label><label><span>Mobile Number <span class="partner-required" aria-hidden="true">*</span></span><input name="contact_phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required></label><label>Alternate Mobile<input name="alternate_phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10"></label></div></fieldset><fieldset><legend>Address &amp; Location</legend><div class="form-grid"><label><span>Country <span class="partner-required" aria-hidden="true">*</span></span><select name="country" required><option value="India">India</option></select></label><label><span>State <span class="partner-required" aria-hidden="true">*</span></span><select name="state" required><option value="">Select state</option></select></label><label><span>City <span class="partner-required" aria-hidden="true">*</span></span><select name="city" required><option value="">Select city</option></select></label><label><span>PIN / Postal Code <span class="partner-required" aria-hidden="true">*</span></span><input name="postal_code" maxlength="12" autocomplete="postal-code" pattern="[A-Za-z0-9]+(?:(?: |-)[A-Za-z0-9]+)*" required></label><label class="full"><span>Full Address <span class="partner-required" aria-hidden="true">*</span></span><input name="full_address" maxlength="500" required></label><span class="full" data-location-status role="status" hidden></span></div></fieldset><fieldset><legend>Engagement Details</legend><div class="form-grid"><label><span>Proposed Start Date <span class="partner-required" aria-hidden="true">*</span></span><input name="partnership_start_date" type="date" required></label><label>Supporting Document (PDF)<input name="supporting_document" type="file" accept="application/pdf"></label><label class="full"><span>Purpose / Collaboration Details <span class="partner-required" aria-hidden="true">*</span></span><textarea name="collaboration_purpose" maxlength="2000" required></textarea></label></div></fieldset><fieldset><legend>Supporter Membership Payment</legend><p>Annual contribution is fixed at ₹5,000. Membership lasts one year from approval after payment verification.</p><div class="form-grid"><label><span>Amount (₹) <span class="partner-required" aria-hidden="true">*</span></span><input type="text" name="payment_amount" value="5000" readonly></label><label><span>Payment Mode <span class="partner-required" aria-hidden="true">*</span></span><select name="payment_mode" required><option>UPI</option><option>Bank Transfer</option></select></label><label><span>Transaction ID <span class="partner-required" aria-hidden="true">*</span></span><input name="transaction_id" maxlength="100" required></label><label><span>Payment Proof <span class="partner-required" aria-hidden="true">*</span></span><input name="payment_proof" type="file" accept="application/pdf,image/png,image/jpeg,image/webp" required></label></div></fieldset><div class="partner-application-actions"><label><input type="checkbox" required> I confirm the information provided is accurate. <span class="partner-required" aria-hidden="true">*</span></label><div class="partner-form-buttons"><button class="btn btn-light" type="button" data-clear-partner-form>Clear</button><button class="btn btn-primary" type="submit">Submit Application</button></div></div><p data-partner-submit-status role="status"></p></form><p class="partner-submit-success" data-partner-success role="status" tabindex="-1" hidden>Application submitted successfully. We will email you after admin approval.</p>
     </div>
   </dialog>
   <dialog class="public-review-dialog" id="partners-directory" aria-labelledby="partners-directory-title">
@@ -3038,7 +3039,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     // Paste your deployed Google Apps Script Web App URL here.
     // The gallery will show one photo at a time for each work-wise folder.
     const GOOGLE_DRIVE_GALLERY_API_URL = "https://script.google.com/macros/s/AKfycby-g5wS4xmG9Y0zrGXkJIe-dKmI8QkXGGlHbNGp4Gav6QknLYVry0td3KvFm7VeGDGXGQ/exec";
-    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbxFObUXBUUHpNS2bD0BfbAK0eGmtSjwgjX1WdEu3RX2hwzVhglx6vZWPYMdl_e8PnZZ/exec";
+    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbzrE483nsCIyPJ1_E3oPkEkXTEAcCiDJU9H-2153ICGDS5jqA9PUDKBUpIKtmLID6s/exec";
     const GOOGLE_DRIVE_TEAM_API_URL = GOOGLE_DRIVE_UPLOAD_URL;
     const volunteerCount = document.getElementById("volunteer-count");
     const impactStrip = document.querySelector(".impact-strip");
@@ -3727,6 +3728,18 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     }
 
     document.querySelectorAll("[data-partner-form]").forEach(form => {
+      const dialog = form.closest("dialog");
+      dialog.addEventListener("close", () => clearTimeout(form.partnerSuccessTimer));
+      form.querySelector("[data-clear-partner-form]").addEventListener("click", () => {
+        const fields = form.elements;
+        const email = fields.contact_email.value;
+        const code = fields.verification_code.value;
+        form.reset();
+        fields.contact_email.value = email;
+        fields.verification_code.value = code;
+        form.querySelector("[data-partner-submit-status]").textContent = "";
+        fields.name.focus();
+      });
       for (const name of ["contact_person", "contact_designation", "contact_phone", "alternate_phone"]) {
         const field = form.elements[name];
         const sanitize = () => {
@@ -3744,8 +3757,10 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
       const status = form.querySelector('[data-partner-submit-status]');
       const button = form.querySelector('[type="submit"]');
       const data = Object.fromEntries(new FormData(form));
+      const clear = form.querySelector("[data-clear-partner-form]");
       const imageTypes = ["image/png", "image/jpeg", "image/webp"];
       button.disabled = true;
+      clear.disabled = true;
       status.textContent = "Submitting application…";
       try {
         const [logo, documentFile, proof] = await Promise.all([
@@ -3762,14 +3777,21 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
           supporting_document_name: documentFile ? data.supporting_document.name : null,
           payment_proof: proof
         });
-        await supabaseRequest("rpc/submit_trust_partner_application", {
-          method: "POST", body: JSON.stringify({ application })
-        });
+        if (logo) {
+          const result = await sendDriveUpload({type: "partner_application_with_logo", application});
+          if (!result.applicationSubmitted) throw new Error("The registration service did not confirm the application.");
+        } else {
+          await supabaseRequest("rpc/submit_trust_partner_application", {
+            method: "POST", body: JSON.stringify({ application })
+          });
+        }
         form.reset();
         form.hidden = true;
         const success = form.closest("dialog").querySelector("[data-partner-success]");
         success.hidden = false;
         success.focus();
+        const dialog = form.closest("dialog");
+        form.partnerSuccessTimer = setTimeout(() => { if (dialog.open && !success.hidden) dialog.close(); }, 10000);
       } catch (error) {
         if (error.message.includes("Verification code expired")) {
           form.dispatchEvent(new CustomEvent("partner-verification-reset", { detail: "Verification expired. Verify your email again to submit." }));
@@ -3777,7 +3799,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         }
         status.textContent = "Could not submit the application. Check your entries and attachment limits, then try again.";
       } finally {
-        button.disabled = false;
+        clear.disabled = button.disabled = false;
       }
     }));
 

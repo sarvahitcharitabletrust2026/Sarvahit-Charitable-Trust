@@ -13,6 +13,7 @@
     const node = element("button", text);
     node.type = "button";
     node.className = "btn btn-" + variant;
+    node.dataset.portalAction = text.toLowerCase();
     node.addEventListener("click", async event => {
       const result = handler(event);
       if (!result?.then) return;
