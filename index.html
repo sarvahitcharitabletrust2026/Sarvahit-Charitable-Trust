@@ -1027,6 +1027,16 @@
     .review-table-wrap::-webkit-scrollbar-thumb { background: var(--green); border: 2px solid #edf7ef; border-radius: 10px; }
     .review-table { width: 100%; table-layout: fixed; border-collapse: collapse; background: #fff; }
     .review-table th, .review-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); vertical-align: middle; text-align: left; overflow-wrap: anywhere; word-break: break-word; }
+    @media (max-width: 600px) {
+      .review-table-wrap { height: auto; max-height: 420px; }
+      .review-table, .review-table tbody { display: block; }
+      .review-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .review-table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+      .review-table tr td:nth-child(n) { width: auto; border: 0; padding: 4px 0; min-width: 0; }
+      .review-table td:nth-child(-n+2) { grid-column: 1 / -1; }
+      .review-table td:nth-child(3) { align-self: center; }
+      .review-table td:nth-child(4) { justify-self: end; }
+    }
     .review-table th:last-child, .review-table td:last-child { border-right: 0; }
     .review-table th { position: sticky; top: 0; z-index: 1; background: #edf7ef; color: var(--green-dark); font-family: "Poppins",system-ui,sans-serif; font-size: 14px; }
     .review-table th:nth-child(1), .review-table td:nth-child(1) { width: 23%; } .review-table th:nth-child(2), .review-table td:nth-child(2) { width: 43%; color: var(--muted); } .review-table th:nth-child(3), .review-table td:nth-child(3) { width: 18%; } .review-table th:nth-child(4), .review-table td:nth-child(4) { width: 16%; }
@@ -1081,7 +1091,7 @@
     .review-submit-row .btn { order: 1; }
     .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
     @media (max-width: 520px) { .review-submit-row { flex-wrap: wrap; } .review-submit-row .review-rating-picker { margin-left: 0; } }
-    .review-reactions { display: flex; flex-wrap: nowrap; gap: 3px; align-items: center; white-space: nowrap; }
+    .review-reactions { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; white-space: nowrap; }
     .review-reaction { flex: 0 0 auto; border: 1px solid var(--line); border-radius: 18px; padding: 4px 6px; background: #fff; cursor: pointer; font-size: 11px; white-space: nowrap; }
     .review-reaction.is-selected { border-color: var(--green); background: #edf7ef; }
 
@@ -1476,6 +1486,8 @@
     .drive-gallery { gap: 18px; }
 
     .drive-gallery-card {
+      display: flex;
+      flex-direction: column;
       min-width: 0;
       position: relative;
       overflow: hidden;
@@ -1489,8 +1501,9 @@
     .drive-gallery-stage {
       position: relative;
       width: 100%;
-      aspect-ratio: 1.35 / 1;
-      display: block;
+      display: grid;
+      flex: 1 0 auto;
+      place-items: center;
       padding: 0;
       border: 0;
       background: #eef1ee;
@@ -1501,9 +1514,10 @@
 
     .drive-gallery-image {
       width: 100%;
-      height: 100%;
+      height: auto;
+      max-height: min(620px, 75vh);
       display: block;
-      object-fit: cover;
+      object-fit: contain;
       user-select: none;
       -webkit-user-drag: none;
       transition: transform 0.18s ease;
@@ -1515,9 +1529,6 @@
       color: var(--muted);
     }
 
-    .drive-gallery-stage:hover .drive-gallery-image {
-      transform: scale(1.015);
-    }
 
     .drive-gallery-info {
       padding: 10px 11px 12px;
@@ -1569,6 +1580,7 @@
     .drive-photo-viewer {
       width: min(96vw, 1500px);
       height: min(94vh, 1000px);
+      height: min(94dvh, 1000px);
       max-width: none;
       max-height: none;
       padding: 0;
@@ -1589,24 +1601,25 @@
       width: 100%;
       height: 100%;
       display: grid;
-      grid-template-rows: 1fr auto;
+      grid-template-rows: minmax(0, 1fr) auto;
       min-height: 0;
     }
 
     .drive-photo-viewer-stage {
       position: relative;
+      min-width: 0;
       min-height: 0;
       display: grid;
-      place-items: center;
+      grid-template: minmax(0, 1fr) / minmax(0, 1fr);
       padding: 58px 76px 18px;
     }
 
     .drive-photo-viewer-image {
       display: block;
-      width: auto;
-      height: auto;
-      max-width: 100%;
-      max-height: 100%;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
       object-fit: contain;
       user-select: none;
       -webkit-user-drag: none;
@@ -1699,6 +1712,7 @@
       .drive-photo-viewer {
         width: 100vw;
         height: 100vh;
+        height: 100dvh;
         border-radius: 0;
       }
 
@@ -2146,6 +2160,13 @@
     #youtube-player { width: min(94vw, 1160px); border-radius: 20px; background: linear-gradient(145deg, #e5f2e9, #fcf7ea); }
     #youtube-player .public-review-dialog-header { justify-content: flex-start; flex-wrap: wrap; gap: 10px; }
     #youtube-player .public-review-dialog-header form { margin-inline-start: auto; }
+    .youtube-player-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-block: 12px; }
+    .youtube-player-actions .youtube-action { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; border-radius: 999px; padding: 8px 17px; font-weight: 700; background: #eceff0; color: #172024; text-decoration: none; }
+    .youtube-player-actions .youtube-action[hidden] { display: none; }
+    .youtube-player-actions .youtube-action-subscribe { background: #202428; color: #fff; }
+    .youtube-player-actions .youtube-action:hover { filter: brightness(.88); }
+    .youtube-player-actions .youtube-action:focus-visible { outline: 2px solid #12674f; outline-offset: 3px; }
+    .youtube-player-actions svg { width: 19px; height: 19px; fill: currentColor; }
     #youtube-player-title { margin: 0; font-size: clamp(16px, 2.5vw, 24px); }
     .youtube-brand { display: inline-flex; align-items: center; gap: 6px; color: var(--green-dark); font-weight: 700; }
     .youtube-player-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(210px, 29%); gap: 12px; }
@@ -2749,6 +2770,10 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     <div class="youtube-player-layout">
       <div>
         <iframe id="youtube-player-frame" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="origin" allowfullscreen></iframe>
+        <div class="youtube-player-actions">
+          <a class="youtube-action youtube-action-subscribe" href="https://www.youtube.com/channel/UCArUc8vHzOs3uQyhDwbl5eA?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe on YouTube</a>
+          <a class="youtube-action" id="youtube-like-link" target="_blank" rel="noopener noreferrer" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h4v11H3zm6 1 4-8c2 0 3 1 3 3l-.6 4H20c1.2 0 2 .9 1.8 2l-1.5 7c-.2 1-1 2-2.3 2H9z"/></svg>Like on YouTube</a>
+        </div>
         <p id="youtube-player-notice" role="status" hidden>Open the published website or serve this page over HTTP to play embedded videos.</p>
       </div>
       <aside class="youtube-playlist" aria-labelledby="youtube-playlist-title">
@@ -4057,12 +4082,24 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     const youtubePlayer = document.getElementById("youtube-player");
     const youtubePlayerFrame = document.getElementById("youtube-player-frame");
     const youtubePlaylist = document.getElementById("youtube-playlist-list");
+    function createRequestId() {
+      if (typeof crypto.randomUUID === "function") return crypto.randomUUID();
+      const bytes = crypto.getRandomValues(new Uint8Array(16));
+      bytes[6] = (bytes[6] & 15) | 64;
+      bytes[8] = (bytes[8] & 63) | 128;
+      const hex = Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("");
+      return hex.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, "$1-$2-$3-$4-$5");
+    }
+
     function playYoutubeVideo(video) {
       for (const button of youtubePlaylist.querySelectorAll("button")) {
         if (button.dataset.videoId === video.id) button.setAttribute("aria-current", "true");
         else button.removeAttribute("aria-current");
       }
       youtubePlayerFrame.title = video.title || "Sarvahit Trust video";
+      const likeLink = document.getElementById("youtube-like-link");
+      likeLink.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(video.id);
+      likeLink.hidden = false;
       const canEmbed = location.protocol === "http:" || location.protocol === "https:";
       const notice = document.getElementById("youtube-player-notice");
       youtubePlayerFrame.hidden = !canEmbed;
@@ -4167,7 +4204,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
       if (!youtubeGallery) return;
       renderYoutubeGallery();
       if (!GOOGLE_DRIVE_GALLERY_API_URL) return;
-      const requestId = crypto.randomUUID();
+      const requestId = createRequestId();
       const callbackName = "__sarvahitVideos_" + requestId.replace(/-/g, "");
       const script = document.createElement("script");
       let finished = false;
@@ -4207,7 +4244,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
       if (!gallery) return;
 
       if (GOOGLE_DRIVE_GALLERY_API_URL) {
-        const requestId = crypto.randomUUID();
+        const requestId = createRequestId();
         let finished = false;
         const callbackName = "__sarvahitGallery_" + requestId.replace(/-/g, "");
         const script = document.createElement("script");
@@ -4262,7 +4299,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
       if (!GOOGLE_DRIVE_TEAM_API_URL) return;
       const photoSlots = Array.from(document.querySelectorAll("[data-team-photo]"));
       if (!photoSlots.length) return;
-      const requestId = crypto.randomUUID();
+      const requestId = createRequestId();
       const callbackName = "__sarvahitTeamPhotos_" + requestId.replace(/-/g, "");
       const script = document.createElement("script");
       let finished = false;
@@ -4286,7 +4323,12 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
           image.src = imageUrl;
           image.alt = member.name ? member.name + " — " + (member.designation || "Sarvahit Trust team member") : "Sarvahit Trust team member";
           image.loading = index < 3 ? "eager" : "lazy";
-          image.onerror = () => image.remove();
+          image.onerror = () => {
+            if (member.imageUrl && member.imageUrl !== imageUrl) {
+              image.onerror = () => image.remove();
+              image.src = member.imageUrl;
+            } else image.remove();
+          };
           slot.replaceChildren(image);
         });
       };
@@ -4369,6 +4411,11 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         image.loading = index < 3 ? "eager" : "lazy";
         image.title = "Click to view full size";
         image.onerror = () => {
+          const photo = currentPhoto();
+          if (photo.imageUrl && photo.imageUrl !== image.src) {
+            image.src = photo.imageUrl;
+            return;
+          }
           image.alt = "Photo temporarily unavailable in " + folderName;
           image.classList.add("is-unavailable");
         };
@@ -4431,7 +4478,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         const frame = document.createElement("iframe");
         const form = document.createElement("form");
         const name = "trust-drive-upload-" + Date.now() + "-" + Math.random().toString(36).slice(2);
-        const requestId = crypto.randomUUID();
+        const requestId = createRequestId();
         payload.requestId = requestId;
         frame.name = name; frame.hidden = true; form.hidden = true;
         form.method = "POST"; form.action = GOOGLE_DRIVE_UPLOAD_URL; form.target = name;
@@ -4685,7 +4732,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
       const visibleReviews = allReviews;
       let reactionRows = [];
       let voterId = localStorage.getItem(TRUST_VOTER_KEY);
-      if (!voterId) { voterId = crypto.randomUUID(); localStorage.setItem(TRUST_VOTER_KEY, voterId); }
+      if (!voterId) { voterId = createRequestId(); localStorage.setItem(TRUST_VOTER_KEY, voterId); }
       if (supabaseEnabled()) {
         try { reactionRows = await supabaseRequest(`${SUPABASE_REACTIONS_TABLE}?select=review_id,reaction,voter_id`); } catch (_) { reactionRows = []; }
       }
@@ -4736,7 +4783,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     async function castReviewReaction(button) {
       const kind = button.dataset.reaction;
       if (supabaseEnabled() && button.dataset.reviewId) {
-        const voterId = localStorage.getItem(TRUST_VOTER_KEY) || crypto.randomUUID();
+        const voterId = localStorage.getItem(TRUST_VOTER_KEY) || createRequestId();
         localStorage.setItem(TRUST_VOTER_KEY, voterId);
         try {
           const filter = `review_id=eq.${encodeURIComponent(button.dataset.reviewId)}&voter_id=eq.${encodeURIComponent(voterId)}`;
@@ -5068,7 +5115,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
       clearTimeout(volunteerMessageTimer);
       volunteerMessage.style.display = "none";
       try {
-        volunteerRegistrationId ||= crypto.randomUUID();
+        volunteerRegistrationId ||= createRequestId();
         const result = await addVolunteer(data, volunteerRegistrationId);
         form.reset();
         showVolunteerMessage(result.verificationPending
