@@ -259,3 +259,23 @@ button:is([data-portal-action="view"], [data-portal-action="edit"], [data-portal
 }
 button[data-portal-action]:not(:disabled):is(:hover, :focus-visible) { filter: brightness(.94); }
 button[data-portal-action]:disabled { opacity: .55; cursor: not-allowed; }
+
+/* Keep report controls and their neighboring actions level with the directory toolbar. */
+:is(.topbar-actions, .report-filters, .dashboard-panel-actions, .team-admin-actions, .actions, .toolbar, .row, .media-connection-buttons):has(> button:is([data-portal-action^="refresh"], [data-portal-action="download excel"])) > :is(button, a).btn:not([hidden]),
+button:is([data-portal-action^="refresh"], [data-portal-action="download excel"]):not([hidden]) {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px !important;
+  min-height: 44px !important;
+  padding: 8px 13px !important;
+  border-radius: 8px !important;
+  font: 700 16px/1.2 "Hind", system-ui, sans-serif !important;
+  white-space: nowrap;
+}
+button:is([data-portal-action^="refresh"], [data-portal-action="download excel"]):not([hidden]) {
+  background: #12674f !important;
+  border: 1px solid #12674f !important;
+  color: #fff !important;
+}
