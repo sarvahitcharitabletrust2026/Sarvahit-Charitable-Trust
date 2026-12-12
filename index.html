@@ -462,9 +462,9 @@
     #about { background: #f7fbf7; }
     #work { background: #e6f2e9; }
     #donate { background: #f7fbf7; }
-    #gallery { background: #e6f2e9; }
-    #blog { background: #f7fbf7; }
-    #team { background: #e6f2e9; padding-block: 82px; }
+    #gallery, #partners { background: #e6f2e9; }
+    #blog, #team { background: #f7fbf7; }
+    #team { padding-block: 82px; }
     #reviews { background: #e6f2e9; padding-block: 82px; }
     #contact { background: #f7fbf7; }
 
@@ -838,6 +838,10 @@
       font-weight: 700;
     }
 
+    #donate :is(.copy-btn, .qr-btn) { background: var(--green-dark); border-color: var(--green-dark); color: #fff; }
+    #donate :is(.copy-btn, .qr-btn):is(:hover, :focus-visible) { background: var(--green); }
+    #donate :is(.copy-btn, .qr-btn):focus-visible { outline: 2px solid var(--green-dark); outline-offset: 3px; }
+
     .copy-btn:hover,
     .copy-btn:focus,
     .qr-btn:hover,
@@ -860,7 +864,9 @@
     .impact-strip .stat:last-child { border-right: 0; }
     .impact-strip .stat strong { display: block; color: var(--green-dark); font: 800 clamp(24px, 2.5vw, 34px)/1 "Poppins", sans-serif; margin-bottom: 8px; }
     
-    #partners { padding-block: 76px; background: #f7fbf7; border-top: 1px solid #c8dfcf; border-bottom: 1px solid #e6e0d6; }
+    #partners { padding-block: 76px; border-bottom: 1px solid #c8dfcf; }
+    :is(#partners, #team) { border-top: 2px solid #acc7b6; }
+    :is(#partners, #team) .section-head { padding-bottom: 16px; border-bottom: 1px solid #adc8b7; }
     #partners .section-head { position: relative; max-width: none; margin: 0 0 42px; text-align: left; }
     #partners .section-head::before { content: "WITH US"; display: block; margin-bottom: 8px; color: var(--green); font-size: 12px; font-weight: 800; letter-spacing: .14em; }
     :is(#about, #work, #gallery, #blog, #team, #partners, #reviews, #contact) .section-head h2,
@@ -872,7 +878,7 @@
     [data-partner-directory][hidden] { display: none; }
     .partners-toolbar { display: flex; justify-content: flex-end; margin-block: 12px; }
     .partner-group {
-      --partner-group-surface: #e8f2ec;
+      --partner-group-surface: #f6fbf7;
       position: relative;
       isolation: isolate;
       margin-top: 20px;
@@ -2295,7 +2301,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         <div class="social-links" aria-label="Social media links">
           <a class="social-icon" href="https://x.com/SarvahitCTrust" target="_blank" rel="noopener noreferrer" aria-label="X" title="X"><img src="https://drive.google.com/thumbnail?id=1WGuivnrnzxWePxklQhXCib0z1b9dGav7&amp;sz=w128" alt="" /></a>
           <a class="social-icon" href="https://www.facebook.com/profile.php?id=61596207564292" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><img src="https://marketplace.canva.com/KrzKM/MAGzNqKrzKM/1/tl/canva-facebook-logo-MAGzNqKrzKM.png" alt="" /></a>
-          <a class="social-icon" href="https://www.instagram.com/sarvahitcharitabletrust2024/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><img src="https://drive.google.com/thumbnail?id=14S_3eYZ1qJytAdMEnOBLGuU5WErgxqpC&amp;sz=w128" alt="" /></a>
+          <a class="social-icon" href="https://www.instagram.com/sarvahitcharitabletrust2026/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><img src="https://drive.google.com/thumbnail?id=14S_3eYZ1qJytAdMEnOBLGuU5WErgxqpC&amp;sz=w128" alt="" /></a>
           <a class="social-icon" href="https://www.linkedin.com/in/sarvahit-charitable-trust-06a594442/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><img src="https://drive.google.com/thumbnail?id=1eKGqokVhqD06X8XIXjoJ1qTOtVACT4ze&amp;sz=w128" alt="" /></a>
           <a class="social-icon" href="https://www.youtube.com/@SarvahitCharitableTrust" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><img src="https://marketplace.canva.com/KE6ns/MAElfQKE6ns/1/tl/canva-youtube-logo-MAElfQKE6ns.png" alt="" /></a>
         </div>
