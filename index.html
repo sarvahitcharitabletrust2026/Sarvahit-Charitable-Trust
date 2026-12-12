@@ -4093,7 +4093,15 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     }
 
     function renderYoutubeGallery(payload) {
-      const videos = Array.isArray(payload?.videos) ? payload.videos : [];
+      const feedVideos = Array.isArray(payload?.videos) ? payload.videos : [];
+      // Keep the Trust's public donation Short visible when the feed omits it.
+      const featuredShort = {
+        id: "b3EWdG-HAuQ",
+        title: "Food & Clothes Donation at Blind School 2025",
+        url: "https://www.youtube.com/shorts/b3EWdG-HAuQ"
+      };
+      const videos = feedVideos.some(video => video?.id === featuredShort.id)
+        ? feedVideos : [featuredShort, ...feedVideos];
       if (!videos.length) {
         showYoutubeGalleryFallback("No public videos were found yet.");
         return;
@@ -4156,7 +4164,9 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     }
 
     function loadYoutubeVideos() {
-      if (!youtubeGallery || !GOOGLE_DRIVE_GALLERY_API_URL) return;
+      if (!youtubeGallery) return;
+      renderYoutubeGallery();
+      if (!GOOGLE_DRIVE_GALLERY_API_URL) return;
       const requestId = crypto.randomUUID();
       const callbackName = "__sarvahitVideos_" + requestId.replace(/-/g, "");
       const script = document.createElement("script");
@@ -4170,14 +4180,12 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         if (finished || payload?.channel !== "sarvahit-youtube-videos" || payload?.requestId !== requestId) return;
         finished = true;
         cleanup();
-        if (payload.error) showYoutubeGalleryFallback("YouTube videos could not be loaded right now.");
-        else renderYoutubeGallery(payload);
+        renderYoutubeGallery(payload);
       };
       const timer = window.setTimeout(() => {
         if (finished) return;
         finished = true;
         cleanup();
-        showYoutubeGalleryFallback("YouTube videos could not be loaded right now.");
       }, 20000);
       const feedUrl = new URL(GOOGLE_DRIVE_GALLERY_API_URL);
       feedUrl.searchParams.set("feed", "videos");
@@ -4189,7 +4197,6 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         if (finished) return;
         finished = true;
         cleanup();
-        showYoutubeGalleryFallback("YouTube videos could not be loaded right now.");
       };
       document.head.appendChild(script);
     }
