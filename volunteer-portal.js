@@ -1,6 +1,6 @@
 const SUPABASE_URL = "https://oqumyvitsaflllgihlgi.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_tGTPBACxYOVNqQsQubUeaQ_GII9Q_Jt";
-const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbxjwsIUrD9yAM1RYAz3HyB7MQ3MvREnyZRPKFkxw2l3Crr9NanjJKTG3vhfXbdqAm9U/exec";
+const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbyXWFN0Jn9AeKaXJ9TIAawDX7jjjc7VXRHBmNmclMrmwXyGFUOG-vGyLFQl2YJjB9uh/exec";
 
 const byId = (id) => document.getElementById(id);
 const status = (message) => { byId("status").textContent = message; };
