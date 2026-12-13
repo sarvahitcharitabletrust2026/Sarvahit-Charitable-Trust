@@ -5,7 +5,6 @@ const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbzrE483
 const byId = (id) => document.getElementById(id);
 const status = (message) => { byId("status").textContent = message; };
 let accessToken = "";
-let photoUrl = "";
 let setupToken = "";
 const setupLink = new URLSearchParams(location.hash.slice(1));
 const hasSetupLink = Boolean(setupLink.get("setup")) && ["invite", "recovery"].includes(setupLink.get("type"));
@@ -53,8 +52,15 @@ function driveRequest(type, fields = {}) {
       else resolve(result);
     }
     function onMessage(event) {
-      if (!/^https:\/\/(?:script\.google\.com|script\.googleusercontent\.com|[a-z0-9-]+-script\.googleusercontent\.com)$/.test(event.origin) ||
-          event.data?.channel !== "sarvahit-drive-upload" || event.data.requestId !== requestId) return;
+      if (event.data?.channel !== "sarvahit-drive-upload" || event.data.requestId !== requestId) return;
+      // Apps Script can respond from a nested iframe inside the form target.
+      let source = event.source;
+      while (source && source !== frame.contentWindow && source !== window) {
+        const parent = source.parent;
+        if (parent === source) break;
+        source = parent;
+      }
+      if (source !== frame.contentWindow) return;
       const result = event.data.result;
       finish(result?.ok ? null : new Error(result?.error || "Drive request failed."), result);
     }
@@ -118,44 +124,70 @@ async function updateChangeStatus() {
 }
 
 const dateFormat = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" });
+function renderYearFilter(section, rows, render) {
+  const years = [...new Set(rows.map(row => row.activity_date.slice(0, 4)))].sort().reverse();
+  let label = section.querySelector(".record-year-filter");
+  if (!label) {
+    label = document.createElement("label");
+    label.className = "record-year-filter";
+    const select = document.createElement("select");
+    label.append("Year", select);
+    section.querySelector("h2").after(label);
+  }
+  const select = label.querySelector("select");
+  const previous = select.value;
+  select.replaceChildren(new Option("All Years", ""), ...years.map(year => new Option(year, year)));
+  select.value = years.includes(previous) ? previous : "";
+  const update = () => render(select.value ? rows.filter(row => row.activity_date.startsWith(select.value + "-")) : rows);
+  select.onchange = update;
+  update();
+}
+
 function renderActivity(rows) {
   const today = dateFormat.format(new Date());
   for (const kind of ["event", "attendance", "service", "certificate", "notification"]) {
     const container = byId(kind).querySelector("[data-records]");
     const items = rows.filter((row) => row.kind === kind && (kind !== "event" || row.activity_date >= today));
     if (kind === "event") items.reverse();
-    container.replaceChildren();
-    if (!items.length) container.textContent = "No records yet.";
-    for (const row of items) {
-      const entry = document.createElement("article");
-      entry.className = "record";
-      const title = document.createElement("strong");
-      title.textContent = row.title;
-      const details = document.createElement("p");
-      details.textContent = [row.activity_date, row.details, kind === "service" ? Number(row.hours) + " hours" : ""].filter(Boolean).join(" · ");
-      entry.append(title, details);
-      if (kind === "certificate") {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.textContent = "Download PDF";
-        button.addEventListener("click", () => run(button, async () => {
-          const file = await driveRequest("volunteer_portal_file", { certificateId: row.id });
-          const url = objectUrl(file);
-          const link = document.createElement("a");
-          link.href = url;
-          link.download = file.name;
-          link.click();
-          setTimeout(() => URL.revokeObjectURL(url), 1000);
-          status("Certificate download started.");
-        }));
-        entry.append(button);
+    renderYearFilter(byId(kind), items, renderRecords);
+    function renderRecords(filtered) {
+      container.replaceChildren();
+      if (!filtered.length) container.textContent = "No records for this year.";
+      for (const row of filtered) {
+        const entry = document.createElement("article");
+        entry.className = "record";
+        const title = document.createElement("strong");
+        title.textContent = row.title;
+        const details = document.createElement("p");
+        details.textContent = [row.activity_date, row.details, kind === "service" ? Number(row.hours) + " hours" : ""].filter(Boolean).join(" · ");
+        entry.append(title, details);
+        if (kind === "certificate") {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = "Download PDF";
+          button.addEventListener("click", () => run(button, async () => {
+            const file = await driveRequest("volunteer_portal_file", { certificateId: row.id });
+            const url = objectUrl(file);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = file.name;
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            status("Certificate download started.");
+          }));
+          entry.append(button);
+        }
+        container.append(entry);
       }
-      container.append(entry);
     }
   }
+  renderYearFilter(byId("hours"), rows.filter(item => item.kind === "service"), renderServiceHours);
+}
+
+function renderServiceHours(rows) {
   const monthTotals = new Map();
   const yearTotals = new Map();
-  for (const row of rows.filter((item) => item.kind === "service")) {
+  for (const row of rows) {
     const month = row.activity_date.slice(0, 7);
     const year = row.activity_date.slice(0, 4);
     monthTotals.set(month, (monthTotals.get(month) || 0) + Number(row.hours));
@@ -166,13 +198,16 @@ function renderActivity(rows) {
   for (const [label, totals] of [["Monthly", monthTotals], ["Yearly", yearTotals]]) {
     const title = document.createElement("h3");
     title.textContent = label;
-    hours.append(title);
+    const group = document.createElement("div");
+    group.className = "service-hours-group";
+    group.append(title);
+    hours.append(group);
     for (const [period, total] of totals) {
       const line = document.createElement("p");
       line.textContent = period + " · " + Number(total.toFixed(2)) + " hours";
-      hours.append(line);
+      group.append(line);
     }
-    if (!totals.size) hours.append(document.createTextNode("No service hours recorded."));
+    if (!totals.size) group.append(document.createTextNode("No service hours recorded."));
   }
 }
 
@@ -243,22 +278,26 @@ async function loadDashboard() {
   byId("login").hidden = byId("setup").hidden = true;
   byId("dashboard").hidden = false;
   status("");
-  await renderVolunteerCard(profile, joined);
+  const token = accessToken;
+  downloadVolunteerCard.disabled = true;
+  currentVolunteerCard = undefined;
+  let photo = "";
   if (profile.has_photo) {
-    const token = accessToken;
-    driveRequest("volunteer_portal_file").then(async (file) => {
+    try {
+      const file = await driveRequest("volunteer_portal_file");
       if (accessToken !== token) return;
-      if (photoUrl) URL.revokeObjectURL(photoUrl);
-      photoUrl = objectUrl(file);
+      if (!["image/jpeg", "image/png"].includes(file.mimeType) || !file.base64) throw new Error("Invalid profile photo.");
+      photo = "data:" + file.mimeType + ";base64," + file.base64;
       document.querySelectorAll("[data-volunteer-photo]").forEach((image) => {
-        image.src = photoUrl;
+        image.src = photo;
         image.hidden = false;
       });
-      await renderVolunteerCard(profile, joined, photoUrl);
-    }).catch(() => {
-      if (accessToken === token) status("Profile photo could not be loaded from Drive.");
-    });
+    } catch (error) {
+      if (accessToken !== token) return;
+      status("Profile photo could not be loaded: " + error.message);
+    }
   }
+  if (accessToken === token) await renderVolunteerCard(profile, joined, photo);
 }
 
 function onSubmit(id, handler) {
@@ -368,7 +407,6 @@ byId("logout").addEventListener("click", () => {
   accessToken = "";
   currentVolunteerCard = undefined;
   downloadVolunteerCard.disabled = true;
-  if (photoUrl) URL.revokeObjectURL(photoUrl);
   request("/auth/v1/logout", undefined, "POST", token).catch(() => {}).finally(() => location.reload());
   byId("dashboard").hidden = true;
 });

@@ -99,6 +99,20 @@
   #digital-id-sides canvas { width: 100%; height: 100%; min-height: 0; object-fit: contain; border: 0; border-radius: 0; }
   @media (max-width: 760px) { #profile-details { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 420px) { #profile-details { grid-template-columns: minmax(0, 1fr); } }
+  .profile-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .profile-heading h2 { margin: 0; }
+  #profile-details { gap: 16px 20px; }
+  #profile-details dt { color: var(--ink); }
+  #profile-details dd { margin: 3px 0 0; }
+  .record-year-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+  .record-year-filter select { width: auto; min-width: 105px; min-height: 36px; padding: 4px 8px; }
+  #volunteer-dashboard-content .record, .service-hours-group {
+    padding: 12px 14px; border: 1px solid #a9c8b8; border-radius: 9px; background: #f6faf7;
+  }
+  #volunteer-dashboard-content .record + .record, .service-hours-group + .service-hours-group { margin-top: 10px; }
+  #volunteer-dashboard-content .record p { margin: 6px 0; }
+  .service-hours-group h3 { margin: 0 0 8px; }
+  .service-hours-group p { margin: 4px 0; }
 </style>
 <script defer src="volunteer-id-card.js"></script>
 <script defer src="volunteer-portal.js"></script>
@@ -142,7 +156,10 @@
   <div class="volunteer-dashboard-layout">
     <nav id="tabs" aria-label="Volunteer dashboard"></nav>
     <div id="volunteer-dashboard-content">
-  <section id="profile" tabindex="-1"><h2>My Profile</h2><img class="photo" data-volunteer-photo alt="Volunteer profile photo" hidden><dl id="profile-details"></dl></section>
+  <section id="profile" tabindex="-1">
+    <div class="profile-heading"><h2>My Profile</h2><img class="photo" data-volunteer-photo alt="Volunteer profile photo" hidden></div>
+    <dl id="profile-details"></dl>
+  </section>
   <section id="digital-id" tabindex="-1" hidden>
   <div class="digital-id-heading"><h2>Digital ID Card</h2><button type="button" id="download-volunteer-card" disabled>Download PDF</button></div>
   <div class="digital-id-sides" id="digital-id-sides"></div>

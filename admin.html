@@ -629,14 +629,19 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
   #volunteer-portal-admin { width: min(780px, calc(100% - 24px)); }
   .volunteer-portal-admin-body { padding: clamp(14px, 3vw, 24px); }
   .volunteer-record-actions { display: flex; justify-content: flex-end; margin-top: 14px; }
-  #volunteer-panel .volunteer-registration-table { min-width: 800px; }
-  .volunteer-registration-table th:nth-child(1) { width: 32%; }
-  .volunteer-registration-table th:nth-child(2) { width: 14%; }
-  .volunteer-registration-table th:nth-child(3) { width: 17%; }
-  .volunteer-registration-table th:nth-child(4) { width: 37%; }
+  #volunteer-panel .volunteer-registration-table.has-volunteer-actions { min-width: 1000px; }
+  .volunteer-detail-photo { display:block; width:min(145px,100%); height:160px; object-fit:contain; background:#edf6f0; border:1px solid #9abbab; border-radius:10px; margin:0 0 12px; }
+  .volunteer-registration-table th:nth-child(1) { width: 28%; }
+  .volunteer-registration-table th:nth-child(2) { width: 12%; }
+  .volunteer-registration-table th:nth-child(3) { width: 14%; }
+  .volunteer-registration-table th:nth-child(4) { width: 46%; }
   .volunteer-registration-table .entry-name { max-width: 100%; text-align: left; }
   .volunteer-row-actions .btn { white-space: nowrap; }
-  .volunteer-row-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
+  .volunteer-row-actions { display: flex; flex-wrap: nowrap; justify-content: center; gap: 5px; }
+  .volunteer-row-actions .btn { flex: none; font-size: 13px; padding-inline: 8px; }
+  .volunteer-row-actions [data-resend-volunteer] { background: #fff0c9; color: #694800; border-color: #e2c77d; }
+  .volunteer-row-actions [data-download-volunteer-id] { background: #e0edf9; color: #18486d; border-color: #b7d0e7; }
+  .volunteer-row-actions [data-disable-volunteer] { background: #ffe7d7; color: #8d391a; border-color: #efbd99; }
 </style>
 <script defer src="volunteer-id-card.js"></script>
 </head>
@@ -2451,7 +2456,7 @@ for (const tab of Object.keys(tabs)) {
           <option value="service">Service History and Hours</option><option value="certificate">Certificate</option>
           <option value="notification">Notification</option>
         </select></label>
-        <label>Volunteer <select name="volunteer_id"></select></label>
+        <label>Volunteers <select name="volunteer_id" multiple size="4" aria-describedby="volunteer-target-help"></select><small id="volunteer-target-help"></small></label>
         <label>Title <input name="title" maxlength="160" required></label>
         <label>Date <input name="activity_date" type="date" required></label>
         <label hidden>Service Hours <input name="hours" type="number" min="0" max="24" step=".01"></label>
@@ -2882,7 +2887,7 @@ for (const tab of Object.keys(tabs)) {
     const PAYMENT_BUCKET = "payment-screenshots";
     const FINANCE_BUCKET = "trust-finance-private";
     const FINANCE_TABLE = "trust_financial_entries";
-    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbxW4vv4N2TUMap2NlJUOAQlHh5w51yRnacAPuwAS1WAoZ9akl4c7Ylk92z_5resy8sb/exec";
+    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbxjwsIUrD9yAM1RYAz3HyB7MQ3MvREnyZRPKFkxw2l3Crr9NanjJKTG3vhfXbdqAm9U/exec";
     let adminAccessToken = sessionStorage.getItem("trustAdminAccessToken") || "";
     let portalRole = "";
     let portalIdentity = null;
@@ -4655,8 +4660,9 @@ for (const tab of Object.keys(tabs)) {
       if (!entryDialog.open) entryDialog.showModal();
     }
 
-    function showVolunteerDetails(volunteer) {
+    async function showVolunteerDetails(volunteer) {
       showEntryDetails(volunteer.name, `
+        ${volunteer.photoId ? '<div data-volunteer-photo-preview role="status">Loading volunteer photo…</div>' : ""}
         <div class="entry-detail-grid">
           <p><strong>Volunteer ID</strong> ${escapeHtml(volunteer.volunteerId || "-")}</p>
           <p><strong>Gender</strong> ${escapeHtml(({ male: "Male", female: "Female", transgender: "Transgender" })[volunteer.gender] || "-")}</p>
@@ -4671,6 +4677,25 @@ for (const tab of Object.keys(tabs)) {
           <p><strong>Available time:</strong> ${escapeHtml(volunteer.availability || "—")}</p>
         </div>
       `);
+      const preview = document.querySelector("#entry-detail-content [data-volunteer-photo-preview]");
+      if (!preview) return;
+      try {
+        const { photo } = await sendFinanceDriveUpload({
+          type: "volunteer_details_photo", accessToken: adminAccessToken, volunteerId: volunteer.id
+        });
+        if (!preview.isConnected || !entryDialog.open) return;
+        if (!photo || !["image/jpeg", "image/png"].includes(photo.mimeType) || !photo.base64) {
+          preview.textContent = "Volunteer photo unavailable.";
+          return;
+        }
+        const image = document.createElement("img");
+        image.className = "volunteer-detail-photo";
+        image.alt = "Photo of " + volunteer.name;
+        image.src = "data:" + photo.mimeType + ";base64," + photo.base64;
+        preview.replaceChildren(image);
+      } catch {
+        if (preview.isConnected) preview.textContent = "Volunteer photo could not be loaded.";
+      }
     }
 
     function showReviewDetails(review) {
@@ -4707,11 +4732,24 @@ for (const tab of Object.keys(tabs)) {
     });
     const volunteerActivityForm = document.getElementById("volunteer-activity-form");
 
+    function volunteerActivityToday() {
+      const parts = new Intl.DateTimeFormat("en-CA", {timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit"})
+        .formatToParts(new Date());
+      const date = Object.fromEntries(parts.map(({type, value}) => [type, value]));
+      return date.year + "-" + date.month + "-" + date.day;
+    }
+
     function syncVolunteerActivityFields() {
       const kind = volunteerActivityForm.elements.kind.value;
       const volunteer = volunteerActivityForm.elements.volunteer_id;
-      volunteer.disabled = kind === "event";
-      volunteer.required = !["event", "notification"].includes(kind);
+      const broadcast = ["event", "notification"].includes(kind);
+      volunteer.required = !broadcast;
+      const date = volunteerActivityForm.elements.activity_date;
+      date.min = kind === "event" ? volunteerActivityToday() : "";
+      if (date.min && date.value && date.value < date.min) date.value = "";
+      document.getElementById("volunteer-target-help").textContent = broadcast
+        ? "Leave blank for all volunteers, or choose specific volunteers. Use Ctrl/Cmd to select multiple."
+        : "Choose one or more volunteers using Ctrl/Cmd.";
       for (const [name, visible] of [["hours", kind === "service"], ["file", kind === "certificate"]]) {
         const field = volunteerActivityForm.elements[name];
         field.closest("label").hidden = !visible;
@@ -4739,12 +4777,12 @@ for (const tab of Object.keys(tabs)) {
       }
       if (token !== adminAccessToken) return accounts;
       const select = volunteerActivityForm.elements.volunteer_id;
-      const previous = select.value;
-      select.replaceChildren(new Option("All Volunteers (notifications only)", ""));
+      const previous = new Set([...select.selectedOptions].map(option => option.value));
+      select.replaceChildren();
       for (const volunteer of volunteers.filter((row) => accounts.has(row.id))) {
         select.append(new Option(volunteer.name + (volunteer.volunteerId ? " · " + volunteer.volunteerId : ""), volunteer.id));
       }
-      if ([...select.options].some((option) => option.value === previous)) select.value = previous;
+      for (const option of select.options) option.selected = previous.has(option.value);
       const names = new Map(volunteers.map((row) => [row.id, row.name]));
       const list = document.getElementById("volunteer-profile-requests");
       list.replaceChildren();
@@ -4843,10 +4881,14 @@ for (const tab of Object.keys(tabs)) {
     volunteerActivityForm.addEventListener("submit", (event) => {
       event.preventDefault();
       if (!canDeleteVolunteers()) return;
-      const data = Object.fromEntries(new FormData(volunteerActivityForm));
+      const formData = new FormData(volunteerActivityForm);
+      const data = Object.fromEntries(formData);
+      const targets = formData.getAll("volunteer_id");
       runAdminAction(event.submitter, async () => {
         const title = data.title.trim();
         if (!title) throw new Error("Enter a record title.");
+        if (data.kind === "event" && data.activity_date < volunteerActivityToday()) throw new Error("Choose today or a future date.");
+        if (!targets.length && !["event", "notification"].includes(data.kind)) throw new Error("Select at least one volunteer.");
         if (data.kind === "certificate") {
           if (!data.file?.size || data.file.size > 5 * 1024 * 1024) throw new Error("Choose a PDF up to 5 MB.");
           const base64 = await new Promise((resolve, reject) => {
@@ -4856,14 +4898,14 @@ for (const tab of Object.keys(tabs)) {
             reader.readAsDataURL(data.file);
           });
           await sendFinanceDriveUpload({
-            type: "volunteer_certificate", accessToken: adminAccessToken, volunteerId: data.volunteer_id,
+            type: "volunteer_certificate", accessToken: adminAccessToken, volunteerIds: targets,
             title, date: data.activity_date, details: data.details, file: { mimeType: data.file.type, base64 }
           });
         } else {
-          await supabaseRequest("volunteer_portal_activity", { method: "POST", body: JSON.stringify({
-            kind: data.kind, volunteer_id: data.kind === "event" ? null : data.volunteer_id || null,
+          await supabaseRequest("volunteer_portal_activity", { method: "POST", body: JSON.stringify((targets.length ? targets : [null]).map(volunteer_id => ({
+            kind: data.kind, volunteer_id,
             title, activity_date: data.activity_date, details: data.details.trim(), hours: Number(data.hours || 0)
-          }) });
+          }))) });
         }
         volunteerActivityForm.reset();
         syncVolunteerActivityFields();
@@ -4889,8 +4931,9 @@ for (const tab of Object.keys(tabs)) {
         populateVolunteerFilter(volunteerState, "All States", volunteers.map(volunteer => volunteer.state));
         populateVolunteerFilter(volunteerCity, "All Cities", volunteers.filter(volunteerMatchesState).map(volunteer => volunteer.city));
         const rows = filterVolunteers(volunteers);
-        list.innerHTML = `<table class="volunteer-table volunteer-registration-table">
-          <thead><tr><th scope="col">Name</th><th scope="col">City</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+        const showActions = canDeleteVolunteers();
+        list.innerHTML = `<table class="volunteer-table volunteer-registration-table${showActions ? " has-volunteer-actions" : ""}">
+          <thead><tr><th scope="col">Name</th><th scope="col">City</th><th scope="col">Status</th>${showActions ? '<th scope="col">Actions</th>' : ""}</tr></thead>
           <tbody>${rows.length ? rows.map(volunteer => {
             const account = portalAccounts.get(volunteer.id);
             const status = volunteerPortalStatus(volunteer, account);
@@ -4898,8 +4941,8 @@ for (const tab of Object.keys(tabs)) {
             <td><button class="entry-name" type="button" data-open-volunteer="${escapeHtml(volunteer.id)}">${escapeHtml(volunteer.name)}${volunteer.volunteerId ? " (" + escapeHtml(volunteer.volunteerId) + ")" : ""}</button></td>
             <td>${escapeHtml(volunteer.city || "-")}</td>
             <td><span class="${status === "Approved" || status === "Verified" ? "volunteer-verified" : "volunteer-pending"}">${status}</span></td>
-            <td><div class="volunteer-row-actions">${canDeleteVolunteers() ? volunteerApprovalAction(volunteer, account) + `<button class="btn btn-danger" type="button" data-delete-volunteer="${escapeHtml(volunteer.id)}" data-portal-action="delete">Delete</button>` : "—"}</div></td>
-          </tr>`; }).join("") : '<tr><td colspan="4">No volunteers match the selected filters.</td></tr>'}</tbody></table>`;
+            ${showActions ? `<td><div class="volunteer-row-actions">${volunteerApprovalAction(volunteer, account)}<button class="btn btn-danger" type="button" data-delete-volunteer="${escapeHtml(volunteer.id)}" data-portal-action="delete">Delete</button>` : "—"}</div></td>
+          </tr>`; }).join("") : `<tr><td colspan="${showActions ? 4 : 3}">No volunteers match the selected filters.</td></tr>`}</tbody></table>`;
       } catch (error) {
         if (version === volunteerRenderVersion && token === adminAccessToken) {
           list.innerHTML = "<p>Could not load volunteer data. Check the Supabase migration and refresh.</p>";
