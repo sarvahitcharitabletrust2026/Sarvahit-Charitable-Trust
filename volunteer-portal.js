@@ -107,6 +107,7 @@ for (const [id, label] of Object.entries(tabs)) {
       item.setAttribute("aria-pressed", String(selected));
       byId(item.dataset.tab).hidden = !selected;
     }
+    byId("volunteer-dashboard-content").scrollTop = 0;
   });
   byId("tabs").append(button);
 }
@@ -175,6 +176,40 @@ function renderActivity(rows) {
   }
 }
 
+const downloadVolunteerCard = byId("download-volunteer-card");
+let currentVolunteerCard;
+
+downloadVolunteerCard.addEventListener("click", () => run(downloadVolunteerCard, async () => {
+  if (!currentVolunteerCard) return;
+  await window.downloadVolunteerIdPdf(currentVolunteerCard.canvas, currentVolunteerCard.code);
+  status("Digital ID download started.");
+}));
+
+async function renderVolunteerCard(profile, joined, photo = "") {
+  const card = await window.createVolunteerIdCard({
+    name: profile.name, code: profile.volunteer_code, joined, phone: profile.phone, gender: profile.gender,
+    location: [profile.city, profile.state].filter(Boolean).join(", ")
+  }, photo);
+  const sides = ["Front", "Back"].map((label, index) => {
+    const side = document.createElement("canvas");
+    const inset = Number(card.dataset.sideInset);
+    side.width = Number(card.dataset.sideWidth);
+    side.height = card.height - 2 * inset;
+    const x = index === 0 ? inset : card.width - inset - side.width;
+    side.getContext("2d").drawImage(card, x, inset, side.width, side.height, 0, 0, side.width, side.height);
+    const figure = document.createElement("figure");
+    const caption = document.createElement("figcaption");
+    caption.textContent = label;
+    side.setAttribute("role", "img");
+    side.setAttribute("aria-label", label + " of the volunteer identity card for " + profile.name);
+    figure.append(caption, side);
+    return figure;
+  });
+  byId("digital-id-sides").replaceChildren(...sides);
+  currentVolunteerCard = { canvas: card, code: profile.volunteer_code };
+  downloadVolunteerCard.disabled = false;
+}
+
 async function loadDashboard() {
   const profile = await request("/rest/v1/rpc/volunteer_portal_profile", {});
   if (!profile?.id) throw new Error("Your volunteer registration is awaiting admin approval.");
@@ -203,18 +238,15 @@ async function loadDashboard() {
     details.append(pair);
   }
   byId("welcome").textContent = "Welcome, " + profile.name + " · " + profile.volunteer_code;
-  byId("id-name").textContent = profile.name;
-  byId("id-code").textContent = "Volunteer ID: " + profile.volunteer_code;
-  byId("id-date").textContent = "Joined: " + joined;
-  byId("id-phone").textContent = "Mobile: " + (profile.phone || "—");
   renderActivity(rows);
   await updateChangeStatus();
   byId("login").hidden = byId("setup").hidden = true;
   byId("dashboard").hidden = false;
   status("");
+  await renderVolunteerCard(profile, joined);
   if (profile.has_photo) {
     const token = accessToken;
-    driveRequest("volunteer_portal_file").then((file) => {
+    driveRequest("volunteer_portal_file").then(async (file) => {
       if (accessToken !== token) return;
       if (photoUrl) URL.revokeObjectURL(photoUrl);
       photoUrl = objectUrl(file);
@@ -222,6 +254,7 @@ async function loadDashboard() {
         image.src = photoUrl;
         image.hidden = false;
       });
+      await renderVolunteerCard(profile, joined, photoUrl);
     }).catch(() => {
       if (accessToken === token) status("Profile photo could not be loaded from Drive.");
     });
@@ -237,6 +270,7 @@ function onSubmit(id, handler) {
 }
 
 function checkPassword(data) {
+  if (data.password.length < 8) throw new Error("Use at least 8 characters.");
   if (data.password !== data.confirm) throw new Error("The passwords must match.");
 }
 
@@ -289,7 +323,8 @@ document.querySelectorAll('input[type="password"]').forEach((input) => {
   toggle.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/><path class="eye-slash" d="m3 3 18 18"/></svg>';
   const label = input.closest("label");
   label.htmlFor = input.id;
-  label.before(field);
+  label.classList.add("password-label");
+  label.after(field);
   field.append(input, toggle);
   setVisibility(false);
   toggle.addEventListener("click", () => setVisibility(input.type === "password"));
@@ -331,6 +366,8 @@ onSubmit("profile-change", async (form, data) => {
 byId("logout").addEventListener("click", () => {
   const token = accessToken;
   accessToken = "";
+  currentVolunteerCard = undefined;
+  downloadVolunteerCard.disabled = true;
   if (photoUrl) URL.revokeObjectURL(photoUrl);
   request("/auth/v1/logout", undefined, "POST", token).catch(() => {}).finally(() => location.reload());
   byId("dashboard").hidden = true;

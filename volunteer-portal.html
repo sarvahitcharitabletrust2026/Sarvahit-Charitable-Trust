@@ -40,15 +40,77 @@
   .volunteer-password-field button { position: absolute; inset: 2px 3px 2px auto; width: 42px; padding: 0; display: grid; place-items: center; color: #0c4b3b; background: transparent; }
   .volunteer-password-field button .eye-slash { display: none; }
   .volunteer-password-field button[aria-pressed="true"] .eye-slash { display: block; }
+  .volunteer-dashboard-heading, .volunteer-dashboard-actions { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .volunteer-dashboard-heading { flex-wrap:wrap; margin-bottom:18px; }
+  .volunteer-dashboard-heading h1 { margin:0; font-family:"Poppins",system-ui,sans-serif; }
+  .volunteer-dashboard-heading p { margin:4px 0 0; }
+  .digital-id-sides { display:flex; flex-wrap:wrap; gap:18px; align-items:start; }
+  .digital-id-sides figure { margin:0; width:min(100%, 300px); }
+  .digital-id-sides img { display:block; width:100%; border-radius:15px; border:1px solid #c5d8cd; }
+  .digital-id-sides figcaption { padding:6px 0; font-weight:700; }
+  .auth .password-label { display:block; margin:12px 0 5px; }
+  .auth .volunteer-password-field { margin-bottom:12px; }
+  .volunteer-topbar { padding: 6px clamp(12px, 3.2vw, 40px) 6px clamp(12px, 1.4vw, 20px); background: var(--green-dark); box-shadow: 0 2px 5px #162f2926; }
+  .volunteer-brand { display: flex; align-items:center; gap:9px; line-height:1.2; overflow-wrap:anywhere; }
+  .volunteer-brand img { width:38px; height:38px; flex:none; border-radius:7px; object-fit:contain; background:#fff; }
+  .volunteer-topbar .btn-light { flex:none; color:var(--green-dark); background:#fff; font-weight:700; }
+  #status:empty { display:none; }
+  form#login { max-width:460px; margin:clamp(40px, 7vw, 84px) auto 0; padding:24px; min-height:0; background:var(--panel); border:1px solid var(--line); border-radius:8px; box-shadow:var(--shadow); }
+  #login h1 { margin:0 0 12px; font:700 28px/1.5 system-ui,sans-serif; white-space:normal; }
+  #login label { color:var(--ink); font-weight:800; }
+  #login input { min-height:46px; border:1px solid var(--line); border-radius:8px; padding-block:9px; }
+  #login button[type="submit"] { background:var(--green); }
+  #login .recovery-link { margin:16px 0 18px; font-weight:400; }
+  @media (max-width:480px) {
+    .volunteer-brand { font-size:15px; }
+    .volunteer-topbar .btn-light { padding-inline:9px; font-size:14px; }
+    form#login { padding:20px; }
+  }
+  .volunteer-dashboard-layout {
+    display: grid; grid-template-columns: minmax(155px, 220px) minmax(0, 1fr);
+    gap: clamp(8px, 2vw, 18px); height: clamp(420px, 68dvh, 720px);
+  }
+  #dashboard #tabs, #volunteer-dashboard-content {
+    min-width: 0; min-height: 0; margin: 0; overflow: auto;
+    background: #fff; border: 1px solid #c5d8cd; border-radius: 12px;
+  }
+  #dashboard #tabs {
+    display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+    padding: 8px; scrollbar-gutter: stable;
+  }
+  #dashboard #tabs button { flex: 0 0 auto; width: 100%; text-align: left; overflow-wrap: anywhere; }
+  #volunteer-dashboard-content { scrollbar-gutter: stable; }
+  #volunteer-dashboard-content > section { border: 0; margin: 0; border-radius: 0; }
+  .digital-id-sides canvas { display: block; width: 100%; height: auto; border-radius: 15px; border: 1px solid #c5d8cd; }
+  @media (max-width: 560px) {
+    .volunteer-dashboard-layout { grid-template-columns: minmax(105px, 34%) minmax(0, 1fr); }
+    #dashboard #tabs button { padding: 7px; font-size: 14px; line-height: 1.25; }
+    #volunteer-dashboard-content dl { grid-template-columns: minmax(0, 1fr); }
+  }
+  #profile-details { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 16px; margin: 0; }
+  #profile-details div { min-width: 0; }
+  #profile-details dd { overflow-wrap: anywhere; }
+  #volunteer-dashboard-content:has(#digital-id:not([hidden])) { overflow: hidden; }
+  #digital-id { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 12px; }
+  .digital-id-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .digital-id-heading h2 { margin: 0; }
+  #digital-id-sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); gap: 10px; align-items: stretch; }
+  #digital-id-sides figure { width: auto; min-width: 0; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); text-align: center; }
+  #digital-id-sides canvas { width: 100%; height: 100%; min-height: 0; object-fit: contain; border: 0; border-radius: 0; }
+  @media (max-width: 760px) { #profile-details { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 420px) { #profile-details { grid-template-columns: minmax(0, 1fr); } }
 </style>
+<script defer src="volunteer-id-card.js"></script>
 <script defer src="volunteer-portal.js"></script>
 </head>
 <body>
-<header><strong>Sarvahit Charitable Trust</strong><a href="index.html#volunteer-window">Volunteer Registration</a></header>
+<header class="volunteer-topbar">
+  <strong class="volunteer-brand"><img src="assets/SarvahitCharitableTrust_Logo.png" alt="">Sarvahit Charitable Trust Volunteer Portal</strong>
+  <a class="btn btn-light" href="index.html">Back to Website</a>
+</header>
 <main>
 <p id="status" role="status"></p>
-<form class="auth login-card" id="login">
-  <a class="auth-close" href="index.html#volunteer-window" aria-label="Close volunteer login">&times;</a>
+<form class="auth login-card panel" id="login">
   <h1>Volunteer Login</h1>
   <label>Email ID <input name="email" type="email" required autocomplete="username"></label>
   <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
@@ -58,8 +120,9 @@
 <form class="auth" id="setup" hidden>
   <button type="button" class="auth-close" data-back-to-login aria-label="Close password setup">&times;</button>
   <h1>Set Your Password</h1>
-  <label>New password <input name="password" type="password" minlength="12" required autocomplete="new-password"></label>
-  <label>Confirm new password <input name="confirm" type="password" minlength="12" required autocomplete="new-password"></label>
+  <p>Use at least 8 characters.</p>
+  <label>New password <input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
+  <label>Confirm new password <input name="confirm" type="password" minlength="8" required autocomplete="new-password"></label>
   <button>Set Password</button>
 </form>
 <form class="auth" id="volunteer-recovery" hidden>
@@ -70,25 +133,30 @@
   <button type="button" class="recovery-link" data-back-to-login>Back to Login</button>
 </form>
 <div id="dashboard" hidden>
-  <h1>Volunteer Dashboard</h1><p id="welcome"></p>
-  <button id="logout" type="button">Sign out</button>
-  <nav id="tabs" aria-label="Volunteer dashboard"></nav>
-  <section id="profile"><h2>My Profile</h2><img class="photo" data-volunteer-photo alt="Volunteer profile photo" hidden><dl id="profile-details"></dl></section>
-  <section id="digital-id" hidden><h2>Digital ID Card</h2><div class="id-card">
-    <img class="photo" data-volunteer-photo alt="Volunteer ID photo" hidden>
-    <h3 id="id-name"></h3><p id="id-code"></p><p id="id-date"></p><p id="id-phone"></p>
-    <img class="logo" src="assets/SarvahitCharitableTrust_Logo.png" alt=""><strong>Sarvahit Charitable Trust</strong>
-  </div></section>
-  <section id="event" hidden><h2>Upcoming Events</h2><div data-records></div></section>
-  <section id="attendance" hidden><h2>Attendance</h2><div data-records></div></section>
-  <section id="service" hidden><h2>Service History</h2><div data-records></div></section>
-  <section id="certificate" hidden><h2>Certificates</h2><div data-records></div></section>
-  <section id="hours" hidden><h2>Service Hours</h2><div id="hour-totals"></div></section>
-  <section id="notification" hidden><h2>Notifications</h2><div data-records></div></section>
-  <section id="settings" hidden><h2>Account Settings</h2>
+  <div class="volunteer-dashboard-heading">
+    <div><h1>Volunteer Dashboard</h1><p id="welcome"></p></div>
+    <div class="volunteer-dashboard-actions">
+<button id="logout" type="button">Sign out</button>
+    </div>
+  </div>
+  <div class="volunteer-dashboard-layout">
+    <nav id="tabs" aria-label="Volunteer dashboard"></nav>
+    <div id="volunteer-dashboard-content">
+  <section id="profile" tabindex="-1"><h2>My Profile</h2><img class="photo" data-volunteer-photo alt="Volunteer profile photo" hidden><dl id="profile-details"></dl></section>
+  <section id="digital-id" tabindex="-1" hidden>
+  <div class="digital-id-heading"><h2>Digital ID Card</h2><button type="button" id="download-volunteer-card" disabled>Download PDF</button></div>
+  <div class="digital-id-sides" id="digital-id-sides"></div>
+</section>
+  <section id="event" tabindex="-1" hidden><h2>Upcoming Events</h2><div data-records></div></section>
+  <section id="attendance" tabindex="-1" hidden><h2>Attendance</h2><div data-records></div></section>
+  <section id="service" tabindex="-1" hidden><h2>Service History</h2><div data-records></div></section>
+  <section id="certificate" tabindex="-1" hidden><h2>Certificates</h2><div data-records></div></section>
+  <section id="hours" tabindex="-1" hidden><h2>Service Hours</h2><div id="hour-totals"></div></section>
+  <section id="notification" tabindex="-1" hidden><h2>Notifications</h2><div data-records></div></section>
+  <section id="settings" tabindex="-1" hidden><h2>Account Settings</h2>
     <form id="change-password"><h3>Change Password</h3>
-      <label>New password <input type="password" name="password" minlength="12" required autocomplete="new-password"></label>
-      <label>Confirm new password <input type="password" name="confirm" minlength="12" required autocomplete="new-password"></label>
+      <label>New password <input type="password" name="password" minlength="8" required autocomplete="new-password"></label>
+      <label>Confirm new password <input type="password" name="confirm" minlength="8" required autocomplete="new-password"></label>
       <button>Change Password</button>
     </form>
     <form id="profile-change"><h3>Request Profile Changes</h3>
@@ -98,6 +166,8 @@
     </form>
     <p id="change-status"></p>
   </section>
+    </div>
+  </div>
 </div>
 </main>
 </body>

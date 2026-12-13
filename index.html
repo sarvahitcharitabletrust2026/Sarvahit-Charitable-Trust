@@ -1900,7 +1900,7 @@
       background: #fff;
     }
 
-    #contact .contact-box { background: #fff; border: 1px solid #76ac93; box-shadow: 0 5px 14px rgba(18, 106, 81, .16); }
+
 
     .contact-grid {
       display: grid;
@@ -2362,9 +2362,12 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     width: min(860px, 100%);
     overflow: hidden;
   }
-  #volunteer-window .modal-head { flex-shrink: 0; }
+  #volunteer-window .modal-head { flex-shrink: 0; flex-wrap: wrap; gap: 8px; }
+  .volunteer-header-actions { display: flex; align-items: center; gap: 8px; margin-inline-start: auto; }
+
   #volunteer-window .modal-body { min-height: 0; padding: 0; overflow-y: auto; }
   #volunteer-form > .form-grid { padding: clamp(14px, 3vw, 24px); gap: 12px 16px; }
+  #volunteer-form .volunteer-required { color: #a32424; font-weight: 700; }
   #volunteer-form :is(input, select) { width: 100%; min-width: 0; }
   .volunteer-form-footer {
     position: sticky;
@@ -2376,9 +2379,19 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
   }
   .volunteer-form-actions { display: flex; justify-content: flex-end; gap: 10px; }
   .volunteer-form-actions .btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
-  .volunteer-form-actions .btn-light { border: 1px solid var(--green); color: var(--green-dark); }
   @media (max-width: 500px) {
     .volunteer-form-actions .btn { flex: 1; padding-inline: 8px; text-align: center; }
+  }
+</style>
+<style>
+  #contact .contact-box,
+  #work .work-card,
+  #reviews #review-list .sct-review-card,
+  #sct-all-dialog .sct-review-card {
+    background: #fff;
+    border: 1px solid #76ac93;
+    border-radius: 8px;
+    box-shadow: 0 5px 14px rgba(18, 106, 81, .16);
   }
 </style>
 </head>
@@ -3016,33 +3029,33 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     <div class="modal-window">
       <div class="modal-head">
         <h2 id="volunteer-title">Volunteer Register Form</h2>
-        <button class="modal-close" type="button" data-close-modal aria-label="Close volunteer window">x</button>
+        <div class="volunteer-header-actions"><button class="modal-close" type="button" data-close-modal aria-label="Close volunteer window">x</button></div>
       </div>
       <div class="modal-body">
         <form id="volunteer-form">
           <div class="form-grid">
             <label>
-              Full Name
+              <span class="volunteer-field-label">Full Name&nbsp;<span class="volunteer-required" aria-hidden="true">*</span></span>
               <input name="name" autocomplete="name" pattern="[A-Za-z ]+" data-letters-only required />
             </label>
             <label>
-              Mobile Number
+              <span class="volunteer-field-label">Mobile Number&nbsp;<span class="volunteer-required" aria-hidden="true">*</span></span>
               <input name="phone" type="tel" autocomplete="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" data-numbers-only required />
             </label>
             <label>
-              Email
+              <span class="volunteer-field-label">Email&nbsp;<span class="volunteer-required" aria-hidden="true">*</span></span>
               <input name="email" type="email" autocomplete="email" required />
             </label>
-            <label>Date of Birth <input type="date" name="date_of_birth" autocomplete="bday" required /></label>
-            <label>Gender <select name="gender" required><option value="">Select Gender</option><option value="male">Male</option><option value="female">Female</option><option value="transgender">Transgender</option></select></label>
-            <label>Photo <input type="file" name="passport_photo" accept="image/jpeg,image/png" required /></label>
-            <label>Country<select name="country" autocomplete="country-name" required><option value="">Select country</option><option selected>India</option></select></label>
-            <label>State<select name="state" autocomplete="address-level1" required><option value="">Select state</option></select></label>
-            <label>City<select name="city" autocomplete="address-level2" required><option value="">Select city</option></select></label>
+            <label><span class="volunteer-field-label">Date of Birth&nbsp;<span class="volunteer-required" aria-hidden="true">*</span></span> <input type="date" name="date_of_birth" autocomplete="bday" required /></label>
+            <label><span class="volunteer-field-label">Gender&nbsp;<span class="volunteer-required" aria-hidden="true">*</span></span> <select name="gender" required><option value="">Select Gender</option><option value="male">Male</option><option value="female">Female</option><option value="transgender">Transgender</option></select></label>
+            <label><span class="volunteer-field-label">Photo&nbsp;<span class="volunteer-required" aria-hidden="true">*</span></span> <input type="file" name="passport_photo" accept="image/jpeg,image/png" required /></label>
+            <label><span class="volunteer-field-label">Country&nbsp;<span class="volunteer-required" aria-hidden="true">*</span></span><select name="country" autocomplete="country-name" required><option value="">Select country</option><option selected>India</option></select></label>
+            <label><span class="volunteer-field-label">State&nbsp;<span class="volunteer-required" aria-hidden="true">*</span></span><select name="state" autocomplete="address-level1" required><option value="">Select state</option></select></label>
+            <label><span class="volunteer-field-label">City&nbsp;<span class="volunteer-required" aria-hidden="true">*</span></span><select name="city" autocomplete="address-level2" required><option value="">Select city</option></select></label>
             <div data-location-status role="status" hidden></div>
-            <label>PIN Code<input name="pin_code" type="text" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]+" data-pin-code required /></label>
+            <label><span class="volunteer-field-label">PIN Code&nbsp;<span class="volunteer-required" aria-hidden="true">*</span></span><input name="pin_code" type="text" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]+" data-pin-code required /></label>
             <label>
-              Interested Work
+              <span class="volunteer-field-label">Interested Work&nbsp;<span class="volunteer-required" aria-hidden="true">*</span></span>
               <select name="interest" required>
                 <option value="">Select work</option>
                 <option>Food Donation</option>
@@ -3050,11 +3063,13 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
                 <option>Medical Help</option>
                 <option>Community Welfare</option>
                 <option>Clothes Distribution</option>
+                <option>Awareness Drives</option>
                 <option>Tree Plantations</option>
+                <option>All Work</option>
               </select>
             </label>
             <label>
-              Available Time
+              <span class="volunteer-field-label">Available Time&nbsp;<span class="volunteer-required" aria-hidden="true">*</span></span>
               <select name="availability" required>
                 <option value="">Select time</option>
                 <option>Weekdays</option>
@@ -3065,7 +3080,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
           </div>
           <div class="volunteer-form-footer">
             <div class="volunteer-form-actions">
-              <a class="btn btn-light" href="volunteer-portal.html">Volunteer Login</a>
+              <a class="btn btn-primary" href="volunteer-portal.html">Volunteer Login</a>
               <button class="btn btn-primary" type="submit">Save Volunteer</button>
             </div>
             <div class="save-message" id="save-message">Volunteer details saved successfully. The details are not shown publicly.</div>
@@ -3147,7 +3162,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     // Paste your deployed Google Apps Script Web App URL here.
     // The gallery will show one photo at a time for each work-wise folder.
     const GOOGLE_DRIVE_GALLERY_API_URL = "https://script.google.com/macros/s/AKfycby-g5wS4xmG9Y0zrGXkJIe-dKmI8QkXGGlHbNGp4Gav6QknLYVry0td3KvFm7VeGDGXGQ/exec";
-    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbzufxsyQfMn-g7n6Rq3HwkCJ654fo4PmVCtvByzF_gPI5AbHyi_2PmhKQm6swjIEbHL/exec";
+    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbxW4vv4N2TUMap2NlJUOAQlHh5w51yRnacAPuwAS1WAoZ9akl4c7Ylk92z_5resy8sb/exec";
     const GOOGLE_DRIVE_TEAM_API_URL = GOOGLE_DRIVE_UPLOAD_URL;
     const volunteerCount = document.getElementById("volunteer-count");
     const impactStrip = document.querySelector(".impact-strip");

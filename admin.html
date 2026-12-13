@@ -638,6 +638,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
   .volunteer-row-actions .btn { white-space: nowrap; }
   .volunteer-row-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
 </style>
+<script defer src="volunteer-id-card.js"></script>
 </head>
 <body>
   <header class="admin-header">
@@ -2881,7 +2882,7 @@ for (const tab of Object.keys(tabs)) {
     const PAYMENT_BUCKET = "payment-screenshots";
     const FINANCE_BUCKET = "trust-finance-private";
     const FINANCE_TABLE = "trust_financial_entries";
-    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbzufxsyQfMn-g7n6Rq3HwkCJ654fo4PmVCtvByzF_gPI5AbHyi_2PmhKQm6swjIEbHL/exec";
+    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbxW4vv4N2TUMap2NlJUOAQlHh5w51yRnacAPuwAS1WAoZ9akl4c7Ylk92z_5resy8sb/exec";
     let adminAccessToken = sessionStorage.getItem("trustAdminAccessToken") || "";
     let portalRole = "";
     let portalIdentity = null;
@@ -4726,7 +4727,7 @@ for (const tab of Object.keys(tabs)) {
       if (!canDeleteVolunteers()) return accounts;
       const token = adminAccessToken;
       for (let offset = 0; ; offset += 100) {
-        const rows = await supabaseRequest("volunteer_portal_accounts?select=volunteer_id,setup_sent_at,disabled_at&order=volunteer_id&limit=100&offset=" + offset);
+        const rows = await supabaseRequest("volunteer_portal_accounts?select=volunteer_id,setup_sent_at,disabled_at,approved_at&order=volunteer_id&limit=100&offset=" + offset);
         for (const row of rows) accounts.set(row.volunteer_id, row);
         if (rows.length < 100) break;
       }
@@ -4788,6 +4789,7 @@ for (const tab of Object.keys(tabs)) {
     function volunteerApprovalAction(volunteer, account) {
       if (account?.disabled_at) return '<button class="btn btn-primary" type="button" data-enable-volunteer="' + escapeHtml(volunteer.id) + '">Enable Login</button> ';
       if (account?.setup_sent_at) return '<button class="btn btn-light" type="button" data-resend-volunteer="' + escapeHtml(volunteer.id) + '">Resend Setup Link</button> ' +
+        '<button class="btn btn-light" type="button" data-download-volunteer-id="' + escapeHtml(volunteer.id) + '">Download ID PDF</button> ' +
         '<button class="btn btn-danger" type="button" data-disable-volunteer="' + escapeHtml(volunteer.id) + '">Disable Login</button> ';
       return '<button class="btn btn-primary" type="button" data-approve-volunteer="' +
         escapeHtml(volunteer.id) + '">' + (account ? "Retry setup email" : "Approve & Send Setup Email") + '</button> ';
@@ -4812,6 +4814,30 @@ for (const tab of Object.keys(tabs)) {
         });
         await renderVolunteers();
       }, button.dataset.resendVolunteer ? "Password setup link sent." : "Volunteer approved and password setup email sent.");
+    });
+
+    document.getElementById("volunteer-list").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-download-volunteer-id]");
+      if (!button || !canDeleteVolunteers()) return;
+      runAdminAction(button, async () => {
+        const id = button.dataset.downloadVolunteerId;
+        const [volunteers, accounts, file] = await Promise.all([
+          loadVolunteers(id),
+          supabaseRequest("volunteer_portal_accounts?volunteer_id=eq." + encodeURIComponent(id) + "&select=approved_at,disabled_at,setup_sent_at"),
+          sendFinanceDriveUpload({type: "volunteer_admin_id_photo", accessToken: adminAccessToken, volunteerId: id})
+        ]);
+        const [volunteer] = volunteers;
+        const [account] = accounts;
+        if (!volunteer || !file.volunteerCode || !account?.setup_sent_at || account.disabled_at) throw new Error("Volunteer ID is unavailable until the account is approved and verified.");
+        const joined = new Intl.DateTimeFormat("en-IN", {year: "numeric", month: "short", day: "numeric", timeZone: "Asia/Kolkata"}).format(new Date(account.approved_at));
+        const photo = file.photo && ["image/jpeg", "image/png"].includes(file.photo.mimeType)
+          ? "data:" + file.photo.mimeType + ";base64," + file.photo.base64 : "";
+        const canvas = await window.createVolunteerIdCard({
+          name: volunteer.name, code: file.volunteerCode, joined, phone: volunteer.phone, gender: volunteer.gender,
+          location: [volunteer.city, volunteer.state].filter(Boolean).join(", ")
+        }, photo);
+        await window.downloadVolunteerIdPdf(canvas, file.volunteerCode);
+      }, "Volunteer ID card downloaded.");
     });
 
     volunteerActivityForm.addEventListener("submit", (event) => {
@@ -4857,7 +4883,8 @@ for (const tab of Object.keys(tabs)) {
         if (version !== volunteerRenderVersion || token !== adminAccessToken) return;
         renderPanelSummary("volunteer-dashboard-summary", [
           ["Male", volunteers.filter(volunteer => String(volunteer.gender || "").trim().toLowerCase() === "male").length],
-          ["Female", volunteers.filter(volunteer => String(volunteer.gender || "").trim().toLowerCase() === "female").length]
+          ["Female", volunteers.filter(volunteer => String(volunteer.gender || "").trim().toLowerCase() === "female").length],
+          ...(canDeleteVolunteers() ? [["Pending Approval", volunteers.filter(volunteer => !portalAccounts.has(volunteer.id)).length]] : [])
         ]);
         populateVolunteerFilter(volunteerState, "All States", volunteers.map(volunteer => volunteer.state));
         populateVolunteerFilter(volunteerCity, "All Cities", volunteers.filter(volunteerMatchesState).map(volunteer => volunteer.city));
