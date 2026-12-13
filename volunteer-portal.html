@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Volunteer Portal | Sarvahit Charitable Trust</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&amp;family=Poppins:wght@600;700&amp;display=swap">
+<link rel="stylesheet" href="trust-portal.css">
+<style>
+  :root{color-scheme:light;font-family:system-ui,sans-serif;color:#143e33;background:#eef5ef}
+  *{box-sizing:border-box} [hidden]{display:none!important}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(16px,4vw);background:#104b3b;color:white}
+  header a{color:white} main{width:min(1100px,94%);margin:24px auto}
+  section,form.auth{background:white;border:1px solid #c5d8cd;border-radius:12px;padding:20px;margin:0 0 16px}
+  form.auth{max-width:490px;margin-inline:auto} form label{display:grid;gap:5px;margin:12px 0}
+  input,button{font:inherit} input{min-width:0;padding:9px;border:1px solid #8bab9b;border-radius:6px}
+  button,.action{display:inline-block;background:#13614b;color:white;border:0;border-radius:8px;padding:9px 13px;cursor:pointer;text-decoration:none}
+  button:disabled{opacity:.65} nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 18px}
+  nav button{background:#dbece1;color:#154737} nav [aria-pressed=true]{background:#13614b;color:white}
+  #dashboard section{overflow-wrap:anywhere} #status{min-height:1.5em;font-weight:600}
+  dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px} dt{font-weight:700} dd{margin:2px 0}
+  .photo{width:110px;height:130px;object-fit:contain;background:#eaf2eb;border:1px solid #c5d8cd;border-radius:8px}
+  .id-card{text-align:center;max-width:330px;padding:20px;border:2px solid #43826d;border-radius:12px;background:#f0f7f1}
+  .id-card img.logo{width:48px;height:48px;object-fit:contain;display:block;margin:10px auto}
+  .record{padding:10px 0;border-block-end:1px solid #d8e8dd} .record p{white-space:pre-wrap}
+  @media(max-width:560px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:480px){main{width:calc(100% - 24px)} section,form.auth{padding:14px}}
+  form.auth { position: relative; width: 100%; padding: clamp(20px, 5vw, 32px); box-shadow: 0 12px 34px #173e3420; }
+  .auth { font-family: "Hind", system-ui, sans-serif; color: #183329; }
+  .auth h1 { margin: 0 36px 18px 0; color: #0c4b3b; font: 700 clamp(22px, 4vw, 28px)/1.3 "Poppins", system-ui, sans-serif; }
+  .auth label { font-weight: 700; }
+  .auth input { width: 100%; min-height: 44px; border-color: #a9b9b0; color: #183329; font-weight: 400; }
+  .auth button[type="submit"] { min-height: 44px; font-weight: 700; }
+  .auth .recovery-link { display: block; margin-top: 12px; padding: 0; background: transparent; color: #0c4b3b; text-decoration: underline; font-weight: 700; }
+  .auth-close { position: absolute; inset: 12px 12px auto auto; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; color: #0c4b3b; background: #e5f0e9; text-decoration: none; font: 700 24px/1 system-ui,sans-serif; }
+  button.auth-close { padding: 0; }
+  .volunteer-password-field { position: relative; display: block; }
+  .volunteer-password-field input { padding-inline-end: 48px; }
+  .volunteer-password-field button { position: absolute; inset: 2px 3px 2px auto; width: 42px; padding: 0; display: grid; place-items: center; color: #0c4b3b; background: transparent; }
+  .volunteer-password-field button .eye-slash { display: none; }
+  .volunteer-password-field button[aria-pressed="true"] .eye-slash { display: block; }
+</style>
+<script defer src="volunteer-portal.js"></script>
+</head>
+<body>
+<header><strong>Sarvahit Charitable Trust</strong><a href="index.html#volunteer-window">Volunteer Registration</a></header>
+<main>
+<p id="status" role="status"></p>
+<form class="auth login-card" id="login">
+  <a class="auth-close" href="index.html#volunteer-window" aria-label="Close volunteer login">&times;</a>
+  <h1>Volunteer Login</h1>
+  <label>Email ID <input name="email" type="email" required autocomplete="username"></label>
+  <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
+  <button type="submit">Login</button>
+  <button type="button" class="recovery-link" id="open-volunteer-recovery">Forgot Password?</button>
+</form>
+<form class="auth" id="setup" hidden>
+  <button type="button" class="auth-close" data-back-to-login aria-label="Close password setup">&times;</button>
+  <h1>Set Your Password</h1>
+  <label>New password <input name="password" type="password" minlength="12" required autocomplete="new-password"></label>
+  <label>Confirm new password <input name="confirm" type="password" minlength="12" required autocomplete="new-password"></label>
+  <button>Set Password</button>
+</form>
+<form class="auth" id="volunteer-recovery" hidden>
+  <button type="button" class="auth-close" data-back-to-login aria-label="Close password reset">&times;</button>
+  <h1>Forgot Password?</h1>
+  <label>Email ID <input name="email" type="email" required autocomplete="username"></label>
+  <button type="submit">Send Reset Link</button>
+  <button type="button" class="recovery-link" data-back-to-login>Back to Login</button>
+</form>
+<div id="dashboard" hidden>
+  <h1>Volunteer Dashboard</h1><p id="welcome"></p>
+  <button id="logout" type="button">Sign out</button>
+  <nav id="tabs" aria-label="Volunteer dashboard"></nav>
+  <section id="profile"><h2>My Profile</h2><img class="photo" data-volunteer-photo alt="Volunteer profile photo" hidden><dl id="profile-details"></dl></section>
+  <section id="digital-id" hidden><h2>Digital ID Card</h2><div class="id-card">
+    <img class="photo" data-volunteer-photo alt="Volunteer ID photo" hidden>
+    <h3 id="id-name"></h3><p id="id-code"></p><p id="id-date"></p><p id="id-phone"></p>
+    <img class="logo" src="assets/SarvahitCharitableTrust_Logo.png" alt=""><strong>Sarvahit Charitable Trust</strong>
+  </div></section>
+  <section id="event" hidden><h2>Upcoming Events</h2><div data-records></div></section>
+  <section id="attendance" hidden><h2>Attendance</h2><div data-records></div></section>
+  <section id="service" hidden><h2>Service History</h2><div data-records></div></section>
+  <section id="certificate" hidden><h2>Certificates</h2><div data-records></div></section>
+  <section id="hours" hidden><h2>Service Hours</h2><div id="hour-totals"></div></section>
+  <section id="notification" hidden><h2>Notifications</h2><div data-records></div></section>
+  <section id="settings" hidden><h2>Account Settings</h2>
+    <form id="change-password"><h3>Change Password</h3>
+      <label>New password <input type="password" name="password" minlength="12" required autocomplete="new-password"></label>
+      <label>Confirm new password <input type="password" name="confirm" minlength="12" required autocomplete="new-password"></label>
+      <button>Change Password</button>
+    </form>
+    <form id="profile-change"><h3>Request Profile Changes</h3>
+      <label>New mobile number <input name="phone" inputmode="numeric" type="tel" pattern="[0-9]{10}" maxlength="10" autocomplete="tel"></label>
+      <label>New photo <input name="photo" type="file" accept="image/jpeg,image/png"></label>
+      <button>Send for Admin Approval</button>
+    </form>
+    <p id="change-status"></p>
+  </section>
+</div>
+</main>
+</body>
+</html>

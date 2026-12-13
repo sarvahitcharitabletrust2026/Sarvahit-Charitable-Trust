@@ -352,7 +352,7 @@
     #partner-location-status:empty { display: none; }
     .partner-location { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }
     .partner-table-logo { width: 62px; height: 54px; object-fit: contain; }
-    #partner-document[hidden], #open-finance-ledger[hidden], #dashboard:not([data-role="admin"]) [data-delete-volunteer] { display: none; }
+    #partner-document[hidden], #open-finance-ledger[hidden], #dashboard:not([data-role="admin"]) [data-delete-volunteer], #dashboard:not([data-role="admin"]) :is(#volunteer-portal-admin, #open-volunteer-portal-admin) { display: none; }
     .recovery-link, #recovery-dialog .recovery-back { background: transparent; border: 0; color: #0c4b3b; padding: 0; font: inherit; text-decoration: underline; cursor: pointer; }
     #recovery-login-status:empty { display: none; }
     #recovery-login-status { color: var(--green-dark); }
@@ -523,8 +523,8 @@
     #partner-admin-list .partner-action-publish { background:#dceefa; color:#1c5478; border-color:#a8ccdf; }
     #partner-admin-list .partner-action-reject { background:#ffe8d9; color:#8d391a; border-color:#e5baa7; }
     #partner-admin-list .partner-delete-action { background:#fae4e4; color:#8b2525; border-color:#e4b3b3; }
-    :is(#finance-entry-dialog, #cash-donation-dialog) { padding: 0; background: #f0f6f2; max-height: min(90vh, 800px); }
-    :is(#finance-entry-dialog, #cash-donation-dialog)[open] { display: flex; flex-direction: column; overflow: hidden; }
+    :is(#finance-entry-dialog, #cash-donation-dialog, #volunteer-portal-admin) { padding: 0; background: #f0f6f2; max-height: min(90vh, 800px); }
+    :is(#finance-entry-dialog, #cash-donation-dialog, #volunteer-portal-admin)[open] { display: flex; flex-direction: column; overflow: hidden; }
     .finance-dialog > .financial-document-header { flex: 0 0 auto; }
     .finance-dialog > .financial-document-header h2 { color: #fff; }
     .finance-dialog-body { min-height: 0; padding: 20px; overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
@@ -625,6 +625,19 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
 @media(forced-colors:active){body input:is([type=checkbox],[type=radio]){appearance:auto}}
 </style>
 <link rel="stylesheet" href="legal-compliance.css">
+<style>
+  #volunteer-portal-admin { width: min(780px, calc(100% - 24px)); }
+  .volunteer-portal-admin-body { padding: clamp(14px, 3vw, 24px); }
+  .volunteer-record-actions { display: flex; justify-content: flex-end; margin-top: 14px; }
+  #volunteer-panel .volunteer-registration-table { min-width: 800px; }
+  .volunteer-registration-table th:nth-child(1) { width: 32%; }
+  .volunteer-registration-table th:nth-child(2) { width: 14%; }
+  .volunteer-registration-table th:nth-child(3) { width: 17%; }
+  .volunteer-registration-table th:nth-child(4) { width: 37%; }
+  .volunteer-registration-table .entry-name { max-width: 100%; text-align: left; }
+  .volunteer-row-actions .btn { white-space: nowrap; }
+  .volunteer-row-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
+</style>
 </head>
 <body>
   <header class="admin-header">
@@ -634,7 +647,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         <img class="admin-logo" src="https://drive.google.com/thumbnail?id=1I_lCkSE4CkeuXxuXMg8KVJZI_jCKUKDu&amp;sz=w512" alt="Sarvahit Charitable Trust logo" onerror="this.onerror=null;this.src='assets/SarvahitCharitableTrust_Logo.png'" />
         <span>Sarvahit Charitable Trust Admin | sarvahitcharitabletrust2026@gmail.com</span>
       </strong>
-      <div class="topbar-actions"><button class="btn btn-light" type="button" id="admin-refresh" hidden data-portal-action="refresh">Refresh</button><button class="btn btn-light" type="button" id="admin-logout" hidden>Sign out</button><a class="btn btn-light" href="index.html">Back to Website</a></div>
+      <div class="topbar-actions"><button class="btn btn-light" type="button" id="admin-refresh" hidden>Refresh</button><button class="btn btn-light" type="button" id="admin-logout" hidden>Sign out</button><a class="btn btn-light" href="index.html">Back to Website</a></div>
     </div>
   </div>
     <p class="portal-identity" id="portal-identity" aria-live="polite" hidden></p>
@@ -2422,8 +2435,34 @@ for (const tab of Object.keys(tabs)) {
           <div class="dashboard-section-intro"><p>Click a name to view volunteer details. Excel exports the selected State and City.</p></div>
           <div class="panel-dashboard-summary legal-ui"><div class="stats" id="volunteer-dashboard-summary" aria-live="polite"></div></div>
           <div class="dashboard-panel-content" id="volunteer-details">
-            <div class="volunteer-tools"><div class="dashboard-panel-actions"><div class="volunteer-filters"><select id="volunteer-filter-state" aria-label="Filter volunteers by State"><option value="">All States</option></select><select id="volunteer-filter-city" aria-label="Filter volunteers by City"><option value="">All Cities</option></select></div><button class="btn btn-primary" type="button" id="export-volunteers" data-portal-action="download excel">Download Excel</button><button class="btn btn-primary" type="button" id="refresh-volunteers" data-portal-action="refresh">Refresh</button></div></div>
+            <div class="volunteer-tools"><div class="dashboard-panel-actions"><div class="volunteer-filters"><select id="volunteer-filter-state" aria-label="Filter volunteers by State"><option value="">All States</option></select><select id="volunteer-filter-city" aria-label="Filter volunteers by City"><option value="">All Cities</option></select></div><button class="btn btn-primary" type="button" id="open-volunteer-portal-admin" aria-haspopup="dialog" aria-controls="volunteer-portal-admin" hidden>Volunteer Portal Management</button><button class="btn btn-primary" type="button" id="export-volunteers" data-portal-action="download excel">Download Excel</button><button class="btn btn-primary" type="button" id="refresh-volunteers" data-portal-action="refresh">Refresh</button></div></div>
             <div class="volunteer-list" id="volunteer-list"></div>
+<dialog class="entry-dialog finance-dialog" id="volunteer-portal-admin" aria-labelledby="volunteer-portal-admin-title">
+  <div class="financial-document-header">
+    <h2 id="volunteer-portal-admin-title">Volunteer Portal Management</h2>
+    <form method="dialog"><button class="entry-dialog-close" aria-label="Close volunteer portal management">&times;</button></form>
+  </div>
+  <div class="finance-dialog-body volunteer-portal-admin-body">
+    <form id="volunteer-activity-form">
+      <div class="form-grid">
+        <label>Record type <select name="kind" required>
+          <option value="event">Upcoming Event</option><option value="attendance">Attendance</option>
+          <option value="service">Service History and Hours</option><option value="certificate">Certificate</option>
+          <option value="notification">Notification</option>
+        </select></label>
+        <label>Volunteer <select name="volunteer_id"></select></label>
+        <label>Title <input name="title" maxlength="160" required></label>
+        <label>Date <input name="activity_date" type="date" required></label>
+        <label hidden>Service Hours <input name="hours" type="number" min="0" max="24" step=".01"></label>
+        <label hidden>Certificate PDF <input name="file" type="file" accept="application/pdf"></label>
+        <label class="full">Details <textarea name="details" maxlength="3000"></textarea></label>
+      </div>
+      <div class="volunteer-record-actions"><button type="submit" class="btn btn-primary">Save Record</button></div>
+    </form>
+    <h3>Profile Change Requests</h3>
+    <div id="volunteer-profile-requests"></div>
+  </div>
+</dialog>
           </div>
         </section>
 
@@ -2842,7 +2881,7 @@ for (const tab of Object.keys(tabs)) {
     const PAYMENT_BUCKET = "payment-screenshots";
     const FINANCE_BUCKET = "trust-finance-private";
     const FINANCE_TABLE = "trust_financial_entries";
-    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbzrE483nsCIyPJ1_E3oPkEkXTEAcCiDJU9H-2153ICGDS5jqA9PUDKBUpIKtmLID6s/exec";
+    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbzufxsyQfMn-g7n6Rq3HwkCJ654fo4PmVCtvByzF_gPI5AbHyi_2PmhKQm6swjIEbHL/exec";
     let adminAccessToken = sessionStorage.getItem("trustAdminAccessToken") || "";
     let portalRole = "";
     let portalIdentity = null;
@@ -4660,6 +4699,151 @@ for (const tab of Object.keys(tabs)) {
       if (options.includes(previous)) select.value = previous;
     }
 
+    const volunteerAdminPanel = document.getElementById("volunteer-portal-admin");
+    const volunteerPortalAdminButton = document.getElementById("open-volunteer-portal-admin");
+    volunteerPortalAdminButton.addEventListener("click", () => {
+      if (canDeleteVolunteers() && !volunteerAdminPanel.open) volunteerAdminPanel.showModal();
+    });
+    const volunteerActivityForm = document.getElementById("volunteer-activity-form");
+
+    function syncVolunteerActivityFields() {
+      const kind = volunteerActivityForm.elements.kind.value;
+      const volunteer = volunteerActivityForm.elements.volunteer_id;
+      volunteer.disabled = kind === "event";
+      volunteer.required = !["event", "notification"].includes(kind);
+      for (const [name, visible] of [["hours", kind === "service"], ["file", kind === "certificate"]]) {
+        const field = volunteerActivityForm.elements[name];
+        field.closest("label").hidden = !visible;
+        field.disabled = !visible;
+        field.required = visible;
+      }
+    }
+    volunteerActivityForm.elements.kind.addEventListener("change", syncVolunteerActivityFields);
+    syncVolunteerActivityFields();
+
+    async function loadVolunteerPortalAdmin(volunteers) {
+      const accounts = new Map();
+      if (!canDeleteVolunteers()) return accounts;
+      const token = adminAccessToken;
+      for (let offset = 0; ; offset += 100) {
+        const rows = await supabaseRequest("volunteer_portal_accounts?select=volunteer_id,setup_sent_at,disabled_at&order=volunteer_id&limit=100&offset=" + offset);
+        for (const row of rows) accounts.set(row.volunteer_id, row);
+        if (rows.length < 100) break;
+      }
+      const requests = [];
+      for (let offset = 0; ; offset += 100) {
+        const rows = await supabaseRequest("volunteer_profile_requests?status=eq.pending&select=id,volunteer_id,phone,photo_id&order=requested_at.asc,id.asc&limit=100&offset=" + offset);
+        requests.push(...rows);
+        if (rows.length < 100) break;
+      }
+      if (token !== adminAccessToken) return accounts;
+      const select = volunteerActivityForm.elements.volunteer_id;
+      const previous = select.value;
+      select.replaceChildren(new Option("All Volunteers (notifications only)", ""));
+      for (const volunteer of volunteers.filter((row) => accounts.has(row.id))) {
+        select.append(new Option(volunteer.name + (volunteer.volunteerId ? " · " + volunteer.volunteerId : ""), volunteer.id));
+      }
+      if ([...select.options].some((option) => option.value === previous)) select.value = previous;
+      const names = new Map(volunteers.map((row) => [row.id, row.name]));
+      const list = document.getElementById("volunteer-profile-requests");
+      list.replaceChildren();
+      if (!requests.length) list.textContent = "No pending profile changes.";
+      for (const row of requests) {
+        const entry = document.createElement("p");
+        entry.append(document.createTextNode((names.get(row.volunteer_id) || "Volunteer") + (row.phone ? " · Mobile: " + row.phone : "") + " "));
+        if (row.photo_id) {
+          const photo = document.createElement("a");
+          photo.href = "https://drive.google.com/open?id=" + encodeURIComponent(row.photo_id);
+          photo.rel = "noopener noreferrer";
+          photo.target = "_blank";
+          photo.textContent = "View proposed photo";
+          entry.append(photo, " ");
+        }
+        for (const [label, approved, style] of [["Approve", true, "primary"], ["Reject", false, "danger"]]) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "btn btn-" + style;
+          button.textContent = label;
+          button.addEventListener("click", () => runAdminAction(button, async () => {
+            await supabaseRequest("rpc/volunteer_decide_profile_change", {
+              method: "POST", body: JSON.stringify({ p_id: row.id, p_approve: approved })
+            });
+            await renderVolunteers();
+          }, approved ? "Profile updated." : "Profile change rejected."));
+          entry.append(button, " ");
+        }
+        list.append(entry);
+      }
+      volunteerPortalAdminButton.hidden = false;
+      return accounts;
+    }
+
+    function volunteerPortalStatus(volunteer, account) {
+      if (!canDeleteVolunteers()) return volunteer.status === "Verified" ? "Verified" : "Pending";
+      if (!account) return "Pending approval";
+      if (account.disabled_at) return "Login disabled";
+      return account.setup_sent_at ? "Approved" : "Setup email pending";
+    }
+
+    function volunteerApprovalAction(volunteer, account) {
+      if (account?.disabled_at) return '<button class="btn btn-primary" type="button" data-enable-volunteer="' + escapeHtml(volunteer.id) + '">Enable Login</button> ';
+      if (account?.setup_sent_at) return '<button class="btn btn-light" type="button" data-resend-volunteer="' + escapeHtml(volunteer.id) + '">Resend Setup Link</button> ' +
+        '<button class="btn btn-danger" type="button" data-disable-volunteer="' + escapeHtml(volunteer.id) + '">Disable Login</button> ';
+      return '<button class="btn btn-primary" type="button" data-approve-volunteer="' +
+        escapeHtml(volunteer.id) + '">' + (account ? "Retry setup email" : "Approve & Send Setup Email") + '</button> ';
+    }
+
+    document.getElementById("volunteer-list").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-approve-volunteer], [data-resend-volunteer], [data-enable-volunteer], [data-disable-volunteer]");
+      if (!button || !canDeleteVolunteers()) return;
+      const toggleId = button.dataset.enableVolunteer || button.dataset.disableVolunteer;
+      if (toggleId) {
+        const enabled = Boolean(button.dataset.enableVolunteer);
+        runAdminAction(button, async () => {
+          await supabaseRequest("rpc/volunteer_set_login_enabled", { method: "POST", body: JSON.stringify({ p_volunteer_id: toggleId, p_enabled: enabled }) });
+          await renderVolunteers();
+        }, enabled ? "Volunteer login enabled." : "Volunteer login disabled.");
+        return;
+      }
+      runAdminAction(button, async () => {
+        await sendFinanceDriveUpload({
+          type: "volunteer_approve", accessToken: adminAccessToken,
+          volunteerId: button.dataset.approveVolunteer || button.dataset.resendVolunteer, resend: Boolean(button.dataset.resendVolunteer)
+        });
+        await renderVolunteers();
+      }, button.dataset.resendVolunteer ? "Password setup link sent." : "Volunteer approved and password setup email sent.");
+    });
+
+    volunteerActivityForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!canDeleteVolunteers()) return;
+      const data = Object.fromEntries(new FormData(volunteerActivityForm));
+      runAdminAction(event.submitter, async () => {
+        const title = data.title.trim();
+        if (!title) throw new Error("Enter a record title.");
+        if (data.kind === "certificate") {
+          if (!data.file?.size || data.file.size > 5 * 1024 * 1024) throw new Error("Choose a PDF up to 5 MB.");
+          const base64 = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result.split(",")[1]);
+            reader.onerror = () => reject(new Error("Could not read the certificate."));
+            reader.readAsDataURL(data.file);
+          });
+          await sendFinanceDriveUpload({
+            type: "volunteer_certificate", accessToken: adminAccessToken, volunteerId: data.volunteer_id,
+            title, date: data.activity_date, details: data.details, file: { mimeType: data.file.type, base64 }
+          });
+        } else {
+          await supabaseRequest("volunteer_portal_activity", { method: "POST", body: JSON.stringify({
+            kind: data.kind, volunteer_id: data.kind === "event" ? null : data.volunteer_id || null,
+            title, activity_date: data.activity_date, details: data.details.trim(), hours: Number(data.hours || 0)
+          }) });
+        }
+        volunteerActivityForm.reset();
+        syncVolunteerActivityFields();
+      }, "Volunteer record saved.");
+    });
+
     async function renderVolunteers() {
       const list = document.getElementById("volunteer-list");
       const version = ++volunteerRenderVersion;
@@ -4668,6 +4852,9 @@ for (const tab of Object.keys(tabs)) {
       try {
         const volunteers = await loadVolunteers();
         if (version !== volunteerRenderVersion || token !== adminAccessToken) return;
+        volunteerPortalAdminButton.hidden = true;
+        const portalAccounts = await loadVolunteerPortalAdmin(volunteers);
+        if (version !== volunteerRenderVersion || token !== adminAccessToken) return;
         renderPanelSummary("volunteer-dashboard-summary", [
           ["Male", volunteers.filter(volunteer => String(volunteer.gender || "").trim().toLowerCase() === "male").length],
           ["Female", volunteers.filter(volunteer => String(volunteer.gender || "").trim().toLowerCase() === "female").length]
@@ -4675,14 +4862,17 @@ for (const tab of Object.keys(tabs)) {
         populateVolunteerFilter(volunteerState, "All States", volunteers.map(volunteer => volunteer.state));
         populateVolunteerFilter(volunteerCity, "All Cities", volunteers.filter(volunteerMatchesState).map(volunteer => volunteer.city));
         const rows = filterVolunteers(volunteers);
-        list.innerHTML = `<table class="volunteer-table">
-          <thead><tr><th scope="col">Name</th><th scope="col">City</th><th scope="col">Action</th></tr></thead>
-          <tbody>${rows.length ? rows.map(volunteer => `<tr>
-            <td><button class="entry-name" type="button" data-open-volunteer="${escapeHtml(volunteer.id)}">${escapeHtml(volunteer.name)}${volunteer.volunteerId ? " (" + escapeHtml(volunteer.volunteerId) + ")" : ""}</button>
-              ${canDeleteVolunteers() && volunteer.status === "Pending verification" ? '<small class="volunteer-pending">Pending verification</small>' : ''}</td>
+        list.innerHTML = `<table class="volunteer-table volunteer-registration-table">
+          <thead><tr><th scope="col">Name</th><th scope="col">City</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+          <tbody>${rows.length ? rows.map(volunteer => {
+            const account = portalAccounts.get(volunteer.id);
+            const status = volunteerPortalStatus(volunteer, account);
+            return `<tr>
+            <td><button class="entry-name" type="button" data-open-volunteer="${escapeHtml(volunteer.id)}">${escapeHtml(volunteer.name)}${volunteer.volunteerId ? " (" + escapeHtml(volunteer.volunteerId) + ")" : ""}</button></td>
             <td>${escapeHtml(volunteer.city || "-")}</td>
-            <td>${canDeleteVolunteers() ? `<button class="btn btn-danger" type="button" data-delete-volunteer="${escapeHtml(volunteer.id)}" data-portal-action="delete">Delete</button>` : volunteer.status === "Verified" ? '<span class="volunteer-verified">Verified</span>' : '<span class="volunteer-pending">Pending</span>'}</td>
-          </tr>`).join("") : '<tr><td colspan="3">No volunteers match the selected filters.</td></tr>'}</tbody></table>`;
+            <td><span class="${status === "Approved" || status === "Verified" ? "volunteer-verified" : "volunteer-pending"}">${status}</span></td>
+            <td><div class="volunteer-row-actions">${canDeleteVolunteers() ? volunteerApprovalAction(volunteer, account) + `<button class="btn btn-danger" type="button" data-delete-volunteer="${escapeHtml(volunteer.id)}" data-portal-action="delete">Delete</button>` : "—"}</div></td>
+          </tr>`; }).join("") : '<tr><td colspan="4">No volunteers match the selected filters.</td></tr>'}</tbody></table>`;
       } catch (error) {
         if (version === volunteerRenderVersion && token === adminAccessToken) {
           list.innerHTML = "<p>Could not load volunteer data. Check the Supabase migration and refresh.</p>";

@@ -27,3 +27,11 @@ Deploy and test against your production Google account and configured Trust chan
 ## New volunteer ID sequence and birthday template
 
 Run the Volunteer IDs for new registrations section at the end of supabase-all-in-one.sql. New IDs start at SCT_001. Existing IDs stay valid. Redeploy google-drive-upload.gs to activate the birthday template. The existing daily trigger continues sending the day before each birthday.
+
+## Volunteer approval, login and dashboard
+
+1. In Supabase, apply **supabase-all-in-one.sql** for a full setup. If the existing site already has the earlier volunteer registration migration, run only the final **Volunteer portal approval, account access, activity and profile changes** section, from its BEGIN through COMMIT. Keep the Email auth provider enabled and add the deployed volunteer portal URL to the Supabase Auth redirect allowlist.
+2. Update the existing Drive upload Apps Script with **google-drive-upload.gs** and publish a new deployment version using its current URL. Keep the existing SUPABASE_SERVICE_ROLE_KEY in Script Properties. Set VOLUNTEER_CERTIFICATE_FOLDER_ID to a private Drive folder owned by or writable by the script owner. Keep the existing volunteer passport photo folder private. The script owner must be authorized to send email.
+3. Deploy **index.html**, **admin.html**, **volunteer-portal.html** and **volunteer-portal.js** together to Vercel after the database and Apps Script updates. If the site uses a different production domain, set VOLUNTEER_PORTAL_URL in Apps Script to the deployed portal URL before publishing.
+4. Test with a volunteer mailbox controlled by the Trust. Submit the existing registration form with a photo, approve it in Admin → Volunteer Data, open the password setup email and sign in. Confirm another volunteer cannot see this volunteer's records or Drive files. In Volunteer Portal Management, publish a shared event and notification, record attendance and service hours, issue a PDF, and approve a mobile or photo change.
+5. Existing registrations retain their volunteer IDs and need Admin approval to use the new portal. Admin can resend a setup link or disable portal access from the volunteer row.
