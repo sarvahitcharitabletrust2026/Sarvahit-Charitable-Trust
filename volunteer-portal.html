@@ -87,9 +87,6 @@
     #dashboard #tabs button { padding: 7px; font-size: 14px; line-height: 1.25; }
     #volunteer-dashboard-content dl { grid-template-columns: minmax(0, 1fr); }
   }
-  #profile-details { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 16px; margin: 0; }
-  #profile-details div { min-width: 0; }
-  #profile-details dd { overflow-wrap: anywhere; }
   #volunteer-dashboard-content:has(#digital-id:not([hidden])) { overflow: hidden; }
   #digital-id { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 12px; }
   .digital-id-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
@@ -97,13 +94,6 @@
   #digital-id-sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); gap: 10px; align-items: stretch; }
   #digital-id-sides figure { width: auto; min-width: 0; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); text-align: center; }
   #digital-id-sides canvas { width: 100%; height: 100%; min-height: 0; object-fit: contain; border: 0; border-radius: 0; }
-  @media (max-width: 760px) { #profile-details { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 420px) { #profile-details { grid-template-columns: minmax(0, 1fr); } }
-  .profile-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-  .profile-heading h2 { margin: 0; }
-  #profile-details { gap: 16px 20px; }
-  #profile-details dt { color: var(--ink); }
-  #profile-details dd { margin: 3px 0 0; }
   .record-year-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
   .record-year-filter select { width: auto; min-width: 105px; min-height: 36px; padding: 4px 8px; }
   #volunteer-dashboard-content .record, .service-hours-group {
@@ -113,6 +103,15 @@
   #volunteer-dashboard-content .record p { margin: 6px 0; }
   .service-hours-group h3 { margin: 0 0 8px; }
   .service-hours-group p { margin: 4px 0; }
+  .volunteer-profile-card { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; }
+  .volunteer-profile-card .photo { flex: none; margin-inline-start: auto; }
+  #volunteer-dashboard-content #profile-details {
+    display: block; min-width: 0; flex: 1 1 250px; margin: 0;
+  }
+  #profile-details > div { display: flex; flex-wrap: wrap; gap: 3px 7px; padding: 4px 0; }
+  #profile-details dt { color: var(--ink); font-weight: 800; }
+  #profile-details dt::after { content: ":"; }
+  #profile-details dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
 </style>
 <script defer src="volunteer-id-card.js"></script>
 <script defer src="volunteer-portal.js"></script>
@@ -157,8 +156,11 @@
     <nav id="tabs" aria-label="Volunteer dashboard"></nav>
     <div id="volunteer-dashboard-content">
   <section id="profile" tabindex="-1">
-    <div class="profile-heading"><h2>My Profile</h2><img class="photo" data-volunteer-photo alt="Volunteer profile photo" hidden></div>
-    <dl id="profile-details"></dl>
+    <h2>My Profile</h2>
+    <div class="volunteer-profile-card">
+      <dl id="profile-details"></dl>
+      <img class="photo" data-volunteer-photo alt="Volunteer profile photo" hidden>
+    </div>
   </section>
   <section id="digital-id" tabindex="-1" hidden>
   <div class="digital-id-heading"><h2>Digital ID Card</h2><button type="button" id="download-volunteer-card" disabled>Download PDF</button></div>

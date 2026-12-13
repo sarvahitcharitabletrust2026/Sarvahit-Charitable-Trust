@@ -644,6 +644,34 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
   .volunteer-row-actions [data-disable-volunteer] { background: #ffe7d7; color: #8d391a; border-color: #efbd99; }
 </style>
 <script defer src="volunteer-id-card.js"></script>
+<style>
+  #volunteer-activity-form .form-grid { align-items: start; }
+  .volunteer-picker { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .volunteer-picker legend { margin-bottom: 6px; padding: 0; font-weight: 800; }
+  .volunteer-target-options { max-height: 132px; overflow: auto; padding: 5px 8px; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+  #volunteer-activity-form .volunteer-target-panel label { display: flex; align-items: center; gap: 9px; padding: 4px; }
+  #volunteer-activity-form .volunteer-target-panel input[type="checkbox"] {
+    appearance: none; flex: 0 0 19px; width: 19px; min-height: 19px; height: 19px;
+    margin: 0; padding: 0; display: grid; place-items: center; border: 1px solid #538672; border-radius: 50%; background: #fff;
+  }
+  #volunteer-activity-form .volunteer-target-panel input:checked { background: var(--green-dark); border-color: var(--green-dark); }
+  #volunteer-activity-form .volunteer-target-panel input:checked::after {
+    content: ""; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg);
+  }
+  #volunteer-activity-form .volunteer-target-panel input:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+</style>
+<style>
+  .volunteer-target-dropdown {
+    width: 100%; text-align: start; color: var(--ink); font: inherit; cursor: pointer; min-height: 44px; padding: 9px 32px 9px 10px;
+    position: relative; background: #fff; border: 1px solid var(--line); border-radius: 8px;
+  }
+  .volunteer-target-dropdown::after {
+    content: ""; position: absolute; inset-inline-end: 12px; top: 15px;
+    width: 7px; height: 7px; border: solid var(--green-dark); border-width: 0 2px 2px 0; transform: rotate(45deg);
+  }
+  .volunteer-target-panel { position: fixed; inset: auto; margin: 0; overflow: auto; box-shadow: var(--shadow); border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 4px 8px; }
+  .volunteer-target-panel .volunteer-target-options { border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 4px 0; }
+</style>
 </head>
 <body>
   <header class="admin-header">
@@ -2456,7 +2484,14 @@ for (const tab of Object.keys(tabs)) {
           <option value="service">Service History and Hours</option><option value="certificate">Certificate</option>
           <option value="notification">Notification</option>
         </select></label>
-        <label>Volunteers <select name="volunteer_id" multiple size="4" aria-describedby="volunteer-target-help"></select><small id="volunteer-target-help"></small></label>
+        <fieldset class="volunteer-picker">
+          <legend>Volunteers</legend>
+          <button class="volunteer-target-dropdown" id="volunteer-target-summary" type="button" popovertarget="volunteer-target-dropdown">All Volunteers</button>
+          <div id="volunteer-target-dropdown" class="volunteer-target-panel" popover="auto" role="group" aria-label="Select volunteers">
+              <label><input id="volunteer-target-all" type="checkbox" checked><span>All Volunteers</span></label>
+              <div id="volunteer-target-options" class="volunteer-target-options"></div>
+            </div>
+        </fieldset>
         <label>Title <input name="title" maxlength="160" required></label>
         <label>Date <input name="activity_date" type="date" required></label>
         <label hidden>Service Hours <input name="hours" type="number" min="0" max="24" step=".01"></label>
@@ -2887,7 +2922,7 @@ for (const tab of Object.keys(tabs)) {
     const PAYMENT_BUCKET = "payment-screenshots";
     const FINANCE_BUCKET = "trust-finance-private";
     const FINANCE_TABLE = "trust_financial_entries";
-    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbxjwsIUrD9yAM1RYAz3HyB7MQ3MvREnyZRPKFkxw2l3Crr9NanjJKTG3vhfXbdqAm9U/exec";
+    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbz9l33JTT4f1wCVnHYzpSJa63SKl3R6E0_coeZLVpA7-H3_Bn1eS1bebMgvKB5SNKZk/exec";
     let adminAccessToken = sessionStorage.getItem("trustAdminAccessToken") || "";
     let portalRole = "";
     let portalIdentity = null;
@@ -3197,6 +3232,14 @@ for (const tab of Object.keys(tabs)) {
         document.body.append(frame, form);
         form.submit();
       });
+    }
+    async function deleteEntryWithDrive(entryKind, entryId) {
+      const result = await sendFinanceDriveUpload({ type: "delete_admin_entry", entryKind, entryId, accessToken: adminAccessToken });
+      if (result.storageCleanupPending?.length) {
+        showAdminError("Entry deleted, but Supabase Storage cleanup needs attention: " + result.storageCleanupPending.join(", "));
+        return false;
+      }
+      return true;
     }
     function showTeamAdminMessage(message, isError = false) {
       const element = document.getElementById("team-admin-message");
@@ -3747,10 +3790,11 @@ for (const tab of Object.keys(tabs)) {
       const edit = event.target.closest("[data-edit-partner]"); const remove = event.target.closest("[data-delete-partner]");
       try {
         if (edit) { openPartnerForm(partnerRecords.find((partner) => partner.id === edit.dataset.editPartner)); }
-        if (remove && confirm("Permanently delete this partner or supporter record?")) {
+        if (remove && confirm("Delete this partner or supporter and move its linked Drive files to Trash?")) {
           await runAdminAction(remove, async () => {
-            await supabaseRequest(`${PARTNER_TABLE}?id=eq.${encodeURIComponent(remove.dataset.deletePartner)}`, { method: "DELETE" });
+            const removed = await deleteEntryWithDrive("partner", remove.dataset.deletePartner);
             await loadPartners();
+            return removed;
           }, "Partner removed successfully.");
         }
       } catch (error) { showAdminError(error.message || "Could not save partner."); }
@@ -4732,6 +4776,46 @@ for (const tab of Object.keys(tabs)) {
     });
     const volunteerActivityForm = document.getElementById("volunteer-activity-form");
 
+    const volunteerTargetOptions = document.getElementById("volunteer-target-options");
+    const volunteerTargetAll = document.getElementById("volunteer-target-all");
+    const volunteerTargetDropdown = document.getElementById("volunteer-target-dropdown");
+
+    function updateVolunteerTargetSummary() {
+      const checked = volunteerTargetOptions.querySelectorAll("input:checked").length;
+      volunteerTargetAll.checked = checked === 0;
+      document.getElementById("volunteer-target-summary").textContent =
+        checked ? checked + (checked === 1 ? " Volunteer Selected" : " Volunteers Selected") : "All Volunteers";
+    }
+
+    volunteerTargetOptions.addEventListener("change", updateVolunteerTargetSummary);
+    volunteerTargetAll.addEventListener("change", () => {
+      volunteerTargetOptions.querySelectorAll("input").forEach((input) => { input.checked = false; });
+      updateVolunteerTargetSummary();
+      if (volunteerTargetDropdown.matches(":popover-open")) volunteerTargetDropdown.hidePopover();
+    });
+    function positionVolunteerPicker() {
+      if (!volunteerTargetDropdown.matches(":popover-open")) return;
+      const trigger = document.getElementById("volunteer-target-summary");
+      const rect = trigger.getBoundingClientRect();
+      const viewportHeight = document.documentElement.clientHeight;
+      const below = viewportHeight - rect.bottom - 12;
+      const above = rect.top - 12;
+      const openAbove = below < 180 && above > below;
+      Object.assign(volunteerTargetDropdown.style, {
+        left: rect.left + "px",
+        width: rect.width + "px",
+        top: openAbove ? "auto" : rect.bottom + 5 + "px",
+        bottom: openAbove ? viewportHeight - rect.top + 5 + "px" : "auto",
+        maxHeight: Math.min(230, Math.max(48, openAbove ? above : below)) + "px"
+      });
+    }
+    volunteerTargetDropdown.addEventListener("toggle", positionVolunteerPicker);
+    volunteerAdminPanel.addEventListener("scroll", positionVolunteerPicker, true);
+    window.addEventListener("resize", positionVolunteerPicker);
+    volunteerAdminPanel.addEventListener("close", () => {
+      if (volunteerTargetDropdown.matches(":popover-open")) volunteerTargetDropdown.hidePopover();
+    });
+
     function volunteerActivityToday() {
       const parts = new Intl.DateTimeFormat("en-CA", {timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit"})
         .formatToParts(new Date());
@@ -4741,15 +4825,11 @@ for (const tab of Object.keys(tabs)) {
 
     function syncVolunteerActivityFields() {
       const kind = volunteerActivityForm.elements.kind.value;
-      const volunteer = volunteerActivityForm.elements.volunteer_id;
-      const broadcast = ["event", "notification"].includes(kind);
-      volunteer.required = !broadcast;
+
+
       const date = volunteerActivityForm.elements.activity_date;
       date.min = kind === "event" ? volunteerActivityToday() : "";
       if (date.min && date.value && date.value < date.min) date.value = "";
-      document.getElementById("volunteer-target-help").textContent = broadcast
-        ? "Leave blank for all volunteers, or choose specific volunteers. Use Ctrl/Cmd to select multiple."
-        : "Choose one or more volunteers using Ctrl/Cmd.";
       for (const [name, visible] of [["hours", kind === "service"], ["file", kind === "certificate"]]) {
         const field = volunteerActivityForm.elements[name];
         field.closest("label").hidden = !visible;
@@ -4776,13 +4856,24 @@ for (const tab of Object.keys(tabs)) {
         if (rows.length < 100) break;
       }
       if (token !== adminAccessToken) return accounts;
-      const select = volunteerActivityForm.elements.volunteer_id;
-      const previous = new Set([...select.selectedOptions].map(option => option.value));
-      select.replaceChildren();
+      const choices = document.getElementById("volunteer-target-options");
+      const previous = new Set([...choices.querySelectorAll("input:checked")].map(input => input.value));
+      choices.replaceChildren();
       for (const volunteer of volunteers.filter((row) => accounts.has(row.id))) {
-        select.append(new Option(volunteer.name + (volunteer.volunteerId ? " · " + volunteer.volunteerId : ""), volunteer.id));
+        const label = document.createElement("label");
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.name = "volunteer_id";
+        checkbox.value = volunteer.id;
+        checkbox.defaultChecked = false;
+        checkbox.checked = previous.has(volunteer.id);
+        const name = document.createElement("span");
+        name.textContent = volunteer.name + (volunteer.volunteerId ? " (" + volunteer.volunteerId + ")" : "");
+        label.append(checkbox, name);
+        choices.append(label);
       }
-      for (const option of select.options) option.selected = previous.has(option.value);
+      if (!choices.children.length) choices.textContent = "No approved volunteers yet.";
+      updateVolunteerTargetSummary();
       const names = new Map(volunteers.map((row) => [row.id, row.name]));
       const list = document.getElementById("volunteer-profile-requests");
       list.replaceChildren();
@@ -4883,7 +4974,9 @@ for (const tab of Object.keys(tabs)) {
       if (!canDeleteVolunteers()) return;
       const formData = new FormData(volunteerActivityForm);
       const data = Object.fromEntries(formData);
-      const targets = formData.getAll("volunteer_id");
+      const selected = formData.getAll("volunteer_id");
+      const broadcast = ["event", "notification"].includes(data.kind);
+      const targets = selected.length || broadcast ? selected : Array.from(volunteerTargetOptions.querySelectorAll("input"), (input) => input.value);
       runAdminAction(event.submitter, async () => {
         const title = data.title.trim();
         if (!title) throw new Error("Enter a record title.");
@@ -4908,6 +5001,8 @@ for (const tab of Object.keys(tabs)) {
           }))) });
         }
         volunteerActivityForm.reset();
+        updateVolunteerTargetSummary();
+        if (volunteerTargetDropdown.matches(":popover-open")) volunteerTargetDropdown.hidePopover();
         syncVolunteerActivityFields();
       }, "Volunteer record saved.");
     });
@@ -5238,6 +5333,7 @@ for (const tab of Object.keys(tabs)) {
           ' &middot; ' + escapeHtml(item.category) + '</p></div></div><div class="financial-doc-actions">' +
           (item.archived ? button("restore", "Restore") + button("history", "History") : button("view", "View") + button("download", "Download") +
           (canManagePortal() ? button("edit", "Edit") + button("history", "History") + button("archive", "Archive", "btn-danger") : "")) +
+          (portalRole === "admin" ? button("delete", "Delete", "btn-danger") : "") +
           "</div></article>";
       }).join("") || "<p>No documents found.</p>";
       docList.scrollTop = 0;
@@ -5535,6 +5631,12 @@ for (const tab of Object.keys(tabs)) {
             method: "POST", body: JSON.stringify({ p_document_id: item.id, p_action: action === "view" ? "Viewed" : "Downloaded" })
           });
           addFinancialFileButton(item.title, url, action === "view" ? "Open file" : "Download file");
+        } else if (action === "delete" && portalRole === "admin") {
+          if (confirm("Delete this financial document and move its Drive backup to Trash?")) {
+            const removed = await deleteEntryWithDrive("financial_document", item.id);
+            await loadFinancialDocuments();
+            if (removed) showAdminSuccess("Financial document deleted successfully.");
+          }
         } else if (canManagePortal()) {
           if (action === "edit") await openFinancialDocForm(item);
           if (action === "history") await showFinancialHistory(item);
@@ -5655,10 +5757,11 @@ for (const tab of Object.keys(tabs)) {
         const prompt = entry.workflow_status === "approved" ? "Publish this approved record on the website?" : "Approve and publish this record on the website?";
         if (confirm(prompt)) await runAdminAction(button, () => approveFinanceEntry(entry), "Financial record published successfully.");
       }
-      if (button.dataset.deleteFinance && confirm("Delete this financial record? The audit log will retain its change history.")) {
+      if (button.dataset.deleteFinance && confirm("Delete this financial record and move its linked Drive files to Trash? The audit log will retain its change history.")) {
         await runAdminAction(button, async () => {
-          await supabaseRequest(FINANCE_TABLE + "?id=eq." + encodeURIComponent(entry.id), { method: "DELETE" });
+          const removed = await deleteEntryWithDrive("finance", entry.id);
           await loadFinanceEntries();
+          return removed;
         }, "Financial record deleted successfully.");
       }
     }
@@ -5950,15 +6053,15 @@ for (const tab of Object.keys(tabs)) {
       const source = button.dataset.donationSource;
       const recordKey = (item) => String(item.id || item.certificate_id || item.certificateId || "");
       const record = allDonations.find((item) => recordKey(item) === id && (source === "ledger" ? item.entry_type === "donation" : item.entry_type !== "donation"));
-      if (!record || !confirm("Delete this donation entry from Supabase? This cannot be undone.")) return;
+      if (!record || !confirm("Delete this donation and move its linked Drive files to Trash?")) return;
       const restore = beginAdminAction(button);
+      let removed = true;
       try {
         if (!supabaseEnabled()) {
           const saved = JSON.parse(localStorage.getItem("trustDonations") || "[]");
           localStorage.setItem("trustDonations", JSON.stringify(saved.filter((item) => recordKey(item) !== id)));
         } else {
-          const table = source === "ledger" ? FINANCE_TABLE : SUPABASE_DONATION_TABLE;
-          await supabaseRequest(`${table}?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" });
+          removed = await deleteEntryWithDrive(source === "ledger" ? "finance" : "donation", id);
         }
         await renderDonationReport(true);
         if (supabaseEnabled()) await loadFinanceEntries();
@@ -5966,7 +6069,7 @@ for (const tab of Object.keys(tabs)) {
         showAdminError("Could not delete donation: " + error.message);
         return;
       } finally { restore(); }
-      showAdminSuccess("Donation deleted successfully.");
+      if (removed) showAdminSuccess("Donation deleted successfully.");
     });
     const financePaymentType = document.querySelector('#finance-entry-form [name="payment_method"]');
     const financeReferenceRow = document.getElementById("finance-reference-row");
@@ -6048,11 +6151,9 @@ for (const tab of Object.keys(tabs)) {
         return;
       }
       const button = event.target.closest("[data-delete-volunteer]");
-      if (!button || !canDeleteVolunteers() || !confirm("Delete this volunteer registration?")) return;
+      if (!button || !canDeleteVolunteers() || !confirm("Delete this volunteer registration and move linked photos and certificates to Drive Trash?")) return;
       await runAdminAction(button, async () => {
-        const removed = await supabaseRequest("rpc/trust_delete_volunteer", {
-          method: "POST", body: JSON.stringify({ volunteer_id: button.dataset.deleteVolunteer })
-        });
+        const removed = await deleteEntryWithDrive("volunteer", button.dataset.deleteVolunteer);
         await renderVolunteers();
         return removed;
       }, "Volunteer deleted successfully.");

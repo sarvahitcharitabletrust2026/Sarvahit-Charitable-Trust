@@ -3162,7 +3162,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     // Paste your deployed Google Apps Script Web App URL here.
     // The gallery will show one photo at a time for each work-wise folder.
     const GOOGLE_DRIVE_GALLERY_API_URL = "https://script.google.com/macros/s/AKfycby-g5wS4xmG9Y0zrGXkJIe-dKmI8QkXGGlHbNGp4Gav6QknLYVry0td3KvFm7VeGDGXGQ/exec";
-    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbxjwsIUrD9yAM1RYAz3HyB7MQ3MvREnyZRPKFkxw2l3Crr9NanjJKTG3vhfXbdqAm9U/exec";
+    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbz9l33JTT4f1wCVnHYzpSJa63SKl3R6E0_coeZLVpA7-H3_Bn1eS1bebMgvKB5SNKZk/exec";
     const GOOGLE_DRIVE_TEAM_API_URL = GOOGLE_DRIVE_UPLOAD_URL;
     const volunteerCount = document.getElementById("volunteer-count");
     const impactStrip = document.querySelector(".impact-strip");
@@ -3579,7 +3579,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         });
         passportPhoto = { mimeType: photo.type, base64 };
       }
-      return sendDriveUpload({ type: "volunteer_register", registrationId, volunteer: data, passportPhoto });
+      return sendDriveUpload({ type: "volunteer_register", registrationId, volunteer: data, passportPhoto }, "https://script.google.com/macros/s/AKfycbxjwsIUrD9yAM1RYAz3HyB7MQ3MvREnyZRPKFkxw2l3Crr9NanjJKTG3vhfXbdqAm9U/exec");
     }
 
     async function updateVolunteerCount() {
@@ -4642,7 +4642,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
       loadNotice().catch(() => {});
     }, 20000);
 
-    function sendDriveUpload(payload) {
+    function sendDriveUpload(payload, uploadUrl = GOOGLE_DRIVE_UPLOAD_URL) {
       return new Promise((resolve, reject) => {
         const frame = document.createElement("iframe");
         const form = document.createElement("form");
@@ -4650,7 +4650,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         const requestId = createRequestId();
         payload.requestId = requestId;
         frame.name = name; frame.hidden = true; form.hidden = true;
-        form.method = "POST"; form.action = GOOGLE_DRIVE_UPLOAD_URL; form.target = name;
+        form.method = "POST"; form.action = uploadUrl; form.target = name;
         const input = document.createElement("input");
         input.type = "hidden"; input.name = "uploadPayload"; input.value = JSON.stringify(payload);
         form.appendChild(input);

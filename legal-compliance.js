@@ -307,7 +307,11 @@
         button("Edit", () => edit(row), "legal-edit"),
         button(row.status === "Published" ? "Unpublish" : "Publish", event => changeStatus(event.currentTarget, row, row.status === "Published" ? "Draft" : "Published"), row.status === "Published" ? "legal-unpublish" : "legal-published"),
         button("Delete", event => {
-          if (confirm("Remove this record from the website and portal? The Drive copy will be retained.")) void changeStatus(event.currentTarget, row, "Archived");
+          if (confirm("Delete this legal document and move its Drive copy to Trash?")) void runAdminAction(event.currentTarget, async () => {
+            const removed = await deleteEntryWithDrive("legal", row.id);
+            await load();
+            return removed;
+          }, "Legal document deleted successfully.");
         }, "danger")
       );
       tr.append(badge, node("td", row.expiry || "—"), actions);
