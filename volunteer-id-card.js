@@ -13,23 +13,38 @@ window.createVolunteerIdCard = async function (data, photoSource) {
   ]);
   const width = 420;
   const height = 820;
+  const dividerY = 539;
+  // CR80 portrait dimensions at 20 pixels per millimetre.
+  const sideWidth = 1080;
+  const sideHeight = 1712;
   const green = "#104b3b";
   const gold = "#c8932a";
   const canvas = document.createElement("canvas");
   const inset = 40;
   const gutter = 110;
-  const backX = inset + width + gutter;
-  canvas.width = backX + width + inset;
-  canvas.height = height + inset * 2;
-  canvas.dataset.sideWidth = String(width);
+  const backX = inset + sideWidth + gutter;
+  canvas.width = backX + sideWidth + inset;
+  canvas.height = sideHeight + inset * 2;
+  canvas.dataset.sideWidth = String(sideWidth);
   canvas.dataset.sideInset = String(inset);
   const ctx = canvas.getContext("2d");
   const fill = (color, x, y, w, h) => { ctx.fillStyle = color; ctx.fillRect(x, y, w, h); };
+  let textScale = 1;
   function text(value, x, y, size = 17, color = green, bold = false, align = "left", max = 360) {
+    size *= textScale;
+    const label = String(value ?? "");
+    const horizontalCorrection = (sideHeight / height) / (sideWidth / width);
+    const weight = bold ? "700 " : "400 ";
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(horizontalCorrection, 1);
     ctx.fillStyle = color;
-    ctx.font = (bold ? "700 " : "400 ") + size + "px system-ui";
     ctx.textAlign = align;
-    ctx.fillText(String(value ?? ""), x, y, max);
+    ctx.font = weight + size + "px system-ui";
+    const textWidth = ctx.measureText(label).width * horizontalCorrection;
+    if (textWidth > max) ctx.font = weight + (size * max / textWidth) + "px system-ui";
+    ctx.fillText(label, 0, 0);
+    ctx.restore();
   }
   function paragraph(value, x, y, max = 350) {
     let line = "";
@@ -44,53 +59,84 @@ window.createVolunteerIdCard = async function (data, photoSource) {
     text(line.trim(), x, y, 16);
     return y + 39;
   }
-  function fittedImage(image, x, y, w, h) {
+  function fittedImage(image, x, y, w, h, fillBox = false) {
     if (!image) return;
-    const scale = Math.min(w / image.naturalWidth, h / image.naturalHeight);
-    const iw = image.naturalWidth * scale;
-    const ih = image.naturalHeight * scale;
+    const horizontalScale = sideWidth / width;
+    const verticalScale = sideHeight / height;
+    const widthScale = w * horizontalScale / image.naturalWidth;
+    const heightScale = h * verticalScale / image.naturalHeight;
+    const scale = fillBox ? Math.max(widthScale, heightScale) : Math.min(widthScale, heightScale);
+    const iw = image.naturalWidth * scale / horizontalScale;
+    const ih = image.naturalHeight * scale / verticalScale;
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, fillBox ? 7 : 0);
+    ctx.clip();
     ctx.drawImage(image, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih);
+    ctx.restore();
   }
   fill("#fff", 0, 0, canvas.width, canvas.height);
   const radius = 20;
   function clipSide(x) {
     ctx.save();
     ctx.translate(x, inset);
+    ctx.scale(sideWidth / width, sideHeight / height);
     ctx.beginPath();
     ctx.roundRect(0, 0, width, height, radius);
     ctx.clip();
   }
   clipSide(inset);
+  fill("#ebf5ed", 0, 0, width, height);
+  textScale = 1.2;
   fill(green, 0, 0, width, 162);
-  if (logo) fill("#fff", 179, 20, 62, 62);
-  fittedImage(logo, 182, 23, 56, 56);
-  text("SARVAHIT CHARITABLE TRUST", 210, 113, 21, "#fff", true, "center");
-  text("Working for the Welfare of Everyone", 210, 141, 15, "#e7f4ec", false, "center");
+  if (logo) fill("#fff", 28, 43, 68, 72);
+  fittedImage(logo, 31, 46, 62, 66);
+  text("SARVAHIT", 115, 62, 28, "#fff", true, "left", 277);
+  text("CHARITABLE TRUST", 115, 97, 24, "#fff", true, "left", 277);
+  text("Working for the Welfare of Everyone", 115, 124, 13, "#e7f4ec", false, "left", 277);
   fill(gold, 0, 162, width, 40);
   text("VOLUNTEER IDENTITY CARD", 210, 188, 17, "#fff", true, "center");
-  fill("#e7f2eb", 140, 226, 140, 174);
-  if (photo) fittedImage(photo, 143, 229, 134, 168);
-  else text("Volunteer photo", 210, 318, 16, green, false, "center");
-  text(data.name, 210, 442, 26, green, true, "center");
-  text("Registered Volunteer", 210, 476, 18, green, false, "center");
-  fill("#d9e6df", 28, 503, 364, 1);
+  // Use a 35:45 portrait aperture in physical card coordinates.
+  const photoHeight = 228;
+  const photoWidth = photoHeight * (sideHeight / height) * (35 / 45) / (sideWidth / width);
+  const photoX = (width - photoWidth) / 2;
+  const photoY = 212;
+  fill("#e7f2eb", photoX - 3, photoY - 3, photoWidth + 6, photoHeight + 6);
+  if (photo) fittedImage(photo, photoX, photoY, photoWidth, photoHeight, true);
+  else text("Volunteer photo", width / 2, photoY + photoHeight / 2 + 5, 14, green, false, "center", photoWidth - 12);
+  ctx.strokeStyle = "#54826c";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect(photoX, photoY, photoWidth, photoHeight, 7);
+  ctx.stroke();
+  text(data.name, 210, 477, 26, green, true, "center");
+  text("Registered Volunteer", 210, 507, 18, green, false, "center");
+  fill("#8db19f", 28, dividerY, 364, 2);
   for (const [index, [label, value]] of [["Volunteer ID", data.code], ["Joining date", data.joined], ["Location", data.location]].entries()) {
-    const y = 545 + index * 39;
-    text(label, 29, y, 17);
-    text(value || "—", 391, y, 17, green, true, "right", 220);
+    const y = 566 + index * 58;
+    text(label, 149, y, 15);
+    text(value || "—", 149, y + 23, 18, green, true, "left", 243);
   }
   const qr = volunteerQrMatrix([
     data.name, "Volunteer ID: " + data.code, "Joined: " + data.joined,
     "Location: " + data.location, "Mobile: " + (data.phone || "Not provided"), 
      "Gender: " + (data.gender || "Not provided"), "Registered Volunteer | Sarvahit Charitable Trust"
   ].join("\n"));
-  fill("#fff", 110, 623, 195, 144);
+  const qrModule = 4;
+  const qrSize = (qr.length + 8) * qrModule;
+  ctx.save();
+  const qrCenterY = Math.round(632 * sideHeight / height);
+  ctx.setTransform(1, 0, 0, 1, inset + 72, inset + qrCenterY - qrSize / 2);
+  fill("#fff", 0, 0, qrSize, qrSize);
   qr.forEach((row, y) => row.forEach((dark, x) => {
-    if (dark) fill("#000", 153 + x * 2, 634 + y * 2, 2, 2);
+    if (dark) fill("#000", (x + 4) * qrModule, (y + 4) * qrModule, qrModule, qrModule);
   }));
+  ctx.restore();
 
   ctx.restore();
+  textScale = 1;
   clipSide(backX);
+  fill("#ebf5ed", 0, 0, width, height);
   fill(green, 0, 0, width, 118);
   text("SARVAHIT CHARITABLE TRUST", 210, 49, 21, "#fff", true, "center");
   text("Volunteer Identity & Guidelines", 210, 82, 16, "#e7f4ec", false, "center");
@@ -104,7 +150,7 @@ window.createVolunteerIdCard = async function (data, photoSource) {
     "4. Misuse may result in cancellation of volunteer membership.",
     "5. If found, please contact the Trust."
   ]) y = paragraph(item, 28, y);
-  fill("#d9e6df", 28, 537, 364, 1);
+  fill("#8db19f", 28, dividerY, 364, 2);
   text("Contact Information", 28, 578, 22, green, true);
   text("sarvahitcharitabletrust2026@gmail.com", 28, 614, 16);
   text("sarvahitcharitabletrust.vercel.app", 28, 642, 16);
@@ -122,7 +168,7 @@ window.createVolunteerIdCard = async function (data, photoSource) {
   const halfStroke = ctx.lineWidth / 2;
   for (const x of [inset, backX]) {
     ctx.beginPath();
-    ctx.roundRect(x + halfStroke, inset + halfStroke, width - ctx.lineWidth, height - ctx.lineWidth, radius - halfStroke);
+    ctx.roundRect(x + halfStroke, inset + halfStroke, sideWidth - ctx.lineWidth, sideHeight - ctx.lineWidth, 32 - halfStroke);
     ctx.stroke();
   }
   return canvas;
@@ -134,8 +180,8 @@ window.downloadVolunteerIdPdf = async function (canvas, volunteerCode) {
 
   const pageWidth = 841.89;
   const pageHeight = 595.28;
-  const margin = 22;
-  const scale = Math.min((pageWidth - 2 * margin) / canvas.width, (pageHeight - 2 * margin) / canvas.height);
+  // One card side measures 54 x 85.6 mm when printed at actual size.
+  const scale = (54 * 72 / 25.4) / Number(canvas.dataset.sideWidth);
   const width = canvas.width * scale;
   const height = canvas.height * scale;
   const x = (pageWidth - width) / 2;

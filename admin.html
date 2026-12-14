@@ -354,6 +354,7 @@
     .partner-table-logo { width: 62px; height: 54px; object-fit: contain; }
     #partner-document[hidden], #open-finance-ledger[hidden], #dashboard:not([data-role="admin"]) [data-delete-volunteer], #dashboard:not([data-role="admin"]) :is(#volunteer-portal-admin, #open-volunteer-portal-admin) { display: none; }
     .recovery-link, #recovery-dialog .recovery-back { background: transparent; border: 0; color: #0c4b3b; padding: 0; font: inherit; text-decoration: underline; cursor: pointer; }
+    #login-message:not([hidden]) { display:block; color:#a61b1b; background:#fff1f1; border:1px solid #dc9b9b; border-radius:8px; padding:10px 12px; font-weight:700; overflow-wrap:anywhere; }
     #recovery-login-status:empty { display: none; }
     #recovery-login-status { color: var(--green-dark); }
     #recovery-dialog { width: min(calc(100% - 32px), 460px); padding: clamp(20px, 5vw, 36px); background: #fff; border: 1px solid #d8e4db; border-radius: 16px; color: #17231f; font: 16px/1.5 system-ui, sans-serif; }
@@ -645,7 +646,12 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
 </style>
 <script defer src="volunteer-id-card.js"></script>
 <style>
-  #volunteer-activity-form .form-grid { align-items: start; }
+  :is(#volunteer-activity-form, #workflow-admin-task, #workflow-admin-event) .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start;
+  }
+  @media (max-width:560px) {
+    :is(#volunteer-activity-form, #workflow-admin-task, #workflow-admin-event) .form-grid { grid-template-columns:minmax(0,1fr); }
+  }
   .volunteer-picker { min-width: 0; margin: 0; padding: 0; border: 0; }
   .volunteer-picker legend { margin-bottom: 6px; padding: 0; font-weight: 800; }
   .volunteer-target-options { max-height: 132px; overflow: auto; padding: 5px 8px; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
@@ -685,6 +691,15 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
   .volunteer-workflow-entry { padding:10px 0; border-bottom:1px solid var(--line); overflow-wrap:anywhere; }
   .volunteer-workflow-entry p { margin:4px 0; }
   .volunteer-workflow-actions { display:flex; flex-wrap:wrap; gap:6px; }
+  .workflow-qr-history { margin:14px 0; border:1px solid var(--line); border-radius:10px; background:#f3f8f5; }
+  .workflow-qr-history summary { padding:12px 16px; cursor:pointer; font-weight:700; color:#114b3b; }
+  #workflow-admin-events { max-height:340px; overflow:auto; padding:0 12px 12px; }
+  .workflow-qr-preview { max-width:440px; margin:16px auto; overflow:hidden; border:1px solid #76ac93; border-radius:14px; background:#fff; text-align:center; }
+  .workflow-qr-preview header { padding:16px; background:#114b3b; color:#fff; position:static; }
+  .workflow-qr-preview header h4 { margin:4px 0 0; color:inherit; overflow-wrap:anywhere; }
+  .workflow-qr-preview-body { padding:16px; }
+  .workflow-qr-preview .volunteer-qr-code { width:220px; margin:0 auto 12px; }
+  .workflow-qr-preview .workflow-manual-code { display:inline-block; margin-bottom:12px; padding:6px 12px; border-radius:6px; background:#e6f2e9; color:#114b3b; font-size:1.15rem; overflow-wrap:anywhere; }
   .volunteer-qr-code { display:block; max-width:100%; height:auto; margin:10px 0; image-rendering:pixelated; }
 </style>
 </head>
@@ -723,6 +738,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
                 </button>
               </div>
             </div>
+            <p class="full" id="login-message" role="alert" hidden></p>
             <div class="full">
               <button class="btn btn-primary" type="submit">Login</button>
             </div>
@@ -730,7 +746,6 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         </form>
         <p><button class="recovery-link" type="button" id="open-recovery">Forgot Password?</button></p>
         <p id="recovery-login-status" role="status"></p>
-        <div class="message error" id="login-message">Wrong username or password.</div>
       </section>
 
       <section class="dashboard" id="dashboard">
@@ -2563,13 +2578,17 @@ for (const tab of Object.keys(tabs)) {
                 <h3 id="workflow-qr-heading">QR Attendance</h3>
                 <form id="workflow-admin-event">
                   <div class="form-grid">
-                    <label>Event Name<input name="title" required maxlength="160"></label>
+                    <label class="full">Event Name<input name="title" required maxlength="160"></label>
                     <label>Start Time (IST)<input name="starts_at" type="datetime-local" required></label>
                     <label>Close Time (IST)<input name="closes_at" type="datetime-local" required></label>
                   </div>
                   <div class="campaign-editor-actions"><button class="btn btn-primary" type="submit">Generate Attendance QR</button></div>
                 </form>
-                <div id="workflow-admin-events"></div><div id="workflow-admin-qr"></div>
+                <div id="workflow-admin-qr"></div>
+                <details class="workflow-qr-history">
+                  <summary>QR Code History</summary>
+                  <div id="workflow-admin-events"></div>
+                </details>
                 <div id="workflow-admin-attendance"></div>
               </section>
     <h3>Profile Change Requests</h3>
@@ -2994,7 +3013,7 @@ for (const tab of Object.keys(tabs)) {
     const PAYMENT_BUCKET = "payment-screenshots";
     const FINANCE_BUCKET = "trust-finance-private";
     const FINANCE_TABLE = "trust_financial_entries";
-    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbySs7D4BZdErtiMA1gBKuv3-KhCx9U-Uu6FC9OgSL4OqQsxmPEZ0fYbo7J1W3ebf5ln/exec";
+    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbzpipvkcn-N36MrsWWLUFAl9aUVDrahgGWNXXEoLo9Q7BMjZYcZtU46FGPs-Nz2voBa/exec";
     let adminAccessToken = sessionStorage.getItem("trustAdminAccessToken") || "";
     let portalRole = "";
     let portalIdentity = null;
@@ -3529,12 +3548,73 @@ for (const tab of Object.keys(tabs)) {
       matrix.forEach((row, y) => row.forEach((dark, x) => {
         if (dark) draw.fillRect((x + 4) * 4, (y + 4) * 4, 4, 4);
       }));
-      const code = document.createElement("p");
-      code.textContent = "Manual event code: " + eventRecord.id;
-      const schedule = document.createElement("p");
+      const code = eventRecord.manual_code || eventRecord.id;
       const time = value => new Date(value).toLocaleString("en-IN", {timeZone:"Asia/Kolkata"});
-      schedule.textContent = eventRecord.title + " · " + time(eventRecord.starts_at) + " to " + time(eventRecord.closes_at) + " IST";
-      target.replaceChildren(schedule, canvas, code);
+      const starts = "Start: " + time(eventRecord.starts_at) + " IST";
+      const closes = "Close: " + time(eventRecord.closes_at) + " IST";
+      const preview = document.createElement("article");
+      preview.className = "workflow-qr-preview";
+      preview.innerHTML = `<header><strong>Volunteer Attendance QR</strong><h4>${escapeHtml(eventRecord.title)}</h4></header>
+        <div class="workflow-qr-preview-body">
+          <p>${escapeHtml(starts)}<br>${escapeHtml(closes)}</p>
+          <div data-qr-image></div>
+          <div>Manual event code</div><strong class="workflow-manual-code">${escapeHtml(code)}</strong>
+          <div><button class="btn btn-primary" type="button">Download PDF</button></div>
+        </div>`;
+      preview.querySelector("[data-qr-image]").append(canvas);
+      const download = preview.querySelector("button");
+      download.addEventListener("click", () => runAdminAction(download,
+        () => downloadWorkflowQrPdf(canvas, eventRecord.title, code, starts, closes), "Attendance QR PDF downloaded."));
+      target.replaceChildren(preview);
+      preview.scrollIntoView({block:"nearest"});
+    }
+
+    async function downloadWorkflowQrPdf(qr, title, code, starts, closes) {
+      if (!window.PDFLib) throw new Error("PDF tools could not load. Refresh and try again.");
+      const poster = document.createElement("canvas");
+      poster.width = 1000;
+      poster.height = 1360;
+      const draw = poster.getContext("2d");
+      draw.fillStyle = "#fff";
+      draw.fillRect(0, 0, poster.width, poster.height);
+      draw.fillStyle = "#114b3b";
+      draw.fillRect(0, 0, poster.width, 200);
+      draw.textAlign = "center";
+      draw.fillStyle = "#fff";
+      draw.font = "bold 36px sans-serif";
+      draw.fillText("Sarvahit Charitable Trust", 500, 70);
+      draw.font = "bold 50px sans-serif";
+      draw.fillText("Volunteer Attendance QR", 500, 145);
+      draw.fillStyle = "#114b3b";
+      draw.font = "bold 38px sans-serif";
+      const lines = [];
+      let line = "";
+      for (const character of title) {
+        if (draw.measureText(line + character).width > 880) { lines.push(line.trim()); line = ""; }
+        line += character;
+      }
+      lines.push(line.trim());
+      lines.forEach((text, index) => draw.fillText(text, 500, 258 + index * 44));
+      const scheduleTop = 258 + lines.length * 44;
+      draw.font = "30px sans-serif";
+      draw.fillText(starts, 500, scheduleTop);
+      draw.fillText(closes, 500, scheduleTop + 40);
+      draw.imageSmoothingEnabled = false;
+      draw.drawImage(qr, 250, scheduleTop + 62, 500, 500);
+      draw.font = "30px sans-serif";
+      draw.fillText("Manual event code", 500, scheduleTop + 600);
+      draw.font = "bold 38px sans-serif";
+      draw.fillText(code, 500, scheduleTop + 652, 900);
+      const pdf = await window.PDFLib.PDFDocument.create();
+      const page = pdf.addPage([595.28, 841.89]);
+      const image = await pdf.embedPng(poster.toDataURL("image/png"));
+      page.drawImage(image, {x:27.64, y:53.745, width:540, height:734.4});
+      const url = URL.createObjectURL(new Blob([await pdf.save()], {type:"application/pdf"}));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = code + "-Attendance-QR.pdf";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
     function workflowAdminActions(kind, id, options) {
@@ -3573,6 +3653,7 @@ for (const tab of Object.keys(tabs)) {
           <p>${escapeHtml(row.category)} · ${formatCurrency(Number(row.goal))} · ${escapeHtml(row.priority)}</p>
           <p>${escapeHtml(row.description)}</p>
           ${row.proof ? `<p>Document reference: ${escapeHtml(row.proof)}</p>` : ""}
+          ${row.proof_photo_id ? `<p><a class="btn btn-light" href="https://drive.google.com/file/d/${encodeURIComponent(row.proof_photo_id)}/view" target="_blank" rel="noopener noreferrer">View Supporting Photo</a></p>` : ""}
           ${row.remarks ? `<p>Remarks: ${escapeHtml(row.remarks)}</p>` : ""}
           ${row.completion ? `<p>Completion: ${escapeHtml(row.completion)}</p>` : ""}
           <div class="volunteer-workflow-actions">${workflowAdminActions("support", row.id, supportActions[row.status] || [])}</div></article>`).join("") || "<p>No support requests yet.</p>";
@@ -3587,7 +3668,7 @@ for (const tab of Object.keys(tabs)) {
         const eventTime = value => new Date(value).toLocaleString("en-IN", {timeZone:"Asia/Kolkata"});
         document.getElementById("workflow-admin-events").innerHTML = events.map(event => `<article class="volunteer-workflow-entry">
           <strong>${escapeHtml(event.title)}</strong><p>Start: ${escapeHtml(eventTime(event.starts_at))} · Close: ${escapeHtml(eventTime(event.closes_at))} IST</p>
-          <button class="btn btn-light" type="button" data-show-event-qr="${escapeHtml(event.id)}">Show QR</button>
+          <button class="btn btn-light" type="button" data-show-event-qr="${escapeHtml(event.id)}">View / Download QR</button>
         </article>`).join("") || "<p>No QR events yet.</p>";
         renderPanelSummary("campaign-support-summary", [
           ["Support Requests Pending", requests.filter(row => !["Completed","Rejected"].includes(row.status)).length],
@@ -5453,11 +5534,15 @@ for (const tab of Object.keys(tabs)) {
       event.preventDefault();
       const data = Object.fromEntries(new FormData(event.currentTarget).entries());
       const loginMessage = document.getElementById("login-message");
-      loginMessage.style.display = "none";
+      loginMessage.hidden = true;
+      loginMessage.textContent = "";
       try {
         const response = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, { method: "POST", headers: { apikey: SUPABASE_ANON_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ email: data.email, password: data.password }) });
         const auth = await response.json();
-        if (!response.ok || !auth.access_token) throw new Error("Sign-in failed");
+        if (response.status === 429) throw new Error("Too many sign-in attempts. Please wait and try again.");
+        if (auth.error_code === "email_not_confirmed") throw new Error("Verify your email address before signing in.");
+        if ([400, 401].includes(response.status)) throw new Error("Email ID or password is incorrect.");
+        if (!response.ok || !auth.access_token) throw new Error("Sign-in is unavailable. Please try again.");
         adminAccessToken = auth.access_token;
         sessionStorage.setItem("trustAdminAccessToken", adminAccessToken);
         if (auth.refresh_token) sessionStorage.setItem("trustAdminRefreshToken", auth.refresh_token);
@@ -5467,7 +5552,10 @@ for (const tab of Object.keys(tabs)) {
         portalRole = portalIdentity.role;
       } catch (error) {
         adminAccessToken = ""; sessionStorage.removeItem("trustAdminAccessToken"); sessionStorage.removeItem("trustAdminRefreshToken");
-        loginMessage.textContent = error.message || "Could not sign in."; loginMessage.style.display = "block"; return;
+        loginMessage.hidden = false;
+        loginMessage.textContent = error instanceof TypeError ? "Unable to connect. Check your connection and try again." :
+          error instanceof SyntaxError ? "Sign-in is unavailable. Please try again." : error.message || "Could not sign in.";
+        return;
       }
       document.getElementById("login-panel").style.display = "none";
       document.getElementById("dashboard").classList.add("is-visible");

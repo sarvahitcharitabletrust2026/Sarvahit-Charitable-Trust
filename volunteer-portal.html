@@ -40,7 +40,7 @@
   .volunteer-password-field button { position: absolute; inset: 2px 3px 2px auto; width: 42px; padding: 0; display: grid; place-items: center; color: #0c4b3b; background: transparent; }
   .volunteer-password-field button .eye-slash { display: none; }
   .volunteer-password-field button[aria-pressed="true"] .eye-slash { display: block; }
-  .volunteer-dashboard-heading, .volunteer-dashboard-actions { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .volunteer-dashboard-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
   .volunteer-dashboard-heading { flex-wrap:wrap; margin-bottom:18px; }
   .volunteer-dashboard-heading h1 { margin:0; font-family:"Poppins",system-ui,sans-serif; }
   .volunteer-dashboard-heading p { margin:4px 0 0; }
@@ -53,8 +53,10 @@
   .volunteer-topbar { padding: 6px clamp(12px, 3.2vw, 40px) 6px clamp(12px, 1.4vw, 20px); background: var(--green-dark); box-shadow: 0 2px 5px #162f2926; }
   .volunteer-brand { display: flex; align-items:center; gap:9px; line-height:1.2; overflow-wrap:anywhere; }
   .volunteer-brand img { width:38px; height:38px; flex:none; border-radius:7px; object-fit:contain; background:#fff; }
+  .volunteer-topbar-actions { display:flex; flex:none; flex-wrap:wrap; justify-content:flex-end; gap:8px; }
   .volunteer-topbar .btn-light { flex:none; color:var(--green-dark); background:#fff; font-weight:700; }
-  #status:empty { display:none; }
+  #status:empty, .auth-error:empty { display:none; }
+  .auth-error { color:#a61b1b; background:#fff1f1; border:1px solid #dc9b9b; border-radius:8px; padding:10px 12px; font-weight:700; overflow-wrap:anywhere; }
   form#login { max-width:460px; margin:clamp(40px, 7vw, 84px) auto 0; padding:24px; min-height:0; background:var(--panel); border:1px solid var(--line); border-radius:8px; box-shadow:var(--shadow); }
   #login h1 { margin:0 0 12px; font:700 28px/1.5 system-ui,sans-serif; white-space:normal; }
   #login label { color:var(--ink); font-weight:800; }
@@ -112,13 +114,15 @@
   #profile-details dt { color: var(--ink); font-weight: 800; }
   #profile-details dt::after { content: ":"; }
   #profile-details dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
-  .workflow-form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr)); gap:4px 12px; }
+  .workflow-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px 12px; }
   .workflow-full { grid-column:1/-1; }
   form label.workflow-consent { display:flex; align-items:center; gap:8px; }
   form label.workflow-consent input { width:18px; min-height:18px; }
   .workflow-volunteer-list { margin-top:14px; }
   .workflow-volunteer-list .record p { overflow-wrap:anywhere; }
-  #volunteer-dashboard-content { background:#f0f6f2; }
+  #dashboard #tabs, #volunteer-dashboard-content { border-color:#78a18e; }
+  #volunteer-dashboard-content { background:#d8e9e0; }
+  #volunteer-dashboard-content :is(input:not([type=checkbox]),select,textarea) { box-shadow:inset 0 0 0 1px #789f8b36; }
   #volunteer-dashboard-content > section { background:transparent; }
   #volunteer-dashboard-content :is(.record,.service-hours-group,.volunteer-record-surface,.volunteer-profile-card) {
     background:#fff; border:1px solid #82ad98; border-radius:10px; box-shadow:0 3px 10px #16493714;
@@ -128,6 +132,17 @@
   #volunteer-dashboard-content :is(input:not([type=checkbox]),select,textarea) { background:#fbfdfb; border-color:#91b5a3; }
   #volunteer-support-form label { color:var(--ink); font-weight:700; }
   #volunteer-support-form textarea { min-height:100px; resize:vertical; }
+  @media (max-width:560px) { .workflow-form-grid { grid-template-columns:minmax(0,1fr); } }
+  .volunteer-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr)); gap:10px; margin:0 0 16px; }
+  .volunteer-summary div { padding:12px 14px; border:1px solid #82ad98; border-radius:10px; background:#fff; }
+  .volunteer-summary dt { font-weight:700; color:#114b3b; }
+  .volunteer-summary dd { margin:4px 0 0; font-size:1.4rem; font-weight:700; color:#114b3b; }
+  #volunteer-attendance-start { width:min(92vw,440px); padding:0; border:1px solid #82ad98; border-radius:14px; color:var(--ink); }
+  #volunteer-attendance-start::backdrop { background:#14262099; }
+  #volunteer-attendance-start h2 { margin:0; padding:15px 18px; color:#fff; background:#114b3b; }
+  #volunteer-attendance-start form { padding:18px; }
+  #volunteer-attendance-start .workflow-form-actions { gap:8px; }
+  #attendance-start-error:empty { display:none; }
   .workflow-form-actions { display:flex; justify-content:flex-end; margin-top:10px; }
   #volunteer-qr-video { display:block; width:min(100%,420px); max-height:300px; object-fit:contain; margin:10px 0; background:#13241b; border-radius:8px; }
   #volunteer-qr-camera-status:empty { display:none; }
@@ -139,7 +154,10 @@
 <body>
 <header class="volunteer-topbar">
   <strong class="volunteer-brand"><img src="assets/SarvahitCharitableTrust_Logo.png" alt="">Sarvahit Charitable Trust Volunteer Portal</strong>
-  <a class="btn btn-light" href="index.html">Back to Website</a>
+  <div class="volunteer-topbar-actions">
+    <a class="btn btn-light" href="index.html">Back to Website</a>
+    <button class="btn btn-light" id="logout" type="button" hidden>Sign out</button>
+  </div>
 </header>
 <main>
 <p id="status" role="status"></p>
@@ -147,6 +165,7 @@
   <h1>Volunteer Login</h1>
   <label>Email ID <input name="email" type="email" required autocomplete="username"></label>
   <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
+  <p class="auth-error" role="alert" data-auth-error></p>
   <button type="submit">Login</button>
   <button type="button" class="recovery-link" id="open-volunteer-recovery">Forgot Password?</button>
 </form>
@@ -156,22 +175,28 @@
   <p>Use at least 8 characters.</p>
   <label>New password <input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
   <label>Confirm new password <input name="confirm" type="password" minlength="8" required autocomplete="new-password"></label>
+  <p class="auth-error" role="alert" data-auth-error></p>
   <button>Set Password</button>
 </form>
 <form class="auth" id="volunteer-recovery" hidden>
   <button type="button" class="auth-close" data-back-to-login aria-label="Close password reset">&times;</button>
   <h1>Forgot Password?</h1>
   <label>Email ID <input name="email" type="email" required autocomplete="username"></label>
+  <p class="auth-error" role="alert" data-auth-error></p>
   <button type="submit">Send Reset Link</button>
   <button type="button" class="recovery-link" data-back-to-login>Back to Login</button>
 </form>
 <div id="dashboard" hidden>
   <div class="volunteer-dashboard-heading">
     <div><h1>Volunteer Dashboard</h1><p id="welcome"></p></div>
-    <div class="volunteer-dashboard-actions">
-<button id="logout" type="button">Sign out</button>
-    </div>
   </div>
+  <dl class="volunteer-summary" aria-label="Volunteer activity summary">
+    <div><dt>Upcoming Events</dt><dd id="summary-events">0</dd></div>
+    <div><dt>Assigned Tasks</dt><dd id="summary-tasks">&mdash;</dd></div>
+    <div><dt>QR Check-ins</dt><dd id="summary-attendance">&mdash;</dd></div>
+    <div><dt>Service Hours</dt><dd id="summary-hours">0</dd></div>
+    <div><dt>Certificates</dt><dd id="summary-certificates">0</dd></div>
+  </dl>
   <div class="volunteer-dashboard-layout">
     <nav id="tabs" aria-label="Volunteer dashboard"></nav>
     <div id="volunteer-dashboard-content">
@@ -205,7 +230,8 @@
         <label>Estimated Amount (&#8377;)<input name="goal" type="number" min="1" max="9999999999.99" step=".01" required></label>
         <label>Priority<select name="priority"><option>Normal</option><option>Urgent</option></select></label>
         <label class="workflow-full">Requirement / Reason<textarea name="description" required maxlength="2000"></textarea></label>
-        <label class="workflow-full">Supporting Document or Proof Reference<input name="proof" maxlength="500"></label>
+        <label>Supporting Document or Proof Reference<input name="proof" maxlength="500"></label>
+        <label>Supporting Photo (optional)<input type="file" name="proof_photo" accept="image/jpeg,image/png"><small>JPG or PNG, up to 5 MB.</small></label>
       </div>
       <label class="workflow-consent"><input type="checkbox" name="consent" required> I have permission to share this information.</label>
       <div class="workflow-form-actions"><button type="submit">Submit Support Request</button></div>
@@ -229,6 +255,17 @@
       <button type="submit" name="action" value="in">Check In</button>
 
     </form>
+    <dialog id="volunteer-attendance-start" aria-labelledby="attendance-start-title">
+      <h2 id="attendance-start-title">Start Attendance Time</h2>
+      <form id="attendance-start-form">
+        <p>Confirm to start recording your attendance for this event.</p>
+        <p id="attendance-start-error" role="alert"></p>
+        <div class="workflow-form-actions">
+          <button class="btn btn-light" type="button" id="cancel-attendance-start">Cancel</button>
+          <button class="btn btn-primary" type="submit">Start Time</button>
+        </div>
+      </form>
+    </dialog>
     <div id="volunteer-qr-list" class="workflow-volunteer-list" aria-live="polite"></div>
   </section>
   <section id="settings" tabindex="-1" hidden><h2>Account Settings</h2>

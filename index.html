@@ -3224,7 +3224,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     // Paste your deployed Google Apps Script Web App URL here.
     // The gallery will show one photo at a time for each work-wise folder.
     const GOOGLE_DRIVE_GALLERY_API_URL = "https://script.google.com/macros/s/AKfycby-g5wS4xmG9Y0zrGXkJIe-dKmI8QkXGGlHbNGp4Gav6QknLYVry0td3KvFm7VeGDGXGQ/exec";
-    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbySs7D4BZdErtiMA1gBKuv3-KhCx9U-Uu6FC9OgSL4OqQsxmPEZ0fYbo7J1W3ebf5ln/exec";
+    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbzpipvkcn-N36MrsWWLUFAl9aUVDrahgGWNXXEoLo9Q7BMjZYcZtU46FGPs-Nz2voBa/exec";
     const GOOGLE_DRIVE_TEAM_API_URL = GOOGLE_DRIVE_UPLOAD_URL;
     const volunteerCount = document.getElementById("volunteer-count");
     const impactStrip = document.querySelector(".impact-strip");
@@ -4252,7 +4252,9 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     const youtubeActionStatus = document.getElementById("youtube-action-status");
     let activeYoutubeVideoId = "";
 
-    function setYoutubeActionStatus(message) {
+    function setYoutubeActionStatus(message, error = false) {
+      youtubeActionStatus.style.color = error ? "#a61b1b" : "";
+      youtubeActionStatus.style.backgroundColor = error ? "#fff1f1" : "";
       youtubeActionStatus.textContent = message;
       youtubeActionStatus.hidden = !message;
     }
@@ -4260,19 +4262,19 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     function runYoutubeAction(action) {
       const clientId = document.querySelector('meta[name="youtube-actions-client-id"]').content.trim();
       if (!clientId) {
-        setYoutubeActionStatus("Website YouTube authorization is not configured yet.");
+        setYoutubeActionStatus("Website YouTube authorization is not configured yet.", true);
         return;
       }
       const oauth = window.google?.accounts?.oauth2;
       if (!oauth) {
-        setYoutubeActionStatus("Google sign-in is unavailable. Please try again.");
+        setYoutubeActionStatus("Google sign-in is unavailable. Please try again.", true);
         return;
       }
       const videoId = activeYoutubeVideoId;
       if (action === "like" && !/^[\w-]{11}$/.test(videoId)) return;
-      const finish = (message) => {
+      const finish = (message, error = false) => {
         youtubeActionButtons.forEach((button) => { button.disabled = false; });
-        setYoutubeActionStatus(message);
+        setYoutubeActionStatus(message, error);
       };
       youtubeActionButtons.forEach((button) => { button.disabled = true; });
       setYoutubeActionStatus("Waiting for Google authorization…");
@@ -4281,10 +4283,10 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
           client_id: clientId,
           scope: "https://www.googleapis.com/auth/youtube.force-ssl",
           include_granted_scopes: false,
-          error_callback: () => finish("Google authorization was closed or blocked. Please try again."),
+          error_callback: () => finish("Google authorization was closed or blocked. Please try again.", true),
           callback: async (token) => {
             if (token.error || !token.access_token) {
-              finish("Google authorization is required for this action.");
+              finish("Google authorization is required for this action.", true);
               return;
             }
             const subscribe = action === "subscribe";

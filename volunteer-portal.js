@@ -145,6 +145,10 @@ function renderYearFilter(section, rows, render) {
 
 function renderActivity(rows) {
   const today = dateFormat.format(new Date());
+  byId("summary-events").textContent = rows.filter(row => row.kind === "event" && row.activity_date >= today).length;
+  byId("summary-certificates").textContent = rows.filter(row => row.kind === "certificate").length;
+  byId("summary-hours").textContent = rows.filter(row => row.kind === "service")
+    .reduce((total, row) => total + (Number(row.hours) || 0), 0).toLocaleString("en-IN", {maximumFractionDigits:2});
   for (const kind of ["event", "attendance", "service", "certificate", "notification"]) {
     const container = byId(kind).querySelector("[data-records]");
     const items = rows.filter((row) => row.kind === kind && (kind !== "event" || row.activity_date >= today));
@@ -293,6 +297,9 @@ async function loadVolunteerWorkflows() {
   const result = await Promise.allSettled(endpoints.map(endpoint => request("/rest/v1/" + endpoint, undefined, "GET", token)));
   if (!token || token !== accessToken) return;
   const [support, tasks, attendance] = result;
+  byId("summary-tasks").textContent = tasks.status === "fulfilled"
+    ? tasks.value.filter(row => row.status !== "Completed").length : "—";
+  byId("summary-attendance").textContent = attendance.status === "fulfilled" ? attendance.value.length : "—";
   if (support.status === "fulfilled") showVolunteerWorkflow("volunteer-support-list", support.value, (row, item, add) => {
     add("strong", row.title + " · " + row.status);
     add("p", row.description);
@@ -317,9 +324,17 @@ async function loadVolunteerWorkflows() {
 
 onSubmit("volunteer-support-form", async (form, data) => {
   if (!workflowVolunteerId) throw new Error("Sign in to submit a support request.");
-  await request("/rest/v1/volunteer_support_requests", {
-    ...data, volunteer_id: workflowVolunteerId, goal: Number(data.goal), consent: data.consent === "on"
-  });
+  const {proof_photo, ...fields} = data;
+  const record = {...fields, goal: Number(data.goal), consent: data.consent === "on"};
+  if (proof_photo?.size) {
+    if (!["image/jpeg", "image/png"].includes(proof_photo.type)) throw new Error("Choose a JPG or PNG photo.");
+    const photo = await filePayload(proof_photo);
+    const requestId = form.dataset.supportRequestId ||= crypto.randomUUID();
+    await driveRequest("volunteer_support_request_photo", {supportRequestId: requestId, record, photo});
+    delete form.dataset.supportRequestId;
+  } else {
+    await request("/rest/v1/volunteer_support_requests", {...record, volunteer_id: workflowVolunteerId});
+  }
   form.reset();
   await loadVolunteerWorkflows();
   status("Support request submitted.");
@@ -347,13 +362,18 @@ function stopVolunteerQrCamera() {
 function volunteerQrEventCode(raw) {
   const value = String(raw || "").trim();
   const fromLink = value.includes("#") ? new URLSearchParams(value.split("#")[1]).get("attendance") : value;
+  if (/^SCT[0-9]{7}$/i.test(fromLink || "")) return fromLink.toUpperCase();
   if (!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(fromLink || "")) throw new Error("Scan a valid Trust attendance QR or enter its event code.");
   return fromLink.toLowerCase();
 }
 
 async function recordVolunteerQr(raw, checkout) {
   const code = volunteerQrEventCode(raw);
-  await request("/rest/v1/rpc/trust_record_qr_attendance", {p_event: code, p_checkout: checkout});
+  if (code.startsWith("SCT")) {
+    await request("/rest/v1/rpc/trust_record_qr_attendance_code", {p_code: code, p_checkout: checkout});
+  } else {
+    await request("/rest/v1/rpc/trust_record_qr_attendance", {p_event: code, p_checkout: checkout});
+  }
   volunteerQrForm.reset();
   await loadVolunteerWorkflows();
   status(checkout ? "Attendance ended." : "Attendance started.");
@@ -387,12 +407,45 @@ function renderQrAttendance(rows) {
   }
 }
 
+const attendanceStartDialog = byId("volunteer-attendance-start");
+const attendanceStartForm = byId("attendance-start-form");
+const attendanceStartError = byId("attendance-start-error");
+let pendingAttendanceCode = "";
+
+function openAttendanceStart(raw) {
+  pendingAttendanceCode = volunteerQrEventCode(raw);
+  stopVolunteerQrCamera();
+  qrCameraStatus.textContent = "";
+  attendanceStartError.textContent = "";
+  attendanceStartDialog.showModal();
+}
+
+byId("cancel-attendance-start").addEventListener("click", () => attendanceStartDialog.close());
+attendanceStartDialog.addEventListener("cancel", event => {
+  if (attendanceStartForm.querySelector("[type=submit]").disabled) event.preventDefault();
+});
+attendanceStartDialog.addEventListener("close", () => { pendingAttendanceCode = ""; });
+attendanceStartForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  const submit = attendanceStartForm.querySelector("[type=submit]");
+  const cancel = byId("cancel-attendance-start");
+  if (submit.disabled || !pendingAttendanceCode) return;
+  submit.disabled = cancel.disabled = true;
+  attendanceStartError.textContent = "";
+  try {
+    await recordVolunteerQr(pendingAttendanceCode, false);
+    attendanceStartDialog.close();
+  } catch (error) {
+    attendanceStartError.textContent = error.message;
+  } finally {
+    submit.disabled = cancel.disabled = false;
+  }
+});
+
 volunteerQrForm.addEventListener("submit", event => {
   event.preventDefault();
-  stopVolunteerQrCamera();
-  run(event.submitter || volunteerQrForm.querySelector("button"), () =>
-    recordVolunteerQr(volunteerQrForm.elements.code.value, false)
-  );
+  try { openAttendanceStart(volunteerQrForm.elements.code.value); }
+  catch (error) { status(error.message); }
 });
 
 qrStartButton.addEventListener("click", async () => {
@@ -436,10 +489,7 @@ qrStartButton.addEventListener("click", async () => {
         }
         if (session !== qrCameraSession) return;
         if (value) {
-          const code = volunteerQrEventCode(value);
-          stopVolunteerQrCamera();
-          qrCameraStatus.textContent = "";
-          await run(qrStartButton, () => recordVolunteerQr(code, false));
+          openAttendanceStart(value);
           return;
         }
         setTimeout(scan, 160);
@@ -498,8 +548,9 @@ async function loadDashboard() {
   renderActivity(rows);
   await updateChangeStatus();
   byId("login").hidden = byId("setup").hidden = true;
-  byId("dashboard").hidden = false;
+  byId("dashboard").hidden = byId("logout").hidden = false;
   workflowVolunteerId = profile.id;
+  byId("summary-tasks").textContent = byId("summary-attendance").textContent = "—";
   if (initialAttendanceCode) {
     volunteerQrForm.elements.code.value = initialAttendanceCode;
     byId("tabs").querySelector('[data-tab="qr-attendance"]')?.click();
@@ -532,7 +583,18 @@ function onSubmit(id, handler) {
   byId(id).addEventListener("submit", (event) => {
     event.preventDefault();
     const form = event.currentTarget;
-    run(event.submitter || form.querySelector("button"), () => handler(form, Object.fromEntries(new FormData(form))));
+    const button = event.submitter || form.querySelector("button:not([type]), button[type=submit]");
+    const errorBox = form.querySelector("[data-auth-error]");
+    if (errorBox && !button.disabled) errorBox.textContent = "";
+    run(button, async () => {
+      try { await handler(form, Object.fromEntries(new FormData(form))); }
+      catch (error) {
+        if (!errorBox) throw error;
+        status("");
+        errorBox.textContent = error instanceof TypeError ? "Unable to connect. Check your connection and try again." :
+          error instanceof SyntaxError ? "The server returned an unexpected response. Please try again." : error.message;
+      }
+    });
   });
 }
 
@@ -636,5 +698,5 @@ byId("logout").addEventListener("click", () => {
   currentVolunteerCard = undefined;
   downloadVolunteerCard.disabled = true;
   request("/auth/v1/logout", undefined, "POST", token).catch(() => {}).finally(() => location.reload());
-  byId("dashboard").hidden = true;
+  byId("dashboard").hidden = byId("logout").hidden = true;
 });
