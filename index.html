@@ -460,13 +460,14 @@
     }
 
     #about { background: #f7fbf7; }
-    #work { background: #e6f2e9; }
-    #donate { background: #f7fbf7; }
-    #gallery, #partners { background: #e6f2e9; }
-    #blog, #team { background: #f7fbf7; }
+    #work { background: #f7fbf7; }
+    #donate { background: #e6f2e9; }
+    #gallery, #partners { background: #f7fbf7; }
+    #blog, #team { background: #e6f2e9; }
     #team { padding-block: 82px; }
-    #reviews { background: #e6f2e9; padding-block: 82px; }
-    #contact { background: #f7fbf7; }
+    #reviews { background: #f7fbf7; padding-block: 82px; }
+    #campaigns { background: #e6f2e9; }
+    #contact { background: #e6f2e9; }
 
     #team .section-head { max-width: none; margin: 0 0 36px; text-align: left; }
     #team .section-head p { margin-top: 8px; }
@@ -870,7 +871,7 @@
     :is(#partners, #team) .section-head { padding-bottom: 16px; border-bottom: 1px solid #adc8b7; }
     #partners .section-head { position: relative; max-width: none; margin: 0 0 42px; text-align: left; }
     #partners .section-head::before { content: "WITH US"; display: block; margin-bottom: 8px; color: var(--green); font-size: 12px; font-weight: 800; letter-spacing: .14em; }
-    :is(#about, #work, #gallery, #blog, #team, #partners, #reviews, #contact) .section-head h2,
+    :is(#about, #work, #gallery, #blog, #team, #partners, #reviews, #campaigns, #contact) .section-head h2,
     #reviews .sct-head h2,
     #team .section-head p {
       color: var(--green-dark);
@@ -880,7 +881,7 @@
     [data-partner-directory][hidden] { display: none; }
     .partners-toolbar { display: flex; justify-content: flex-end; margin-block: 12px; }
     .partner-group {
-      --partner-group-surface: #f6fbf7;
+      --partner-group-surface: #e6f2eb;
       position: relative;
       isolation: isolate;
       margin-top: 20px;
@@ -2394,6 +2395,52 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     box-shadow: 0 5px 14px rgba(18, 106, 81, .16);
   }
 </style>
+<style>
+  #campaigns .campaign-heading { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+  #campaigns .campaign-heading .section-head { margin-bottom: 0; }
+  #campaigns .campaign-card { display: flex; flex-direction: column; background: #fff; border-color: #76ac93; box-shadow: 0 5px 14px rgba(18,106,81,.16); }
+  #campaigns .campaign-card-meta { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 6px 10px; margin-bottom: 10px; }
+  #campaigns .campaign-end-date { margin-inline-start: auto; padding-block: 3px; color: var(--green-dark); font-size: .85rem; font-weight: 700; white-space: nowrap; }
+  #campaigns .campaign-category { margin: 0; padding: 3px 10px; border-radius: 20px; background: #e6f2e9; color: var(--green-dark); font-weight: 700; }
+  :is(#gallery, #blog) .section-head { max-width: none; }
+  #campaigns .campaign-progress { margin-top: auto; padding-top: 12px; }
+  #campaigns .campaign-progress strong { color: var(--green-dark); }
+  #campaigns progress { display: block; width: 100%; height: 10px; margin: 6px 0; accent-color: var(--green); }
+  #campaigns .campaign-progress p { display: flex; justify-content: space-between; gap: 8px; margin: 0 0 14px; }
+  #campaigns .btn { align-self: flex-start; }
+</style>
+<style>
+  #team .team-heading-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  #team .team-heading-row .team-subhead { margin: 0; text-align: left; }
+</style>
+<style>
+  #gallery .media-preview-panel { background: #e6f2eb; border: 1px solid #76ac93; }
+  #gallery .drive-gallery-card, #partners .partner-card { background: #fff; }
+  #partners .partner-group::before { border-color: #76ac93; }
+</style>
+<style>
+  #campaigns .campaign-cards-box:has(.campaign-card) {
+    padding: clamp(12px, 2vw, 20px); background: #b9dac8;
+    border: 1px solid #54826c; border-radius: 14px;
+  }
+  #campaigns .campaign-cards-box:has(.campaign-carousel:not(.is-static)) {
+    padding-inline: 0;
+    overflow: clip;
+  }
+  .campaign-viewport:has(.campaign-carousel) { overflow: clip; }
+  #homepage-campaign-list.campaign-carousel:not(.is-static) { padding-inline: 0; }
+  #homepage-campaign-list.campaign-carousel {
+    display: grid; grid-auto-flow: column; grid-template-columns: none;
+    --campaign-slots: 3;
+    grid-auto-columns: calc((100% - (var(--campaign-slots) - 1) * 16px) / var(--campaign-slots));
+    gap: 16px;
+    padding: 4px 2px 14px;
+  }
+  #homepage-campaign-list.campaign-carousel.is-static { grid-auto-flow: row; grid-template-columns: repeat(var(--campaign-slots), minmax(0, 1fr)); }
+  #homepage-campaign-list.campaign-carousel .campaign-card { min-width: 0; }
+  @media (max-width: 860px) { #homepage-campaign-list.campaign-carousel { --campaign-slots: 2; } }
+  @media (max-width: 560px) { #homepage-campaign-list.campaign-carousel { --campaign-slots: 1; } }
+</style>
 </head>
 <body>
   <div class="topbar">
@@ -2431,7 +2478,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         <a href="#about">About</a>
         <a href="#work">Work</a>
         <button class="involvement-toggle" id="get-involved-toggle" type="button" aria-expanded="false" aria-controls="get-involved-menu"><span>Get Involved</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></button>
-        <button class="involvement-toggle" id="legal-nav-toggle" type="button" aria-expanded="false" aria-controls="legal-menu"><span>Legal Documents</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></button>
+        <button class="involvement-toggle" id="legal-nav-toggle" type="button" aria-expanded="false" aria-controls="legal-menu"><span>Documents</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></button>
         <a href="#gallery">Gallery</a>
         <a href="#blog">Blog</a>
         <a href="#partners">Partners</a>
@@ -2505,6 +2552,22 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         <div class="about-story">
           <h3>Why We Started This Trust</h3>
           <p>Sarvahit Charitable Trust was started after seeing families around us struggle for basic needs like food, education, medical help, and timely support. The motivation behind this trust is simple: no person should feel alone during a difficult time. We began this work to connect caring people with real needs in the community and to serve with honesty, respect, and responsibility.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="campaigns" aria-labelledby="campaigns-title">
+      <div class="wrap">
+        <div class="campaign-heading"><div class="section-head">
+          <h2 id="campaigns-title">Support Our Campaigns</h2>
+          <p>Together we can make a meaningful difference.</p>
+        </div></div>
+        <div class="campaign-cards-box">
+          <div class="campaign-viewport">
+            <div class="work-grid" id="homepage-campaign-list">
+              <p id="campaign-load-status" role="status">Loading campaigns.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -2687,8 +2750,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     <section id="team">
       <div class="wrap">
         <div class="section-head">
-          <h2>SARVAHIT CHARITABLE TRUST</h2>
-          <p>Our Leadership &amp; Team</p>
+          <h2>Our Leadership &amp; Team</h2>
         </div>
         <article class="founder-card">
           <div class="team-photo" data-team-photo="0" aria-label="Founder photo placeholder">HW</div>
@@ -2698,8 +2760,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
             <p>Guiding Sarvahit Trust’s mission to serve people and strengthen communities.</p>
           </div>
         </article>
-        <h3 class="team-subhead">Core Team Members</h3>
-        <div class="partners-toolbar"><button class="btn btn-primary" id="open-team-directory" type="button" aria-haspopup="dialog">View all team members</button></div>
+        <div class="team-heading-row"><h3 class="team-subhead">Core Team Members</h3><button class="btn btn-primary" id="open-team-directory" type="button" aria-haspopup="dialog">View all team members</button></div>
         <div class="directory-preview">
           <div class="team-grid" id="team-grid" aria-label="Core team profiles">
           <article class="team-card"><div class="team-photo" data-team-photo="1" aria-label="Secretary photo placeholder">S</div><h4>Name to be added</h4><p>Secretary</p></article>
@@ -2759,6 +2820,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         </div>
       </div>
     <dialog id="sct-all-dialog"><div class="sct-dialog-head"><h2>All Reviews</h2><button type="button" class="btn btn-light" id="sct-all-close" aria-label="Close all reviews">✕</button></div><div id="sct-all-list" class="sct-review-cards"></div></dialog></section>
+
 
     <section class="contact-band" id="contact">
       <div class="wrap">
@@ -4708,6 +4770,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
           pin_code: donation.pin_code?.trim() || null,
           amount: donation.amount,
           purpose: donation.purpose,
+          ...(donation.campaignId ? { campaign_id: donation.campaignId } : {}),
           screenshot_path: donation.screenshotPath,
           screenshot_file_name: donation.screenshotFileName,
           screenshot_mime_type: donation.screenshotMimeType,
@@ -5113,13 +5176,134 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
       document.body.style.overflow = "";
     }
 
+    let stopCampaignCarousel;
+    function startCampaignCarousel(list) {
+      stopCampaignCarousel?.();
+      const viewport = list.parentElement;
+      const motion = matchMedia("(prefers-reduced-motion: reduce)");
+      const cards = Array.from(list.querySelectorAll(":scope > .campaign-card"));
+      list.classList.toggle("campaign-carousel", cards.length > 0);
+      list.classList.remove("is-static");
+      if (!cards.length) return;
+
+      let frame;
+      let previousTime;
+      let offset = 0;
+      let step = 0;
+
+      function updateCardFocus() {
+        for (const card of cards) {
+          const start = card.offsetLeft - list.firstElementChild.offsetLeft - offset;
+          card.inert = step > 0 && (start + card.offsetWidth <= 0 ||
+            start >= viewport.clientWidth) && !card.contains(document.activeElement);
+        }
+      }
+
+      function advance(now) {
+        const elapsed = previousTime === undefined ? 0 : Math.min(now - previousTime, 50);
+        previousTime = now;
+        if (!document.hidden && !viewport.matches(":hover, :focus-within")) {
+          offset += elapsed * 0.0242;
+          if (offset >= step) {
+            offset -= step;
+            list.append(list.firstElementChild);
+          }
+          list.style.transform = "translateX(" + -offset + "px)";
+          updateCardFocus();
+        }
+        frame = requestAnimationFrame(advance);
+      }
+
+      function updateLayout() {
+        cancelAnimationFrame(frame);
+        const slots = Number(getComputedStyle(list).getPropertyValue("--campaign-slots"));
+        const moving = cards.length > slots && !motion.matches;
+        list.classList.toggle("is-static", !moving);
+        offset = 0;
+        previousTime = undefined;
+        list.style.removeProperty("transform");
+        step = moving
+          ? list.children[1].getBoundingClientRect().left - list.firstElementChild.getBoundingClientRect().left
+          : 0;
+        updateCardFocus();
+        if (step > 0) frame = requestAnimationFrame(advance);
+      }
+
+      const observer = new ResizeObserver(updateLayout);
+      observer.observe(viewport);
+      motion.addEventListener("change", updateLayout);
+      updateLayout();
+      stopCampaignCarousel = () => {
+        cancelAnimationFrame(frame);
+        observer.disconnect();
+        motion.removeEventListener("change", updateLayout);
+        list.style.removeProperty("transform");
+        stopCampaignCarousel = null;
+      };
+    }
+
+    async function loadHomepageCampaigns() {
+      const list = document.getElementById("homepage-campaign-list");
+      const money = new Intl.NumberFormat("en-IN", {style: "currency", currency: "INR", maximumFractionDigits: 2});
+      const purposes = {Education: "Education Support", "Food & Ration": "Food Distribution", Medical: "Medical Help"};
+      const sectionMessage = (message) => {
+        const status = document.createElement("p");
+        status.textContent = message;
+        list.replaceChildren(status);
+        startCampaignCarousel(list);
+      };
+      try {
+        const campaigns = await supabaseRequest("rpc/trust_public_campaigns");
+        if (!campaigns.length) {
+          sectionMessage("No active campaigns at the moment.");
+          return;
+        }
+        list.replaceChildren(...campaigns.map(campaign => {
+          const card = document.createElement("article");
+          card.className = "work-card campaign-card";
+          const goal = Number(campaign.goal);
+          const raised = Number(campaign.raised);
+          const percent = Math.round(raised / goal * 100);
+          card.innerHTML = `
+            <div class="campaign-card-meta">
+              <p class="campaign-category">${escapeHtml(campaign.category)}</p>
+              ${campaign.end_date ? `<time class="campaign-end-date" datetime="${escapeHtml(campaign.end_date)}">Ends ${escapeHtml(campaign.end_date)}</time>` : ""}
+            </div>
+            <h3>${escapeHtml(campaign.title)}</h3>
+            <p>${escapeHtml(campaign.description)}</p>
+            <div class="campaign-progress">
+              <strong>${money.format(raised)} raised</strong>
+              <progress value="${Math.min(raised, goal)}" max="${goal}" aria-label="Fundraising progress">${percent}%</progress>
+              <p><span>Goal ${money.format(goal)}</span><span>${percent}%</span></p>
+            </div>
+            <button class="btn btn-primary" type="button">Donate Now</button>`;
+          card.querySelector("button").addEventListener("click", () => {
+            openModal("donor-window");
+            const form = document.getElementById("donor-form");
+            const purpose = purposes[campaign.category] || "Community Welfare";
+            form.elements.purpose.value = purpose;
+            form.dataset.campaignId = campaign.id;
+            form.dataset.campaignPurpose = purpose;
+          });
+          return card;
+        }));
+        startCampaignCarousel(list);
+      } catch (error) {
+        console.warn("Campaigns could not be loaded.", error);
+        sectionMessage("Campaigns are temporarily unavailable.");
+      }
+    }
+
     function openModal(id) {
       closeModals();
       const modal = document.getElementById(id);
       if (!modal) return;
       if (id === "donor-window") {
         activeDonation = null;
-        document.getElementById("donor-form")?.reset();
+        const donorForm = document.getElementById("donor-form");
+        donorForm.reset();
+        delete donorForm.dataset.campaignId;
+        delete donorForm.dataset.campaignPurpose;
         document.getElementById("donation-80g-note").hidden = true;
         document.getElementById("payment-screenshot").value = "";
         document.getElementById("donation-status").style.display = "none";
@@ -5323,6 +5507,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
       const data = Object.fromEntries(new FormData(event.currentTarget).entries());
       activeDonation = {
         ...data,
+        campaignId: data.purpose === event.currentTarget.dataset.campaignPurpose ? event.currentTarget.dataset.campaignId : null,
         panCardNumber: String(data.panCardNumber || "").trim().toUpperCase(),
         amount: Number(data.amount),
         certificateId: `SCT-${Date.now().toString(36).toUpperCase()}`
@@ -5558,6 +5743,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     const languageSelect = document.getElementById("language-select");
     if (languageSelect) languageSelect.value = savedLanguage;
     applyLanguage(savedLanguage);
+    void loadHomepageCampaigns();
     renderReviews().catch(() => {});
     updateVolunteerCount().catch(() => {
       if (volunteerCount) {
@@ -5578,7 +5764,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
   <form class="legal-list-close" method="dialog"><button class="btn btn-light" type="submit" aria-label="Close document list">&times;</button></form>
   <header class="legal-list-header">
     <p class="legal-eyebrow">Trust Credentials</p>
-    <h2 id="legal-list-title">All Legal Documents</h2>
+    <h2 id="legal-list-title">All Documents</h2>
     <p>Explore approved public certificates and registrations.</p>
   </header>
   <div class="legal-list-content">

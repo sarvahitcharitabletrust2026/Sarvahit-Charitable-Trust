@@ -99,7 +99,7 @@ async function run(button, action) {
 const tabs = {
   profile: "My Profile", "digital-id": "Digital ID Card", event: "Upcoming Events",
   attendance: "Attendance", service: "Service History", certificate: "Certificates",
-  hours: "Service Hours", notification: "Notifications", settings: "Account Settings"
+  hours: "Service Hours", notification: "Notifications", "support-requests": "Support Requests", "assigned-tasks": "Assigned Tasks", "qr-attendance": "QR Attendance", settings: "Account Settings"
 };
 for (const [id, label] of Object.entries(tabs)) {
   const button = document.createElement("button");
@@ -245,6 +245,228 @@ async function renderVolunteerCard(profile, joined, photo = "") {
   downloadVolunteerCard.disabled = false;
 }
 
+let workflowVolunteerId = "";
+const initialAttendanceCode = new URLSearchParams(location.hash.slice(1)).get("attendance") || "";
+
+function workflowVolunteerAction(entry, kind, id, nextStatus, label, needsNote = false) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = label;
+  button.addEventListener("click", () => {
+    const note = needsNote ? prompt("Enter completion details or a proof reference.", "") : "";
+    if (note === null || (needsNote && !note.trim())) return;
+    run(button, async () => {
+      await request("/rest/v1/rpc/trust_workflow_transition", {
+        p_kind: kind, p_id: id, p_status: nextStatus, p_note: note
+      });
+      await loadVolunteerWorkflows();
+      status("Record updated.");
+    });
+  });
+  entry.append(button);
+}
+
+function showVolunteerWorkflow(id, rows, render) {
+  const list = byId(id);
+  list.replaceChildren();
+  if (!rows.length) list.textContent = "No records yet.";
+  for (const row of rows) {
+    const item = document.createElement("article");
+    item.className = "record";
+    const add = (tag, text) => {
+      const element = document.createElement(tag);
+      element.textContent = text;
+      item.append(element);
+    };
+    render(row, item, add);
+    list.append(item);
+  }
+}
+
+async function loadVolunteerWorkflows() {
+  const token = accessToken;
+  const endpoints = [
+    "volunteer_support_requests?select=*&order=created_at.desc",
+    "volunteer_assigned_tasks?select=*&order=created_at.desc",
+    "rpc/trust_qr_attendance_records?order=checked_in.desc"
+  ];
+  const result = await Promise.allSettled(endpoints.map(endpoint => request("/rest/v1/" + endpoint, undefined, "GET", token)));
+  if (!token || token !== accessToken) return;
+  const [support, tasks, attendance] = result;
+  if (support.status === "fulfilled") showVolunteerWorkflow("volunteer-support-list", support.value, (row, item, add) => {
+    add("strong", row.title + " · " + row.status);
+    add("p", row.description);
+    if (row.remarks) add("p", "Admin remarks: " + row.remarks);
+    if (row.completion) add("p", "Completion: " + row.completion);
+    if (row.status === "In Progress") workflowVolunteerAction(item, "support", row.id, "Completion Submitted", "Submit Completion Details", true);
+  });
+  if (tasks.status === "fulfilled") showVolunteerWorkflow("volunteer-task-list", tasks.value, (row, item, add) => {
+    add("strong", row.title + " · " + row.status);
+    add("p", row.details + " · Due " + row.due);
+    if (row.completion) add("p", "Completion: " + row.completion);
+    if (row.status === "Assigned") workflowVolunteerAction(item, "task", row.id, "In Progress", "Accept Task");
+    if (row.status === "In Progress") workflowVolunteerAction(item, "task", row.id, "Completion Submitted", "Submit Completion", true);
+  });
+  if (attendance.status === "fulfilled") {
+    renderQrAttendance(attendance.value);
+  }
+  ["volunteer-support-list","volunteer-task-list","volunteer-qr-list"].forEach((id, index) => {
+    if (result[index].status === "rejected") byId(id).textContent = "Could not load these records.";
+  });
+}
+
+onSubmit("volunteer-support-form", async (form, data) => {
+  if (!workflowVolunteerId) throw new Error("Sign in to submit a support request.");
+  await request("/rest/v1/volunteer_support_requests", {
+    ...data, volunteer_id: workflowVolunteerId, goal: Number(data.goal), consent: data.consent === "on"
+  });
+  form.reset();
+  await loadVolunteerWorkflows();
+  status("Support request submitted.");
+});
+
+const volunteerQrForm = byId("volunteer-qr-form");
+const qrVideo = byId("volunteer-qr-video");
+const qrCameraStatus = byId("volunteer-qr-camera-status");
+const qrStartButton = byId("start-volunteer-qr-camera");
+const qrStopButton = byId("stop-volunteer-qr-camera");
+let qrStream;
+let qrCameraSession = 0;
+let qrCloseTimer;
+const qrTime = value => new Date(value).toLocaleString("en-IN", {timeZone:"Asia/Kolkata"});
+
+function stopVolunteerQrCamera() {
+  qrCameraSession++;
+  qrStream?.getTracks().forEach(track => track.stop());
+  qrStream = undefined;
+  qrVideo.srcObject = null;
+  qrVideo.hidden = qrStopButton.hidden = true;
+  qrStartButton.disabled = false;
+}
+
+function volunteerQrEventCode(raw) {
+  const value = String(raw || "").trim();
+  const fromLink = value.includes("#") ? new URLSearchParams(value.split("#")[1]).get("attendance") : value;
+  if (!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(fromLink || "")) throw new Error("Scan a valid Trust attendance QR or enter its event code.");
+  return fromLink.toLowerCase();
+}
+
+async function recordVolunteerQr(raw, checkout) {
+  const code = volunteerQrEventCode(raw);
+  await request("/rest/v1/rpc/trust_record_qr_attendance", {p_event: code, p_checkout: checkout});
+  volunteerQrForm.reset();
+  await loadVolunteerWorkflows();
+  status(checkout ? "Attendance ended." : "Attendance started.");
+}
+
+function renderQrAttendance(rows) {
+  clearTimeout(qrCloseTimer);
+  const now = Date.now();
+  let nextClose = Infinity;
+  showVolunteerWorkflow("volunteer-qr-list", rows, (row, item, add) => {
+    const closeAt = new Date(row.closes_at).getTime();
+    const ended = row.checked_out || (closeAt <= now ? row.closes_at : null);
+    add("strong", row.event_title);
+    add("p", "Start: " + qrTime(row.checked_in) + " IST");
+    if (ended) {
+      add("p", "End: " + qrTime(ended) + " IST");
+      const seconds = row.duration_seconds ?? (new Date(ended) - new Date(row.checked_in)) / 1000;
+      add("p", "Hours: " + (Number(seconds) / 3600).toFixed(2));
+      return;
+    }
+    add("p", "In progress · closes " + qrTime(row.closes_at) + " IST");
+    nextClose = Math.min(nextClose, closeAt);
+    const end = document.createElement("button");
+    end.type = "button";
+    end.textContent = "End Attendance";
+    end.addEventListener("click", () => run(end, () => recordVolunteerQr(row.event_id, true)));
+    item.append(end);
+  });
+  if (Number.isFinite(nextClose)) {
+    qrCloseTimer = setTimeout(() => renderQrAttendance(rows), Math.min(2147483647, nextClose - now + 100));
+  }
+}
+
+volunteerQrForm.addEventListener("submit", event => {
+  event.preventDefault();
+  stopVolunteerQrCamera();
+  run(event.submitter || volunteerQrForm.querySelector("button"), () =>
+    recordVolunteerQr(volunteerQrForm.elements.code.value, false)
+  );
+});
+
+qrStartButton.addEventListener("click", async () => {
+  const session = ++qrCameraSession;
+  qrStartButton.disabled = true;
+  qrStopButton.hidden = false;
+  qrCameraStatus.textContent = "Opening camera…";
+  try {
+    if (!navigator.mediaDevices?.getUserMedia) throw new Error("Camera access requires HTTPS. You can enter the event code manually.");
+    let detector;
+    if (!window.jsQR && "BarcodeDetector" in window &&
+        (await window.BarcodeDetector.getSupportedFormats?.() || []).includes("qr_code")) {
+      detector = new window.BarcodeDetector({formats:["qr_code"]});
+    }
+    if (!detector && !window.jsQR) throw new Error("QR scanning is unavailable here. Enter the event code manually.");
+    const stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}}, audio:false});
+    if (session !== qrCameraSession) {
+      stream.getTracks().forEach(track => track.stop());
+      return;
+    }
+    qrStream = stream;
+    qrVideo.srcObject = stream;
+    qrVideo.hidden = false;
+    await qrVideo.play();
+    qrCameraStatus.textContent = "Point the camera at the event QR.";
+    const canvas = document.createElement("canvas");
+    const context = canvas.getContext("2d", {willReadFrequently:true});
+    async function scan() {
+      if (session !== qrCameraSession) return;
+      try {
+        let value;
+        if (qrVideo.readyState >= 2 && qrVideo.videoWidth) {
+          if (detector) value = (await detector.detect(qrVideo))[0]?.rawValue;
+          else {
+            canvas.width = Math.min(720, qrVideo.videoWidth);
+            canvas.height = Math.round(qrVideo.videoHeight * canvas.width / qrVideo.videoWidth);
+            context.drawImage(qrVideo, 0, 0, canvas.width, canvas.height);
+            const pixels = context.getImageData(0, 0, canvas.width, canvas.height);
+            value = window.jsQR(pixels.data, canvas.width, canvas.height)?.data;
+          }
+        }
+        if (session !== qrCameraSession) return;
+        if (value) {
+          const code = volunteerQrEventCode(value);
+          stopVolunteerQrCamera();
+          qrCameraStatus.textContent = "";
+          await run(qrStartButton, () => recordVolunteerQr(code, false));
+          return;
+        }
+        setTimeout(scan, 160);
+      } catch (error) {
+        if (session === qrCameraSession) stopVolunteerQrCamera();
+        qrCameraStatus.textContent = error.message;
+      }
+    }
+    void scan();
+  } catch (error) {
+    if (session !== qrCameraSession) return;
+    stopVolunteerQrCamera();
+    qrCameraStatus.textContent = error.message;
+  }
+});
+qrStopButton.addEventListener("click", () => {
+  stopVolunteerQrCamera();
+  qrCameraStatus.textContent = "";
+});
+byId("tabs").addEventListener("click", event => {
+  if (event.target.closest("button")?.dataset.tab !== "qr-attendance") {
+    stopVolunteerQrCamera();
+    qrCameraStatus.textContent = "";
+  }
+});
+window.addEventListener("pagehide", stopVolunteerQrCamera);
+
 async function loadDashboard() {
   const profile = await request("/rest/v1/rpc/volunteer_portal_profile", {});
   if (!profile?.id) throw new Error("Your volunteer registration is awaiting admin approval.");
@@ -277,6 +499,12 @@ async function loadDashboard() {
   await updateChangeStatus();
   byId("login").hidden = byId("setup").hidden = true;
   byId("dashboard").hidden = false;
+  workflowVolunteerId = profile.id;
+  if (initialAttendanceCode) {
+    volunteerQrForm.elements.code.value = initialAttendanceCode;
+    byId("tabs").querySelector('[data-tab="qr-attendance"]')?.click();
+  }
+  void loadVolunteerWorkflows();
   status("");
   const token = accessToken;
   downloadVolunteerCard.disabled = true;

@@ -112,8 +112,28 @@
   #profile-details dt { color: var(--ink); font-weight: 800; }
   #profile-details dt::after { content: ":"; }
   #profile-details dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+  .workflow-form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr)); gap:4px 12px; }
+  .workflow-full { grid-column:1/-1; }
+  form label.workflow-consent { display:flex; align-items:center; gap:8px; }
+  form label.workflow-consent input { width:18px; min-height:18px; }
+  .workflow-volunteer-list { margin-top:14px; }
+  .workflow-volunteer-list .record p { overflow-wrap:anywhere; }
+  #volunteer-dashboard-content { background:#f0f6f2; }
+  #volunteer-dashboard-content > section { background:transparent; }
+  #volunteer-dashboard-content :is(.record,.service-hours-group,.volunteer-record-surface,.volunteer-profile-card) {
+    background:#fff; border:1px solid #82ad98; border-radius:10px; box-shadow:0 3px 10px #16493714;
+  }
+  #volunteer-dashboard-content :is(.volunteer-record-surface,.volunteer-profile-card) { padding:14px; margin:0 0 14px; }
+  #volunteer-dashboard-content #settings form { padding:14px; margin-bottom:12px; background:#fff; border:1px solid #82ad98; border-radius:10px; }
+  #volunteer-dashboard-content :is(input:not([type=checkbox]),select,textarea) { background:#fbfdfb; border-color:#91b5a3; }
+  #volunteer-support-form label { color:var(--ink); font-weight:700; }
+  #volunteer-support-form textarea { min-height:100px; resize:vertical; }
+  .workflow-form-actions { display:flex; justify-content:flex-end; margin-top:10px; }
+  #volunteer-qr-video { display:block; width:min(100%,420px); max-height:300px; object-fit:contain; margin:10px 0; background:#13241b; border-radius:8px; }
+  #volunteer-qr-camera-status:empty { display:none; }
 </style>
 <script defer src="volunteer-id-card.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script defer src="volunteer-portal.js"></script>
 </head>
 <body>
@@ -172,6 +192,45 @@
   <section id="certificate" tabindex="-1" hidden><h2>Certificates</h2><div data-records></div></section>
   <section id="hours" tabindex="-1" hidden><h2>Service Hours</h2><div id="hour-totals"></div></section>
   <section id="notification" tabindex="-1" hidden><h2>Notifications</h2><div data-records></div></section>
+  <section id="support-requests" tabindex="-1" hidden>
+    <h2>Volunteer Support Requests</h2>
+    <form id="volunteer-support-form" class="volunteer-record-surface">
+      <div class="workflow-form-grid">
+        <label>Request Title<input name="title" required maxlength="160"></label>
+        <label>Beneficiary Type<select name="beneficiary_type"><option>Individual / Family</option><option>School / Institution</option><option>Community</option></select></label>
+        <label>Beneficiary or Institution Name<input name="beneficiary" required maxlength="160"></label>
+        <label>Contact Number<input name="phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" required></label>
+        <label>City / District<input name="city" required maxlength="100"></label>
+        <label>Support Category<select name="category"><option>Education</option><option>Food &amp; Ration</option><option>Medical</option><option>Clothes</option><option>Community Welfare</option></select></label>
+        <label>Estimated Amount (&#8377;)<input name="goal" type="number" min="1" max="9999999999.99" step=".01" required></label>
+        <label>Priority<select name="priority"><option>Normal</option><option>Urgent</option></select></label>
+        <label class="workflow-full">Requirement / Reason<textarea name="description" required maxlength="2000"></textarea></label>
+        <label class="workflow-full">Supporting Document or Proof Reference<input name="proof" maxlength="500"></label>
+      </div>
+      <label class="workflow-consent"><input type="checkbox" name="consent" required> I have permission to share this information.</label>
+      <div class="workflow-form-actions"><button type="submit">Submit Support Request</button></div>
+    </form>
+    <div id="volunteer-support-list" class="workflow-volunteer-list" aria-live="polite"></div>
+  </section>
+  <section id="assigned-tasks" tabindex="-1" hidden>
+    <h2>Assigned Tasks</h2>
+    <div id="volunteer-task-list" class="workflow-volunteer-list" aria-live="polite"></div>
+  </section>
+  <section id="qr-attendance" tabindex="-1" hidden>
+    <h2>QR Attendance</h2>
+    <div class="volunteer-record-surface">
+      <button type="button" id="start-volunteer-qr-camera">Scan QR with Camera</button>
+      <button type="button" id="stop-volunteer-qr-camera" hidden>Close Camera</button>
+      <video id="volunteer-qr-video" playsinline muted hidden aria-label="QR scanner camera"></video>
+      <p id="volunteer-qr-camera-status" role="status"></p>
+    </div>
+    <form id="volunteer-qr-form" class="volunteer-record-surface">
+      <label>Event Code<input name="code" required autocomplete="off" spellcheck="false" maxlength="36"></label>
+      <button type="submit" name="action" value="in">Check In</button>
+
+    </form>
+    <div id="volunteer-qr-list" class="workflow-volunteer-list" aria-live="polite"></div>
+  </section>
   <section id="settings" tabindex="-1" hidden><h2>Account Settings</h2>
     <form id="change-password"><h3>Change Password</h3>
       <label>New password <input type="password" name="password" minlength="8" required autocomplete="new-password"></label>

@@ -39,3 +39,15 @@ Run the Volunteer IDs for new registrations section at the end of supabase-all-i
 ## Admin delete and linked files
 
 Redeploy the Drive upload Apps Script, then publish the updated admin page and Legal Compliance script. The Delete action removes the database record and moves identified Trust-owned Drive attachments to Trash. Financial document Archive still keeps the record and files for later restoration. Existing Finance audit history remains available. Reviews have no Drive attachments. Beneficiary records continue using their existing database and Drive delete flow. Legacy files that have no reliable record link may need manual review. If the Admin screen reports a Supabase Storage cleanup error, use the indicated object path to review the file.
+
+## Campaign and Fundraising Management
+
+Apply the final Campaign and fundraising management SQL transaction in Supabase, then deploy admin.html and index.html together. The seed creates the three reference campaigns with their titles, descriptions and targets. Raised amounts come from published donations tagged with a campaign. Donations continue through the existing Donation Report approval workflow.
+
+## Volunteer requests, tasks and QR attendance
+
+Apply the final **Volunteer support requests, assigned tasks and QR attendance** SQL transaction after the campaign transaction. Deploy admin.html, index.html, volunteer-portal.html, volunteer-portal.js and the existing volunteer-id-card.js together. Campaign management now includes editing, volunteer support reviews, task assignment and event QR codes. Volunteers use their own sign-in to submit requests, record completion and check in or out. A phone camera can open the QR link. The same event code can also be entered manually.
+
+## QR event windows and automatic close
+
+Apply the final **Scheduled QR attendance windows and exact event-close checkout** transaction. It configures a Supabase Cron job every minute. The database stores the event close timestamp as the checkout time, even if the job runs later. The QR history derives the effective close time and hours immediately when the window ends. Deploy index.html, admin.html, volunteer-portal.html and volunteer-portal.js together. Test camera scanning on HTTPS with permission granted. If camera permission or QR decoding is unavailable, use the manual event code.

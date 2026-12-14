@@ -268,7 +268,7 @@
       });
       items.push(link);
     }
-    const all = node("a", "All Legal Documents", "involved-option");
+    const all = node("a", "All Documents", "involved-option");
     all.href = "#all-legal-documents";
     all.setAttribute("aria-haspopup", "dialog");
     all.addEventListener("click", event => {
