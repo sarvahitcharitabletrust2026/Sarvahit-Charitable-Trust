@@ -16,10 +16,10 @@ if (hasSetupLink || recoveryToken) {
   byId("setup").hidden = false;
 }
 
-async function request(path, body, method = "POST", token = accessToken) {
+async function request(path, body, method = "POST", token = accessToken, extraHeaders = {}) {
   const response = await fetch(SUPABASE_URL + path, {
     method,
-    headers: { apikey: SUPABASE_ANON_KEY, ...(token ? { Authorization: "Bearer " + token } : {}), "Content-Type": "application/json" },
+    headers: { apikey: SUPABASE_ANON_KEY, ...(token ? { Authorization: "Bearer " + token } : {}), "Content-Type": "application/json", ...extraHeaders },
     body: body === undefined ? undefined : JSON.stringify(body)
   });
   const raw = await response.text();
@@ -99,7 +99,7 @@ async function run(button, action) {
 const tabs = {
   profile: "My Profile", "digital-id": "Digital ID Card", event: "Upcoming Events",
   attendance: "Attendance", service: "Service History", certificate: "Certificates",
-  hours: "Service Hours", notification: "Notifications", "support-requests": "Support Requests", "assigned-tasks": "Assigned Tasks", "qr-attendance": "QR Attendance", settings: "Account Settings"
+  notification: "Notifications", "support-requests": "Support Requests", "assigned-tasks": "Assigned Tasks", "qr-attendance": "QR Attendance", settings: "Account Settings"
 };
 for (const [id, label] of Object.entries(tabs)) {
   const button = document.createElement("button");
@@ -138,80 +138,109 @@ function renderYearFilter(section, rows, render) {
   const previous = select.value;
   select.replaceChildren(new Option("All Years", ""), ...years.map(year => new Option(year, year)));
   select.value = years.includes(previous) ? previous : "";
-  const update = () => render(select.value ? rows.filter(row => row.activity_date.startsWith(select.value + "-")) : rows);
+  let monthSelect;
+  if (section.id === "service") {
+    let monthLabel = section.querySelector(".record-month-filter");
+    if (!monthLabel) {
+      monthLabel = document.createElement("label");
+      monthLabel.className = "record-month-filter";
+      const control = document.createElement("select");
+      const monthName = new Intl.DateTimeFormat("en-IN", {month:"long", timeZone:"UTC"});
+      control.append(new Option("All Months", ""));
+      for (let month = 1; month <= 12; month++) {
+        control.append(new Option(monthName.format(new Date(Date.UTC(2000, month - 1, 1))), String(month).padStart(2, "0")));
+      }
+      monthLabel.append("Month", control);
+      const filters = document.createElement("div");
+      filters.className = "service-period-filters";
+      label.before(filters);
+      filters.append(label, monthLabel);
+    }
+    monthSelect = monthLabel.querySelector("select");
+  }
+  const update = () => render(rows.filter(row =>
+    (!select.value || row.activity_date.slice(0, 4) === select.value) &&
+    (!monthSelect?.value || row.activity_date.slice(5, 7) === monthSelect.value)));
+  if (monthSelect) monthSelect.onchange = update;
   select.onchange = update;
   update();
+}
+
+let savedVolunteerActivity = [];
+
+function volunteerRecordsTable(container, label, columns, rows, renderRow, emptyMessage) {
+  const table = document.createElement("table");
+  table.className = "volunteer-records-table";
+  const header = table.createTHead().insertRow();
+  for (const name of columns) {
+    const cell = document.createElement("th");
+    cell.scope = "col";
+    cell.textContent = name;
+    header.append(cell);
+  }
+  const body = table.createTBody();
+  for (const record of rows) {
+    const row = body.insertRow();
+    for (const value of renderRow(record)) {
+      const cell = row.insertCell();
+      if (value instanceof Node) cell.append(value);
+      else cell.textContent = value ?? "—";
+    }
+  }
+  if (!rows.length) {
+    const cell = body.insertRow().insertCell();
+    cell.colSpan = columns.length;
+    cell.textContent = emptyMessage;
+  }
+  container.classList.add("volunteer-records-table-wrap");
+  container.tabIndex = 0;
+  container.setAttribute("role", "region");
+  container.setAttribute("aria-label", label);
+  container.replaceChildren(table);
 }
 
 function renderActivity(rows) {
   const today = dateFormat.format(new Date());
   byId("summary-events").textContent = rows.filter(row => row.kind === "event" && row.activity_date >= today).length;
   byId("summary-certificates").textContent = rows.filter(row => row.kind === "certificate").length;
-  byId("summary-hours").textContent = rows.filter(row => row.kind === "service")
-    .reduce((total, row) => total + (Number(row.hours) || 0), 0).toLocaleString("en-IN", {maximumFractionDigits:2});
   for (const kind of ["event", "attendance", "service", "certificate", "notification"]) {
     const container = byId(kind).querySelector("[data-records]");
     const items = rows.filter((row) => row.kind === kind && (kind !== "event" || row.activity_date >= today));
     if (kind === "event") items.reverse();
     renderYearFilter(byId(kind), items, renderRecords);
     function renderRecords(filtered) {
-      container.replaceChildren();
-      if (!filtered.length) container.textContent = "No records for this year.";
-      for (const row of filtered) {
-        const entry = document.createElement("article");
-        entry.className = "record";
-        const title = document.createElement("strong");
-        title.textContent = row.title;
-        const details = document.createElement("p");
-        details.textContent = [row.activity_date, row.details, kind === "service" ? Number(row.hours) + " hours" : ""].filter(Boolean).join(" · ");
-        entry.append(title, details);
-        if (kind === "certificate") {
-          const button = document.createElement("button");
-          button.type = "button";
-          button.textContent = "Download PDF";
-          button.addEventListener("click", () => run(button, async () => {
-            const file = await driveRequest("volunteer_portal_file", { certificateId: row.id });
-            const url = objectUrl(file);
-            const link = document.createElement("a");
-            link.href = url;
-            link.download = file.name;
-            link.click();
-            setTimeout(() => URL.revokeObjectURL(url), 1000);
-            status("Certificate download started.");
-          }));
-          entry.append(button);
-        }
-        container.append(entry);
+      if (kind === "service") {
+        const total = filtered.reduce((hours, row) => hours + (Number(row.hours) || 0), 0);
+        byId("summary-hours").textContent = total.toLocaleString("en-IN", {maximumFractionDigits:2});
       }
+      if (kind !== "certificate") {
+        const columns = ["Date", {event:"Event", attendance:"Attendance Record", service:"Service", notification:"Notification"}[kind], "Details"];
+        if (kind === "service") columns.push("Hours");
+        volunteerRecordsTable(container, byId(kind).querySelector("h2").textContent, columns, filtered, row => {
+          const cells = [row.activity_date, row.title, row.details || "—"];
+          if (kind === "service") cells.push(Number(row.hours).toLocaleString("en-IN", {maximumFractionDigits:2}));
+          return cells;
+        }, "No records for the selected period.");
+        return;
+      }
+      volunteerRecordsTable(container, "Certificates", ["Name", "Date", "Download"], filtered, row => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = "Download PDF";
+        button.addEventListener("click", () => run(button, async () => {
+          const file = await driveRequest("volunteer_portal_file", { certificateId: row.id });
+          const url = objectUrl(file);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = file.name;
+          link.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          status("Certificate download started.");
+        }));
+        return [row.title, row.activity_date, button];
+      }, "No records for the selected period.");
+      container.querySelector("table").classList.add("volunteer-certificate-table");
     }
-  }
-  renderYearFilter(byId("hours"), rows.filter(item => item.kind === "service"), renderServiceHours);
-}
-
-function renderServiceHours(rows) {
-  const monthTotals = new Map();
-  const yearTotals = new Map();
-  for (const row of rows) {
-    const month = row.activity_date.slice(0, 7);
-    const year = row.activity_date.slice(0, 4);
-    monthTotals.set(month, (monthTotals.get(month) || 0) + Number(row.hours));
-    yearTotals.set(year, (yearTotals.get(year) || 0) + Number(row.hours));
-  }
-  const hours = byId("hour-totals");
-  hours.replaceChildren();
-  for (const [label, totals] of [["Monthly", monthTotals], ["Yearly", yearTotals]]) {
-    const title = document.createElement("h3");
-    title.textContent = label;
-    const group = document.createElement("div");
-    group.className = "service-hours-group";
-    group.append(title);
-    hours.append(group);
-    for (const [period, total] of totals) {
-      const line = document.createElement("p");
-      line.textContent = period + " · " + Number(total.toFixed(2)) + " hours";
-      group.append(line);
-    }
-    if (!totals.size) group.append(document.createTextNode("No service hours recorded."));
   }
 }
 
@@ -300,20 +329,61 @@ async function loadVolunteerWorkflows() {
   byId("summary-tasks").textContent = tasks.status === "fulfilled"
     ? tasks.value.filter(row => row.status !== "Completed").length : "—";
   byId("summary-attendance").textContent = attendance.status === "fulfilled" ? attendance.value.length : "—";
-  if (support.status === "fulfilled") showVolunteerWorkflow("volunteer-support-list", support.value, (row, item, add) => {
-    add("strong", row.title + " · " + row.status);
-    add("p", row.description);
-    if (row.remarks) add("p", "Admin remarks: " + row.remarks);
-    if (row.completion) add("p", "Completion: " + row.completion);
-    if (row.status === "In Progress") workflowVolunteerAction(item, "support", row.id, "Completion Submitted", "Submit Completion Details", true);
-  });
-  if (tasks.status === "fulfilled") showVolunteerWorkflow("volunteer-task-list", tasks.value, (row, item, add) => {
-    add("strong", row.title + " · " + row.status);
-    add("p", row.details + " · Due " + row.due);
-    if (row.completion) add("p", "Completion: " + row.completion);
-    if (row.status === "Assigned") workflowVolunteerAction(item, "task", row.id, "In Progress", "Accept Task");
-    if (row.status === "In Progress") workflowVolunteerAction(item, "task", row.id, "Completion Submitted", "Submit Completion", true);
-  });
+  if (support.status === "fulfilled") {
+    const list = byId("volunteer-support-list");
+    list.tabIndex = 0;
+    list.setAttribute("role", "region");
+    list.setAttribute("aria-label", "Submitted support requests");
+    list.innerHTML = `<table class="support-request-table"><thead><tr><th>Date</th><th>Request Title</th><th>Beneficiary</th><th>Category</th>
+      <th>Amount</th><th>Status</th><th>Details</th></tr></thead><tbody></tbody></table>`;
+    const body = list.querySelector("tbody");
+    const money = new Intl.NumberFormat("en-IN", {style:"currency",currency:"INR"});
+    if (!support.value.length) {
+      const cell = body.insertRow().insertCell();
+      cell.colSpan = 7;
+      cell.textContent = "No support requests yet.";
+    }
+    for (const record of support.value) {
+      const row = body.insertRow();
+      for (const value of [dateFormat.format(new Date(record.created_at)), record.title, record.beneficiary, record.category, money.format(record.goal)]) {
+        row.insertCell().textContent = value;
+      }
+      const badge = document.createElement("span");
+      badge.className = "request-status";
+      badge.textContent = record.status;
+      row.insertCell().append(badge);
+      const open = document.createElement("button");
+      open.type = "button";
+      open.className = "btn btn-light";
+      open.textContent = "View details";
+      open.setAttribute("aria-haspopup", "dialog");
+      const details = document.createElement("div");
+      for (const [label,value] of [["Beneficiary type",record.beneficiary_type],["Beneficiary",record.beneficiary],
+        ["Mobile",record.phone],["City / District",record.city],["Priority",record.priority],["Requirement",record.description],
+        ["Proof reference",record.proof],["Admin remarks",record.remarks],["Completion",record.completion]]) {
+        if (!value) continue;
+        const line = document.createElement("p");
+        line.textContent = label + ": " + value;
+        details.append(line);
+      }
+      if (record.status === "In Progress") workflowVolunteerAction(details, "support", record.id, "Completion Submitted", "Submit Completion Details", true);
+      open.addEventListener("click", () => {
+        byId("volunteer-support-detail-title").textContent = record.title;
+        byId("volunteer-support-detail-body").replaceChildren(details);
+        byId("volunteer-support-details").showModal();
+      });
+      row.insertCell().append(open);
+    }
+  }
+  if (tasks.status === "fulfilled") {
+    volunteerRecordsTable(byId("volunteer-task-list"), "Assigned tasks",
+      ["Task", "Due Date", "Status", "Instructions", "Completion", "Action"], tasks.value, row => {
+        const action = document.createElement("div");
+        if (row.status === "Assigned") workflowVolunteerAction(action, "task", row.id, "In Progress", "Accept Task");
+        if (row.status === "In Progress") workflowVolunteerAction(action, "task", row.id, "Completion Submitted", "Submit Completion", true);
+        return [row.title, row.due, row.status, row.details || "—", row.completion || "—", action.childElementCount ? action : "—"];
+      }, "No assigned tasks yet.");
+  }
   if (attendance.status === "fulfilled") {
     renderQrAttendance(attendance.value);
   }
@@ -322,19 +392,52 @@ async function loadVolunteerWorkflows() {
   });
 }
 
+const supportPhone = byId("volunteer-support-form").elements.phone;
+supportPhone.addEventListener("input", () => {
+  supportPhone.value = supportPhone.value.replace(/[^0-9]/g, "").slice(0, 10);
+});
+
+function validateSupportRequest(record) {
+  if (!/^[0-9]{10}$/.test(record.phone)) throw new Error("Enter a 10-digit mobile number.");
+  if (!/\p{L}/u.test(record.title)) throw new Error("Enter a request title with words.");
+  if (!/\p{L}/u.test(record.beneficiary) || /\p{N}/u.test(record.beneficiary)) {
+    throw new Error("Enter the beneficiary or institution name without digits.");
+  }
+  if (!/\p{L}/u.test(record.city) || /\p{N}/u.test(record.city)) {
+    throw new Error("Enter the city or district name without digits.");
+  }
+  if (!/\p{L}/u.test(record.description)) throw new Error("Describe the requirement in words.");
+  if (!Number.isFinite(record.goal) || record.goal < 1 || record.goal > 9999999999.99) {
+    throw new Error("Enter a valid estimated amount of at least ₹1.");
+  }
+}
+
 onSubmit("volunteer-support-form", async (form, data) => {
   if (!workflowVolunteerId) throw new Error("Sign in to submit a support request.");
   const {proof_photo, ...fields} = data;
-  const record = {...fields, goal: Number(data.goal), consent: data.consent === "on"};
-  if (proof_photo?.size) {
-    if (!["image/jpeg", "image/png"].includes(proof_photo.type)) throw new Error("Choose a JPG or PNG photo.");
-    const photo = await filePayload(proof_photo);
-    const requestId = form.dataset.supportRequestId ||= crypto.randomUUID();
-    await driveRequest("volunteer_support_request_photo", {supportRequestId: requestId, record, photo});
-    delete form.dataset.supportRequestId;
-  } else {
-    await request("/rest/v1/volunteer_support_requests", {...record, volunteer_id: workflowVolunteerId});
+  const record = Object.fromEntries(Object.entries(fields).map(([key, value]) => [key, value.trim()]));
+  record.goal = Number(data.goal);
+  record.consent = data.consent === "on";
+  if (!form.dataset.supportRequestId) validateSupportRequest(record);
+  if (proof_photo?.size && !["image/jpeg", "image/png"].includes(proof_photo.type)) {
+    throw new Error("Choose a JPG or PNG photo.");
   }
+  const photo = await filePayload(proof_photo);
+  if (!form.dataset.supportRequestId) {
+    const [saved] = await request("/rest/v1/volunteer_support_requests?select=id",
+      {...record, volunteer_id: workflowVolunteerId}, "POST", accessToken, {Prefer:"return=representation"});
+    form.dataset.supportRequestId = saved.id;
+  }
+  const button = form.querySelector("[type=submit]");
+  try {
+    await driveRequest("volunteer_support_request_photo", {supportRequestId: form.dataset.supportRequestId, photo});
+  } catch (error) {
+    button.textContent = "Retry Drive Save";
+    await loadVolunteerWorkflows();
+    throw new Error("Request saved in Supabase. Drive save failed: " + error.message);
+  }
+  delete form.dataset.supportRequestId;
+  button.textContent = "Submit Support Request";
   form.reset();
   await loadVolunteerWorkflows();
   status("Support request submitted.");
@@ -383,17 +486,25 @@ function renderQrAttendance(rows) {
   clearTimeout(qrCloseTimer);
   const now = Date.now();
   let nextClose = Infinity;
-  showVolunteerWorkflow("volunteer-qr-list", rows, (row, item, add) => {
-    const closeAt = new Date(row.closes_at).getTime();
+  const active = [];
+  const completed = [];
+  for (const row of rows) {
+    const closeAt = Date.parse(row.closes_at);
     const ended = row.checked_out || (closeAt <= now ? row.closes_at : null);
+    if (!ended) { active.push(row); continue; }
+    const seconds = row.duration_seconds ?? (Date.parse(ended) - Date.parse(row.checked_in)) / 1000;
+    completed.push({
+      id: row.event_id, kind:"service", title:row.event_title,
+      activity_date:dateFormat.format(new Date(row.checked_in)),
+      details:"QR attendance · " + qrTime(row.checked_in) + " to " + qrTime(ended) + " IST",
+      hours:Math.max(0, Number(seconds)) / 3600
+    });
+  }
+  renderActivity([...savedVolunteerActivity, ...completed].sort((a,b) => b.activity_date.localeCompare(a.activity_date)));
+  showVolunteerWorkflow("volunteer-qr-list", active, (row, item, add) => {
+    const closeAt = Date.parse(row.closes_at);
     add("strong", row.event_title);
     add("p", "Start: " + qrTime(row.checked_in) + " IST");
-    if (ended) {
-      add("p", "End: " + qrTime(ended) + " IST");
-      const seconds = row.duration_seconds ?? (new Date(ended) - new Date(row.checked_in)) / 1000;
-      add("p", "Hours: " + (Number(seconds) / 3600).toFixed(2));
-      return;
-    }
     add("p", "In progress · closes " + qrTime(row.closes_at) + " IST");
     nextClose = Math.min(nextClose, closeAt);
     const end = document.createElement("button");
@@ -517,10 +628,10 @@ byId("tabs").addEventListener("click", event => {
 });
 window.addEventListener("pagehide", stopVolunteerQrCamera);
 
-async function loadDashboard() {
+async function loadDashboard({refresh = false} = {}) {
   const profile = await request("/rest/v1/rpc/volunteer_portal_profile", {});
   if (!profile?.id) throw new Error("Your volunteer registration is awaiting admin approval.");
-  await request("/rest/v1/rpc/volunteer_confirm_portal_email", {});
+  if (!refresh) await request("/rest/v1/rpc/volunteer_confirm_portal_email", {});
   const rows = [];
   for (let offset = 0; ; offset += 100) {
     const page = await request("/rest/v1/volunteer_portal_activity?select=id,kind,title,details,activity_date,hours&order=activity_date.desc,id.asc&limit=100&offset=" + offset, undefined, "GET");
@@ -545,17 +656,19 @@ async function loadDashboard() {
     details.append(pair);
   }
   byId("welcome").textContent = "Welcome, " + profile.name + " · " + profile.volunteer_code;
-  renderActivity(rows);
+  savedVolunteerActivity = rows;
+  renderActivity(savedVolunteerActivity);
   await updateChangeStatus();
   byId("login").hidden = byId("setup").hidden = true;
   byId("dashboard").hidden = byId("logout").hidden = false;
   workflowVolunteerId = profile.id;
   byId("summary-tasks").textContent = byId("summary-attendance").textContent = "—";
-  if (initialAttendanceCode) {
+  if (!refresh && initialAttendanceCode) {
     volunteerQrForm.elements.code.value = initialAttendanceCode;
     byId("tabs").querySelector('[data-tab="qr-attendance"]')?.click();
   }
-  void loadVolunteerWorkflows();
+  if (refresh) await loadVolunteerWorkflows();
+  else void loadVolunteerWorkflows();
   status("");
   const token = accessToken;
   downloadVolunteerCard.disabled = true;
@@ -690,6 +803,20 @@ onSubmit("profile-change", async (form, data) => {
   form.reset();
   await updateChangeStatus();
   status("Profile change submitted for approval.");
+});
+
+const refreshVolunteer = byId("refresh-volunteer");
+refreshVolunteer.addEventListener("click", () => {
+  if (!accessToken || byId("dashboard").hidden) {
+    const activeForm = ["setup", "volunteer-recovery"].map(byId).find(form => !form.hidden);
+    if (activeForm) {
+      activeForm.reset();
+      activeForm.querySelector("[data-auth-error]").textContent = "";
+      status("");
+    } else location.reload();
+    return;
+  }
+  run(refreshVolunteer, () => loadDashboard({refresh:true}));
 });
 
 byId("logout").addEventListener("click", () => {

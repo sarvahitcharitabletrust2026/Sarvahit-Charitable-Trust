@@ -694,13 +694,70 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
   .workflow-qr-history { margin:14px 0; border:1px solid var(--line); border-radius:10px; background:#f3f8f5; }
   .workflow-qr-history summary { padding:12px 16px; cursor:pointer; font-weight:700; color:#114b3b; }
   #workflow-admin-events { max-height:340px; overflow:auto; padding:0 12px 12px; }
-  .workflow-qr-preview { max-width:440px; margin:16px auto; overflow:hidden; border:1px solid #76ac93; border-radius:14px; background:#fff; text-align:center; }
+  #workflow-admin-event { padding:16px; border:1px solid #82ad98; border-radius:12px; background:#f2f8f4; }
+  .workflow-qr-layout { display:grid; gap:16px; align-items:start; }
+  @media (min-width:760px) { .workflow-qr-layout:has(#workflow-admin-qr:not(:empty)) { grid-template-columns:minmax(0,1fr) minmax(0,1fr); } }
+  #workflow-admin-qr:empty { display:none; }
+  .workflow-admin-table { overflow:auto; margin-top:12px; border:1px solid #82ad98; border-radius:10px; }
+  .workflow-admin-table table { min-width:540px; }
+  .workflow-admin-table :is(th,td) { padding:8px 10px; vertical-align:middle; overflow-wrap:anywhere; }
+  .workflow-admin-table td .volunteer-workflow-actions { margin-top:5px; }
+  .volunteer-management-records { margin-top:16px; }
+  #volunteer-annual-report { width:min(94vw,1100px); }
+  #volunteer-workflow-detail-body { white-space:pre-wrap; overflow-wrap:anywhere; }
+  .workflow-admin-table tbody tr:nth-child(even) { background:#f3f8f5; }
+  .workflow-admin-table .workflow-money { text-align:right; white-space:nowrap; }
+  .workflow-qr-brand { display:flex; justify-content:center; align-items:center; gap:10px; margin-bottom:8px; }
+  .workflow-qr-brand img { width:42px; height:42px; padding:3px; border-radius:7px; object-fit:contain; background:#fff; }
+  .workflow-qr-preview { max-width:440px; margin:0 auto; overflow:hidden; border:1px solid #76ac93; border-radius:14px; background:#fff; text-align:center; }
   .workflow-qr-preview header { padding:16px; background:#114b3b; color:#fff; position:static; }
   .workflow-qr-preview header h4 { margin:4px 0 0; color:inherit; overflow-wrap:anywhere; }
   .workflow-qr-preview-body { padding:16px; }
   .workflow-qr-preview .volunteer-qr-code { width:220px; margin:0 auto 12px; }
   .workflow-qr-preview .workflow-manual-code { display:inline-block; margin-bottom:12px; padding:6px 12px; border-radius:6px; background:#e6f2e9; color:#114b3b; font-size:1.15rem; overflow-wrap:anywhere; }
   .volunteer-qr-code { display:block; max-width:100%; height:auto; margin:10px 0; image-rendering:pixelated; }
+</style>
+<style>
+  #volunteer-panel .volunteer-tools { margin-bottom:8px; }
+  #volunteer-panel .volunteer-tools .dashboard-panel-actions {
+    display:flex; width:100%; flex-wrap:wrap; justify-content:flex-end; gap:6px;
+  }
+  #volunteer-panel .volunteer-tools .volunteer-filters {
+    margin-inline-end:auto; flex:0 1 250px; gap:6px; min-width:min(100%,200px);
+  }
+  :is(#volunteer-panel .volunteer-tools, #volunteer-portal-admin, #volunteer-annual-report, .workflow-admin-table) .btn {
+    min-height:33px; padding:5px 9px; font-size:.875rem; line-height:1.25;
+  }
+  :is(#volunteer-portal-admin, #volunteer-annual-report, #volunteer-workflow-details) .finance-dialog-body { padding:12px 14px; }
+  :is(#volunteer-portal-admin, #volunteer-annual-report, #campaign-admin-form) .form-grid { gap:8px 10px; }
+  :is(#volunteer-portal-admin, #volunteer-annual-report, #campaign-admin-form) .form-grid > * { min-width:0; }
+  :is(#volunteer-portal-admin, #volunteer-annual-report, #campaign-admin-form) .form-grid label { margin:0; gap:4px; }
+  :is(#volunteer-portal-admin, #volunteer-annual-report, #campaign-admin-form) .form-grid :is(input:not([type=checkbox]),select) {
+    min-width:0; min-height:36px; padding-block:5px;
+  }
+  :is(#volunteer-portal-admin, #campaign-admin-form) .form-grid textarea { min-height:64px; resize:vertical; }
+  #volunteer-portal-admin .volunteer-target-dropdown { min-height:36px; padding-block:5px; }
+  #volunteer-portal-admin .volunteer-target-dropdown::after { top:12px; }
+  #volunteer-portal-admin .volunteer-workflow-box { padding:10px 12px; }
+  #volunteer-portal-admin .volunteer-workflow-box :is(h3,h4) { margin:0 0 8px; }
+  #volunteer-portal-admin .volunteer-workflow-box h4 { margin-top:10px; }
+  #volunteer-portal-admin :is(.volunteer-management-records,.workflow-qr-history) { margin-block:10px; }
+  #volunteer-portal-admin .workflow-qr-layout { gap:10px; }
+  #workflow-admin-event { padding:10px 12px; }
+  #volunteer-annual-report .form-grid { grid-template-columns:minmax(84px,.55fr) minmax(0,1.2fr) minmax(0,1fr); }
+  :is(.workflow-admin-table, #volunteer-annual-report .table-wrap) { max-width:100%; overflow:auto; margin-top:8px; }
+  :is(.workflow-admin-table, #volunteer-annual-report .table-wrap, #volunteer-list) :is(th,td) {
+    padding:6px 8px; font-size:.875rem; line-height:1.35; vertical-align:middle;
+  }
+  .workflow-admin-table .volunteer-workflow-actions { gap:4px; }
+  .workflow-admin-table td .volunteer-workflow-actions { margin-top:4px; }
+  .workflow-admin-table td .volunteer-workflow-actions:empty { display:none; }
+  @media (max-width:600px) {
+    #volunteer-panel .volunteer-tools .dashboard-panel-actions { justify-content:flex-start; }
+    #volunteer-panel .volunteer-tools .volunteer-filters { flex-basis:100%; margin-inline-end:0; }
+    #volunteer-panel .volunteer-tools .dashboard-panel-actions .btn { white-space:normal; }
+    #volunteer-annual-report .form-grid { grid-template-columns:minmax(0,1fr); }
+  }
 </style>
 </head>
 <body>
@@ -1002,6 +1059,173 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
               <thead><tr><th>Date</th><th>Time</th><th>Donor</th><th>Donor Details</th><th>Donation Purpose</th><th class="donation-centered">Payment type</th><th>Amount</th><th>Submitted by</th><th>Status</th><th>Certificate</th><th class="donation-centered">Appreciation Certificate</th><th class="donation-centered">80G Certificate</th><th class="donation-centered">Screenshot</th><th class="admin-only">Actions</th></tr></thead>
               <tbody id="donation-list"><tr><td colspan="14">Login to load donation data.</td></tr></tbody>
             </table>
+          </div>
+        </section>
+
+        <section class="panel admin-only" id="campaign-admin-panel">
+          <div class="expense-report-heading"><h2>Campaign &amp; Fundraising Management</h2></div>
+          <div class="panel-dashboard-summary legal-ui"><div class="stats" id="campaign-admin-summary" aria-live="polite"></div><div class="stats" id="campaign-support-summary" aria-live="polite"></div></div>
+          <div class="dashboard-panel-content" id="campaign-admin-content">
+            <div class="dashboard-section-intro">
+              <p>Approved campaign donations are counted in the homepage totals.</p>
+              <div class="dashboard-panel-actions"><button class="btn btn-primary" type="button" id="refresh-campaigns" data-portal-action="refresh">Refresh</button></div>
+            </div>
+            <form id="campaign-admin-form">
+              <div class="form-grid">
+                <label>Campaign Name<input name="title" required maxlength="160"></label>
+                <label>Category<select name="category" required><option>Education</option><option>Food &amp; Ration</option><option>Medical</option><option>Clothes</option><option>Community Welfare</option></select></label>
+                <label>Target Amount (&#8377;)<input name="goal" type="number" required min="1" max="9999999999.99" step=".01"></label>
+                <label>End Date<input name="end_date" type="date" required></label>
+                <label class="full">Description<textarea name="description" required maxlength="2000"></textarea></label>
+              </div>
+              <div class="campaign-editor-actions"><button class="btn btn-primary" type="submit">Create &amp; Publish</button>
+              <button class="btn btn-light" type="button" id="cancel-campaign-edit" hidden>Cancel Edit</button></div>
+            </form>
+            <div class="table-wrap" id="campaign-admin-list" style="margin-top:16px" aria-live="polite"></div>
+            <div class="volunteer-workflow-admin">
+              <section class="volunteer-workflow-box">
+                <h3>Volunteer Support Requests</h3>
+                <div id="workflow-admin-support"></div>
+              </section>
+
+            </div>
+          </div>
+        </section>
+
+        <section class="panel admin-only" id="beneficiary-institutions-panel">
+          <h2>Beneficiary &amp; Institution Management</h2>
+          <p class="dashboard-section-intro">Use this section to register institutions the Trust supports, track donations and follow-ups, and upload related photos and documents.</p>
+          <div class="panel-dashboard-summary legal-ui">
+            <h3>Dashboard</h3>
+            <div class="stats" id="institution-dashboard-summary" aria-live="polite"></div>
+          </div>
+          <iframe id="beneficiary-institutions-frame" title="Beneficiary &amp; Institution Management"
+            style="width:100%;height:min(820px,85vh);border:0"></iframe>
+        </section>
+
+        <section class="panel trustee-report" id="volunteer-panel">
+          <div class="expense-report-heading"><h2>Volunteer Data</h2></div>
+          <div class="dashboard-section-intro"><p>Click a name to view volunteer details. Excel exports the selected State and City.</p></div>
+          <div class="panel-dashboard-summary legal-ui"><div class="stats" id="volunteer-dashboard-summary" aria-live="polite"></div></div>
+          <div class="dashboard-panel-content" id="volunteer-details">
+            <div class="volunteer-tools"><div class="dashboard-panel-actions"><div class="volunteer-filters"><select id="volunteer-filter-state" aria-label="Filter volunteers by State"><option value="">All States</option></select><select id="volunteer-filter-city" aria-label="Filter volunteers by City"><option value="">All Cities</option></select></div><button class="btn btn-primary" type="button" id="open-volunteer-portal-admin" aria-haspopup="dialog" aria-controls="volunteer-portal-admin" hidden>Volunteer Portal Management</button><button class="btn btn-primary" type="button" id="open-volunteer-annual-report" aria-haspopup="dialog" aria-controls="volunteer-annual-report" hidden>Annual Volunteer Contributions</button><button class="btn btn-primary" type="button" id="export-volunteers" data-portal-action="download excel">Download Excel</button><button class="btn btn-primary" type="button" id="refresh-volunteers" data-portal-action="refresh">Refresh</button></div></div>
+            <div class="volunteer-list" id="volunteer-list"></div>
+            <dialog id="volunteer-annual-report" class="entry-dialog finance-dialog" aria-labelledby="volunteer-report-title">
+              <div class="financial-document-header"><h2 id="volunteer-report-title">Annual Volunteer Contributions</h2>
+                <form method="dialog"><button class="entry-dialog-close" aria-label="Close annual report">&times;</button></form>
+              </div>
+              <div class="finance-dialog-body volunteer-workflow-box">
+                <div class="form-grid">
+                  <label>Year<input id="volunteer-report-year" type="number" min="2000" max="9998" step="1" required></label>
+                  <label>Volunteer<input id="volunteer-report-search" type="search" placeholder="Search by name or Volunteer ID"></label>
+                  <label>Rank by<select id="volunteer-report-rank">
+                    <option value="hours">Service hours</option><option value="completed_tasks">Completed tasks</option>
+                    <option value="completed_support">Completed support requests</option><option value="support_requests">Support requests submitted</option>
+                    <option value="qr_events">QR events attended</option><option value="service_records">Manual service records</option>
+                  </select></label>
+                </div>
+                <div class="dashboard-panel-actions">
+                  <button class="btn btn-primary" type="button" id="volunteer-report-load">Refresh</button>
+                  <button class="btn btn-primary" type="button" id="volunteer-report-export" disabled>Download Excel</button>
+                </div>
+                <p id="volunteer-report-status" role="status"></p>
+                <div class="table-wrap" role="region" aria-label="Annual volunteer contributions" tabindex="0">
+                  <table class="donation-table"><thead><tr><th>Volunteer</th><th>Volunteer ID</th><th>Service hours</th><th>QR events</th>
+                    <th>Manual service records</th><th>Support submitted</th><th>Support completed</th><th>Tasks completed</th></tr></thead>
+                    <tbody id="volunteer-report-rows"></tbody></table>
+                </div>
+              </div>
+            </dialog>
+            <dialog class="entry-dialog finance-dialog" id="volunteer-workflow-details" aria-labelledby="volunteer-workflow-detail-title">
+              <div class="financial-document-header"><h2 id="volunteer-workflow-detail-title">Volunteer Record Details</h2>
+                <form method="dialog"><button class="entry-dialog-close" aria-label="Close record details">&times;</button></form>
+              </div><div class="finance-dialog-body" id="volunteer-workflow-detail-body"></div>
+            </dialog>
+<dialog class="entry-dialog finance-dialog" id="volunteer-portal-admin" aria-labelledby="volunteer-portal-admin-title">
+  <div class="financial-document-header">
+    <h2 id="volunteer-portal-admin-title">Volunteer Portal Management</h2>
+    <form method="dialog"><button class="entry-dialog-close" aria-label="Close volunteer portal management">&times;</button></form>
+  </div>
+  <div class="finance-dialog-body volunteer-portal-admin-body">
+        <label>Record type <select name="kind" form="volunteer-activity-form" required>
+          <option value="event">Upcoming Event</option><option value="attendance">Attendance</option>
+          <option value="service">Service History and Hours</option><option value="certificate">Certificate</option>
+          <option value="notification">Notification</option><option value="assigned_task">Assigned Tasks</option><option value="qr_attendance">QR Attendance</option>
+        </select></label>
+    <form id="volunteer-activity-form">
+      <div class="form-grid">
+
+        <fieldset class="volunteer-picker">
+          <legend>Volunteers</legend>
+          <button class="volunteer-target-dropdown" id="volunteer-target-summary" type="button" popovertarget="volunteer-target-dropdown">All Volunteers</button>
+          <div id="volunteer-target-dropdown" class="volunteer-target-panel" popover="auto" role="group" aria-label="Select volunteers">
+              <label><input id="volunteer-target-all" type="checkbox" checked><span>All Volunteers</span></label>
+              <div id="volunteer-target-options" class="volunteer-target-options"></div>
+            </div>
+        </fieldset>
+        <label>Title <input name="title" maxlength="160" required></label>
+        <label>Date <input name="activity_date" type="date" required></label>
+        <label hidden>Service Hours <input name="hours" type="number" min="0" max="24" step=".01"></label>
+        <label hidden>Certificate PDF <input name="file" type="file" accept="application/pdf"></label>
+        <label class="full">Details <textarea name="details" maxlength="3000"></textarea></label>
+      </div>
+      <div class="volunteer-record-actions"><button type="submit" class="btn btn-primary">Save Record</button></div>
+    </form>
+              <section class="volunteer-workflow-box" hidden>
+                <h3 id="workflow-task-heading">Assigned Tasks</h3>
+                <form id="workflow-admin-task">
+                  <div class="form-grid">
+                    <label>Volunteer<select name="volunteer_id" required></select></label>
+                    <label>Task Title<input name="title" required maxlength="160"></label>
+                    <label>Due Date<input name="due" type="date" required></label>
+                    <label class="full">Instructions<textarea name="details" required maxlength="2000"></textarea></label>
+                  </div>
+                  <div class="campaign-editor-actions"><button class="btn btn-primary" type="submit">Assign Task</button></div>
+                </form>
+                <h4>Assigned Task Records</h4>
+                <div id="workflow-admin-tasks"></div>
+              </section>
+              <section class="volunteer-workflow-box" hidden>
+                <h3 id="workflow-qr-heading">QR Attendance</h3>
+                <div class="workflow-qr-layout">
+                <form id="workflow-admin-event">
+                  <div class="form-grid">
+                    <label class="full">Event Name<input name="title" required maxlength="160"></label>
+                    <label>Start Time (IST)<input name="starts_at" type="datetime-local" required></label>
+                    <label>Close Time (IST)<input name="closes_at" type="datetime-local" required></label>
+                  </div>
+                  <div class="campaign-editor-actions"><button class="btn btn-primary" type="submit">Generate Attendance QR</button></div>
+                </form>
+                <div id="workflow-admin-qr"></div>
+                </div>
+                <details class="workflow-qr-history">
+                  <summary>QR Code History</summary>
+                  <div id="workflow-admin-events"></div>
+                </details>
+                <h4>Attendance Records</h4>
+                <div id="workflow-admin-attendance"></div>
+              </section>
+    <section class="volunteer-workflow-box volunteer-management-records"><h3>Saved Volunteer Records</h3>
+      <div id="volunteer-management-activity"></div></section>
+    <section class="volunteer-workflow-box volunteer-management-records"><h3>Profile Change Requests</h3>
+      <div id="volunteer-profile-requests"></div></section>
+  </div>
+</dialog>
+          </div>
+        </section>
+
+        <section class="panel admin-only" id="partners-admin-panel">
+          <div class="expense-report-heading"><h2>Partners and Supporters</h2></div>
+          <div class="dashboard-section-intro"><p>Review applications and choose which published profiles appear on the homepage.</p><div class="dashboard-panel-actions"><button class="btn btn-primary" type="button" id="refresh-partners" data-portal-action="refresh">Refresh</button><button class="btn btn-primary" type="button" id="add-partner">Add New Partner</button></div></div>
+          <div class="panel-dashboard-summary legal-ui"><div class="stats" id="partners-dashboard-summary" aria-live="polite"></div></div>
+          <div class="dashboard-panel-content">
+          <div class="form-grid partner-filters">
+            <label>Record type<select id="partner-type-filter"><option value="">All records</option><option value="collaboration">Collaboration Partners</option><option value="supporter">Supporters</option></select></label>
+            <label>Status<select id="partner-status-filter"><option value="">All statuses</option><option>Pending</option><option>Approved</option><option>Published</option><option>Rejected</option><option>Expired</option><option>Draft</option></select></label>
+            <label>Search<input id="partner-search" type="search" placeholder="Search name or email"></label>
+          </div>
+          <div class="table-wrap" id="partner-table-scroll" tabindex="0" role="region" aria-label="Partners and Supporters table"><table class="donation-table partner-admin-table"><thead><tr><th>Sr. No.</th><th>Logo</th><th>Organization Name</th><th>Partner Category</th><th>Contact Details</th><th>City / State</th><th>Partnership Start Date</th><th>Type</th><th>Status</th><th>Payment</th><th>Expiry</th><th>Actions</th></tr></thead><tbody id="partner-admin-list"><tr><td colspan="12">Login to load partners.</td></tr></tbody></table></div>
+          <div class="message" id="partner-admin-message" role="status"></div>
           </div>
         </section>
 
@@ -2469,135 +2693,6 @@ for (const tab of Object.keys(tabs)) {
           </template>
         </section>
 
-        <section class="panel admin-only" id="beneficiary-institutions-panel">
-          <h2>Beneficiary &amp; Institution Management</h2>
-          <p class="dashboard-section-intro">Use this section to register institutions the Trust supports, track donations and follow-ups, and upload related photos and documents.</p>
-          <div class="panel-dashboard-summary legal-ui">
-            <h3>Dashboard</h3>
-            <div class="stats" id="institution-dashboard-summary" aria-live="polite"></div>
-          </div>
-          <iframe id="beneficiary-institutions-frame" title="Beneficiary &amp; Institution Management"
-            style="width:100%;height:min(820px,85vh);border:0"></iframe>
-        </section>
-        <section class="panel admin-only" id="campaign-admin-panel">
-          <div class="expense-report-heading"><h2>Campaign &amp; Fundraising Management</h2></div>
-          <div class="panel-dashboard-summary legal-ui"><div class="stats" id="campaign-admin-summary" aria-live="polite"></div><div class="stats" id="campaign-support-summary" aria-live="polite"></div></div>
-          <div class="dashboard-panel-content" id="campaign-admin-content">
-            <div class="dashboard-section-intro">
-              <p>Approved campaign donations are counted in the homepage totals.</p>
-              <div class="dashboard-panel-actions"><button class="btn btn-primary" type="button" id="refresh-campaigns" data-portal-action="refresh">Refresh</button></div>
-            </div>
-            <form id="campaign-admin-form">
-              <div class="form-grid">
-                <label>Campaign Name<input name="title" required maxlength="160"></label>
-                <label>Category<select name="category" required><option>Education</option><option>Food &amp; Ration</option><option>Medical</option><option>Clothes</option><option>Community Welfare</option></select></label>
-                <label>Target Amount (&#8377;)<input name="goal" type="number" required min="1" max="9999999999.99" step=".01"></label>
-                <label>End Date<input name="end_date" type="date" required></label>
-                <label class="full">Description<textarea name="description" required maxlength="2000"></textarea></label>
-              </div>
-              <div class="campaign-editor-actions"><button class="btn btn-primary" type="submit">Create &amp; Publish</button>
-              <button class="btn btn-light" type="button" id="cancel-campaign-edit" hidden>Cancel Edit</button></div>
-            </form>
-            <div class="table-wrap" id="campaign-admin-list" style="margin-top:16px" aria-live="polite"></div>
-            <div class="volunteer-workflow-admin">
-              <section class="volunteer-workflow-box">
-                <h3>Volunteer Support Requests</h3>
-                <div id="workflow-admin-support"></div>
-              </section>
-
-            </div>
-          </div>
-        </section>
-
-        <section class="panel admin-only" id="partners-admin-panel">
-          <div class="expense-report-heading"><h2>Partners and Supporters</h2></div>
-          <div class="dashboard-section-intro"><p>Review applications and choose which published profiles appear on the homepage.</p><div class="dashboard-panel-actions"><button class="btn btn-primary" type="button" id="refresh-partners" data-portal-action="refresh">Refresh</button><button class="btn btn-primary" type="button" id="add-partner">Add New Partner</button></div></div>
-          <div class="panel-dashboard-summary legal-ui"><div class="stats" id="partners-dashboard-summary" aria-live="polite"></div></div>
-          <div class="dashboard-panel-content">
-          <div class="form-grid partner-filters">
-            <label>Record type<select id="partner-type-filter"><option value="">All records</option><option value="collaboration">Collaboration Partners</option><option value="supporter">Supporters</option></select></label>
-            <label>Status<select id="partner-status-filter"><option value="">All statuses</option><option>Pending</option><option>Approved</option><option>Published</option><option>Rejected</option><option>Expired</option><option>Draft</option></select></label>
-            <label>Search<input id="partner-search" type="search" placeholder="Search name or email"></label>
-          </div>
-          <div class="table-wrap" id="partner-table-scroll" tabindex="0" role="region" aria-label="Partners and Supporters table"><table class="donation-table partner-admin-table"><thead><tr><th>Sr. No.</th><th>Logo</th><th>Organization Name</th><th>Partner Category</th><th>Contact Details</th><th>City / State</th><th>Partnership Start Date</th><th>Type</th><th>Status</th><th>Payment</th><th>Expiry</th><th>Actions</th></tr></thead><tbody id="partner-admin-list"><tr><td colspan="12">Login to load partners.</td></tr></tbody></table></div>
-          <div class="message" id="partner-admin-message" role="status"></div>
-          </div>
-        </section>
-
-        <section class="panel trustee-report" id="volunteer-panel">
-          <div class="expense-report-heading"><h2>Volunteer Data</h2></div>
-          <div class="dashboard-section-intro"><p>Click a name to view volunteer details. Excel exports the selected State and City.</p></div>
-          <div class="panel-dashboard-summary legal-ui"><div class="stats" id="volunteer-dashboard-summary" aria-live="polite"></div></div>
-          <div class="dashboard-panel-content" id="volunteer-details">
-            <div class="volunteer-tools"><div class="dashboard-panel-actions"><div class="volunteer-filters"><select id="volunteer-filter-state" aria-label="Filter volunteers by State"><option value="">All States</option></select><select id="volunteer-filter-city" aria-label="Filter volunteers by City"><option value="">All Cities</option></select></div><button class="btn btn-primary" type="button" id="open-volunteer-portal-admin" aria-haspopup="dialog" aria-controls="volunteer-portal-admin" hidden>Volunteer Portal Management</button><button class="btn btn-primary" type="button" id="export-volunteers" data-portal-action="download excel">Download Excel</button><button class="btn btn-primary" type="button" id="refresh-volunteers" data-portal-action="refresh">Refresh</button></div></div>
-            <div class="volunteer-list" id="volunteer-list"></div>
-<dialog class="entry-dialog finance-dialog" id="volunteer-portal-admin" aria-labelledby="volunteer-portal-admin-title">
-  <div class="financial-document-header">
-    <h2 id="volunteer-portal-admin-title">Volunteer Portal Management</h2>
-    <form method="dialog"><button class="entry-dialog-close" aria-label="Close volunteer portal management">&times;</button></form>
-  </div>
-  <div class="finance-dialog-body volunteer-portal-admin-body">
-        <label>Record type <select name="kind" form="volunteer-activity-form" required>
-          <option value="event">Upcoming Event</option><option value="attendance">Attendance</option>
-          <option value="service">Service History and Hours</option><option value="certificate">Certificate</option>
-          <option value="notification">Notification</option><option value="assigned_task">Assigned Tasks</option><option value="qr_attendance">QR Attendance</option>
-        </select></label>
-    <form id="volunteer-activity-form">
-      <div class="form-grid">
-
-        <fieldset class="volunteer-picker">
-          <legend>Volunteers</legend>
-          <button class="volunteer-target-dropdown" id="volunteer-target-summary" type="button" popovertarget="volunteer-target-dropdown">All Volunteers</button>
-          <div id="volunteer-target-dropdown" class="volunteer-target-panel" popover="auto" role="group" aria-label="Select volunteers">
-              <label><input id="volunteer-target-all" type="checkbox" checked><span>All Volunteers</span></label>
-              <div id="volunteer-target-options" class="volunteer-target-options"></div>
-            </div>
-        </fieldset>
-        <label>Title <input name="title" maxlength="160" required></label>
-        <label>Date <input name="activity_date" type="date" required></label>
-        <label hidden>Service Hours <input name="hours" type="number" min="0" max="24" step=".01"></label>
-        <label hidden>Certificate PDF <input name="file" type="file" accept="application/pdf"></label>
-        <label class="full">Details <textarea name="details" maxlength="3000"></textarea></label>
-      </div>
-      <div class="volunteer-record-actions"><button type="submit" class="btn btn-primary">Save Record</button></div>
-    </form>
-              <section class="volunteer-workflow-box" hidden>
-                <h3 id="workflow-task-heading">Assigned Tasks</h3>
-                <form id="workflow-admin-task">
-                  <div class="form-grid">
-                    <label>Volunteer<select name="volunteer_id" required></select></label>
-                    <label>Task Title<input name="title" required maxlength="160"></label>
-                    <label>Due Date<input name="due" type="date" required></label>
-                    <label class="full">Instructions<textarea name="details" required maxlength="2000"></textarea></label>
-                  </div>
-                  <div class="campaign-editor-actions"><button class="btn btn-primary" type="submit">Assign Task</button></div>
-                </form>
-                <div id="workflow-admin-tasks"></div>
-              </section>
-              <section class="volunteer-workflow-box" hidden>
-                <h3 id="workflow-qr-heading">QR Attendance</h3>
-                <form id="workflow-admin-event">
-                  <div class="form-grid">
-                    <label class="full">Event Name<input name="title" required maxlength="160"></label>
-                    <label>Start Time (IST)<input name="starts_at" type="datetime-local" required></label>
-                    <label>Close Time (IST)<input name="closes_at" type="datetime-local" required></label>
-                  </div>
-                  <div class="campaign-editor-actions"><button class="btn btn-primary" type="submit">Generate Attendance QR</button></div>
-                </form>
-                <div id="workflow-admin-qr"></div>
-                <details class="workflow-qr-history">
-                  <summary>QR Code History</summary>
-                  <div id="workflow-admin-events"></div>
-                </details>
-                <div id="workflow-admin-attendance"></div>
-              </section>
-    <h3>Profile Change Requests</h3>
-    <div id="volunteer-profile-requests"></div>
-  </div>
-</dialog>
-          </div>
-        </section>
-
         <section class="panel admin-only">
           <div class="expense-report-heading"><h2 id="reviews-panel-title">Trusted Person Reviews</h2></div>
           <div class="dashboard-section-intro"><p>Only names are listed here. Click a name to read the visitor’s review. Delete any unsuitable review.</p><div class="dashboard-panel-actions"><button class="btn btn-primary" type="button" id="refresh-reviews" data-portal-action="refresh">Refresh</button></div></div>
@@ -3013,7 +3108,7 @@ for (const tab of Object.keys(tabs)) {
     const PAYMENT_BUCKET = "payment-screenshots";
     const FINANCE_BUCKET = "trust-finance-private";
     const FINANCE_TABLE = "trust_financial_entries";
-    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbzpipvkcn-N36MrsWWLUFAl9aUVDrahgGWNXXEoLo9Q7BMjZYcZtU46FGPs-Nz2voBa/exec";
+    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbyvSRh7Y0crDi7GCxfRRbAePmpLN9XfUV796X2PCZLNdq8V3RoHGkBiCKQgwJ7J1Mlh/exec";
     let adminAccessToken = sessionStorage.getItem("trustAdminAccessToken") || "";
     let portalRole = "";
     let portalIdentity = null;
@@ -3554,22 +3649,25 @@ for (const tab of Object.keys(tabs)) {
       const closes = "Close: " + time(eventRecord.closes_at) + " IST";
       const preview = document.createElement("article");
       preview.className = "workflow-qr-preview";
-      preview.innerHTML = `<header><strong>Volunteer Attendance QR</strong><h4>${escapeHtml(eventRecord.title)}</h4></header>
+      preview.innerHTML = `<header>
+        <div class="workflow-qr-brand"><img src="assets/SarvahitCharitableTrust_Logo.png" alt=""><strong>Sarvahit Charitable Trust</strong></div>
+        <h4>${escapeHtml(eventRecord.title)}</h4>
+      </header>
         <div class="workflow-qr-preview-body">
-          <p>${escapeHtml(starts)}<br>${escapeHtml(closes)}</p>
           <div data-qr-image></div>
+          <p>${escapeHtml(starts)}<br>${escapeHtml(closes)}</p>
           <div>Manual event code</div><strong class="workflow-manual-code">${escapeHtml(code)}</strong>
           <div><button class="btn btn-primary" type="button">Download PDF</button></div>
         </div>`;
       preview.querySelector("[data-qr-image]").append(canvas);
       const download = preview.querySelector("button");
       download.addEventListener("click", () => runAdminAction(download,
-        () => downloadWorkflowQrPdf(canvas, eventRecord.title, code, starts, closes), "Attendance QR PDF downloaded."));
+        () => downloadWorkflowQrPdf(canvas, preview.querySelector(".workflow-qr-brand img"), eventRecord.title, code, starts, closes), "Attendance QR PDF downloaded."));
       target.replaceChildren(preview);
       preview.scrollIntoView({block:"nearest"});
     }
 
-    async function downloadWorkflowQrPdf(qr, title, code, starts, closes) {
+    async function downloadWorkflowQrPdf(qr, logo, title, code, starts, closes) {
       if (!window.PDFLib) throw new Error("PDF tools could not load. Refresh and try again.");
       const poster = document.createElement("canvas");
       poster.width = 1000;
@@ -3582,7 +3680,13 @@ for (const tab of Object.keys(tabs)) {
       draw.textAlign = "center";
       draw.fillStyle = "#fff";
       draw.font = "bold 36px sans-serif";
-      draw.fillText("Sarvahit Charitable Trust", 500, 70);
+      await logo.decode();
+      const logoScale = 70 / Math.max(logo.naturalWidth, logo.naturalHeight);
+      const logoWidth = logo.naturalWidth * logoScale;
+      const logoHeight = logo.naturalHeight * logoScale;
+      draw.fillRect(184, 24, 82, 82);
+      draw.drawImage(logo, 225 - logoWidth / 2, 65 - logoHeight / 2, logoWidth, logoHeight);
+      draw.fillText("Sarvahit Charitable Trust", 550, 80, 540);
       draw.font = "bold 50px sans-serif";
       draw.fillText("Volunteer Attendance QR", 500, 145);
       draw.fillStyle = "#114b3b";
@@ -3617,8 +3721,34 @@ for (const tab of Object.keys(tabs)) {
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
+    document.addEventListener("click", event => {
+      const button = event.target.closest("[data-volunteer-record-details]");
+      if (!button || !canManagePortal()) return;
+      const template = button.closest("td")?.querySelector("template[data-record-details]");
+      if (!template) return;
+      document.getElementById("volunteer-workflow-detail-body").replaceChildren(template.content.cloneNode(true));
+      document.getElementById("volunteer-workflow-details").showModal();
+    });
+
+    function volunteerManagementTable(label, headers, rows) {
+      return `<div class="workflow-admin-table" role="region" aria-label="${escapeHtml(label)}" tabindex="0">
+        <table class="donation-table"><thead><tr>${headers.map(header => `<th scope="col">${escapeHtml(header)}</th>`).join("")}</tr></thead>
+        <tbody>${rows.map(cells => `<tr>${cells.map(cell => `<td>${cell}</td>`).join("")}</tr>`).join("")
+          || `<tr><td colspan="${headers.length}">No records yet.</td></tr>`}</tbody></table></div>`;
+    }
+
     function workflowAdminActions(kind, id, options) {
       return options.map(([status, label, style]) => `<button type="button" class="btn ${style}" data-workflow-kind="${kind}" data-workflow-id="${escapeHtml(id)}" data-workflow-status="${status}">${label}</button>`).join("");
+    }
+
+    async function loadSavedVolunteerActivity(token) {
+      const records = [];
+      for (let offset = 0; token === adminAccessToken; offset += 100) {
+        const page = await supabaseRequest("volunteer_portal_activity?select=*&order=activity_date.desc,id.desc&limit=100&offset=" + offset);
+        records.push(...page);
+        if (page.length < 100) break;
+      }
+      return records;
     }
 
     async function loadVolunteerWorkflowsAdmin() {
@@ -3627,12 +3757,13 @@ for (const tab of Object.keys(tabs)) {
       const token = adminAccessToken;
       const supportList = document.getElementById("workflow-admin-support");
       try {
-        const [volunteers, accounts, requests, tasks, events, attendance] = await Promise.all([
+        const [volunteers, accounts, requests, tasks, events, attendance, activity] = await Promise.all([
           loadVolunteers(), supabaseRequest("volunteer_portal_accounts?select=volunteer_id,disabled_at&disabled_at=is.null"),
           supabaseRequest("volunteer_support_requests?select=*&order=created_at.desc"),
           supabaseRequest("volunteer_assigned_tasks?select=*&order=created_at.desc"),
           supabaseRequest("volunteer_qr_events?select=*&order=created_at.desc"),
-          supabaseRequest("rpc/trust_qr_attendance_records?order=checked_in.desc")
+          supabaseRequest("rpc/trust_qr_attendance_records?order=checked_in.desc"),
+          loadSavedVolunteerActivity(token)
         ]);
         if (version !== workflowLoadVersion || token !== adminAccessToken) return;
         const active = new Set(accounts.map(row => row.volunteer_id));
@@ -3647,39 +3778,61 @@ for (const tab of Object.keys(tabs)) {
           Approved: [["Create Campaign","Create Campaign","btn-primary"],["In Progress","Start Direct Help","btn-light"]],
           "Completion Submitted": [["Completed","Mark Completed","btn-primary"],["In Progress","Return for Follow-up","btn-light"]]
         };
-        supportList.innerHTML = requests.map(row => `<article class="volunteer-workflow-entry">
-          <strong>${escapeHtml(row.title)} · ${escapeHtml(row.status)}</strong>
-          <p>${escapeHtml(names.get(row.volunteer_id) || "Volunteer")} · ${escapeHtml(row.beneficiary_type)} · ${escapeHtml(row.beneficiary)} · ${escapeHtml(row.city)} · ${escapeHtml(row.phone)}</p>
-          <p>${escapeHtml(row.category)} · ${formatCurrency(Number(row.goal))} · ${escapeHtml(row.priority)}</p>
-          <p>${escapeHtml(row.description)}</p>
-          ${row.proof ? `<p>Document reference: ${escapeHtml(row.proof)}</p>` : ""}
-          ${row.proof_photo_id ? `<p><a class="btn btn-light" href="https://drive.google.com/file/d/${encodeURIComponent(row.proof_photo_id)}/view" target="_blank" rel="noopener noreferrer">View Supporting Photo</a></p>` : ""}
-          ${row.remarks ? `<p>Remarks: ${escapeHtml(row.remarks)}</p>` : ""}
-          ${row.completion ? `<p>Completion: ${escapeHtml(row.completion)}</p>` : ""}
-          <div class="volunteer-workflow-actions">${workflowAdminActions("support", row.id, supportActions[row.status] || [])}</div></article>`).join("") || "<p>No support requests yet.</p>";
-        document.getElementById("workflow-admin-tasks").innerHTML = tasks.map(row => `<article class="volunteer-workflow-entry">
-          <strong>${escapeHtml(row.title)} · ${escapeHtml(row.status)}</strong>
-          <p>${escapeHtml(names.get(row.volunteer_id) || "Volunteer")} · Due ${escapeHtml(row.due)}</p>
-          <p>${escapeHtml(row.details)}</p>${row.completion ? `<p>Completion: ${escapeHtml(row.completion)}</p>` : ""}
-          ${row.status === "Completion Submitted" ? workflowAdminActions("task", row.id, [["Completed","Verify & Complete","btn-primary"]]) : ""}
-        </article>`).join("") || "<p>No assigned tasks yet.</p>";
+        supportList.innerHTML = `<div class="table-wrap workflow-admin-table" tabindex="0" role="region" aria-label="Volunteer support requests">
+          <table class="donation-table"><thead><tr><th>Date</th><th>Volunteer</th><th>Request Title</th>
+          <th>Category</th><th>Amount</th><th>Priority</th><th>Status</th><th>Details / Actions</th></tr></thead>
+          <tbody>${requests.map(row => `<tr>
+            <td>${escapeHtml(dateFormat.format(new Date(row.created_at)))}</td>
+            <td>${escapeHtml(names.get(row.volunteer_id) || "Volunteer")}</td><td>${escapeHtml(row.title)}</td>
+            <td>${escapeHtml(row.category)}</td><td class="workflow-money">${escapeHtml(formatCurrency(Number(row.goal)))}</td>
+            <td>${escapeHtml(row.priority)}</td><td>${escapeHtml(row.status)}</td>
+            <td><button class="btn btn-light" type="button" data-volunteer-record-details aria-haspopup="dialog">View details</button><template data-record-details>
+              ${[["Beneficiary type",row.beneficiary_type],["Beneficiary",row.beneficiary],["City / District",row.city],["Mobile",row.phone],
+                ["Requirement",row.description],["Proof reference",row.proof],["Remarks",row.remarks],["Completion",row.completion]]
+                .filter(([, value]) => value).map(([label,value]) => `<p><strong>${label}:</strong> ${escapeHtml(value)}</p>`).join("")}
+              ${row.proof_photo_id ? `<p><a href="https://drive.google.com/file/d/${encodeURIComponent(row.proof_photo_id)}/view" target="_blank" rel="noopener noreferrer">View Supporting Photo</a></p>` : ""}
+              ${row.drive_folder_id ? `<p><a href="https://drive.google.com/drive/folders/${encodeURIComponent(row.drive_folder_id)}" target="_blank" rel="noopener noreferrer">Open Drive Folder</a></p>` : ""}
+            </template><div class="volunteer-workflow-actions">${workflowAdminActions("support", row.id, supportActions[row.status] || [])}</div></td>
+          </tr>`).join("") || `<tr><td colspan="8">No support requests yet.</td></tr>`}</tbody></table></div>`;
+        document.getElementById("workflow-admin-tasks").innerHTML = volunteerManagementTable("Assigned tasks",
+          ["Task", "Volunteer", "Due date", "Status", "Details / Actions"], tasks.map(row => [
+            escapeHtml(row.title), escapeHtml(names.get(row.volunteer_id) || "Volunteer"), escapeHtml(row.due), escapeHtml(row.status),
+            `<button type="button" class="btn btn-light" data-volunteer-record-details aria-haspopup="dialog">View details</button>
+              <template data-record-details><p>${escapeHtml(row.details)}</p>${row.completion ? `<p>Completion: ${escapeHtml(row.completion)}</p>` : ""}</template>
+              ${row.status === "Completion Submitted" ? workflowAdminActions("task", row.id, [["Completed","Verify & Complete","btn-primary"]]) : ""}`
+          ]));
+        const recordKinds = {event:"Upcoming Event",attendance:"Attendance",service:"Service History",certificate:"Certificate",notification:"Notification"};
+        document.getElementById("volunteer-management-activity").innerHTML = volunteerManagementTable("Saved volunteer records",
+          ["Date", "Record Type", "Name", "Volunteer", "Hours", "Details"], activity.map(row => [
+            escapeHtml(row.activity_date), escapeHtml(recordKinds[row.kind] || row.kind), escapeHtml(row.title),
+            escapeHtml(row.volunteer_id ? names.get(row.volunteer_id) || "Volunteer" : "All volunteers"),
+            row.kind === "service" ? escapeHtml(String(row.hours)) : "—",
+            row.details || row.drive_file_id ? `<button type="button" class="btn btn-light" data-volunteer-record-details aria-haspopup="dialog">View details</button>
+              <template data-record-details>${row.details ? `<p>${escapeHtml(row.details)}</p>` : ""}
+              ${row.drive_file_id ? `<a href="https://drive.google.com/file/d/${encodeURIComponent(row.drive_file_id)}/view" target="_blank" rel="noopener noreferrer">Open Certificate</a>` : ""}</template>` : "—"
+          ]));
         workflowQrEvents.clear();
         for (const event of events) workflowQrEvents.set(event.id, event);
         const eventTime = value => new Date(value).toLocaleString("en-IN", {timeZone:"Asia/Kolkata"});
-        document.getElementById("workflow-admin-events").innerHTML = events.map(event => `<article class="volunteer-workflow-entry">
-          <strong>${escapeHtml(event.title)}</strong><p>Start: ${escapeHtml(eventTime(event.starts_at))} · Close: ${escapeHtml(eventTime(event.closes_at))} IST</p>
-          <button class="btn btn-light" type="button" data-show-event-qr="${escapeHtml(event.id)}">View / Download QR</button>
-        </article>`).join("") || "<p>No QR events yet.</p>";
+        document.getElementById("workflow-admin-events").innerHTML = volunteerManagementTable("QR code history",
+          ["Event", "Start (IST)", "Close (IST)", "Event Code", "Action"], events.map(event => [
+            escapeHtml(event.title), escapeHtml(eventTime(event.starts_at)), escapeHtml(eventTime(event.closes_at)),
+            escapeHtml(event.manual_code || event.id),
+            `<button class="btn btn-light" type="button" data-show-event-qr="${escapeHtml(event.id)}">View / Download QR</button>`
+          ]));
         renderPanelSummary("campaign-support-summary", [
           ["Support Requests Pending", requests.filter(row => !["Completed","Rejected"].includes(row.status)).length],
           ["Support Requests Done", requests.filter(row => row.status === "Completed").length]
         ]);
 
 
-        document.getElementById("workflow-admin-attendance").innerHTML = attendance.map(row => `<article class="volunteer-workflow-entry">
-          <strong>${escapeHtml(row.event_title)} · ${escapeHtml(names.get(row.volunteer_id) || "Volunteer")}</strong>
-          <p>In: ${escapeHtml(eventTime(row.checked_in))} · Out: ${row.checked_out ? escapeHtml(eventTime(row.checked_out)) + " · " + (Number(row.duration_seconds) / 3600).toFixed(2) + " hours" : "In progress"}</p>
-        </article>`).join("") || "<p>No attendance records yet.</p>";
+        document.getElementById("workflow-admin-attendance").innerHTML = `<div class="workflow-admin-table" role="region" aria-label="Attendance records" tabindex="0">
+          <table class="donation-table"><thead><tr><th>Event</th><th>Volunteer</th><th>Check-in (IST)</th><th>Check-out (IST)</th><th>Hours</th></tr></thead>
+          <tbody>${attendance.map(row => `<tr><td>${escapeHtml(row.event_title)}</td>
+            <td>${escapeHtml(names.get(row.volunteer_id) || "Volunteer")}</td><td>${escapeHtml(eventTime(row.checked_in))}</td>
+            <td>${row.checked_out ? escapeHtml(eventTime(row.checked_out)) : "In progress"}</td>
+            <td>${row.checked_out ? (Number(row.duration_seconds) / 3600).toFixed(2) : "—"}</td></tr>`).join("")
+            || `<tr><td colspan="5">No attendance records yet.</td></tr>`}</tbody></table></div>`;
       } catch (error) {
         if (version === workflowLoadVersion && token === adminAccessToken) supportList.textContent = "Volunteer workflows could not load. Check the Supabase migration.";
         return false;
@@ -5183,6 +5336,80 @@ for (const tab of Object.keys(tabs)) {
     }
 
     const volunteerAdminPanel = document.getElementById("volunteer-portal-admin");
+    const annualReport = document.getElementById("volunteer-annual-report");
+    const annualYear = document.getElementById("volunteer-report-year");
+    const annualSearch = document.getElementById("volunteer-report-search");
+    const annualRank = document.getElementById("volunteer-report-rank");
+    const annualRows = document.getElementById("volunteer-report-rows");
+    const annualStatus = document.getElementById("volunteer-report-status");
+    const annualExport = document.getElementById("volunteer-report-export");
+    annualYear.value = new Intl.DateTimeFormat("en-IN", {year:"numeric", timeZone:"Asia/Kolkata"}).format(new Date());
+    let annualData = [];
+    let annualFiltered = [];
+    let annualLoad = 0;
+    let annualLoadedYear = "";
+
+    function renderAnnualVolunteerReport() {
+      const query = annualSearch.value.trim().toLowerCase();
+      annualFiltered = annualData.filter(row => (row.name + " " + row.code).toLowerCase().includes(query))
+        .sort((a, b) => Number(b[annualRank.value]) - Number(a[annualRank.value]) || a.name.localeCompare(b.name));
+      annualRows.innerHTML = annualFiltered.map(row => "<tr>" + [
+        row.name, row.code, Number(row.hours).toFixed(2), row.qr_events, row.service_records,
+        row.support_requests, row.completed_support, row.completed_tasks
+      ].map(value => "<td>" + escapeHtml(String(value)) + "</td>").join("") + "</tr>").join("");
+      annualExport.disabled = !annualFiltered.length;
+      if (annualLoadedYear) annualStatus.textContent = annualFiltered.length
+        ? annualFiltered.length + " volunteers · " + annualLoadedYear
+        : "No matching contributions for " + annualLoadedYear + ".";
+    }
+
+    async function loadAnnualVolunteerReport() {
+      if (!canManagePortal() || !annualYear.reportValidity()) return;
+      const version = ++annualLoad;
+      const token = adminAccessToken;
+      const year = annualYear.value;
+      annualLoadedYear = "";
+      annualData = [];
+      renderAnnualVolunteerReport();
+      annualStatus.textContent = "Loading annual contributions.";
+      try {
+        const [report, volunteers] = await Promise.all([
+          supabaseRequest("rpc/trust_volunteer_annual_report", {method:"POST", body:JSON.stringify({p_year:Number(year)})}),
+          loadVolunteers()
+        ]);
+        if (version !== annualLoad || token !== adminAccessToken) return;
+        const byId = new Map(volunteers.map(volunteer => [volunteer.id, volunteer]));
+        annualData = report.map(row => ({...row,
+          name:byId.get(row.volunteer_id)?.name || "Volunteer",
+          code:byId.get(row.volunteer_id)?.volunteerId || ""
+        }));
+        annualLoadedYear = year;
+        renderAnnualVolunteerReport();
+      } catch (error) {
+        if (version === annualLoad && token === adminAccessToken) annualStatus.textContent = error.message || "Could not load the annual report.";
+      }
+    }
+
+    document.getElementById("open-volunteer-annual-report").addEventListener("click", () => {
+      if (!canManagePortal()) return;
+      annualReport.showModal();
+      void loadAnnualVolunteerReport();
+    });
+    annualYear.addEventListener("change", loadAnnualVolunteerReport);
+    annualSearch.addEventListener("input", renderAnnualVolunteerReport);
+    annualRank.addEventListener("change", renderAnnualVolunteerReport);
+    document.getElementById("volunteer-report-load").addEventListener("click", loadAnnualVolunteerReport);
+    annualExport.addEventListener("click", () => {
+      if (!canManagePortal() || !annualFiltered.length) return;
+      try {
+        writeStyledReport(annualFiltered.map(row => ({
+          Year: Number(annualLoadedYear), Volunteer: row.name, "Volunteer ID": row.code,
+          "Service Hours": Number(row.hours), "QR Events": row.qr_events, "Manual Service Records": row.service_records,
+          "Support Submitted": row.support_requests, "Support Completed": row.completed_support, "Tasks Completed": row.completed_tasks
+        })), "Volunteer Contributions", "Sarvahit-Volunteer-Contributions-" + annualLoadedYear + ".xlsx");
+      } catch (error) { annualStatus.textContent = error.message || "Could not download the annual report."; }
+    });
+
     const volunteerPortalAdminButton = document.getElementById("open-volunteer-portal-admin");
     volunteerPortalAdminButton.addEventListener("click", () => {
       if (canDeleteVolunteers() && !volunteerAdminPanel.open) {
@@ -5270,7 +5497,7 @@ for (const tab of Object.keys(tabs)) {
       }
       const requests = [];
       for (let offset = 0; ; offset += 100) {
-        const rows = await supabaseRequest("volunteer_profile_requests?status=eq.pending&select=id,volunteer_id,phone,photo_id&order=requested_at.asc,id.asc&limit=100&offset=" + offset);
+        const rows = await supabaseRequest("volunteer_profile_requests?status=eq.pending&select=id,volunteer_id,phone,photo_id,requested_at&order=requested_at.asc,id.asc&limit=100&offset=" + offset);
         requests.push(...rows);
         if (rows.length < 100) break;
       }
@@ -5295,18 +5522,24 @@ for (const tab of Object.keys(tabs)) {
       updateVolunteerTargetSummary();
       const names = new Map(volunteers.map((row) => [row.id, row.name]));
       const list = document.getElementById("volunteer-profile-requests");
-      list.replaceChildren();
-      if (!requests.length) list.textContent = "No pending profile changes.";
+      list.innerHTML = volunteerManagementTable("Profile change requests", ["Volunteer", "Requested", "Mobile", "Photo", "Actions"], []);
+      const requestRows = list.querySelector("tbody");
+      if (requests.length) requestRows.replaceChildren();
       for (const row of requests) {
-        const entry = document.createElement("p");
-        entry.append(document.createTextNode((names.get(row.volunteer_id) || "Volunteer") + (row.phone ? " · Mobile: " + row.phone : "") + " "));
+        const requestRow = requestRows.insertRow();
+        requestRow.insertCell().textContent = names.get(row.volunteer_id) || "Volunteer";
+        requestRow.insertCell().textContent = row.requested_at ? dateFormat.format(new Date(row.requested_at)) : "—";
+        requestRow.insertCell().textContent = row.phone || "—";
+        const photoCell = requestRow.insertCell();
+        if (!row.photo_id) photoCell.textContent = "—";
+        const entry = requestRow.insertCell();
         if (row.photo_id) {
           const photo = document.createElement("a");
           photo.href = "https://drive.google.com/open?id=" + encodeURIComponent(row.photo_id);
           photo.rel = "noopener noreferrer";
           photo.target = "_blank";
           photo.textContent = "View proposed photo";
-          entry.append(photo, " ");
+          photoCell.append(photo);
         }
         for (const [label, approved, style] of [["Approve", true, "primary"], ["Reject", false, "danger"]]) {
           const button = document.createElement("button");
@@ -5321,7 +5554,6 @@ for (const tab of Object.keys(tabs)) {
           }, approved ? "Profile updated." : "Profile change rejected."));
           entry.append(button, " ");
         }
-        list.append(entry);
       }
       volunteerPortalAdminButton.hidden = false;
       return accounts;
@@ -5421,6 +5653,7 @@ for (const tab of Object.keys(tabs)) {
         }
         volunteerActivityForm.reset();
         updateVolunteerTargetSummary();
+        await loadVolunteerWorkflowsAdmin();
         if (volunteerTargetDropdown.matches(":popover-open")) volunteerTargetDropdown.hidePopover();
         syncVolunteerActivityFields();
       }, "Volunteer record saved.");
@@ -5560,6 +5793,7 @@ for (const tab of Object.keys(tabs)) {
       document.getElementById("login-panel").style.display = "none";
       document.getElementById("dashboard").classList.add("is-visible");
       document.getElementById("dashboard").dataset.role = portalRole;
+      document.getElementById("open-volunteer-annual-report").hidden = !canManagePortal();
       syncDashboardPanelControls();
       window.loadLegalRecords?.(false);
       document.getElementById("dashboard").dataset.permission = canManagePortal() ? "manager" : "member";

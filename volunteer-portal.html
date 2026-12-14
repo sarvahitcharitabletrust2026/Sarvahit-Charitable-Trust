@@ -98,13 +98,11 @@
   #digital-id-sides canvas { width: 100%; height: 100%; min-height: 0; object-fit: contain; border: 0; border-radius: 0; }
   .record-year-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
   .record-year-filter select { width: auto; min-width: 105px; min-height: 36px; padding: 4px 8px; }
-  #volunteer-dashboard-content .record, .service-hours-group {
+  #volunteer-dashboard-content .record {
     padding: 12px 14px; border: 1px solid #a9c8b8; border-radius: 9px; background: #f6faf7;
   }
-  #volunteer-dashboard-content .record + .record, .service-hours-group + .service-hours-group { margin-top: 10px; }
+  #volunteer-dashboard-content .record + .record { margin-top: 10px; }
   #volunteer-dashboard-content .record p { margin: 6px 0; }
-  .service-hours-group h3 { margin: 0 0 8px; }
-  .service-hours-group p { margin: 4px 0; }
   .volunteer-profile-card { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; }
   .volunteer-profile-card .photo { flex: none; margin-inline-start: auto; }
   #volunteer-dashboard-content #profile-details {
@@ -124,7 +122,7 @@
   #volunteer-dashboard-content { background:#d8e9e0; }
   #volunteer-dashboard-content :is(input:not([type=checkbox]),select,textarea) { box-shadow:inset 0 0 0 1px #789f8b36; }
   #volunteer-dashboard-content > section { background:transparent; }
-  #volunteer-dashboard-content :is(.record,.service-hours-group,.volunteer-record-surface,.volunteer-profile-card) {
+  #volunteer-dashboard-content :is(.record,.volunteer-record-surface,.volunteer-profile-card) {
     background:#fff; border:1px solid #82ad98; border-radius:10px; box-shadow:0 3px 10px #16493714;
   }
   #volunteer-dashboard-content :is(.volunteer-record-surface,.volunteer-profile-card) { padding:14px; margin:0 0 14px; }
@@ -143,7 +141,54 @@
   #volunteer-attendance-start form { padding:18px; }
   #volunteer-attendance-start .workflow-form-actions { gap:8px; }
   #attendance-start-error:empty { display:none; }
+  #volunteer-support-list { overflow-x:auto; background:#fff; border:1px solid #82ad98; border-radius:10px; }
+  .support-request-table { width:100%; min-width:650px; border-collapse:collapse; text-align:left; }
+  .support-request-table :is(th,td) { padding:10px; vertical-align:top; border-bottom:1px solid #d5e5dc; }
+  .support-request-table thead { color:#114b3b; background:#e1efe7; }
+  .support-request-table summary { cursor:pointer; font-weight:700; }
+  .support-request-table p { margin:6px 0; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .service-period-filters { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; margin-bottom:14px; }
+  .service-period-filters label { display:inline-flex; align-items:center; gap:8px; margin:0; }
+  .service-period-filters select { width:auto; min-width:0; min-height:36px; padding:4px 8px; }
+  .volunteer-records-table-wrap { max-width:100%; overflow:auto; background:#fff; border:1px solid #82ad98; border-radius:10px; }
+  .volunteer-records-table { width:100%; min-width:380px; border-collapse:collapse; text-align:left; }
+  #volunteer-task-list .volunteer-records-table { min-width:620px; }
+  .volunteer-records-table :is(th,td) { padding:8px 10px; border-bottom:1px solid #d5e5dc; vertical-align:top; overflow-wrap:anywhere; }
+  .volunteer-records-table th { color:#114b3b; background:#e1efe7; }
+  .volunteer-records-table td { white-space:pre-wrap; }
+  .volunteer-records-table tbody tr:nth-child(even) { background:#f4f8f5; }
+  .volunteer-records-table td:first-child { font-weight:600; }
+  :is(#event,#attendance,#service,#notification) .volunteer-records-table td:first-child { white-space:nowrap; }
+  #service .volunteer-records-table :is(th,td):last-child { text-align:right; }
+  #volunteer-task-list .volunteer-records-table button { min-width:max-content; }
+  .volunteer-certificate-table { min-width:360px; }
+  .volunteer-certificate-table td:last-child, .volunteer-certificate-table th:last-child { text-align:right; }
+  #certificate [data-records] { overflow:auto; border:1px solid #82ad98; border-radius:10px; background:#fff; }
+  #volunteer-support-details { width:min(92vw,550px); max-height:85vh; padding:0; border:1px solid #82ad98; border-radius:14px; color:var(--ink); }
+  #volunteer-support-details::backdrop { background:#14262099; }
+  #volunteer-support-details header { padding:12px 16px; position:sticky; top:0; }
+  #volunteer-support-details h2 { margin:0; font-size:1.2rem; }
+  #volunteer-support-detail-body { padding:16px; overflow-wrap:anywhere; white-space:pre-wrap; }
   .workflow-form-actions { display:flex; justify-content:flex-end; margin-top:10px; }
+  .volunteer-qr-entry { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .volunteer-qr-entry h3 { margin:0 0 10px; color:#114b3b; }
+  @media(max-width:620px) { .volunteer-qr-entry { grid-template-columns:1fr; } }
+  .support-request-table tbody tr:nth-child(even) { background:#f4f8f5; }
+  .support-request-table :is(th,td):nth-child(5) { text-align:right; white-space:nowrap; }
+  :is(.volunteer-records-table,.support-request-table) :is(th,td) { border-bottom:1px solid #a9c6b6; }
+  :is(.volunteer-records-table,.support-request-table) :is(th,td):not(:last-child) { border-inline-end:1px solid #a9c6b6; }
+  :is(.volunteer-records-table,.support-request-table) tbody tr:last-child td { border-bottom:0; }
+  :is(#event,#attendance,#service,#notification) .volunteer-records-table :is(th,td):first-child,
+  #service .volunteer-records-table :is(th,td):last-child,
+  #volunteer-task-list .volunteer-records-table :is(th,td):is(:nth-child(2),:nth-child(3),:last-child),
+  .volunteer-certificate-table :is(th,td):is(:nth-child(2),:last-child),
+  .support-request-table :is(th,td):is(:first-child,:nth-child(5),:nth-child(6),:last-child) { width:1%; white-space:nowrap; }
+  :is(#event,#attendance,#service,#notification) .volunteer-records-table :is(th,td):nth-child(2) { width:28%; }
+  #volunteer-task-list .volunteer-records-table :is(th,td):first-child { min-width:110px; }
+  #volunteer-task-list .volunteer-records-table :is(th,td):nth-child(4) { width:36%; min-width:145px; }
+  #volunteer-task-list .volunteer-records-table :is(th,td):nth-child(5) { min-width:90px; }
+  .support-request-table :is(th,td):is(:nth-child(2),:nth-child(3)) { min-width:115px; overflow-wrap:anywhere; }
+  .support-request-table .request-status { display:inline-block; padding:4px 8px; border-radius:14px; background:#e1efe7; color:#114b3b; font-weight:700; }
   #volunteer-qr-video { display:block; width:min(100%,420px); max-height:300px; object-fit:contain; margin:10px 0; background:#13241b; border-radius:8px; }
   #volunteer-qr-camera-status:empty { display:none; }
 </style>
@@ -156,6 +201,7 @@
   <strong class="volunteer-brand"><img src="assets/SarvahitCharitableTrust_Logo.png" alt="">Sarvahit Charitable Trust Volunteer Portal</strong>
   <div class="volunteer-topbar-actions">
     <a class="btn btn-light" href="index.html">Back to Website</a>
+    <button class="btn btn-light" id="refresh-volunteer" type="button">Refresh</button>
     <button class="btn btn-light" id="logout" type="button" hidden>Sign out</button>
   </div>
 </header>
@@ -215,28 +261,32 @@
   <section id="attendance" tabindex="-1" hidden><h2>Attendance</h2><div data-records></div></section>
   <section id="service" tabindex="-1" hidden><h2>Service History</h2><div data-records></div></section>
   <section id="certificate" tabindex="-1" hidden><h2>Certificates</h2><div data-records></div></section>
-  <section id="hours" tabindex="-1" hidden><h2>Service Hours</h2><div id="hour-totals"></div></section>
   <section id="notification" tabindex="-1" hidden><h2>Notifications</h2><div data-records></div></section>
   <section id="support-requests" tabindex="-1" hidden>
     <h2>Volunteer Support Requests</h2>
     <form id="volunteer-support-form" class="volunteer-record-surface">
+      <p class="auth-error" role="alert" data-auth-error></p>
       <div class="workflow-form-grid">
         <label>Request Title<input name="title" required maxlength="160"></label>
         <label>Beneficiary Type<select name="beneficiary_type"><option>Individual / Family</option><option>School / Institution</option><option>Community</option></select></label>
         <label>Beneficiary or Institution Name<input name="beneficiary" required maxlength="160"></label>
-        <label>Contact Number<input name="phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" required></label>
+        <label>Mobile Number<input name="phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" autocomplete="tel-national" required><small>Enter exactly 10 digits.</small></label>
         <label>City / District<input name="city" required maxlength="100"></label>
         <label>Support Category<select name="category"><option>Education</option><option>Food &amp; Ration</option><option>Medical</option><option>Clothes</option><option>Community Welfare</option></select></label>
         <label>Estimated Amount (&#8377;)<input name="goal" type="number" min="1" max="9999999999.99" step=".01" required></label>
         <label>Priority<select name="priority"><option>Normal</option><option>Urgent</option></select></label>
         <label class="workflow-full">Requirement / Reason<textarea name="description" required maxlength="2000"></textarea></label>
-        <label>Supporting Document or Proof Reference<input name="proof" maxlength="500"></label>
         <label>Supporting Photo (optional)<input type="file" name="proof_photo" accept="image/jpeg,image/png"><small>JPG or PNG, up to 5 MB.</small></label>
       </div>
       <label class="workflow-consent"><input type="checkbox" name="consent" required> I have permission to share this information.</label>
       <div class="workflow-form-actions"><button type="submit">Submit Support Request</button></div>
     </form>
     <div id="volunteer-support-list" class="workflow-volunteer-list" aria-live="polite"></div>
+    <dialog id="volunteer-support-details" aria-labelledby="volunteer-support-detail-title">
+      <header><h2 id="volunteer-support-detail-title">Support Request Details</h2>
+        <form method="dialog"><button class="btn btn-light" aria-label="Close support request details">&times;</button></form>
+      </header><div id="volunteer-support-detail-body"></div>
+    </dialog>
   </section>
   <section id="assigned-tasks" tabindex="-1" hidden>
     <h2>Assigned Tasks</h2>
@@ -244,17 +294,21 @@
   </section>
   <section id="qr-attendance" tabindex="-1" hidden>
     <h2>QR Attendance</h2>
+    <div class="volunteer-qr-entry">
     <div class="volunteer-record-surface">
+      <h3>Scan QR</h3>
       <button type="button" id="start-volunteer-qr-camera">Scan QR with Camera</button>
       <button type="button" id="stop-volunteer-qr-camera" hidden>Close Camera</button>
       <video id="volunteer-qr-video" playsinline muted hidden aria-label="QR scanner camera"></video>
       <p id="volunteer-qr-camera-status" role="status"></p>
     </div>
     <form id="volunteer-qr-form" class="volunteer-record-surface">
+      <h3>Manual Check-in</h3>
       <label>Event Code<input name="code" required autocomplete="off" spellcheck="false" maxlength="36"></label>
       <button type="submit" name="action" value="in">Check In</button>
 
     </form>
+    </div>
     <dialog id="volunteer-attendance-start" aria-labelledby="attendance-start-title">
       <h2 id="attendance-start-title">Start Attendance Time</h2>
       <form id="attendance-start-form">
