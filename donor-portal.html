@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Donor Portal | Sarvahit Charitable Trust</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&amp;family=Poppins:wght@600;700&amp;display=swap">
+<link rel="stylesheet" href="trust-portal.css">
+<link rel="stylesheet" href="donor-portal.css">
+<script src="donor-portal.js" defer></script>
+</head>
+<body>
+<header class="donor-top topbar">
+  <div class="topbar-inner">
+    <strong class="admin-brand donor-brand">
+      <img class="admin-logo" src="assets/SarvahitCharitableTrust_Logo.png" alt="">
+      <span>Sarvahit Charitable Trust Donor Portal | sarvahitcharitabletrust2026@gmail.com</span>
+    </strong>
+    <div class="topbar-actions">
+      <button class="btn btn-light" id="refresh-donor" type="button" hidden>Refresh</button>
+      <a class="btn btn-light" href="index.html">Back to Website</a>
+    </div>
+  </div>
+</header>
+<main class="donor-main">
+  <form class="panel login-card donor-auth" id="donor-login">
+    <h1>Donor Login</h1>
+    <label>Email ID / Donor ID<input name="identifier" required autocomplete="username" maxlength="254"></label>
+    <label for="donor-password">Password</label>
+    <div class="donor-password"><input id="donor-password" name="password" required type="password" autocomplete="current-password"><button type="button" data-password="donor-password" aria-label="Show password" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/><path class="eye-slash" d="m3 3 18 18"/></svg></button></div>
+    <p class="donor-message" role="status"></p>
+    <button class="btn btn-primary" type="submit">Login</button>
+    <div class="donor-links"><button type="button" data-auth="reset">Forgot Password?</button><button type="button" data-auth="activate">Activate Donor Portal</button></div>
+  </form>
+  <form class="panel donor-auth" id="donor-recovery" hidden>
+    <h1 id="donor-recovery-title"></h1>
+    <label id="donor-recovery-label" for="donor-identifier">Registered Email</label>
+    <input id="donor-identifier" name="identifier" maxlength="254" required>
+    <p class="donor-message" role="status"></p>
+    <button class="btn btn-primary" type="submit">Send Email Link</button>
+    <button class="donor-back" type="button" data-auth="login">Back to Login</button>
+  </form>
+  <form class="panel donor-auth" id="donor-setup" hidden>
+    <h1>Set Your Password</h1>
+    <label for="donor-new-password">New password</label>
+    <div class="donor-password"><input id="donor-new-password" name="password" required type="password" minlength="8" autocomplete="new-password"><button type="button" data-password="donor-new-password" aria-label="Show password" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/><path class="eye-slash" d="m3 3 18 18"/></svg></button></div>
+    <label>Confirm password<input name="confirmation" required type="password" minlength="8" autocomplete="new-password"></label>
+    <p class="donor-message" role="status"></p>
+    <button class="btn btn-primary" type="submit">Set Password</button>
+    <button class="donor-back" type="button" data-auth="login">Back to Login</button>
+  </form>
+  <section id="donor-dashboard" hidden>
+    <header class="donor-welcome"><div><h1 id="donor-welcome-name"></h1><span id="donor-code"></span></div><button class="btn btn-light" id="donor-signout" type="button">Sign out</button></header>
+    <dl class="donor-stats"><div><dt>Total Donation</dt><dd id="donor-total"></dd></div><div><dt>Contributions</dt><dd id="donor-count"></dd></div><div><dt>80G Issued</dt><dd id="donor-80g"></dd></div></dl>
+    <div id="donor-sections"></div>
+    <p id="donor-dashboard-status" class="donor-message" role="status"></p>
+  </section>
+</main>
+</body>
+</html>

@@ -316,7 +316,7 @@
       overflow: hidden;
       background:
         linear-gradient(90deg, rgba(10, 34, 29, 0.88), rgba(10, 34, 29, 0.62) 46%, rgba(10, 34, 29, 0.22)),
-        url("https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1800&q=82") center/cover;
+        url("https://drive.google.com/thumbnail?id=1RpPaivO-Ja7T-aGYLKUYOmjqnJrrG7Xo&sz=w1800") center/cover;
       color: #fff;
     }
 
@@ -2432,7 +2432,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
   #homepage-campaign-list.campaign-carousel {
     display: grid; grid-auto-flow: column; grid-template-columns: none;
     --campaign-slots: 3;
-    grid-auto-columns: calc((100% - (var(--campaign-slots) - 1) * 16px) / var(--campaign-slots));
+    grid-auto-columns: calc((100% - (var(--campaign-visible, var(--campaign-slots)) - 1) * 16px) / var(--campaign-visible, var(--campaign-slots)));
     gap: 16px;
     padding: 4px 2px 14px;
   }
@@ -2488,6 +2488,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         <a class="btn btn-primary nav-donate" href="#donor-window" data-open-modal="donor-window">Donate Now</a>
       </div>
       <div class="dropdown-menu" id="get-involved-menu" hidden>
+            <a href="donor-portal.html" class="involved-option">Donor Login</a>
             <a href="#donor-window" class="involved-option" data-open-modal="donor-window">Donation</a>
             <a href="#volunteer-window" class="involved-option" data-open-modal="volunteer-window">Become a Volunteer</a>
             <a href="#collaboration-application" class="involved-option" data-partner-application="collaboration">Become a Collaboration Partner</a>
@@ -3224,7 +3225,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     // Paste your deployed Google Apps Script Web App URL here.
     // The gallery will show one photo at a time for each work-wise folder.
     const GOOGLE_DRIVE_GALLERY_API_URL = "https://script.google.com/macros/s/AKfycby-g5wS4xmG9Y0zrGXkJIe-dKmI8QkXGGlHbNGp4Gav6QknLYVry0td3KvFm7VeGDGXGQ/exec";
-    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbyvSRh7Y0crDi7GCxfRRbAePmpLN9XfUV796X2PCZLNdq8V3RoHGkBiCKQgwJ7J1Mlh/exec";
+    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbxWHhoKGkcQlHt7jcrWg9a0qQT19ODz_q2wOdO-iHZxFjg5i8YjPdM9ifG9ddo4wwYe/exec";
     const GOOGLE_DRIVE_TEAM_API_URL = GOOGLE_DRIVE_UPLOAD_URL;
     const volunteerCount = document.getElementById("volunteer-count");
     const impactStrip = document.querySelector(".impact-strip");
@@ -5192,6 +5193,14 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
       let previousTime;
       let offset = 0;
       let step = 0;
+      let wrapCard;
+
+      function appendWrapCard() {
+        wrapCard = list.firstElementChild.cloneNode(true);
+        wrapCard.inert = true;
+        wrapCard.setAttribute("aria-hidden", "true");
+        list.append(wrapCard);
+      }
 
       function updateCardFocus() {
         for (const card of cards) {
@@ -5208,7 +5217,10 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
           offset += elapsed * 0.0242;
           if (offset >= step) {
             offset -= step;
+            const wrapping = Boolean(wrapCard);
+            wrapCard?.remove();
             list.append(list.firstElementChild);
+            if (wrapping) appendWrapCard();
           }
           list.style.transform = "translateX(" + -offset + "px)";
           updateCardFocus();
@@ -5219,7 +5231,12 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
       function updateLayout() {
         cancelAnimationFrame(frame);
         const slots = Number(getComputedStyle(list).getPropertyValue("--campaign-slots"));
-        const moving = cards.length > slots && !motion.matches;
+        wrapCard?.remove();
+        wrapCard = undefined;
+        const visible = Math.min(slots, cards.length);
+        const moving = cards.length > 1 && !motion.matches;
+        list.style.setProperty("--campaign-visible", visible);
+        if (moving && cards.length === visible) appendWrapCard();
         list.classList.toggle("is-static", !moving);
         offset = 0;
         previousTime = undefined;
@@ -5239,6 +5256,9 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         cancelAnimationFrame(frame);
         observer.disconnect();
         motion.removeEventListener("change", updateLayout);
+        wrapCard?.remove();
+        list.style.removeProperty("--campaign-visible");
+        for (const card of cards) card.inert = false;
         list.style.removeProperty("transform");
         stopCampaignCarousel = null;
       };

@@ -1,0 +1,286 @@
+const SUPABASE_URL = "https://oqumyvitsaflllgihlgi.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_tGTPBACxYOVNqQsQubUeaQ_GII9Q_Jt";
+const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbyXWFN0Jn9AeKaXJ9TIAawDX7jjjc7VXRHBmNmclMrmwXyGFUOG-vGyLFQl2YJjB9uh/exec";
+
+let accessToken = '';
+
+function driveRequest(type, fields = {}) {
+  return new Promise((resolve, reject) => {
+    const frame = document.createElement("iframe");
+    const form = document.createElement("form");
+    const input = document.createElement("input");
+    const requestId = crypto.randomUUID();
+    frame.name = "volunteer-drive-" + requestId;
+    frame.hidden = form.hidden = true;
+    form.method = "POST";
+    form.action = GOOGLE_DRIVE_UPLOAD_URL;
+    form.target = frame.name;
+    input.name = "uploadPayload";
+    input.value = JSON.stringify({ ...fields, type, requestId, accessToken });
+    input.type = "hidden";
+    form.append(input);
+    function finish(error, result) {
+      clearTimeout(timeout);
+      window.removeEventListener("message", onMessage);
+      frame.remove();
+      form.remove();
+      if (error) reject(error);
+      else resolve(result);
+    }
+    function onMessage(event) {
+      if (event.data?.channel !== "sarvahit-drive-upload" || event.data.requestId !== requestId) return;
+      // Apps Script can respond from a nested iframe inside the form target.
+      let source = event.source;
+      while (source && source !== frame.contentWindow && source !== window) {
+        const parent = source.parent;
+        if (parent === source) break;
+        source = parent;
+      }
+      if (source !== frame.contentWindow) return;
+      const result = event.data.result;
+      finish(result?.ok ? null : new Error(result?.error || "Drive request failed."), result);
+    }
+    const timeout = setTimeout(() => finish(new Error("Drive request timed out.")), 90000);
+    window.addEventListener("message", onMessage);
+    document.body.append(frame, form);
+    form.submit();
+  });
+}
+
+const byId = id => document.getElementById(id);
+const login = byId("donor-login");
+const recovery = byId("donor-recovery");
+const setup = byId("donor-setup");
+const dashboard = byId("donor-dashboard");
+const money = new Intl.NumberFormat("en-IN", {style:"currency",currency:"INR"});
+const date = new Intl.DateTimeFormat("en-IN", {dateStyle:"medium",timeZone:"Asia/Kolkata"});
+let recoveryAction = "reset";
+
+async function request(path, body, method = "POST") {
+  const local = path.startsWith("/api/");
+  const response = await fetch(local ? path : SUPABASE_URL + path, {
+    method, headers: {"Content-Type":"application/json", ...(local ? {} : {
+      apikey:SUPABASE_ANON_KEY, Authorization:"Bearer " + accessToken
+    })}, body:JSON.stringify(body)
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || data.message || data.msg || "Unable to complete the request.");
+  return data;
+}
+function message(target, text, error = false) {
+  target.textContent = text;
+  target.toggleAttribute("data-error", error);
+}
+function show(target) {
+  byId("refresh-donor").hidden = target !== dashboard;
+  for (const view of [login,recovery,setup,dashboard]) view.hidden = view !== target;
+}
+function bind(form, action) {
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    const button = form.querySelector("[type=submit]");
+    const status = form.querySelector(".donor-message");
+    if (button.disabled) return;
+    button.disabled = true;
+    message(status, "Processing…");
+    try { await action(Object.fromEntries(new FormData(form)), status); }
+    catch (error) { message(status, error.message, true); }
+    finally { button.disabled = false; }
+  });
+}
+document.querySelectorAll("[data-password]").forEach(button => button.addEventListener("click", () => {
+  const input = byId(button.dataset.password);
+  const showPassword = input.type === "password";
+  input.type = showPassword ? "text" : "password";
+  button.setAttribute("aria-label", showPassword ? "Hide password" : "Show password");
+  button.setAttribute("aria-pressed", String(showPassword));
+}));
+document.querySelectorAll("[data-auth]").forEach(button => button.addEventListener("click", () => {
+  const mode = button.dataset.auth;
+  if (mode === "login") {
+    accessToken = "";
+    show(login);
+    return;
+  }
+  recoveryAction = mode;
+  const activation = mode === "activate";
+  byId("donor-recovery-title").textContent = activation ? "Activate Donor Portal" : "Forgot Password?";
+  byId("donor-recovery-label").textContent = activation ? "Registered Email" : "Email ID / Donor ID";
+  recovery.elements.identifier.type = activation ? "email" : "text";
+  recovery.elements.identifier.value = login.elements.identifier.value;
+  message(recovery.querySelector(".donor-message"), "");
+  show(recovery);
+}));
+bind(login, async (fields, status) => {
+  accessToken = (await request("/api/donor-auth", {...fields,action:"login"})).access_token;
+  try { renderDashboard(await request("/rest/v1/rpc/trust_donor_profile", {})); }
+  catch (error) { accessToken = ""; throw error; }
+  login.reset();
+  message(status, "");
+});
+bind(recovery, async (fields, status) => {
+  await request("/api/donor-auth", {...fields,action:recoveryAction});
+  message(status, "If this account is eligible, check your inbox and spam folder for the email link.");
+});
+bind(setup, async ({password,confirmation}, status) => {
+  if (password !== confirmation) throw new Error("The passwords must match.");
+  await request("/auth/v1/user", {password}, "PUT");
+  renderDashboard(await request("/rest/v1/rpc/trust_donor_profile", {}));
+  setup.reset();
+  message(status, "");
+});
+byId("donor-signout").addEventListener("click", async () => {
+  const token = accessToken;
+  accessToken = "";
+  byId("donor-sections").replaceChildren();
+  show(login);
+  if (token) await fetch(SUPABASE_URL + "/auth/v1/logout", {
+    method:"POST",headers:{apikey:SUPABASE_ANON_KEY,Authorization:"Bearer " + token}
+  }).catch(() => {});
+});
+
+byId("refresh-donor").addEventListener("click", async event => {
+  if (dashboard.hidden) {
+    const form = [login, recovery, setup].find(view => !view.hidden);
+    form?.reset();
+    if (form) message(form.querySelector(".donor-message"), "");
+    return;
+  }
+  const button = event.currentTarget;
+  const token = accessToken;
+  button.disabled = true;
+  try {
+    const profile = await request("/rest/v1/rpc/trust_donor_profile", {});
+    if (token === accessToken) renderDashboard(profile);
+  } catch (error) {
+    if (token === accessToken) message(byId("donor-dashboard-status"), error.message, true);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+function element(tag, value) {
+  const node = document.createElement(tag);
+  if (value != null) node.textContent = value;
+  return node;
+}
+function table(container, heads, records) {
+  if (!records.length) { container.append(element("p","No records available.")); return; }
+  const grid = element("table");
+  const heading = grid.createTHead().insertRow();
+  for (const title of heads) {
+    const th = element("th",title);
+    th.scope = "col";
+    heading.append(th);
+  }
+  const body = grid.createTBody();
+  for (const record of records) {
+    const row = body.insertRow();
+    for (const value of record) {
+      const cell = row.insertCell();
+      if (value instanceof Node) cell.append(value);
+      else cell.textContent = value ?? "—";
+    }
+  }
+  container.append(grid);
+}
+function documentButton(record, kind) {
+  const button = element("button","Download PDF");
+  button.type = "button";
+  button.className = "btn btn-primary";
+  button.addEventListener("click", async () => {
+    const token = accessToken;
+    button.disabled = true;
+    try {
+      const file = await driveRequest("donor_portal_document", {donationId:record.id,manual:record.manual,kind});
+      if (!token || token !== accessToken) return;
+      if (file.mimeType !== "application/pdf") throw new Error("Invalid PDF response.");
+      const bytes = Uint8Array.from(atob(file.base64),character => character.charCodeAt(0));
+      const url = URL.createObjectURL(new Blob([bytes],{type:file.mimeType}));
+      const link = element("a");
+      link.href = url;
+      link.download = file.name;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url),1000);
+    } catch (error) {
+      message(byId("donor-dashboard-status"),error.message,true);
+    } finally { button.disabled = false; }
+  });
+  return button;
+}
+function renderDashboard(profile) {
+  const rows = profile.donations;
+  byId("donor-welcome-name").textContent = "Welcome, " + (profile.name || "Donor");
+  byId("donor-code").textContent = "Donor ID: " + profile.donor_id;
+  byId("donor-count").textContent = rows.length;
+  byId("donor-total").textContent = money.format(rows.reduce((sum,row) => sum + Number(row.amount),0));
+  byId("donor-80g").textContent = rows.filter(row => row.eighty_g).length;
+  const sections = byId("donor-sections");
+  sections.replaceChildren();
+  message(byId("donor-dashboard-status"),"");
+  const profileBody = addSection("♙", "My Profile");
+  const fields = element("dl");
+  for (const [label,value] of [["Donor ID",profile.donor_id],["Full Name",profile.name],["PAN",profile.pan],["Email",profile.email],
+    ["Mobile Number",profile.phone],["Address",profile.address],["Activation Date",date.format(new Date(profile.activated_at))],["Status","Active"]]) {
+    const pair = element("div");
+    pair.append(element("dt",label),element("dd",value || "—"));
+    fields.append(pair);
+  }
+  profileBody.append(fields);
+  const history = records => records.map(row => [row.date,row.purpose,money.format(row.amount)]);
+  table(addSection("◷","Donation History"),["Date","Purpose","Amount"],history(rows));
+  table(addSection("▤","Donation Receipts"),["Date","Receipt Reference","Receipt"],rows.map(row => [row.date,row.id,documentButton(row,"receipt")]));
+  for (const [icon,title,kind,filter] of [["♧","Appreciation Certificates","appreciation","appreciation"],["✓","80G Certificates","80g","eighty_g"]]) {
+    const docs = rows.filter(row => row[filter]);
+    table(addSection(icon,title),["Date","Purpose","PDF"],docs.map(row => [row.date,row.purpose,documentButton(row,kind)]));
+  }
+  const statement = addSection("▥","Annual Donation Statement");
+  const filter = element("select");
+  filter.setAttribute("aria-label","Statement year");
+  filter.className = "no-print";
+  for (const year of [...new Set(rows.map(row => row.date.slice(0,4)))].sort().reverse()) filter.add(new Option(year,year));
+  const print = element("button","Print / Save PDF");
+  print.className = "btn btn-light no-print";
+  print.disabled = !rows.length;
+  print.onclick = () => window.print();
+  const statementRows = element("div");
+  function renderStatement() {
+    const yearRows = rows.filter(row => row.date.startsWith(filter.value));
+    statementRows.replaceChildren(element("p",filter.value ? "Year " + filter.value + " · Total " + money.format(yearRows.reduce((sum,row) => sum + Number(row.amount),0)) : ""));
+    table(statementRows,["Date","Purpose","Amount"],history(yearRows));
+  }
+  filter.addEventListener("change",renderStatement);
+  statement.append(filter,print,statementRows);
+  renderStatement();
+  show(dashboard);
+  function addSection(icon,title) {
+    const detail = element("details");
+    const summary = element("summary",title);
+    const badge = element("span",icon);
+    badge.setAttribute("aria-hidden","true");
+    summary.prepend(badge);
+    const body = element("div");
+    body.className = "donor-section-body";
+    detail.append(summary,body);
+    detail.addEventListener("toggle", () => {
+      if (detail.open) for (const other of sections.children) if (other !== detail) other.open = false;
+    });
+    sections.append(detail);
+    return body;
+  }
+}
+
+const callback = new URLSearchParams(location.hash.slice(1));
+if (callback.has("access_token") || callback.has("error")) {
+  history.replaceState(null,"",location.pathname);
+  accessToken = callback.get("access_token") || "";
+  if (accessToken && ["signup","magiclink","recovery","invite"].includes(callback.get("type"))) {
+    request("/rest/v1/rpc/trust_donor_profile",{}).then(() => show(setup)).catch(error => {
+      accessToken = "";
+      message(login.querySelector(".donor-message"),error.message,true);
+    });
+  } else {
+    accessToken = "";
+    message(login.querySelector(".donor-message"),"This email link is invalid or expired. Request a new one.",true);
+  }
+}

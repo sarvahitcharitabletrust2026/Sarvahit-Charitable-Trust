@@ -703,6 +703,18 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
   .workflow-admin-table :is(th,td) { padding:8px 10px; vertical-align:middle; overflow-wrap:anywhere; }
   .workflow-admin-table td .volunteer-workflow-actions { margin-top:5px; }
   .volunteer-management-records { margin-top:16px; }
+  .portal-record-summary { position:relative; min-height:24px; padding-inline-end:56px!important; }
+  .portal-record-bell { position:absolute; inset-inline-end:14px; top:50%; transform:translateY(-50%); font-size:17px; line-height:1; }
+  .portal-record-bell output { position:absolute; inset-inline-start:90%; top:-6px; font-size:11px; font-weight:800; }
+  .volunteer-record-toolbar { display:flex; align-items:flex-end; gap:10px; margin-bottom:10px; }
+  .volunteer-record-toolbar label { flex:1; min-width:0; margin:0; }
+  .volunteer-management-records > summary { cursor:pointer; font-weight:700; }
+  .volunteer-portal-box { padding:12px; min-width:0; border:1px solid #a7c4b5; border-radius:12px; background:#f8fcf9; }
+  .volunteer-portal-box + .volunteer-portal-box { margin-top:12px; }
+  .volunteer-portal-records .volunteer-record-filters { margin-top:0; }
+  #volunteer-portal-admin .volunteer-portal-records .volunteer-management-records:last-child { margin-bottom:0; }
+  .volunteer-record-filters { display:flex; flex-wrap:wrap; gap:8px 12px; margin-top:12px; }
+  #volunteer-portal-admin .volunteer-record-filters select { width:90px; min-width:0; min-height:33px; padding:3px 5px; font-size:.86rem; }
   #volunteer-annual-report { width:min(94vw,1100px); }
   #volunteer-workflow-detail-body { white-space:pre-wrap; overflow-wrap:anywhere; }
   .workflow-admin-table tbody tr:nth-child(even) { background:#f3f8f5; }
@@ -710,7 +722,8 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
   .workflow-qr-brand { display:flex; justify-content:center; align-items:center; gap:10px; margin-bottom:8px; }
   .workflow-qr-brand img { width:42px; height:42px; padding:3px; border-radius:7px; object-fit:contain; background:#fff; }
   .workflow-qr-preview { max-width:440px; margin:0 auto; overflow:hidden; border:1px solid #76ac93; border-radius:14px; background:#fff; text-align:center; }
-  .workflow-qr-preview header { padding:16px; background:#114b3b; color:#fff; position:static; }
+  .workflow-qr-preview header { padding:16px 42px; background:#114b3b; color:#fff; position:relative; }
+  .workflow-qr-preview .workflow-qr-close { position:absolute; inset-block-start:8px; inset-inline-end:8px; width:30px; height:30px; border:0; border-radius:7px; color:#fff; background:#ffffff20; font-size:22px; line-height:1; cursor:pointer; }
   .workflow-qr-preview header h4 { margin:4px 0 0; color:inherit; overflow-wrap:anywhere; }
   .workflow-qr-preview-body { padding:16px; }
   .workflow-qr-preview .volunteer-qr-code { width:220px; margin:0 auto 12px; }
@@ -758,6 +771,45 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     #volunteer-panel .volunteer-tools .dashboard-panel-actions .btn { white-space:normal; }
     #volunteer-annual-report .form-grid { grid-template-columns:minmax(0,1fr); }
   }
+</style>
+<style>
+  #volunteer-portal-admin .volunteer-portal-box { background:#e0eee6; border-color:#8caf9d; }
+  #volunteer-portal-admin :is(.volunteer-workflow-box,#workflow-admin-event) { background:#eef6f1; border-color:#9bbbab; }
+  #volunteer-portal-admin :is(input:not([type=checkbox]):not([type=radio]),select,textarea,.volunteer-target-dropdown) {
+    background-color:#fff; border-color:#789f8d;
+  }
+  #volunteer-portal-admin :is(input:not([type=checkbox]):not([type=radio]),select,textarea,.volunteer-target-dropdown):focus-visible {
+    outline:2px solid #126a51; outline-offset:2px;
+  }
+  #volunteer-portal-admin .workflow-qr-history { background:#f8fcfa; border-color:#9bbbab; }
+</style>
+<style>
+.admin-dashboard-title-row,.notification-heading{display:flex;align-items:center;gap:8px}
+.admin-dashboard-title-row{justify-content:space-between}
+#open-notifications{position:relative;margin-inline-end:12px;display:grid;place-items:center}
+#open-notifications[hidden],#donor-entry[hidden],#donor-account-details[hidden]{display:none!important}
+#notification-count,#notification-total{background:#f6e2cf;color:#824913;border-radius:999px;padding:2px 8px;font-size:.78rem;font-weight:800}
+#notification-count{position:absolute;inset:-8px -10px auto auto}
+#admin-notifications{width:min(760px,calc(100% - 20px));max-height:calc(100dvh - 24px);padding:0;background:#f4f8f5;overflow:auto}
+#admin-notifications::backdrop{background:#14292370}
+.notification-heading{flex-wrap:wrap;padding:12px 16px}
+.notification-heading h2{display:flex;align-items:center;gap:6px;margin:0 auto 0 0;color:var(--green-dark);font-size:1.15rem}
+.notification-heading form{margin:0}
+#notification-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+#notification-cards button{display:grid;grid-template-columns:1fr auto;gap:8px;text-align:left;border:1px solid #d5e1d9;border-radius:8px;padding:10px;background:#e5f0e8;color:var(--green-dark);cursor:pointer;font:inherit}
+#notification-cards button:nth-child(2){background:#fff2d8}
+#notification-cards button:nth-child(3){background:#e9edf9}
+#notification-cards button:nth-child(4){background:#f8e9e4}
+#notification-cards button span:last-child{grid-column:1 / -1}
+#notification-cards b{font-size:1.2rem}
+.notification-work .btn,#donor-management .donation-table .btn{padding:5px 10px;font-size:.85rem;min-height:30px}
+.notification-work .btn{width:100%;white-space:normal}
+.notification-work td:nth-child(2){color:#824913;font-weight:800}
+#notification-status:empty,#donor-account-status:empty{display:none}
+#donor-entry{margin-block:12px}
+#donor-entry input{display:block;width:min(100%,360px)}
+#donor-account-table{max-height:230px;overflow:auto}
+#donor-account-table thead th{position:sticky;top:0;z-index:1}
 </style>
 </head>
 <body>
@@ -807,11 +859,52 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
 
       <section class="dashboard" id="dashboard">
         <div>
-          <h1 id="dashboard-title">Admin Dashboard</h1>
+          <div class="admin-dashboard-title-row">
+            <h1 id="dashboard-title">Admin Dashboard</h1>
+            <button class="btn btn-light" id="open-notifications" type="button" aria-label="Notifications" aria-haspopup="dialog" aria-controls="admin-notifications" hidden><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></svg><span id="notification-count" aria-hidden="true">–</span></button>
+          </div>
           <p id="dashboard-subtitle">Update home page impact data, notice format, and manage volunteer registrations.</p>
 
         </div>
 
+        <dialog id="admin-notifications" class="entry-dialog finance-dialog" aria-labelledby="notification-title">
+          <div class="notification-heading">
+            <h2 id="notification-title"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></svg> Notification Centre</h2>
+            <span id="notification-total" aria-live="polite"></span>
+            <button class="btn btn-light" type="button" id="refresh-notifications">Refresh</button>
+            <form method="dialog"><button class="btn btn-light" type="submit" aria-label="Close notifications">×</button></form>
+          </div>
+          <div class="finance-dialog-body">
+            <p id="notification-status" role="status"></p>
+            <div id="notification-cards"></div>
+            <div class="table-wrap notification-work"><table class="donation-table">
+              <thead><tr><th scope="col">Pending Work</th><th scope="col">Count</th><th scope="col">Action</th></tr></thead>
+              <tbody id="notification-work-rows"></tbody>
+            </table></div>
+          </div>
+        </dialog>
+
+        <section id="donor-management" class="panel admin-only">
+          <div class="expense-report-heading"><h2>Donor Management</h2></div>
+          <div class="panel-dashboard-summary legal-ui"><div class="stats" id="donor-account-summary" aria-live="polite"></div></div>
+          <div class="dashboard-panel-content" id="donor-account-details">
+            <div class="dashboard-panel-actions">
+              <button class="btn btn-primary" type="button" id="open-donor-entry" aria-controls="donor-entry" aria-expanded="false">Add Donor Entry</button>
+              <button class="btn btn-primary" type="button" id="refresh-donors">Refresh</button>
+            </div>
+            <form id="donor-entry" hidden>
+              <label>Donor Email<input type="email" name="email" maxlength="254" required></label>
+              <p>Use the email from an approved donation. The donor can then activate their account from Donor Login.</p>
+              <button class="btn btn-primary" type="submit">Save Entry</button>
+            </form>
+            <p id="donor-account-status" role="status"></p>
+            <div class="table-wrap" id="donor-account-table" tabindex="0" role="region" aria-label="Donor accounts">
+              <table class="donation-table"><thead><tr><th>Donor ID</th><th>Email</th><th>Activation Date</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody id="donor-account-rows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
         <section id="homepage-content-panel" class="panel admin-only">
           <div class="expense-report-heading"><h2>Impact Data and Notice Format</h2></div>
           <div class="panel-dashboard-summary legal-ui"><div class="stats" id="impact-dashboard-summary" aria-live="polite"></div></div>
@@ -1116,9 +1209,10 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
               </div>
               <div class="finance-dialog-body volunteer-workflow-box">
                 <div class="form-grid">
-                  <label>Year<input id="volunteer-report-year" type="number" min="2000" max="9998" step="1" required></label>
+                  <label>Year<select id="volunteer-report-year" required></select></label>
                   <label>Volunteer<input id="volunteer-report-search" type="search" placeholder="Search by name or Volunteer ID"></label>
                   <label>Rank by<select id="volunteer-report-rank">
+                    <option value="">All Selected</option>
                     <option value="hours">Service hours</option><option value="completed_tasks">Completed tasks</option>
                     <option value="completed_support">Completed support requests</option><option value="support_requests">Support requests submitted</option>
                     <option value="qr_events">QR events attended</option><option value="service_records">Manual service records</option>
@@ -1147,11 +1241,14 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     <form method="dialog"><button class="entry-dialog-close" aria-label="Close volunteer portal management">&times;</button></form>
   </div>
   <div class="finance-dialog-body volunteer-portal-admin-body">
-        <label>Record type <select name="kind" form="volunteer-activity-form" required>
+    <div class="volunteer-portal-box">
+        <div class="volunteer-record-toolbar">
+          <label>Record type <select name="kind" form="volunteer-activity-form" required>
           <option value="event">Upcoming Event</option><option value="attendance">Attendance</option>
           <option value="service">Service History and Hours</option><option value="certificate">Certificate</option>
           <option value="notification">Notification</option><option value="assigned_task">Assigned Tasks</option><option value="qr_attendance">QR Attendance</option>
         </select></label>
+        </div>
     <form id="volunteer-activity-form">
       <div class="form-grid">
 
@@ -1182,8 +1279,10 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
                   </div>
                   <div class="campaign-editor-actions"><button class="btn btn-primary" type="submit">Assign Task</button></div>
                 </form>
-                <h4>Assigned Task Records</h4>
-                <div id="workflow-admin-tasks"></div>
+                <div class="volunteer-record-filters"><select id="workflow-task-year" aria-label="Assigned task records year"><option value="">All Years</option></select></div>
+                <details class="workflow-qr-history"><summary class="portal-record-summary" data-record-count="tasks">Assigned Task Records<span class="portal-record-bell"><span aria-hidden="true">&#128276;</span><output aria-label="0 unread records">0</output></span></summary>
+                  <div id="workflow-admin-tasks"></div>
+                </details>
               </section>
               <section class="volunteer-workflow-box" hidden>
                 <h3 id="workflow-qr-heading">QR Attendance</h3>
@@ -1198,17 +1297,26 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
                 </form>
                 <div id="workflow-admin-qr"></div>
                 </div>
+                <div class="volunteer-record-filters"><select id="workflow-qr-year" aria-label="QR code history and attendance year"><option value="">All Years</option></select></div>
                 <details class="workflow-qr-history">
-                  <summary>QR Code History</summary>
+                  <summary class="portal-record-summary" data-record-count="events">QR Code History<span class="portal-record-bell"><span aria-hidden="true">&#128276;</span><output aria-label="0 unread records">0</output></span></summary>
                   <div id="workflow-admin-events"></div>
                 </details>
-                <h4>Attendance Records</h4>
-                <div id="workflow-admin-attendance"></div>
+                <details class="workflow-qr-history"><summary class="portal-record-summary" data-record-count="attendance">Attendance Records<span class="portal-record-bell"><span aria-hidden="true">&#128276;</span><output aria-label="0 unread records">0</output></span></summary>
+                  <div id="workflow-admin-attendance"></div>
+                </details>
               </section>
-    <section class="volunteer-workflow-box volunteer-management-records"><h3>Saved Volunteer Records</h3>
-      <div id="volunteer-management-activity"></div></section>
-    <section class="volunteer-workflow-box volunteer-management-records"><h3>Profile Change Requests</h3>
-      <div id="volunteer-profile-requests"></div></section>
+    </div>
+    <div class="volunteer-portal-box volunteer-portal-records">
+    <div class="volunteer-record-filters"><select id="volunteer-record-year" aria-label="Saved volunteer records and profile requests year"><option value="">All Years</option></select></div>
+    <details class="volunteer-workflow-box volunteer-management-records">
+      <summary class="portal-record-summary" data-record-count="saved">Saved Volunteer Records<span class="portal-record-bell"><span aria-hidden="true">&#128276;</span><output aria-label="0 unread records">0</output></span></summary><div id="volunteer-management-activity"></div>
+    </details>
+    <details class="volunteer-workflow-box volunteer-management-records">
+      <summary class="portal-record-summary" data-record-count="profile">Profile Change Requests<span class="portal-record-bell"><span aria-hidden="true">&#128276;</span><output aria-label="0 unread records">0</output></span></summary>
+                  <div id="volunteer-profile-requests"></div>
+    </details>
+    </div>
   </div>
 </dialog>
           </div>
@@ -3108,7 +3216,7 @@ for (const tab of Object.keys(tabs)) {
     const PAYMENT_BUCKET = "payment-screenshots";
     const FINANCE_BUCKET = "trust-finance-private";
     const FINANCE_TABLE = "trust_financial_entries";
-    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbyvSRh7Y0crDi7GCxfRRbAePmpLN9XfUV796X2PCZLNdq8V3RoHGkBiCKQgwJ7J1Mlh/exec";
+    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbxWHhoKGkcQlHt7jcrWg9a0qQT19ODz_q2wOdO-iHZxFjg5i8YjPdM9ifG9ddo4wwYe/exec";
     let adminAccessToken = sessionStorage.getItem("trustAdminAccessToken") || "";
     let portalRole = "";
     let portalIdentity = null;
@@ -3624,6 +3732,40 @@ for (const tab of Object.keys(tabs)) {
     const workflowAdminTask = document.getElementById("workflow-admin-task");
     const workflowAdminEvent = document.getElementById("workflow-admin-event");
     let workflowLoadVersion = 0;
+    const volunteerRecordAlerts = new Map();
+    let volunteerRecordAlertKey = "";
+    let volunteerRecordRead = new Set();
+    function renderVolunteerRecordAlerts() {
+      const key = "volunteer-records-read:" + (portalIdentity?.email || portalIdentity?.name || portalRole);
+      if (key !== volunteerRecordAlertKey) {
+        volunteerRecordAlertKey = key;
+        volunteerRecordRead = new Set();
+        try { volunteerRecordRead = new Set(JSON.parse(localStorage.getItem(key) || "[]")); } catch {}
+      }
+      for (const summary of document.querySelectorAll("[data-record-count]")) {
+        const keys = volunteerRecordAlerts.get(summary.dataset.recordCount) || [];
+        const count = keys.filter(id => !volunteerRecordRead.has(id)).length;
+        const output = summary.querySelector("output");
+        output.value = count;
+        output.setAttribute("aria-label", count + " unread records");
+      }
+    }
+    function updateVolunteerRecordAlerts(activity, tasks, events, attendance) {
+      volunteerRecordAlerts.set("saved", activity.map(row => "activity:" + row.id));
+      volunteerRecordAlerts.set("tasks", tasks.map(row => "task:" + row.id));
+      volunteerRecordAlerts.set("events", events.map(row => "qr-event:" + row.id));
+      volunteerRecordAlerts.set("attendance", attendance.map(row => "qr-check-in:" + row.event_id + ":" + row.volunteer_id));
+      renderVolunteerRecordAlerts();
+    }
+    for (const summary of document.querySelectorAll("[data-record-count]")) {
+      summary.parentElement.addEventListener("toggle", () => {
+        if (!summary.parentElement.open || !canManagePortal()) return;
+        renderVolunteerRecordAlerts();
+        for (const key of volunteerRecordAlerts.get(summary.dataset.recordCount) || []) volunteerRecordRead.add(key);
+        try { localStorage.setItem(volunteerRecordAlertKey, JSON.stringify([...volunteerRecordRead])); } catch {}
+        renderVolunteerRecordAlerts();
+      });
+    }
     const workflowQrEvents = new Map();
 
     function showWorkflowQr(eventRecord) {
@@ -3650,6 +3792,7 @@ for (const tab of Object.keys(tabs)) {
       const preview = document.createElement("article");
       preview.className = "workflow-qr-preview";
       preview.innerHTML = `<header>
+        <button class="workflow-qr-close btn" type="button" aria-label="Close QR preview">&times;</button>
         <div class="workflow-qr-brand"><img src="assets/SarvahitCharitableTrust_Logo.png" alt=""><strong>Sarvahit Charitable Trust</strong></div>
         <h4>${escapeHtml(eventRecord.title)}</h4>
       </header>
@@ -3660,7 +3803,13 @@ for (const tab of Object.keys(tabs)) {
           <div><button class="btn btn-primary" type="button">Download PDF</button></div>
         </div>`;
       preview.querySelector("[data-qr-image]").append(canvas);
-      const download = preview.querySelector("button");
+      const previousFocus = document.activeElement;
+      preview.querySelector(".workflow-qr-close").addEventListener("click", () => {
+        target.replaceChildren();
+        if (previousFocus?.isConnected && previousFocus !== document.body && !previousFocus.disabled) previousFocus.focus();
+        else document.getElementById("workflow-admin-event").elements.title.focus();
+      });
+      const download = preview.querySelector(".workflow-qr-preview-body button");
       download.addEventListener("click", () => runAdminAction(download,
         () => downloadWorkflowQrPdf(canvas, preview.querySelector(".workflow-qr-brand img"), eventRecord.title, code, starts, closes), "Attendance QR PDF downloaded."));
       target.replaceChildren(preview);
@@ -3730,6 +3879,29 @@ for (const tab of Object.keys(tabs)) {
       document.getElementById("volunteer-workflow-details").showModal();
     });
 
+    const volunteerYearGroups = new Map();
+    function bindVolunteerRecordYear(id, rows, getYear, render, recordType = id) {
+      if (!volunteerYearGroups.has(id)) volunteerYearGroups.set(id, new Map());
+      const records = volunteerYearGroups.get(id);
+      records.set(recordType, {rows, getYear, render});
+      const select = document.getElementById(id);
+      const previous = select.value;
+      const years = [...new Set([...records.values()].flatMap(record => record.rows.map(record.getYear)).filter(Boolean))].sort().reverse();
+      select.replaceChildren(new Option("All Years", ""), ...years.map(year => new Option(year, year)));
+      select.value = years.includes(previous) ? previous : "";
+      select.onchange = () => {
+        for (const record of records.values()) {
+          record.render(select.value ? record.rows.filter(row => record.getYear(row) === select.value) : record.rows);
+        }
+      };
+      select.onchange();
+    }
+
+    function volunteerRecordYear(timestamp) {
+      if (!timestamp) return "";
+      return new Intl.DateTimeFormat("en-IN", {year:"numeric",timeZone:"Asia/Kolkata"}).format(new Date(timestamp));
+    }
+
     function volunteerManagementTable(label, headers, rows) {
       return `<div class="workflow-admin-table" role="region" aria-label="${escapeHtml(label)}" tabindex="0">
         <table class="donation-table"><thead><tr>${headers.map(header => `<th scope="col">${escapeHtml(header)}</th>`).join("")}</tr></thead>
@@ -3766,6 +3938,7 @@ for (const tab of Object.keys(tabs)) {
           loadSavedVolunteerActivity(token)
         ]);
         if (version !== workflowLoadVersion || token !== adminAccessToken) return;
+        updateVolunteerRecordAlerts(activity, tasks, events, attendance);
         const active = new Set(accounts.map(row => row.volunteer_id));
         const names = new Map(volunteers.map(row => [row.id, row.name]));
         const recipient = workflowAdminTask.elements.volunteer_id;
@@ -3794,16 +3967,19 @@ for (const tab of Object.keys(tabs)) {
               ${row.drive_folder_id ? `<p><a href="https://drive.google.com/drive/folders/${encodeURIComponent(row.drive_folder_id)}" target="_blank" rel="noopener noreferrer">Open Drive Folder</a></p>` : ""}
             </template><div class="volunteer-workflow-actions">${workflowAdminActions("support", row.id, supportActions[row.status] || [])}</div></td>
           </tr>`).join("") || `<tr><td colspan="8">No support requests yet.</td></tr>`}</tbody></table></div>`;
-        document.getElementById("workflow-admin-tasks").innerHTML = volunteerManagementTable("Assigned tasks",
-          ["Task", "Volunteer", "Due date", "Status", "Details / Actions"], tasks.map(row => [
-            escapeHtml(row.title), escapeHtml(names.get(row.volunteer_id) || "Volunteer"), escapeHtml(row.due), escapeHtml(row.status),
-            `<button type="button" class="btn btn-light" data-volunteer-record-details aria-haspopup="dialog">View details</button>
-              <template data-record-details><p>${escapeHtml(row.details)}</p>${row.completion ? `<p>Completion: ${escapeHtml(row.completion)}</p>` : ""}</template>
-              ${row.status === "Completion Submitted" ? workflowAdminActions("task", row.id, [["Completed","Verify & Complete","btn-primary"]]) : ""}`
-          ]));
+        bindVolunteerRecordYear("workflow-task-year", tasks, row => row.due?.slice(0, 4), filtered => {
+          document.getElementById("workflow-admin-tasks").innerHTML = volunteerManagementTable("Assigned tasks",
+            ["Task", "Volunteer", "Due date", "Status", "Details / Actions"], filtered.map(row => [
+              escapeHtml(row.title), escapeHtml(names.get(row.volunteer_id) || "Volunteer"), escapeHtml(row.due), escapeHtml(row.status),
+              `<button type="button" class="btn btn-light" data-volunteer-record-details aria-haspopup="dialog">View details</button>
+                <template data-record-details><p>${escapeHtml(row.details)}</p>${row.completion ? `<p>Completion: ${escapeHtml(row.completion)}</p>` : ""}</template>
+                ${row.status === "Completion Submitted" ? workflowAdminActions("task", row.id, [["Completed","Verify & Complete","btn-primary"]]) : ""}`
+            ]));
+        });
         const recordKinds = {event:"Upcoming Event",attendance:"Attendance",service:"Service History",certificate:"Certificate",notification:"Notification"};
-        document.getElementById("volunteer-management-activity").innerHTML = volunteerManagementTable("Saved volunteer records",
-          ["Date", "Record Type", "Name", "Volunteer", "Hours", "Details"], activity.map(row => [
+        bindVolunteerRecordYear("volunteer-record-year", activity, row => row.activity_date.slice(0, 4), filtered => {
+          document.getElementById("volunteer-management-activity").innerHTML = volunteerManagementTable("Saved volunteer records",
+          ["Date", "Record Type", "Name", "Volunteer", "Hours", "Details"], filtered.map(row => [
             escapeHtml(row.activity_date), escapeHtml(recordKinds[row.kind] || row.kind), escapeHtml(row.title),
             escapeHtml(row.volunteer_id ? names.get(row.volunteer_id) || "Volunteer" : "All volunteers"),
             row.kind === "service" ? escapeHtml(String(row.hours)) : "—",
@@ -3811,28 +3987,33 @@ for (const tab of Object.keys(tabs)) {
               <template data-record-details>${row.details ? `<p>${escapeHtml(row.details)}</p>` : ""}
               ${row.drive_file_id ? `<a href="https://drive.google.com/file/d/${encodeURIComponent(row.drive_file_id)}/view" target="_blank" rel="noopener noreferrer">Open Certificate</a>` : ""}</template>` : "—"
           ]));
+        });
         workflowQrEvents.clear();
         for (const event of events) workflowQrEvents.set(event.id, event);
         const eventTime = value => new Date(value).toLocaleString("en-IN", {timeZone:"Asia/Kolkata"});
-        document.getElementById("workflow-admin-events").innerHTML = volunteerManagementTable("QR code history",
-          ["Event", "Start (IST)", "Close (IST)", "Event Code", "Action"], events.map(event => [
+        bindVolunteerRecordYear("workflow-qr-year", events, event => volunteerRecordYear(event.starts_at), filtered => {
+          document.getElementById("workflow-admin-events").innerHTML = volunteerManagementTable("QR code history",
+            ["Event", "Start (IST)", "Close (IST)", "Event Code", "Action"], filtered.map(event => [
             escapeHtml(event.title), escapeHtml(eventTime(event.starts_at)), escapeHtml(eventTime(event.closes_at)),
             escapeHtml(event.manual_code || event.id),
             `<button class="btn btn-light" type="button" data-show-event-qr="${escapeHtml(event.id)}">View / Download QR</button>`
-          ]));
+            ]));
+        });
         renderPanelSummary("campaign-support-summary", [
           ["Support Requests Pending", requests.filter(row => !["Completed","Rejected"].includes(row.status)).length],
           ["Support Requests Done", requests.filter(row => row.status === "Completed").length]
         ]);
 
 
-        document.getElementById("workflow-admin-attendance").innerHTML = `<div class="workflow-admin-table" role="region" aria-label="Attendance records" tabindex="0">
-          <table class="donation-table"><thead><tr><th>Event</th><th>Volunteer</th><th>Check-in (IST)</th><th>Check-out (IST)</th><th>Hours</th></tr></thead>
-          <tbody>${attendance.map(row => `<tr><td>${escapeHtml(row.event_title)}</td>
-            <td>${escapeHtml(names.get(row.volunteer_id) || "Volunteer")}</td><td>${escapeHtml(eventTime(row.checked_in))}</td>
-            <td>${row.checked_out ? escapeHtml(eventTime(row.checked_out)) : "In progress"}</td>
-            <td>${row.checked_out ? (Number(row.duration_seconds) / 3600).toFixed(2) : "—"}</td></tr>`).join("")
-            || `<tr><td colspan="5">No attendance records yet.</td></tr>`}</tbody></table></div>`;
+        bindVolunteerRecordYear("workflow-qr-year", attendance, row => volunteerRecordYear(row.checked_in), filtered => {
+          document.getElementById("workflow-admin-attendance").innerHTML = `<div class="workflow-admin-table" role="region" aria-label="Attendance records" tabindex="0">
+            <table class="donation-table"><thead><tr><th>Event</th><th>Volunteer</th><th>Check-in (IST)</th><th>Check-out (IST)</th><th>Hours</th></tr></thead>
+            <tbody>${filtered.map(row => `<tr><td>${escapeHtml(row.event_title)}</td>
+              <td>${escapeHtml(names.get(row.volunteer_id) || "Volunteer")}</td><td>${escapeHtml(eventTime(row.checked_in))}</td>
+              <td>${row.checked_out ? escapeHtml(eventTime(row.checked_out)) : "In progress"}</td>
+              <td>${row.checked_out ? (Number(row.duration_seconds) / 3600).toFixed(2) : "—"}</td></tr>`).join("")
+              || `<tr><td colspan="5">No attendance records yet.</td></tr>`}</tbody></table></div>`;
+        }, "attendance");
       } catch (error) {
         if (version === workflowLoadVersion && token === adminAccessToken) supportList.textContent = "Volunteer workflows could not load. Check the Supabase migration.";
         return false;
@@ -5343,7 +5524,8 @@ for (const tab of Object.keys(tabs)) {
     const annualRows = document.getElementById("volunteer-report-rows");
     const annualStatus = document.getElementById("volunteer-report-status");
     const annualExport = document.getElementById("volunteer-report-export");
-    annualYear.value = new Intl.DateTimeFormat("en-IN", {year:"numeric", timeZone:"Asia/Kolkata"}).format(new Date());
+    const currentReportYear = Number(new Intl.DateTimeFormat("en-IN", {year:"numeric", timeZone:"Asia/Kolkata"}).format(new Date()));
+    for (let year = currentReportYear; year >= 2000; year--) annualYear.add(new Option(String(year), String(year)));
     let annualData = [];
     let annualFiltered = [];
     let annualLoad = 0;
@@ -5352,7 +5534,7 @@ for (const tab of Object.keys(tabs)) {
     function renderAnnualVolunteerReport() {
       const query = annualSearch.value.trim().toLowerCase();
       annualFiltered = annualData.filter(row => (row.name + " " + row.code).toLowerCase().includes(query))
-        .sort((a, b) => Number(b[annualRank.value]) - Number(a[annualRank.value]) || a.name.localeCompare(b.name));
+        .sort((a, b) => (annualRank.value ? Number(b[annualRank.value]) - Number(a[annualRank.value]) : 0) || a.name.localeCompare(b.name));
       annualRows.innerHTML = annualFiltered.map(row => "<tr>" + [
         row.name, row.code, Number(row.hours).toFixed(2), row.qr_events, row.service_records,
         row.support_requests, row.completed_support, row.completed_tasks
@@ -5522,39 +5704,43 @@ for (const tab of Object.keys(tabs)) {
       updateVolunteerTargetSummary();
       const names = new Map(volunteers.map((row) => [row.id, row.name]));
       const list = document.getElementById("volunteer-profile-requests");
-      list.innerHTML = volunteerManagementTable("Profile change requests", ["Volunteer", "Requested", "Mobile", "Photo", "Actions"], []);
-      const requestRows = list.querySelector("tbody");
-      if (requests.length) requestRows.replaceChildren();
-      for (const row of requests) {
-        const requestRow = requestRows.insertRow();
-        requestRow.insertCell().textContent = names.get(row.volunteer_id) || "Volunteer";
-        requestRow.insertCell().textContent = row.requested_at ? dateFormat.format(new Date(row.requested_at)) : "—";
-        requestRow.insertCell().textContent = row.phone || "—";
-        const photoCell = requestRow.insertCell();
-        if (!row.photo_id) photoCell.textContent = "—";
-        const entry = requestRow.insertCell();
-        if (row.photo_id) {
-          const photo = document.createElement("a");
-          photo.href = "https://drive.google.com/open?id=" + encodeURIComponent(row.photo_id);
-          photo.rel = "noopener noreferrer";
-          photo.target = "_blank";
-          photo.textContent = "View proposed photo";
-          photoCell.append(photo);
+      volunteerRecordAlerts.set("profile", requests.map(row => "profile:" + row.id));
+      renderVolunteerRecordAlerts();
+      bindVolunteerRecordYear("volunteer-record-year", requests, row => volunteerRecordYear(row.requested_at), filtered => {
+        list.innerHTML = volunteerManagementTable("Profile change requests", ["Volunteer", "Requested", "Mobile", "Photo", "Actions"], []);
+        const requestRows = list.querySelector("tbody");
+        if (filtered.length) requestRows.replaceChildren();
+        for (const row of filtered) {
+          const requestRow = requestRows.insertRow();
+          requestRow.insertCell().textContent = names.get(row.volunteer_id) || "Volunteer";
+          requestRow.insertCell().textContent = row.requested_at ? dateFormat.format(new Date(row.requested_at)) : "—";
+          requestRow.insertCell().textContent = row.phone || "—";
+          const photoCell = requestRow.insertCell();
+          if (!row.photo_id) photoCell.textContent = "—";
+          const entry = requestRow.insertCell();
+          if (row.photo_id) {
+            const photo = document.createElement("a");
+            photo.href = "https://drive.google.com/open?id=" + encodeURIComponent(row.photo_id);
+            photo.rel = "noopener noreferrer";
+            photo.target = "_blank";
+            photo.textContent = "View proposed photo";
+            photoCell.append(photo);
+          }
+          for (const [label, approved, style] of [["Approve", true, "primary"], ["Reject", false, "danger"]]) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "btn btn-" + style;
+            button.textContent = label;
+            button.addEventListener("click", () => runAdminAction(button, async () => {
+              await supabaseRequest("rpc/volunteer_decide_profile_change", {
+                method: "POST", body: JSON.stringify({ p_id: row.id, p_approve: approved })
+              });
+              await renderVolunteers();
+            }, approved ? "Profile updated." : "Profile change rejected."));
+            entry.append(button, " ");
+          }
         }
-        for (const [label, approved, style] of [["Approve", true, "primary"], ["Reject", false, "danger"]]) {
-          const button = document.createElement("button");
-          button.type = "button";
-          button.className = "btn btn-" + style;
-          button.textContent = label;
-          button.addEventListener("click", () => runAdminAction(button, async () => {
-            await supabaseRequest("rpc/volunteer_decide_profile_change", {
-              method: "POST", body: JSON.stringify({ p_id: row.id, p_approve: approved })
-            });
-            await renderVolunteers();
-          }, approved ? "Profile updated." : "Profile change rejected."));
-          entry.append(button, " ");
-        }
-      }
+      }, "profile");
       volunteerPortalAdminButton.hidden = false;
       return accounts;
     }
@@ -5807,6 +5993,9 @@ for (const tab of Object.keys(tabs)) {
       document.getElementById("admin-logout").hidden = false;
       document.getElementById("portal-identity").hidden = false;
       document.getElementById("admin-refresh").hidden = false;
+      notificationBell.hidden = !canManagePortal();
+      void refreshNotifications();
+      if (canManagePortal()) void loadDonorAccounts();
       if (canManagePortal()) { await loadStatsForm(); await loadNoticeForm(); await loadTeamAdmin(); await loadPartners(); await loadCampaignAdmin(); void loadVolunteerWorkflowsAdmin(); await renderReviews(); }
       document.getElementById("financial-doc-new").hidden = !canManagePortal();
       docYear.querySelector('option[value="archived"]')?.remove();
@@ -5827,6 +6016,20 @@ for (const tab of Object.keys(tabs)) {
       document.getElementById("dashboard").removeAttribute("data-permission");
       document.getElementById("admin-logout").hidden = true;
       document.getElementById("admin-refresh").hidden = true;
+      notificationBell.hidden = true;
+      notificationPanel.close();
+      notificationCards.replaceChildren();
+      notificationWorkRows.replaceChildren();
+      notificationCount.textContent = "–";
+      notificationTotal.textContent = "";
+      notificationBell.setAttribute("aria-label", "Notifications");
+      donorEntry.reset();
+      donorEntry.hidden = true;
+      donorEntryToggle.setAttribute("aria-expanded", "false");
+      document.getElementById("donor-account-summary").replaceChildren();
+      donorAccountRows.replaceChildren();
+      donorAccountStatus.textContent = "";
+      volunteerYearGroups.clear();
       document.getElementById("portal-identity").hidden = true;
       document.getElementById("login-panel").style.display = "block";
     });
@@ -6521,6 +6724,7 @@ for (const tab of Object.keys(tabs)) {
 
     function installDashboardPanelControls() {
       const panels = [
+        { id: "donor-management", content: "#donor-account-details" },
         { id: "homepage-content-panel" },
         { id: "expense-report", table: "expense-list" },
         { id: "donation-report-panel", title: "donation-panel-title", table: "donation-list" },
@@ -6606,6 +6810,160 @@ for (const tab of Object.keys(tabs)) {
         display();
       }
     }
+    const notificationPanel = document.getElementById("admin-notifications");
+    const notificationStatus = document.getElementById("notification-status");
+    const notificationCards = document.getElementById("notification-cards");
+    const notificationBell = document.getElementById("open-notifications");
+    const notificationCount = document.getElementById("notification-count");
+    const notificationTotal = document.getElementById("notification-total");
+    const notificationWorkRows = document.getElementById("notification-work-rows");
+    const donorEntry = document.getElementById("donor-entry");
+    const donorEntryToggle = document.getElementById("open-donor-entry");
+    let donorAccountsBusy = false;
+    const donorAccountRows = document.getElementById("donor-account-rows");
+    const donorAccountStatus = document.getElementById("donor-account-status");
+    const notificationLinks = [
+      ["donations", "Donations to review", "donation-report-panel"],
+      ["eighty_g", "80G certificates pending", "donation-report-panel"],
+      ["volunteers", "Volunteer approvals pending", "volunteer-panel"],
+      ["partners", "Partner applications pending", "partners-admin-panel"],
+      ["support", "Open volunteer support requests", "campaign-admin-panel", "workflow-admin-support"],
+      ["tasks", "Overdue volunteer tasks", "volunteer-panel", "workflow-admin-tasks"],
+      ["legal", "Legal renewals due", "legal-admin"],
+      ["emails", "Failed certificate emails", "donation-report-panel"],
+      ["activation", "Donor activations pending", "donor-management"]
+    ];
+
+    function notificationRpc(name, body = {}) {
+      return supabaseRequest("rpc/" + name, {method:"POST", body:JSON.stringify(body)});
+    }
+
+    async function refreshNotifications() {
+      if (!canManagePortal()) return;
+      const token = adminAccessToken;
+      notificationStatus.textContent = "Loading notifications…";
+      try {
+        const counts = await notificationRpc("trust_admin_notification_counts");
+        if (token !== adminAccessToken) return;
+        const total = notificationLinks.reduce((sum, [key]) => sum + Number(counts[key] || 0), 0);
+        notificationCount.textContent = total;
+        notificationTotal.textContent = total + " Pending";
+        notificationBell.setAttribute("aria-label", "Notifications, " + total + " pending");
+        notificationCards.innerHTML = [[0,"₹","Donation Verification"],[1,"▤","80G Pending"],[2,"♙","Volunteer Approvals"],[4,"♡","Support Requests"]]
+          .map(([index, icon, label]) => '<button type="button" data-notification="' + index + '"><span aria-hidden="true">' + icon +
+            '</span><b>' + Number(counts[notificationLinks[index][0]] || 0) + '</b><span>' + label + '</span></button>').join("");
+        notificationWorkRows.innerHTML = notificationLinks.map(([key,label],index) =>
+          '<tr><td>' + label + '</td><td>' + Number(counts[key] || 0) +
+          '</td><td><button class="btn btn-primary" type="button" data-notification="' + index +
+          '" aria-label="View details for ' + label + '">View Details</button></td></tr>').join("");
+        notificationStatus.textContent = "";
+      } catch {
+        if (token !== adminAccessToken) return;
+        notificationStatus.textContent = "Unable to load notifications. Use Refresh to retry.";
+      }
+    }
+
+    notificationBell.addEventListener("click", () => {
+      notificationPanel.showModal();
+      void refreshNotifications();
+    });
+    notificationPanel.addEventListener("click", event => {
+      const link = event.target.closest("[data-notification]");
+      if (!link) return;
+      event.preventDefault();
+      const [key, , panelId, detailId] = notificationLinks[Number(link.dataset.notification)];
+      const target = document.getElementById(panelId);
+      notificationPanel.close();
+      const toggle = target.querySelector('.dashboard-section-toggle[aria-expanded="false"]');
+      toggle?.click();
+      if (key === "tasks") {
+        volunteerActivityForm.elements.kind.value = "assigned_task";
+        syncVolunteerActivityFields();
+        if (!volunteerAdminPanel.open) volunteerAdminPanel.showModal();
+        void loadVolunteerWorkflowsAdmin();
+      }
+      const detail = document.getElementById(detailId) || target;
+      if (detail.closest("details")) detail.closest("details").open = true;
+      detail.tabIndex = -1;
+      detail.scrollIntoView({block:"start"});
+      detail.focus({preventScroll:true});
+    });
+
+    async function loadDonorAccounts(change = {}) {
+      if (!canManagePortal() || donorAccountsBusy) return false;
+      donorAccountsBusy = true;
+      const token = adminAccessToken;
+      donorAccountStatus.textContent = "Processing…";
+      donorAccountRows.querySelectorAll("button").forEach(button => { button.disabled = true; });
+      try {
+        if (change.email) await notificationRpc("trust_admin_add_donor_entry", {p_email:change.email});
+        const accounts = await notificationRpc("trust_admin_donor_accounts", change.email ? {} : change);
+        if (token !== adminAccessToken) return;
+        renderPanelSummary("donor-account-summary", [
+          ["Total Donors", accounts.length],
+          ["Active", accounts.filter(account => account.enabled && account.activated_at).length],
+          ["Pending Activation", accounts.filter(account => account.enabled && !account.activated_at).length],
+          ["Deactivated", accounts.filter(account => !account.enabled).length]
+        ]);
+        donorAccountRows.innerHTML = accounts.map(account => {
+          const status = account.enabled ? (account.activated_at ? "Active" : "Pending activation") : "Deactivated";
+          const id = "SCTD_" + String(account.serial).padStart(3, "0");
+          const activated = account.activated_at ? dateFormat.format(new Date(account.activated_at)) : "—";
+          return '<tr><td>' + escapeHtml(id) + '</td><td>' + escapeHtml(account.email) + '</td><td>' + escapeHtml(activated) + '</td><td>' +
+            status + '</td><td><button type="button" class="btn ' + (account.enabled ? "btn-danger" : "btn-primary") + '" data-donor-serial="' +
+            escapeHtml(String(account.serial)) + '" data-donor-enabled="' + String(!account.enabled) +
+            '">' + (account.enabled ? "Deactivate" : "Reactivate") + '</button></td></tr>';
+        }).join("") || '<tr><td colspan="5">No donor accounts yet.</td></tr>';
+        donorAccountStatus.textContent = change.email ? "Donor entry saved." : change.p_serial ? "Donor access updated successfully." : "";
+        if (change.email || change.p_serial) void refreshNotifications();
+        return true;
+      } catch {
+        if (token === adminAccessToken) {
+          donorAccountStatus.textContent = error.message.includes("No approved donation")
+            ? "No approved donation matches this email." : "Unable to complete the request. Try again.";
+        }
+        return false;
+      } finally {
+        donorAccountsBusy = false;
+        if (token === adminAccessToken) donorAccountRows.querySelectorAll("button").forEach(button => { button.disabled = false; });
+      }
+    }
+
+    donorEntryToggle.addEventListener("click", () => {
+      donorEntry.hidden = !donorEntry.hidden;
+      donorEntryToggle.setAttribute("aria-expanded", String(!donorEntry.hidden));
+      if (!donorEntry.hidden) donorEntry.elements.email.focus();
+    });
+    donorEntry.addEventListener("submit", async event => {
+      event.preventDefault();
+      const button = donorEntry.querySelector('[type="submit"]');
+      button.disabled = true;
+      try {
+        if (await loadDonorAccounts({email:donorEntry.elements.email.value.trim()})) {
+          donorEntry.reset();
+          donorEntry.hidden = true;
+          donorEntryToggle.setAttribute("aria-expanded", "false");
+        }
+      } finally { button.disabled = false; }
+    });
+    document.getElementById("refresh-donors").addEventListener("click", event =>
+      runAdminAction(event.currentTarget, () => loadDonorAccounts()));
+    donorAccountRows.addEventListener("click", event => {
+      const button = event.target.closest("[data-donor-serial]");
+      if (!button || button.disabled) return;
+      const enabled = button.dataset.donorEnabled === "true";
+      if (!window.confirm(enabled ? "Reactivate this donor account?" : "Deactivate this donor account?")) return;
+      void loadDonorAccounts({p_serial:button.dataset.donorSerial,p_enabled:enabled});
+    });
+    document.getElementById("refresh-notifications").addEventListener("click", async event => {
+      const button = event.currentTarget;
+      button.disabled = true;
+      try {
+        await refreshNotifications();
+
+      } finally { button.disabled = false; }
+    });
+
     installDashboardPanelControls();
 
     let dashboardReportPoll;
@@ -6625,7 +6983,8 @@ for (const tab of Object.keys(tabs)) {
         if (canManagePortal()) {
           sections.push(
             ["Impact Data", loadStatsForm], ["Notice Format", loadNoticeForm],
-            ["Core Team", loadTeamAdmin], ["Partners & Supporters", loadPartners], ["Reviews", renderReviews]
+            ["Core Team", loadTeamAdmin], ["Partners & Supporters", loadPartners], ["Reviews", renderReviews],
+            ["Donor Management", loadDonorAccounts], ["Notifications", refreshNotifications]
           );
           const frame = mediaStudioContainer.firstElementChild;
           const media = frame?.contentWindow;
