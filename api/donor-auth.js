@@ -1,3 +1,5 @@
+const {createHmac,timingSafeEqual} = require("node:crypto");
+
 const project = () => process.env.SUPABASE_URL?.replace(/\/$/, "");
 
 async function supabase(path, key, payload) {
@@ -14,11 +16,44 @@ module.exports = async function donorAuth(req, res) {
   if (!project() || !process.env.SUPABASE_SERVICE_ROLE_KEY || !process.env.SUPABASE_ANON_KEY) {
     return res.status(503).json({error:"Donor sign-in is being configured."});
   }
-  const {action, identifier, password} = req.body || {};
+  const {action, identifier, password, invitation} = req.body || {};
+  if (action === "set-password") {
+    const authorization = req.headers.authorization || "";
+    if (!authorization.startsWith("Bearer ") || typeof password !== "string" || password.length < 8 || password.length > 1024) {
+      return res.status(400).json({error:"Use a valid email link and a password of at least 8 characters."});
+    }
+    try {
+      const headers = {apikey:process.env.SUPABASE_ANON_KEY, Authorization:authorization, "Content-Type":"application/json"};
+      const current = await fetch(project() + "/auth/v1/user", {headers});
+      if (!current.ok) return res.status(401).json({error:"This email link is invalid or expired."});
+      const {id,email} = await current.json();
+      if (!id || !email) return res.status(401).json({error:"This email link is invalid or expired."});
+      const lookup = await supabase("/rest/v1/rpc/trust_resolve_donor_login", process.env.SUPABASE_SERVICE_ROLE_KEY,
+        {p_identifier:email,p_activate:false});
+      if (!lookup.ok || await lookup.json() !== email.trim().toLowerCase()) {
+        return res.status(403).json({error:"Donor Portal access is unavailable for this account."});
+      }
+      const change = await fetch(project() + "/auth/v1/user", {method:"PUT",headers,body:JSON.stringify({password})});
+      if (!change.ok) {
+        const detail = await change.json();
+        if (detail.error_code !== "same_password") {
+          return res.status(400).json({error:detail.msg || detail.message || "Unable to set your password."});
+        }
+      }
+      const complete = await supabase("/rest/v1/rpc/trust_complete_donor_activation", process.env.SUPABASE_SERVICE_ROLE_KEY, {p_user_id:id});
+      if (!complete.ok) throw new Error("Activation could not be saved.");
+      return res.status(200).json({ok:true});
+    } catch {
+      return res.status(503).json({error:"Unable to finish password setup. Please try again."});
+    }
+  }
   const input = typeof identifier === "string" ? identifier.trim() : "";
   if (!["login","activate","reset"].includes(action) || !input || input.length > 254 ||
       (action === "login" && (typeof password !== "string" || !password || password.length > 1024))) {
     return res.status(400).json({error:"Enter your registered email or Donor ID."});
+  }
+  if (action === "activate" && !validInvitation(invitation, input)) {
+    return res.status(403).json({error:"Use a current activation link sent to your registered donation email."});
   }
   try {
     const lookup = await supabase("/rest/v1/rpc/trust_resolve_donor_login", process.env.SUPABASE_SERVICE_ROLE_KEY,
@@ -46,3 +81,12 @@ module.exports = async function donorAuth(req, res) {
     return res.status(503).json({error:"Donor sign-in is temporarily unavailable."});
   }
 };
+
+function validInvitation(invitation, email) {
+  if (typeof invitation !== "string") return false;
+  const match = /^(\d{13})\.([A-Za-z0-9_-]{43})$/.exec(invitation);
+  if (!match || Number(match[1]) <= Date.now()) return false;
+  const payload = "donor-activation:" + match[1] + ":" + email.toLowerCase();
+  const expected = createHmac("sha256", process.env.SUPABASE_SERVICE_ROLE_KEY).update(payload).digest("base64url");
+  return timingSafeEqual(Buffer.from(match[2]), Buffer.from(expected));
+}

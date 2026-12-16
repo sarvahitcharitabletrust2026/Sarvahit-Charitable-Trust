@@ -55,11 +55,13 @@ const dashboard = byId("donor-dashboard");
 const money = new Intl.NumberFormat("en-IN", {style:"currency",currency:"INR"});
 const date = new Intl.DateTimeFormat("en-IN", {dateStyle:"medium",timeZone:"Asia/Kolkata"});
 let recoveryAction = "reset";
+const recoveryDialog = byId("donor-recovery-dialog");
+const invitation = new URLSearchParams(location.hash.slice(1)).get("invitation");
 
 async function request(path, body, method = "POST") {
   const local = path.startsWith("/api/");
   const response = await fetch(local ? path : SUPABASE_URL + path, {
-    method, headers: {"Content-Type":"application/json", ...(local ? {} : {
+    method, headers: {"Content-Type":"application/json", ...(local ? (accessToken ? {Authorization:"Bearer " + accessToken} : {}) : {
       apikey:SUPABASE_ANON_KEY, Authorization:"Bearer " + accessToken
     })}, body:JSON.stringify(body)
   });
@@ -73,7 +75,8 @@ function message(target, text, error = false) {
 }
 function show(target) {
   byId("refresh-donor").hidden = target !== dashboard;
-  for (const view of [login,recovery,setup,dashboard]) view.hidden = view !== target;
+  byId("donor-signout").hidden = target !== dashboard;
+  for (const view of [login,setup,dashboard]) view.hidden = view !== target;
 }
 function bind(form, action) {
   form.addEventListener("submit", async event => {
@@ -102,15 +105,22 @@ document.querySelectorAll("[data-auth]").forEach(button => button.addEventListen
     show(login);
     return;
   }
+  openRecovery("reset");
+}));
+function openRecovery(mode) {
   recoveryAction = mode;
   const activation = mode === "activate";
-  byId("donor-recovery-title").textContent = activation ? "Activate Donor Portal" : "Forgot Password?";
+  byId("donor-recovery-title").textContent = activation ? "Activate Donor Portal" : "Reset Password";
   byId("donor-recovery-label").textContent = activation ? "Registered Email" : "Email ID / Donor ID";
   recovery.elements.identifier.type = activation ? "email" : "text";
-  recovery.elements.identifier.value = login.elements.identifier.value;
+  recovery.elements.identifier.value = activation ? "" : login.elements.identifier.value;
+  recovery.querySelector('[type="submit"]').textContent = activation ? "Send Activation Link" : "Send Reset Link";
   message(recovery.querySelector(".donor-message"), "");
-  show(recovery);
-}));
+  recoveryDialog.showModal();
+}
+recovery.querySelectorAll("[data-close-recovery]").forEach(button => {
+  button.addEventListener("click", () => recoveryDialog.close());
+});
 bind(login, async (fields, status) => {
   accessToken = (await request("/api/donor-auth", {...fields,action:"login"})).access_token;
   try { renderDashboard(await request("/rest/v1/rpc/trust_donor_profile", {})); }
@@ -119,12 +129,13 @@ bind(login, async (fields, status) => {
   message(status, "");
 });
 bind(recovery, async (fields, status) => {
-  await request("/api/donor-auth", {...fields,action:recoveryAction});
+  const action = recoveryAction;
+  await request("/api/donor-auth", {...fields,action,invitation:action === "activate" ? invitation : undefined});
   message(status, "If this account is eligible, check your inbox and spam folder for the email link.");
 });
 bind(setup, async ({password,confirmation}, status) => {
   if (password !== confirmation) throw new Error("The passwords must match.");
-  await request("/auth/v1/user", {password}, "PUT");
+  await request("/api/donor-auth", {action:"set-password",password});
   renderDashboard(await request("/rest/v1/rpc/trust_donor_profile", {}));
   setup.reset();
   message(status, "");
@@ -132,7 +143,8 @@ bind(setup, async ({password,confirmation}, status) => {
 byId("donor-signout").addEventListener("click", async () => {
   const token = accessToken;
   accessToken = "";
-  byId("donor-sections").replaceChildren();
+  byId("donor-navigation").replaceChildren();
+  byId("donor-content").replaceChildren();
   show(login);
   if (token) await fetch(SUPABASE_URL + "/auth/v1/logout", {
     method:"POST",headers:{apikey:SUPABASE_ANON_KEY,Authorization:"Bearer " + token}
@@ -209,13 +221,21 @@ function documentButton(record, kind) {
   return button;
 }
 function renderDashboard(profile) {
+  if (profile.activation_confirmation_pending) {
+    void driveRequest("donor_activation_confirmation").catch(() => {
+      // A subsequent sign-in or refresh retries delivery.
+    });
+  }
   const rows = profile.donations;
-  byId("donor-welcome-name").textContent = "Welcome, " + (profile.name || "Donor");
+  byId("donor-welcome-name").textContent = "Donor Dashboard";
   byId("donor-code").textContent = "Donor ID: " + profile.donor_id;
   byId("donor-count").textContent = rows.length;
   byId("donor-total").textContent = money.format(rows.reduce((sum,row) => sum + Number(row.amount),0));
   byId("donor-80g").textContent = rows.filter(row => row.eighty_g).length;
-  const sections = byId("donor-sections");
+  const navigation = byId("donor-navigation");
+  const sections = byId("donor-content");
+  const previousSection = navigation.querySelector('[aria-pressed="true"]')?.dataset.section;
+  navigation.replaceChildren();
   sections.replaceChildren();
   message(byId("donor-dashboard-status"),"");
   const profileBody = addSection("♙", "My Profile");
@@ -247,25 +267,34 @@ function renderDashboard(profile) {
   function renderStatement() {
     const yearRows = rows.filter(row => row.date.startsWith(filter.value));
     statementRows.replaceChildren(element("p",filter.value ? "Year " + filter.value + " · Total " + money.format(yearRows.reduce((sum,row) => sum + Number(row.amount),0)) : ""));
-    table(statementRows,["Date","Purpose","Amount"],history(yearRows));
+    table(statementRows,["Date","Purpose","Amount","Status"],history(yearRows).map(row => [...row,"Approved"]));
   }
   filter.addEventListener("change",renderStatement);
   statement.append(filter,print,statementRows);
   renderStatement();
   show(dashboard);
   function addSection(icon,title) {
-    const detail = element("details");
-    const summary = element("summary",title);
+    const button = element("button");
+    button.type = "button";
+    button.dataset.section = title;
     const badge = element("span",icon);
     badge.setAttribute("aria-hidden","true");
-    summary.prepend(badge);
+    button.append(badge,element("span",title));
+    const panel = element("section");
+    panel.append(element("h2",title));
     const body = element("div");
     body.className = "donor-section-body";
-    detail.append(summary,body);
-    detail.addEventListener("toggle", () => {
-      if (detail.open) for (const other of sections.children) if (other !== detail) other.open = false;
-    });
-    sections.append(detail);
+    panel.append(body);
+    navigation.append(button);
+    sections.append(panel);
+    function select() {
+      for (const item of navigation.children) item.setAttribute("aria-pressed", String(item === button));
+      for (const item of sections.children) item.hidden = item !== panel;
+    }
+    panel.hidden = true;
+    button.setAttribute("aria-pressed","false");
+    button.addEventListener("click",select);
+    if (title === (previousSection || "My Profile")) select();
     return body;
   }
 }
@@ -275,12 +304,12 @@ if (callback.has("access_token") || callback.has("error")) {
   history.replaceState(null,"",location.pathname);
   accessToken = callback.get("access_token") || "";
   if (accessToken && ["signup","magiclink","recovery","invite"].includes(callback.get("type"))) {
-    request("/rest/v1/rpc/trust_donor_profile",{}).then(() => show(setup)).catch(error => {
-      accessToken = "";
-      message(login.querySelector(".donor-message"),error.message,true);
-    });
+    show(setup);
   } else {
     accessToken = "";
     message(login.querySelector(".donor-message"),"This email link is invalid or expired. Request a new one.",true);
   }
+} else if (invitation) {
+  history.replaceState(null,"",location.pathname);
+  openRecovery("activate");
 }

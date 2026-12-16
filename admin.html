@@ -787,7 +787,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
 .admin-dashboard-title-row,.notification-heading{display:flex;align-items:center;gap:8px}
 .admin-dashboard-title-row{justify-content:space-between}
 #open-notifications{position:relative;margin-inline-end:12px;display:grid;place-items:center}
-#open-notifications[hidden],#donor-entry[hidden],#donor-account-details[hidden]{display:none!important}
+#open-notifications[hidden],#donor-account-details[hidden]{display:none!important}
 #notification-count,#notification-total{background:#f6e2cf;color:#824913;border-radius:999px;padding:2px 8px;font-size:.78rem;font-weight:800}
 #notification-count{position:absolute;inset:-8px -10px auto auto}
 #admin-notifications{width:min(760px,calc(100% - 20px));max-height:calc(100dvh - 24px);padding:0;background:#f4f8f5;overflow:auto}
@@ -795,21 +795,224 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
 .notification-heading{flex-wrap:wrap;padding:12px 16px}
 .notification-heading h2{display:flex;align-items:center;gap:6px;margin:0 auto 0 0;color:var(--green-dark);font-size:1.15rem}
 .notification-heading form{margin:0}
-#notification-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
-#notification-cards button{display:grid;grid-template-columns:1fr auto;gap:8px;text-align:left;border:1px solid #d5e1d9;border-radius:8px;padding:10px;background:#e5f0e8;color:var(--green-dark);cursor:pointer;font:inherit}
-#notification-cards button:nth-child(2){background:#fff2d8}
-#notification-cards button:nth-child(3){background:#e9edf9}
-#notification-cards button:nth-child(4){background:#f8e9e4}
-#notification-cards button span:last-child{grid-column:1 / -1}
-#notification-cards b{font-size:1.2rem}
-.notification-work .btn,#donor-management .donation-table .btn{padding:5px 10px;font-size:.85rem;min-height:30px}
-.notification-work .btn{width:100%;white-space:normal}
-.notification-work td:nth-child(2){color:#824913;font-weight:800}
+#donor-management .donation-table .btn{padding:5px 10px;font-size:.85rem;min-height:30px}
+.notification-heading .notification-close{background:#0c4b3b;color:#fff;border:1px solid #0c4b3b;min-width:36px;min-height:36px;padding:0;font-size:1.4rem;line-height:1}
+.notification-heading .notification-close:hover,.notification-heading .notification-close:focus-visible{background:#126a51;color:#fff}
+#notification-work-rows tr[data-notification]{cursor:pointer}
+#notification-work-rows tr[data-notification] td{background:#fff2d8}
+#notification-work-rows tr[data-notification]:hover td,#notification-work-rows tr[data-notification]:focus-within td{background:#fbe6b9}
+#notification-work-rows .notification-row-link{background:none;border:0;color:#124b3b;padding:0;font:inherit;font-weight:750;text-align:left;text-decoration:underline;cursor:pointer}
+#notification-work-rows .notification-row-link:hover{background:none;color:#0c4b3b}
+.notification-work .donation-table{min-width:0;table-layout:auto}
+.notification-work .donation-table :is(th,td){white-space:normal}
+.notification-work .donation-table :is(th,td):last-child{width:1%;padding-inline:clamp(10px,3vw,24px);white-space:nowrap;text-align:center}
+.notification-work td:last-child{color:#824913;font-weight:800}
+.notification-work-label{display:inline-flex;align-items:center;gap:8px;line-height:1.35}
+.notification-work-label svg{flex:none;color:#126a51}
+#admin-notifications .notification-heading .notification-close{background:#0c4b3b;color:#fff;border-color:#0c4b3b}
 #notification-status:empty,#donor-account-status:empty{display:none}
-#donor-entry{margin-block:12px}
-#donor-entry input{display:block;width:min(100%,360px)}
+#donor-management .donor-period-filters{display:flex;flex-wrap:wrap;gap:8px;margin-block:0 12px}
+#donor-management .donor-period-filters select{width:auto;min-width:104px}
 #donor-account-table{max-height:230px;overflow:auto}
 #donor-account-table thead th{position:sticky;top:0;z-index:1}
+</style>
+<link rel="stylesheet" href="responsive-portals.css">
+<style>
+.admin-header .topbar-actions { gap: clamp(6px, 1vw, 10px); flex-wrap: wrap; }
+.admin-header .topbar-actions > .btn {
+  min-height: clamp(36px, 3.1vw, 40px);
+  padding: 5px clamp(8px, 1vw, 12px);
+  font-size: clamp(13px, 1.12vw, 15px);
+  line-height: 1.25;
+}
+@media (pointer: coarse) {
+  .admin-header .topbar-actions > .btn { min-height: 44px; }
+}
+</style>
+<style>
+@media (pointer: fine) and (min-width: 900px) {
+  .admin-header:has(+ main #dashboard.is-visible) .topbar { padding: 8px 0; }
+  .admin-header:has(+ main #dashboard.is-visible) .topbar-inner,
+  main:has(#dashboard.is-visible) > .wrap { width: min(94%, 1480px); }
+  .admin-header:has(+ main #dashboard.is-visible) .portal-identity { padding-block: 7px; }
+  main:has(#dashboard.is-visible) { padding: 26px 0 70px; }
+  #dashboard .admin-dashboard-title-row { min-height: 62px; margin: 0 0 12px; }
+  #dashboard > div:first-child #dashboard-title { margin: 0; font-size: clamp(32px, 3vw, 42px); }
+  #dashboard #dashboard-subtitle { display: none; }
+  #dashboard #open-notifications { background: white; color: #0c4b3b; border-color: var(--line); box-shadow: none; }
+  #dashboard #open-notifications:is(:hover,:focus-visible) { background:#e9f3ed; color:#0c4b3b; border-color:#78a993; }
+  #dashboard #notification-count { background:#f6e2cf; color:#824913; }
+  #dashboard #open-notifications[data-has-pending] #notification-count { background:#ffcc62; color:#422400; }
+  #homepage-content-panel > .expense-report-heading { min-height: 86px; margin-bottom: 16px; }
+  #homepage-content-panel > .expense-report-heading h2 { font-size: clamp(23px, 2.2vw, 31px); }
+  #impact-dashboard-summary { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:14px; }
+  #impact-dashboard-summary .stat { min-width:0; min-height:110px; padding:18px; border-radius:12px; }
+  #impact-dashboard-summary .stat small { display:block; overflow-wrap:anywhere; }
+}
+</style>
+<style>
+#dashboard #open-notifications{min-width:48px;min-height:46px;padding:8px;background:#0c4b3b;border-color:#0c4b3b;color:#fff;box-shadow:0 2px 6px #0c4b3b33}
+#dashboard #open-notifications:is(:hover,:focus-visible){background:#126a51;color:#fff}
+#dashboard #open-notifications svg{width:25px;height:25px}
+#dashboard #notification-count{display:grid;place-items:center;min-width:24px;min-height:24px;padding:1px 5px;border:2px solid white;background:#e6eee9;color:#153a2e;font-size:.78rem;line-height:1}
+#dashboard #open-notifications[data-has-pending]{background:var(--gold);border-color:#b77c16;color:#412b05}
+#dashboard #open-notifications[data-has-pending]:is(:hover,:focus-visible){background:var(--gold);border-color:#80540c;color:#412b05}
+#dashboard #open-notifications[data-has-pending] #notification-count{background:#fff5d7;color:#422400}
+body .admin-status-cell[data-status-tone]{color:var(--status-ink)!important;font-weight:700}
+[data-status-tone="pending"]{--status-ink:#633800}
+[data-status-tone="success"]{--status-ink:#0b523a}
+[data-status-tone="danger"]{--status-ink:#842329}
+[data-status-tone="progress"]{--status-ink:#194b78}
+[data-status-tone="neutral"]{--status-ink:#39474d}
+#legal-admin td .tag:is(.legal-draft,.legal-published),
+#partner-admin-list .partner-status {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-weight: 700;
+}
+
+</style>
+<style>
+#volunteer-support-dialog { width:min(1320px,calc(100% - 20px)); max-height:calc(100dvh - 24px); }
+#volunteer-support-dialog .finance-dialog-body { min-width:0; overflow:auto; }
+#volunteer-support-dialog { background:#fff; border:1px solid #8cae9d; box-shadow:0 22px 70px #0b292577; }
+#volunteer-support-dialog::backdrop { background:#0b222278; backdrop-filter:blur(3px); }
+#volunteer-support-dialog .finance-dialog-body { background:#fff; }
+#volunteer-support-dialog .entry-dialog-close { background:#fff; color:#0c4b3b; }
+
+#dashboard :is(.panel-dashboard-summary,.legal-ui .stats) .stat,
+#dashboard :is(.report-stat,.financial-summary-card) {
+  border-radius:12px;
+  font:700 .91rem/1.35 "Hind",system-ui,sans-serif;
+}
+#dashboard :is(.panel-dashboard-summary,.legal-ui .stats) .stat {
+  display:flex; flex-direction:column; justify-content:center; gap:5px; padding:12px 15px; min-height:76px;
+  background:var(--summary-bg,#e9f3ee); border:1px solid var(--summary-border,#c3d9ce);
+}
+#dashboard :is(.panel-dashboard-summary,.legal-ui .stats) .stat small {
+  order:0; font:700 .91rem/1.3 "Hind",system-ui,sans-serif; color:#4a5e68; overflow-wrap:anywhere;
+}
+#dashboard :is(.panel-dashboard-summary,.legal-ui .stats) .stat b,
+#dashboard :is(.report-stat strong,.financial-summary-card dd) {
+  order:1; font:750 clamp(1.05rem,2vw,1.45rem)/1.2 "Poppins",system-ui,sans-serif;
+  overflow-wrap:anywhere;
+}
+#dashboard :is(.panel-dashboard-summary,.legal-ui .stats) .stat b { color:var(--summary-ink,#0c4b3b); }
+#dashboard :is(.report-stat,.financial-summary-card dt) { color:#4a5e68; font-weight:700; }
+#dashboard [data-summary-tone="amber"] { --summary-bg:#fbf3e0; --summary-border:#e9d6ad; --summary-ink:#754a0a; }
+#dashboard [data-summary-tone="red"] { --summary-bg:#f9e9e7; --summary-border:#e6c7c3; --summary-ink:#7b3030; }
+#dashboard [data-summary-tone="blue"] { --summary-bg:#ebf3fa; --summary-border:#cddfeb; --summary-ink:#285678; }
+#dashboard [data-summary-tone="gray"] { --summary-bg:#f0f1f3; --summary-border:#d8dde0; --summary-ink:#43525b; }
+#dashboard .legal-ui .stats .stat:nth-child(2):not([data-summary-tone]) { --summary-bg:#fbf3e0; --summary-border:#e9d6ad; --summary-ink:#754a0a; }
+#dashboard .legal-ui .stats .stat:nth-child(3):not([data-summary-tone]) { --summary-bg:#ebf3fa; --summary-border:#cddfeb; --summary-ink:#285678; }
+</style>
+<style>
+#dashboard :is(.panel-dashboard-summary,.report-summary,#legal-admin #stats) {
+  padding:clamp(10px,1.25vw,16px);
+  border:1px solid #d3dfd7;
+  border-radius:12px;
+  background:#fff;
+}
+#dashboard .panel-dashboard-summary > .stats { margin-block:0; }
+#dashboard .panel-dashboard-summary > .stats + .stats:not(:empty) { margin-top:10px; }
+#dashboard .panel-dashboard-summary:has(> .stats:empty):not(:has(> .stats:not(:empty))):not(:has(> h3)) { display:none; }
+#dashboard :is(#expense-report,#donation-report-panel) .report-filters > select {
+  width:clamp(116px,14vw,155px);
+  min-width:0;
+}
+#dashboard :is(#expense-report,#donation-report-panel) .report-filters { align-items:center; }
+#dashboard .volunteer-summary-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));
+  gap:10px;
+}
+#dashboard .volunteer-summary-grid > :is(#volunteer-dashboard-summary,#volunteer-support-summary) { display:contents; }
+#dashboard[data-permission="member"] .volunteer-summary-grid > #volunteer-support-summary { display:none!important; }
+#dashboard .volunteer-summary-grid .stat { min-width:0; }
+@media (max-width:480px) {
+  #dashboard .volunteer-summary-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+</style>
+<style>
+#volunteer-support-dialog .volunteer-support-tools{justify-content:space-between;gap:8px;margin-bottom:10px}
+#volunteer-support-year{width:auto;min-width:110px}
+#volunteer-support-dialog .finance-dialog-body{background:#eef5f0}
+#volunteer-support-dialog .workflow-admin-table{margin:0;background:#fff;border:1px solid #8caf9b;border-radius:9px}
+#volunteer-support-dialog .donation-table th{background:#dcebe1;border-color:#a9c4b4}
+#volunteer-support-dialog .donation-table td{border-color:#c4d7ca}
+#volunteer-support-dialog .donation-table tbody tr:nth-child(even) td{background:#f3f8f4}
+#volunteer-support-dialog .donation-table .btn-light{background:#fff;border-color:#8caf9b;color:#0c4b3b}
+#volunteer-support-dialog .donation-table .btn-light:is(:hover,:focus-visible){background:#e0efe5;border-color:#548875}
+#volunteer-support-dialog .entry-dialog-close{border:1px solid #8caf9b;border-radius:6px}
+#volunteer-support-dialog .donation-table{min-width:1000px}
+#volunteer-support-dialog .donation-table :is(th,td){padding:9px 11px;font-size:.94rem;white-space:normal}
+#volunteer-support-dialog .donation-table th{height:43px}
+#volunteer-support-dialog tr[hidden]{display:none!important}
+</style>
+<style>
+#volunteer-workflow-details {
+  width:min(680px,calc(100% - 24px));
+  padding:0;
+  border:1px solid #8caf9d;
+  background:#f0f6f2;
+  box-shadow:0 20px 56px #0d29246b;
+}
+#volunteer-workflow-details .financial-document-header { position:sticky; top:0; z-index:2; margin:0; }
+#volunteer-workflow-details .entry-dialog-close { width:36px; min-height:36px; border-radius:6px; background:#fff; color:#0c4b3b; }
+#volunteer-workflow-detail-body {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:0;
+  margin:12px;
+  padding:0!important;
+  border:1px solid #a9c4b4;
+  border-radius:8px;
+  background:#fff;
+  overflow:clip;
+  scrollbar-gutter:auto;
+  white-space:normal;
+}
+#volunteer-workflow-detail-body > :is(p,a) {
+  min-width:0;
+  margin:0;
+  padding:9px 13px;
+  border:0;
+  border-bottom:1px solid #a9c4b4;
+  background:white;
+  color:#172823;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+}
+#volunteer-workflow-detail-body > :last-child { border-bottom:0; }
+#volunteer-workflow-detail-body > p:has(> strong) {
+  display:grid;
+  grid-template-columns:minmax(0,27%) minmax(0,1fr);
+  align-items:stretch;
+  gap:0;
+  padding:0;
+}
+#volunteer-workflow-detail-body > p > strong,
+#volunteer-workflow-detail-body .volunteer-detail-value {
+  display:block;
+  min-width:0;
+  padding:9px 13px;
+}
+#volunteer-workflow-detail-body > p > strong {
+  align-self:stretch;
+  border-inline-end:1px solid #a9c4b4;
+  background:#e9f3ed;
+  color:#0c4b3b;
+  font-size:.9rem;
+}
+#volunteer-workflow-detail-body a { color:#0c4b3b; font-weight:700; text-decoration:underline; }
+@media(max-width:480px) {
+  #volunteer-workflow-detail-body > p:has(> strong) { grid-template-columns:minmax(0,33%) minmax(0,1fr); }
+  #volunteer-workflow-detail-body > :is(p,a),
+  #volunteer-workflow-detail-body > p > strong,
+  #volunteer-workflow-detail-body .volunteer-detail-value { padding:8px; }
+  #volunteer-workflow-detail-body > p:has(> strong) { padding:0; }
+}
 </style>
 </head>
 <body>
@@ -820,7 +1023,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         <img class="admin-logo" src="https://drive.google.com/thumbnail?id=1I_lCkSE4CkeuXxuXMg8KVJZI_jCKUKDu&amp;sz=w512" alt="Sarvahit Charitable Trust logo" onerror="this.onerror=null;this.src='assets/SarvahitCharitableTrust_Logo.png'" />
         <span>Sarvahit Charitable Trust Admin | sarvahitcharitabletrust2026@gmail.com</span>
       </strong>
-      <div class="topbar-actions"><button class="btn btn-light" type="button" id="admin-refresh" hidden>Refresh</button><button class="btn btn-light" type="button" id="admin-logout" hidden>Sign out</button><a class="btn btn-light" href="index.html">Back to Website</a></div>
+      <div class="topbar-actions"><button class="btn btn-light" type="button" id="admin-refresh" hidden>Refresh</button><button class="btn btn-light" type="button" id="admin-logout" hidden>Logout</button><a class="btn btn-light" href="index.html">Back to Website</a></div>
     </div>
   </div>
     <p class="portal-identity" id="portal-identity" aria-live="polite" hidden></p>
@@ -860,6 +1063,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
       <section class="dashboard" id="dashboard">
         <div>
           <div class="admin-dashboard-title-row">
+            <button type="button" id="touch-admin-menu" class="btn btn-light touch-admin-menu" aria-label="Management menu" aria-controls="touch-admin-nav" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
             <h1 id="dashboard-title">Admin Dashboard</h1>
             <button class="btn btn-light" id="open-notifications" type="button" aria-label="Notifications" aria-haspopup="dialog" aria-controls="admin-notifications" hidden><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></svg><span id="notification-count" aria-hidden="true">–</span></button>
           </div>
@@ -867,44 +1071,49 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
 
         </div>
 
+        <section class="touch-admin-pending admin-only" aria-labelledby="touch-admin-pending-title">
+          <h2 id="touch-admin-pending-title">Pending Actions</h2>
+          <div class="touch-pending-grid"><button type="button" data-touch-notification="0" data-touch-count="donations"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 3.8 13a5 5 0 0 1 7-7l1.2 1.2L13.2 6a5 5 0 0 1 7 7z"/></svg><strong>–</strong><span>Donations</span></button><button type="button" data-touch-notification="4" data-touch-count="support"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4M8.9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm9-8a4 4 0 0 1 0 8"/></svg><strong>–</strong><span>Support Requests</span></button><button type="button" data-touch-notification="2" data-touch-count="volunteers"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4M8.9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm9-8a4 4 0 0 1 0 8"/></svg><strong>–</strong><span>Volunteer Approvals</span></button><button type="button" data-touch-notification="6" data-touch-count="legal"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM8 8h8m-8 4h8m-8 4h5"/></svg><strong>–</strong><span>Document Renewals</span></button></div>
+        </section>
+        <nav id="touch-admin-nav" class="touch-admin-nav" aria-label="Management modules">
+          <h2>Quick Management</h2>
+          <a class="touch-admin-home" href="#dashboard" data-touch-module="dashboard"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7v10h-6v-6H9v6H3z"/></svg><span>Dashboard</span></a>
+          <a href="#donation-report-panel" data-touch-module="donation-report-panel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 3.8 13a5 5 0 0 1 7-7l1.2 1.2L13.2 6a5 5 0 0 1 7 7z"/></svg><span>Donation Received<small>Manage and verify donations</small></span><span class="touch-chevron" aria-hidden="true">›</span></a>
+          <a href="#expense-report" data-touch-module="expense-report"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM8 8h8m-8 4h8m-8 4h5"/></svg><span>Expense Report<small>Record and track expenses</small></span><span class="touch-chevron" aria-hidden="true">›</span></a>
+          <a href="#volunteer-panel" data-touch-module="volunteer-panel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4M8.9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm9-8a4 4 0 0 1 0 8"/></svg><span>Volunteer Management<small>Manage registrations and activity</small></span><span class="touch-chevron" aria-hidden="true">›</span></a>
+          <a class="admin-only" href="#donor-management" data-touch-module="donor-management"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4M8.9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm9-8a4 4 0 0 1 0 8"/></svg><span>Donor Management<small>Manage donor portal access</small></span><span class="touch-chevron" aria-hidden="true">›</span></a>
+          <a class="admin-only" href="#campaign-admin-panel" data-touch-module="campaign-admin-panel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h5l12-5v16L8 15H3zM8 15l2 6"/></svg><span>Campaigns & Fundraising<small>Manage campaigns and progress</small></span><span class="touch-chevron" aria-hidden="true">›</span></a>
+          <a class="admin-only" href="#workflow-admin-support" data-touch-module="workflow-admin-support"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 3.8 13a5 5 0 0 1 7-7l1.2 1.2L13.2 6a5 5 0 0 1 7 7z"/></svg><span>Support Requests<small>Review requests for assistance</small></span><span class="touch-chevron" aria-hidden="true">›</span></a>
+          <a href="#legal-admin" data-touch-module="legal-admin"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM8 8h8m-8 4h8m-8 4h5"/></svg><span>Legal Documents<small>Review compliance and renewals</small></span><span class="touch-chevron" aria-hidden="true">›</span></a>
+          <a href="#financial-documents-panel" data-touch-module="financial-documents-panel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM8 8h8m-8 4h8m-8 4h5"/></svg><span>Financial Records<small>View financial and compliance records</small></span><span class="touch-chevron" aria-hidden="true">›</span></a>
+          <a class="admin-only" href="#media-social-panel" data-touch-module="media-social-panel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>Media & Social<small>Manage photos, videos and publishing</small></span><span class="touch-chevron" aria-hidden="true">›</span></a>
+          <a class="admin-only" href="#homepage-content-panel" data-touch-module="homepage-content-panel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7v10h-6v-6H9v6H3z"/></svg><span>Homepage Settings<small>Update impact data and notices</small></span><span class="touch-chevron" aria-hidden="true">›</span></a>
+          <a class="admin-only" href="#beneficiary-institutions-panel" data-touch-module="beneficiary-institutions-panel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4M8.9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm9-8a4 4 0 0 1 0 8"/></svg><span>Beneficiaries & Institutions<small>Manage beneficiaries and institutions</small></span><span class="touch-chevron" aria-hidden="true">›</span></a>
+          <a class="admin-only" href="#partners-admin-panel" data-touch-module="partners-admin-panel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4M8.9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm9-8a4 4 0 0 1 0 8"/></svg><span>Partners & Supporters<small>Review partnership applications</small></span><span class="touch-chevron" aria-hidden="true">›</span></a>
+          <a class="admin-only" href="#team-admin-panel" data-touch-module="team-admin-panel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4M8.9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm9-8a4 4 0 0 1 0 8"/></svg><span>Leadership & Team<small>Manage team profiles</small></span><span class="touch-chevron" aria-hidden="true">›</span></a>
+          <a class="admin-only" href="#reviews-panel" data-touch-module="reviews-panel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM8 8h8m-8 4h8m-8 4h5"/></svg><span>Reviews<small>Review visitor feedback</small></span><span class="touch-chevron" aria-hidden="true">›</span></a>
+          <button type="button" class="touch-admin-logout"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l4-3 4 5-3 3c1 2 3 4 5 5l3-3 5 4-3 4C9 21 3 15 3 6z"/></svg><span>Logout</span></button>
+        </nav>
+        <section class="touch-admin-recent" aria-labelledby="touch-admin-recent-title">
+          <div class="touch-recent-heading"><h2 id="touch-admin-recent-title">Recent Donations</h2><a href="#donation-report-panel" data-touch-module="donation-report-panel">View All</a></div>
+          <div id="touch-recent-donations"></div>
+        </section>
+
         <dialog id="admin-notifications" class="entry-dialog finance-dialog" aria-labelledby="notification-title">
           <div class="notification-heading">
             <h2 id="notification-title"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></svg> Notification Centre</h2>
             <span id="notification-total" aria-live="polite"></span>
-            <button class="btn btn-light" type="button" id="refresh-notifications">Refresh</button>
-            <form method="dialog"><button class="btn btn-light" type="submit" aria-label="Close notifications">×</button></form>
+            <form method="dialog"><button class="btn notification-close" type="submit" aria-label="Close notifications">&times;</button></form>
           </div>
           <div class="finance-dialog-body">
             <p id="notification-status" role="status"></p>
-            <div id="notification-cards"></div>
             <div class="table-wrap notification-work"><table class="donation-table">
-              <thead><tr><th scope="col">Pending Work</th><th scope="col">Count</th><th scope="col">Action</th></tr></thead>
+              <thead><tr><th scope="col">Pending Work</th><th scope="col">Count</th></tr></thead>
               <tbody id="notification-work-rows"></tbody>
             </table></div>
           </div>
         </dialog>
 
-        <section id="donor-management" class="panel admin-only">
-          <div class="expense-report-heading"><h2>Donor Management</h2></div>
-          <div class="panel-dashboard-summary legal-ui"><div class="stats" id="donor-account-summary" aria-live="polite"></div></div>
-          <div class="dashboard-panel-content" id="donor-account-details">
-            <div class="dashboard-panel-actions">
-              <button class="btn btn-primary" type="button" id="open-donor-entry" aria-controls="donor-entry" aria-expanded="false">Add Donor Entry</button>
-              <button class="btn btn-primary" type="button" id="refresh-donors">Refresh</button>
-            </div>
-            <form id="donor-entry" hidden>
-              <label>Donor Email<input type="email" name="email" maxlength="254" required></label>
-              <p>Use the email from an approved donation. The donor can then activate their account from Donor Login.</p>
-              <button class="btn btn-primary" type="submit">Save Entry</button>
-            </form>
-            <p id="donor-account-status" role="status"></p>
-            <div class="table-wrap" id="donor-account-table" tabindex="0" role="region" aria-label="Donor accounts">
-              <table class="donation-table"><thead><tr><th>Donor ID</th><th>Email</th><th>Activation Date</th><th>Status</th><th>Actions</th></tr></thead>
-                <tbody id="donor-account-rows"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
         <section id="homepage-content-panel" class="panel admin-only">
           <div class="expense-report-heading"><h2>Impact Data and Notice Format</h2></div>
           <div class="panel-dashboard-summary legal-ui"><div class="stats" id="impact-dashboard-summary" aria-live="polite"></div></div>
@@ -1105,15 +1314,15 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
           <div class="expense-report-heading"><h2>Expense Report</h2></div>
           <p>Review recorded expenses by year or month. Only approved expenses are included in the public financial totals.</p>
           <div class="report-filters">
-            <label>Year<select id="expense-year"><option value="all">All Years</option></select></label>
-            <label>Month<select id="expense-month"><option value="all">All Months</option><option value="0">January</option><option value="1">February</option><option value="2">March</option><option value="3">April</option><option value="4">May</option><option value="5">June</option><option value="6">July</option><option value="7">August</option><option value="8">September</option><option value="9">October</option><option value="10">November</option><option value="11">December</option></select></label>
+            <select id="expense-year" aria-label="Expense year"><option value="all">All Years</option></select>
+            <select id="expense-month" aria-label="Expense month"><option value="all">All Months</option><option value="0">January</option><option value="1">February</option><option value="2">March</option><option value="3">April</option><option value="4">May</option><option value="5">June</option><option value="6">July</option><option value="7">August</option><option value="8">September</option><option value="9">October</option><option value="10">November</option><option value="11">December</option></select>
             <button class="btn btn-primary" type="button" id="refresh-expenses" data-portal-action="refresh">Refresh</button>
             <button class="btn btn-primary" type="button" id="export-expenses" data-portal-action="download excel">Download Excel</button>
             <button class="btn btn-primary report-end-action" type="button" id="open-finance-ledger" hidden>Financial Ledger</button>
           </div>
           <div class="report-summary">
-            <div class="report-stat">Selected Expenses<strong id="expense-selected-total">INR 0.00</strong></div>
-            <div class="report-stat">Year Total<strong id="expense-year-total">INR 0.00</strong></div>
+            <div class="report-stat">Monthly Expenses<strong id="expense-selected-total">INR 0.00</strong></div>
+            <div class="report-stat">Yearly Expenses<strong id="expense-year-total">INR 0.00</strong></div>
             <div class="report-stat">Expense Records<strong id="expense-record-count">0</strong></div>
           </div>
           <div class="table-wrap"><table class="donation-table"><thead><tr><th>Date</th><th>Time</th><th>Donation Purpose</th><th>Payee</th><th>Payment type</th><th>Amount</th><th>Submitted by</th><th>Status</th><th>Receipt / Bill</th><th class="admin-only">Actions</th></tr></thead><tbody id="expense-list"><tr><td colspan="10">Login to load expense data.</td></tr></tbody></table></div>
@@ -1122,13 +1331,8 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
           <div class="expense-report-heading"><h2 id="donation-panel-title">Donation Report</h2></div>
           <p>Online donations are included in public totals only after you verify and publish them. Pending submissions remain visible here for review.</p>
           <div class="report-filters">
-            <label>
-              Year
-              <select id="donation-year"><option value="all">All Years</option></select>
-            </label>
-            <label>
-              Month
-              <select id="donation-month">
+            <select id="donation-year" aria-label="Donation year"><option value="all">All Years</option></select>
+            <select id="donation-month" aria-label="Donation month">
                 <option value="all">All Months</option>
                 <option value="0">January</option><option value="1">February</option>
                 <option value="2">March</option><option value="3">April</option>
@@ -1137,15 +1341,14 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
                 <option value="8">September</option><option value="9">October</option>
                 <option value="10">November</option><option value="11">December</option>
               </select>
-            </label>
             <button class="btn btn-primary" type="button" id="refresh-donations" data-portal-action="refresh">Refresh</button>
             <button class="btn btn-primary" type="button" id="export-donations" data-portal-action="download excel">Download Excel</button>
             <button class="btn btn-primary report-end-action" type="button" id="open-cash-donation">Add Donation</button>
           </div>
           <div class="report-summary">
-            <div class="report-stat">Published Total<strong id="donation-selected-total">INR 0</strong></div>
-            <div class="report-stat">Year Published Total<strong id="donation-year-total">INR 0</strong></div>
-            <div class="report-stat">Published Donations<strong id="donation-record-count">0</strong></div>
+            <div class="report-stat">Monthly Received<strong id="donation-selected-total">INR 0</strong></div>
+            <div class="report-stat">Yearly Received<strong id="donation-year-total">INR 0</strong></div>
+            <div class="report-stat">People Supported<strong id="donation-record-count">0</strong></div>
           </div>
           <div class="table-wrap">
             <table class="donation-table donation-report-table">
@@ -1157,7 +1360,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
 
         <section class="panel admin-only" id="campaign-admin-panel">
           <div class="expense-report-heading"><h2>Campaign &amp; Fundraising Management</h2></div>
-          <div class="panel-dashboard-summary legal-ui"><div class="stats" id="campaign-admin-summary" aria-live="polite"></div><div class="stats" id="campaign-support-summary" aria-live="polite"></div></div>
+          <div class="panel-dashboard-summary legal-ui"><div class="stats" id="campaign-admin-summary" aria-live="polite"></div></div>
           <div class="dashboard-panel-content" id="campaign-admin-content">
             <div class="dashboard-section-intro">
               <p>Approved campaign donations are counted in the homepage totals.</p>
@@ -1175,13 +1378,6 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
               <button class="btn btn-light" type="button" id="cancel-campaign-edit" hidden>Cancel Edit</button></div>
             </form>
             <div class="table-wrap" id="campaign-admin-list" style="margin-top:16px" aria-live="polite"></div>
-            <div class="volunteer-workflow-admin">
-              <section class="volunteer-workflow-box">
-                <h3>Volunteer Support Requests</h3>
-                <div id="workflow-admin-support"></div>
-              </section>
-
-            </div>
           </div>
         </section>
 
@@ -1197,12 +1393,38 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         </section>
 
         <section class="panel trustee-report" id="volunteer-panel">
-          <div class="expense-report-heading"><h2>Volunteer Data</h2></div>
+          <div class="expense-report-heading"><h2>Volunteer Management</h2></div>
           <div class="dashboard-section-intro"><p>Click a name to view volunteer details. Excel exports the selected State and City.</p></div>
-          <div class="panel-dashboard-summary legal-ui"><div class="stats" id="volunteer-dashboard-summary" aria-live="polite"></div></div>
+          <div class="panel-dashboard-summary legal-ui volunteer-summary-grid" role="region" aria-label="Volunteer and support request summary">
+            <div class="stats" id="volunteer-dashboard-summary" aria-live="polite"></div>
+            <div class="stats admin-only" id="volunteer-support-summary" aria-live="polite"></div>
+          </div>
           <div class="dashboard-panel-content" id="volunteer-details">
-            <div class="volunteer-tools"><div class="dashboard-panel-actions"><div class="volunteer-filters"><select id="volunteer-filter-state" aria-label="Filter volunteers by State"><option value="">All States</option></select><select id="volunteer-filter-city" aria-label="Filter volunteers by City"><option value="">All Cities</option></select></div><button class="btn btn-primary" type="button" id="open-volunteer-portal-admin" aria-haspopup="dialog" aria-controls="volunteer-portal-admin" hidden>Volunteer Portal Management</button><button class="btn btn-primary" type="button" id="open-volunteer-annual-report" aria-haspopup="dialog" aria-controls="volunteer-annual-report" hidden>Annual Volunteer Contributions</button><button class="btn btn-primary" type="button" id="export-volunteers" data-portal-action="download excel">Download Excel</button><button class="btn btn-primary" type="button" id="refresh-volunteers" data-portal-action="refresh">Refresh</button></div></div>
+            <div class="volunteer-tools"><div class="dashboard-panel-actions"><div class="volunteer-filters"><select id="volunteer-filter-state" aria-label="Filter volunteers by State"><option value="">All States</option></select><select id="volunteer-filter-city" aria-label="Filter volunteers by City"><option value="">All Cities</option></select></div><button class="btn btn-primary" type="button" id="open-volunteer-portal-admin" aria-haspopup="dialog" aria-controls="volunteer-portal-admin" hidden>Volunteer Portal Management</button><button class="btn btn-primary admin-only" type="button" id="open-volunteer-support" aria-haspopup="dialog" aria-controls="volunteer-support-dialog">Volunteer Support Requests</button><button class="btn btn-primary" type="button" id="open-volunteer-annual-report" aria-haspopup="dialog" aria-controls="volunteer-annual-report" hidden>Annual Volunteer Contributions</button><button class="btn btn-primary" type="button" id="export-volunteers" data-portal-action="download excel">Download Excel</button><button class="btn btn-primary" type="button" id="refresh-volunteers" data-portal-action="refresh">Refresh</button></div></div>
             <div class="volunteer-list" id="volunteer-list"></div>
+            <dialog id="volunteer-support-dialog" class="entry-dialog finance-dialog admin-only" aria-labelledby="volunteer-support-title">
+              <div class="financial-document-header">
+                <h2 id="volunteer-support-title">Volunteer Support Requests</h2>
+                <form method="dialog"><button class="entry-dialog-close" type="submit" aria-label="Close support requests">&times;</button></form>
+              </div>
+              <div class="finance-dialog-body">
+                <div id="workflow-admin-support">
+                  <div class="dashboard-panel-actions volunteer-support-tools">
+                    <select id="volunteer-support-year" aria-label="Support request year"><option value="">All Years</option></select>
+                    <button id="export-volunteer-support" type="button" class="btn btn-primary" disabled>Download Excel</button>
+                  </div>
+                  <div class="table-wrap workflow-admin-table" tabindex="0" role="region" aria-label="Volunteer support requests">
+                    <table class="donation-table">
+                      <thead>
+                        <tr><th scope="col">Date</th><th scope="col">Volunteer</th><th scope="col">Request Title</th><th scope="col">Category</th><th scope="col">Amount</th><th scope="col">Priority</th><th scope="col">Status</th><th scope="col">Details / Actions</th></tr>
+                      </thead>
+                      <tbody id="volunteer-support-rows"></tbody>
+                      <tbody><tr id="volunteer-support-empty"><td colspan="8" role="status">Loading support requests.</td></tr></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </dialog>
             <dialog id="volunteer-annual-report" class="entry-dialog finance-dialog" aria-labelledby="volunteer-report-title">
               <div class="financial-document-header"><h2 id="volunteer-report-title">Annual Volunteer Contributions</h2>
                 <form method="dialog"><button class="entry-dialog-close" aria-label="Close annual report">&times;</button></form>
@@ -1319,6 +1541,23 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     </div>
   </div>
 </dialog>
+          </div>
+        </section>
+
+        <section id="donor-management" class="panel admin-only">
+          <div class="expense-report-heading"><h2>Donor Management</h2></div>
+          <div class="panel-dashboard-summary legal-ui"><div class="stats" id="donor-account-summary" aria-live="polite"></div></div>
+          <div class="dashboard-panel-content" id="donor-account-details">
+            <div class="donor-period-filters">
+              <select id="donor-donation-year" aria-label="Donation year"></select>
+              <select id="donor-donation-month" aria-label="Donation month"><option value="">All Months</option></select>
+            </div>
+            <p id="donor-account-status" role="status"></p>
+            <div class="table-wrap" id="donor-account-table" tabindex="0" role="region" aria-label="Donor accounts">
+              <table class="donation-table"><thead><tr><th>Donor ID</th><th>Email</th><th>Activation Date</th><th>Donation Total</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody id="donor-account-rows"></tbody>
+              </table>
+            </div>
           </div>
         </section>
 
@@ -3216,7 +3455,7 @@ for (const tab of Object.keys(tabs)) {
     const PAYMENT_BUCKET = "payment-screenshots";
     const FINANCE_BUCKET = "trust-finance-private";
     const FINANCE_TABLE = "trust_financial_entries";
-    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbxWHhoKGkcQlHt7jcrWg9a0qQT19ODz_q2wOdO-iHZxFjg5i8YjPdM9ifG9ddo4wwYe/exec";
+    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbyH-B1rNu4qusW4AMhhVX-UbypOD2Qt1rQz-e9D64YAdsxTFB07MDJE---m6hbGXnFK/exec";
     let adminAccessToken = sessionStorage.getItem("trustAdminAccessToken") || "";
     let portalRole = "";
     let portalIdentity = null;
@@ -3419,7 +3658,12 @@ for (const tab of Object.keys(tabs)) {
         caption.textContent = label;
         const count = document.createElement("b");
         count.textContent = value;
-        card.append(count, caption);
+        card.append(caption, count);
+        if (/pending|open|overdue|due soon|under review|year total/i.test(label)) card.dataset.summaryTone = "amber";
+        else if (/reject|deactivat|expired|fail|closed/i.test(label)) card.dataset.summaryTone = "red";
+        else if (/completed|approved|verified|active|published|received|balance|income/i.test(label)) card.dataset.summaryTone = "green";
+        else if (/draft|archive/i.test(label)) card.dataset.summaryTone = "gray";
+        else if (/records|total|reports|requests|documents/i.test(label)) card.dataset.summaryTone = "blue";
         return card;
       }));
     }
@@ -3875,7 +4119,16 @@ for (const tab of Object.keys(tabs)) {
       if (!button || !canManagePortal()) return;
       const template = button.closest("td")?.querySelector("template[data-record-details]");
       if (!template) return;
-      document.getElementById("volunteer-workflow-detail-body").replaceChildren(template.content.cloneNode(true));
+      const content = template.content.cloneNode(true);
+      for (const field of content.querySelectorAll("p")) {
+        const label = field.firstElementChild;
+        if (!label?.matches("strong")) continue;
+        const value = document.createElement("span");
+        value.className = "volunteer-detail-value";
+        while (label.nextSibling) value.append(label.nextSibling);
+        field.append(value);
+      }
+      document.getElementById("volunteer-workflow-detail-body").replaceChildren(content);
       document.getElementById("volunteer-workflow-details").showModal();
     });
 
@@ -3923,11 +4176,55 @@ for (const tab of Object.keys(tabs)) {
       return records;
     }
 
+    const volunteerSupportDialog = document.getElementById("volunteer-support-dialog");
+    const volunteerSupportRows = document.getElementById("volunteer-support-rows");
+    const volunteerSupportYear = document.getElementById("volunteer-support-year");
+    const volunteerSupportEmpty = document.getElementById("volunteer-support-empty");
+    const volunteerSupportExport = document.getElementById("export-volunteer-support");
+
+    function updateVolunteerSupportTable() {
+      let hasRows = false;
+      for (const row of volunteerSupportRows.rows) {
+        row.hidden = Boolean(volunteerSupportYear.value && row.dataset.year !== volunteerSupportYear.value);
+        if (!row.hidden) hasRows = true;
+      }
+      volunteerSupportEmpty.cells[0].textContent = volunteerSupportYear.value ? "No support requests for this year." : "No support requests yet.";
+      volunteerSupportEmpty.hidden = hasRows;
+      volunteerSupportExport.disabled = !hasRows;
+    }
+
+    volunteerSupportYear.addEventListener("change", updateVolunteerSupportTable);
+    volunteerSupportExport.addEventListener("click", event => {
+      if (!canManagePortal()) return;
+      const rows = Array.from(volunteerSupportRows.rows).filter(row => !row.hidden).map(row => ({
+        Date:row.cells[0].textContent,
+        Volunteer:row.cells[1].textContent,
+        "Request Title":row.cells[2].textContent,
+        Category:row.cells[3].textContent,
+        Amount:Number(row.cells[4].dataset.amount),
+        Priority:row.cells[5].textContent,
+        Status:row.cells[6].textContent
+      }));
+      if (!rows.length) return;
+      runAdminAction(event.currentTarget, () => {
+        if (typeof XLSX === "undefined") throw new Error("Excel download is unavailable. Please try again.");
+        writeStyledReport(rows, "Volunteer Support", "Sarvahit-Volunteer-Support-Requests.xlsx");
+      });
+    });
+
+    function openVolunteerSupportRequests() {
+      if (!canManagePortal()) return;
+      document.querySelector('#volunteer-panel .dashboard-section-toggle[aria-expanded="false"]')?.click();
+      if (!volunteerSupportDialog.open) volunteerSupportDialog.showModal();
+      void loadVolunteerWorkflowsAdmin();
+    }
+
+    document.getElementById("open-volunteer-support").addEventListener("click", openVolunteerSupportRequests);
+
     async function loadVolunteerWorkflowsAdmin() {
       if (!canManagePortal()) return;
       const version = ++workflowLoadVersion;
       const token = adminAccessToken;
-      const supportList = document.getElementById("workflow-admin-support");
       try {
         const [volunteers, accounts, requests, tasks, events, attendance, activity] = await Promise.all([
           loadVolunteers(), supabaseRequest("volunteer_portal_accounts?select=volunteer_id,disabled_at&disabled_at=is.null"),
@@ -3951,28 +4248,30 @@ for (const tab of Object.keys(tabs)) {
           Approved: [["Create Campaign","Create Campaign","btn-primary"],["In Progress","Start Direct Help","btn-light"]],
           "Completion Submitted": [["Completed","Mark Completed","btn-primary"],["In Progress","Return for Follow-up","btn-light"]]
         };
-        supportList.innerHTML = `<div class="table-wrap workflow-admin-table" tabindex="0" role="region" aria-label="Volunteer support requests">
-          <table class="donation-table"><thead><tr><th>Date</th><th>Volunteer</th><th>Request Title</th>
-          <th>Category</th><th>Amount</th><th>Priority</th><th>Status</th><th>Details / Actions</th></tr></thead>
-          <tbody>${requests.map(row => `<tr>
+        volunteerSupportRows.innerHTML = requests.map(row => `<tr data-year="${escapeHtml(volunteerRecordYear(row.created_at))}">
             <td>${escapeHtml(dateFormat.format(new Date(row.created_at)))}</td>
             <td>${escapeHtml(names.get(row.volunteer_id) || "Volunteer")}</td><td>${escapeHtml(row.title)}</td>
-            <td>${escapeHtml(row.category)}</td><td class="workflow-money">${escapeHtml(formatCurrency(Number(row.goal)))}</td>
+            <td>${escapeHtml(row.category)}</td><td class="workflow-money" data-amount="${Number(row.goal)}">${escapeHtml(formatCurrency(Number(row.goal)))}</td>
             <td>${escapeHtml(row.priority)}</td><td>${escapeHtml(row.status)}</td>
             <td><button class="btn btn-light" type="button" data-volunteer-record-details aria-haspopup="dialog">View details</button><template data-record-details>
               ${[["Beneficiary type",row.beneficiary_type],["Beneficiary",row.beneficiary],["City / District",row.city],["Mobile",row.phone],
                 ["Requirement",row.description],["Proof reference",row.proof],["Remarks",row.remarks],["Completion",row.completion]]
-                .filter(([, value]) => value).map(([label,value]) => `<p><strong>${label}:</strong> ${escapeHtml(value)}</p>`).join("")}
+                .filter(([, value]) => value).map(([label,value]) => `<p${["Requirement","Proof reference","Remarks","Completion"].includes(label) ? ' class="volunteer-detail-wide"' : ""}><strong>${label}</strong>${escapeHtml(value)}</p>`).join("")}
               ${row.proof_photo_id ? `<p><a href="https://drive.google.com/file/d/${encodeURIComponent(row.proof_photo_id)}/view" target="_blank" rel="noopener noreferrer">View Supporting Photo</a></p>` : ""}
               ${row.drive_folder_id ? `<p><a href="https://drive.google.com/drive/folders/${encodeURIComponent(row.drive_folder_id)}" target="_blank" rel="noopener noreferrer">Open Drive Folder</a></p>` : ""}
             </template><div class="volunteer-workflow-actions">${workflowAdminActions("support", row.id, supportActions[row.status] || [])}</div></td>
-          </tr>`).join("") || `<tr><td colspan="8">No support requests yet.</td></tr>`}</tbody></table></div>`;
+          </tr>`).join("");
+        const selectedSupportYear = volunteerSupportYear.value;
+        const supportYears = [...new Set(requests.map(row => volunteerRecordYear(row.created_at)).filter(Boolean))].sort().reverse();
+        volunteerSupportYear.replaceChildren(new Option("All Years",""), ...supportYears.map(year => new Option(year,year)));
+        volunteerSupportYear.value = supportYears.includes(selectedSupportYear) ? selectedSupportYear : "";
+        updateVolunteerSupportTable();
         bindVolunteerRecordYear("workflow-task-year", tasks, row => row.due?.slice(0, 4), filtered => {
           document.getElementById("workflow-admin-tasks").innerHTML = volunteerManagementTable("Assigned tasks",
             ["Task", "Volunteer", "Due date", "Status", "Details / Actions"], filtered.map(row => [
               escapeHtml(row.title), escapeHtml(names.get(row.volunteer_id) || "Volunteer"), escapeHtml(row.due), escapeHtml(row.status),
               `<button type="button" class="btn btn-light" data-volunteer-record-details aria-haspopup="dialog">View details</button>
-                <template data-record-details><p>${escapeHtml(row.details)}</p>${row.completion ? `<p>Completion: ${escapeHtml(row.completion)}</p>` : ""}</template>
+                <template data-record-details><p class="volunteer-detail-wide"><strong>Instructions</strong>${escapeHtml(row.details)}</p>${row.completion ? `<p class="volunteer-detail-wide"><strong>Completion</strong>${escapeHtml(row.completion)}</p>` : ""}</template>
                 ${row.status === "Completion Submitted" ? workflowAdminActions("task", row.id, [["Completed","Verify & Complete","btn-primary"]]) : ""}`
             ]));
         });
@@ -3984,7 +4283,7 @@ for (const tab of Object.keys(tabs)) {
             escapeHtml(row.volunteer_id ? names.get(row.volunteer_id) || "Volunteer" : "All volunteers"),
             row.kind === "service" ? escapeHtml(String(row.hours)) : "—",
             row.details || row.drive_file_id ? `<button type="button" class="btn btn-light" data-volunteer-record-details aria-haspopup="dialog">View details</button>
-              <template data-record-details>${row.details ? `<p>${escapeHtml(row.details)}</p>` : ""}
+              <template data-record-details>${row.details ? `<p class="volunteer-detail-wide"><strong>Details</strong>${escapeHtml(row.details)}</p>` : ""}
               ${row.drive_file_id ? `<a href="https://drive.google.com/file/d/${encodeURIComponent(row.drive_file_id)}/view" target="_blank" rel="noopener noreferrer">Open Certificate</a>` : ""}</template>` : "—"
           ]));
         });
@@ -3999,9 +4298,11 @@ for (const tab of Object.keys(tabs)) {
             `<button class="btn btn-light" type="button" data-show-event-qr="${escapeHtml(event.id)}">View / Download QR</button>`
             ]));
         });
-        renderPanelSummary("campaign-support-summary", [
-          ["Support Requests Pending", requests.filter(row => !["Completed","Rejected"].includes(row.status)).length],
-          ["Support Requests Done", requests.filter(row => row.status === "Completed").length]
+        renderPanelSummary("volunteer-support-summary", [
+          ["Total Support Requests", requests.length],
+          ["Open Support Requests", requests.filter(row => !["Completed","Rejected"].includes(row.status)).length],
+          ["Completed Support Requests", requests.filter(row => row.status === "Completed").length],
+          ["Rejected Support Requests", requests.filter(row => row.status === "Rejected").length]
         ]);
 
 
@@ -4015,7 +4316,12 @@ for (const tab of Object.keys(tabs)) {
               || `<tr><td colspan="5">No attendance records yet.</td></tr>`}</tbody></table></div>`;
         }, "attendance");
       } catch (error) {
-        if (version === workflowLoadVersion && token === adminAccessToken) supportList.textContent = "Volunteer workflows could not load. Check the Supabase migration.";
+        if (version === workflowLoadVersion && token === adminAccessToken) {
+          volunteerSupportRows.replaceChildren();
+          volunteerSupportEmpty.hidden = false;
+          volunteerSupportEmpty.cells[0].textContent = "Volunteer workflows could not load. Check the Supabase migration.";
+          volunteerSupportExport.disabled = true;
+        }
         return false;
       }
     }
@@ -4031,6 +4337,7 @@ for (const tab of Object.keys(tabs)) {
           p_kind:workflowKind, p_id:workflowId, p_status:workflowStatus, p_note:note
         })});
         if (workflowStatus === "Create Campaign") await loadCampaignAdmin();
+        if (workflowKind === "support") void refreshNotifications();
         return loadVolunteerWorkflowsAdmin();
       }, "Volunteer record updated.");
     });
@@ -4902,6 +5209,7 @@ for (const tab of Object.keys(tabs)) {
           if (request !== donationRequestVersion) return;
           version = ++donationRenderVersion;
           allDonations = donations;
+          renderTouchRecentDonations();
           populateDonationYears();
         }
         const filtered = selectedDonations();
@@ -5993,7 +6301,7 @@ for (const tab of Object.keys(tabs)) {
       document.getElementById("admin-logout").hidden = false;
       document.getElementById("portal-identity").hidden = false;
       document.getElementById("admin-refresh").hidden = false;
-      notificationBell.hidden = !canManagePortal();
+      notificationBell.hidden = !canViewNotifications();
       void refreshNotifications();
       if (canManagePortal()) void loadDonorAccounts();
       if (canManagePortal()) { await loadStatsForm(); await loadNoticeForm(); await loadTeamAdmin(); await loadPartners(); await loadCampaignAdmin(); void loadVolunteerWorkflowsAdmin(); await renderReviews(); }
@@ -6018,14 +6326,22 @@ for (const tab of Object.keys(tabs)) {
       document.getElementById("admin-refresh").hidden = true;
       notificationBell.hidden = true;
       notificationPanel.close();
-      notificationCards.replaceChildren();
+      volunteerSupportDialog.close();
+      volunteerSupportRows.replaceChildren();
+      volunteerSupportYear.replaceChildren(new Option("All Years",""));
+      volunteerSupportEmpty.hidden = false;
+      volunteerSupportEmpty.cells[0].textContent = "Loading support requests.";
+      volunteerSupportExport.disabled = true;
+      document.getElementById("volunteer-support-summary").replaceChildren();
       notificationWorkRows.replaceChildren();
+      delete notificationWorkRows.dataset.renderedRows;
       notificationCount.textContent = "–";
+      notificationBell.removeAttribute("data-has-pending");
       notificationTotal.textContent = "";
       notificationBell.setAttribute("aria-label", "Notifications");
-      donorEntry.reset();
-      donorEntry.hidden = true;
-      donorEntryToggle.setAttribute("aria-expanded", "false");
+      donorDonationYear.replaceChildren(new Option(currentDonorYear, currentDonorYear));
+      donorDonationMonth.value = "";
+      donorAccountData = null;
       document.getElementById("donor-account-summary").replaceChildren();
       donorAccountRows.replaceChildren();
       donorAccountStatus.textContent = "";
@@ -6740,7 +7056,7 @@ for (const tab of Object.keys(tabs)) {
         { id: "media-social-panel", content: "#media-management-content", eager: true, onExpand: openMediaStudio },
         { id: "legal-admin", content: "#legal-records-content", onExpand: () => window.loadLegalRecords?.(false) },
         { id: "financial-documents-panel", content: "#financial-documents-year-content" },
-        { id: "reviews-panel", title: "reviews-panel-title", count: true, list: "review-list" }
+        { id: "reviews-panel", title: "reviews-panel-title", list: "review-list" }
       ];
       for (const { id, title, count, table, list, content, eager, onExpand } of panels) {
         const panel = title ? document.getElementById(title).closest("section") : document.getElementById(id);
@@ -6812,13 +7128,19 @@ for (const tab of Object.keys(tabs)) {
     }
     const notificationPanel = document.getElementById("admin-notifications");
     const notificationStatus = document.getElementById("notification-status");
-    const notificationCards = document.getElementById("notification-cards");
     const notificationBell = document.getElementById("open-notifications");
     const notificationCount = document.getElementById("notification-count");
     const notificationTotal = document.getElementById("notification-total");
     const notificationWorkRows = document.getElementById("notification-work-rows");
-    const donorEntry = document.getElementById("donor-entry");
-    const donorEntryToggle = document.getElementById("open-donor-entry");
+    const donorDonationYear = document.getElementById("donor-donation-year");
+    const currentDonorYear = new Intl.DateTimeFormat("en-IN", {year:"numeric",timeZone:"Asia/Kolkata"}).format(new Date());
+    donorDonationYear.add(new Option(currentDonorYear,currentDonorYear));
+    const donorDonationMonth = document.getElementById("donor-donation-month");
+    const donorMonthName = new Intl.DateTimeFormat("en-IN", {month:"long",timeZone:"Asia/Kolkata"});
+    for (let month = 1; month <= 12; month++) {
+      donorDonationMonth.add(new Option(donorMonthName.format(new Date(Date.UTC(2020,month - 1,1))), String(month).padStart(2,"0")));
+    }
+    let donorAccountData = null;
     let donorAccountsBusy = false;
     const donorAccountRows = document.getElementById("donor-account-rows");
     const donorAccountStatus = document.getElementById("donor-account-status");
@@ -6827,39 +7149,60 @@ for (const tab of Object.keys(tabs)) {
       ["eighty_g", "80G certificates pending", "donation-report-panel"],
       ["volunteers", "Volunteer approvals pending", "volunteer-panel"],
       ["partners", "Partner applications pending", "partners-admin-panel"],
-      ["support", "Open volunteer support requests", "campaign-admin-panel", "workflow-admin-support"],
+      ["support", "Open volunteer support requests", "volunteer-panel"],
       ["tasks", "Overdue volunteer tasks", "volunteer-panel", "workflow-admin-tasks"],
       ["legal", "Legal renewals due", "legal-admin"],
       ["emails", "Failed certificate emails", "donation-report-panel"],
       ["activation", "Donor activations pending", "donor-management"]
     ];
 
+    const notificationIconPaths = ["M6 4h12M6 9h12M8 4c7 0 7 10 0 10H6l11 7","M6 3h9l4 4v14H6zM9 13l2 2 5-5","M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8m-7 9v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2","M3 10l5-5 4 3 4-3 5 5-8 8a2 2 0 0 1-3 0zM8 13l3 3","M12 20 4 12a4 4 0 0 1 6-6l2 2 2-2a4 4 0 0 1 6 6z","M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18m0 4v5l4 2","M6 3h9l4 4v14H6zM9 11h7m-7 4h7","M3 5h18v14H3zM3 6l9 7 9-7","M10 13l3 3 7-7M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M3 21v-2a5 5 0 0 1 5-5"];
+
     function notificationRpc(name, body = {}) {
       return supabaseRequest("rpc/" + name, {method:"POST", body:JSON.stringify(body)});
     }
 
+    const sharedNotificationKeys = new Set(["donations","eighty_g","volunteers","legal","emails"]);
+    function canViewNotifications() {
+      return canManagePortal() || ["trustee","secretary","treasurer"].includes(portalRole);
+    }
+    function canViewNotification(key) {
+      return canViewNotifications() && (canManagePortal() || sharedNotificationKeys.has(key));
+    }
+
     async function refreshNotifications() {
-      if (!canManagePortal()) return;
+      if (!canViewNotifications()) return;
       const token = adminAccessToken;
       notificationStatus.textContent = "Loading notifications…";
       try {
         const counts = await notificationRpc("trust_admin_notification_counts");
         if (token !== adminAccessToken) return;
-        const total = notificationLinks.reduce((sum, [key]) => sum + Number(counts[key] || 0), 0);
+        const total = notificationLinks.reduce((sum, [key]) => sum + (canViewNotification(key) ? Number(counts[key] || 0) : 0), 0);
+        document.querySelectorAll("[data-touch-count]").forEach(button => {
+          button.querySelector("strong").textContent = Number(counts[button.dataset.touchCount] || 0);
+        });
+        notificationBell.toggleAttribute("data-has-pending", total > 0);
         notificationCount.textContent = total;
         notificationTotal.textContent = total + " Pending";
         notificationBell.setAttribute("aria-label", "Notifications, " + total + " pending");
-        notificationCards.innerHTML = [[0,"₹","Donation Verification"],[1,"▤","80G Pending"],[2,"♙","Volunteer Approvals"],[4,"♡","Support Requests"]]
-          .map(([index, icon, label]) => '<button type="button" data-notification="' + index + '"><span aria-hidden="true">' + icon +
-            '</span><b>' + Number(counts[notificationLinks[index][0]] || 0) + '</b><span>' + label + '</span></button>').join("");
-        notificationWorkRows.innerHTML = notificationLinks.map(([key,label],index) =>
-          '<tr><td>' + label + '</td><td>' + Number(counts[key] || 0) +
-          '</td><td><button class="btn btn-primary" type="button" data-notification="' + index +
-          '" aria-label="View details for ' + label + '">View Details</button></td></tr>').join("");
+        const rows = notificationLinks.map(([key,label],index) => {
+          if (!canViewNotification(key)) return "";
+          const count = Number(counts[key] || 0);
+          const pending = count > 0;
+          const caption = '<span class="notification-work-label"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' +
+            notificationIconPaths[index] + '"/></svg><span>' + label + '</span></span>';
+          return '<tr' + (pending ? ' data-notification="' + index + '"' : '') + '><td>' +
+            (pending ? '<button type="button" class="notification-row-link">' + caption + '</button>' : caption) +
+            '</td><td>' + count + '</td></tr>';
+        }).join("");
+        if (notificationWorkRows.dataset.renderedRows !== rows) {
+          notificationWorkRows.innerHTML = rows;
+          notificationWorkRows.dataset.renderedRows = rows;
+        }
         notificationStatus.textContent = "";
       } catch {
         if (token !== adminAccessToken) return;
-        notificationStatus.textContent = "Unable to load notifications. Use Refresh to retry.";
+        notificationStatus.textContent = "Unable to load notifications. Trying again automatically.";
       }
     }
 
@@ -6871,9 +7214,16 @@ for (const tab of Object.keys(tabs)) {
       const link = event.target.closest("[data-notification]");
       if (!link) return;
       event.preventDefault();
-      const [key, , panelId, detailId] = notificationLinks[Number(link.dataset.notification)];
+      openTouchAdminNotification(Number(link.dataset.notification));
+    });
+
+    function openTouchAdminNotification(index) {
+      const notification = notificationLinks[index];
+      if (!notification || !canViewNotification(notification[0])) return;
+      const [key, , panelId, detailId] = notification;
       const target = document.getElementById(panelId);
-      notificationPanel.close();
+      if (notificationPanel.open) notificationPanel.close();
+      if (key === "support") return openVolunteerSupportRequests();
       const toggle = target.querySelector('.dashboard-section-toggle[aria-expanded="false"]');
       toggle?.click();
       if (key === "tasks") {
@@ -6887,67 +7237,92 @@ for (const tab of Object.keys(tabs)) {
       detail.tabIndex = -1;
       detail.scrollIntoView({block:"start"});
       detail.focus({preventScroll:true});
-    });
+    }
+
+    const donorPeriodFormatter = new Intl.DateTimeFormat("en-IN",{year:"numeric",month:"2-digit",timeZone:"Asia/Kolkata"});
+    function donorDonationPeriod(donation) {
+      if (donation.entry_date) return donation.entry_date.slice(0,7);
+      const date = new Date(donation.created_at);
+      if (Number.isNaN(date.getTime())) return "";
+      const parts = Object.fromEntries(donorPeriodFormatter.formatToParts(date).map(({type,value}) => [type,value]));
+      return parts.year + "-" + parts.month;
+    }
+
+    function renderDonorAccounts() {
+      if (!donorAccountData) return;
+      const {accounts, donations} = donorAccountData;
+      const totals = donations ? new Map() : null;
+      if (totals) {
+        const period = donorDonationYear.value + (donorDonationMonth.value ? "-" + donorDonationMonth.value : "");
+        const emails = new Set(accounts.map(account => account.email));
+        for (const donation of donations) {
+          const email = String(donation.email || donation.donor_email || "").trim().toLowerCase();
+          if (emails.has(email) && donorDonationPeriod(donation).startsWith(period)) {
+            totals.set(email, (totals.get(email) || 0) + Number(donation.amount || 0));
+          }
+        }
+      }
+      renderPanelSummary("donor-account-summary", [
+        ["Total Donors",accounts.length],
+        ["Active",accounts.filter(account => account.enabled && account.activated_at).length],
+        ["Pending Activation",accounts.filter(account => account.enabled && !account.activated_at).length],
+        ["Deactivated",accounts.filter(account => !account.enabled).length]
+      ]);
+      donorAccountRows.innerHTML = accounts.map(account => {
+        const status = account.enabled ? (account.activated_at ? "Active" : "Pending activation") : "Deactivated";
+        const id = "SCTD_" + String(account.serial).padStart(3, "0");
+        const activated = account.activated_at ? dateFormat.format(new Date(account.activated_at)) : "—";
+        return '<tr><td>' + escapeHtml(id) + '</td><td>' + escapeHtml(account.email) + '</td><td>' + escapeHtml(activated) + '</td><td>' + (totals ? escapeHtml(formatCurrency(totals.get(account.email) || 0)) : "—") + '</td><td>' +
+          status + '</td><td><button type="button" class="btn ' + (account.enabled ? "btn-danger" : "btn-primary") + '" data-donor-serial="' +
+          escapeHtml(String(account.serial)) + '" data-donor-enabled="' + String(!account.enabled) +
+          '">' + (account.enabled ? "Deactivate" : "Reactivate") + '</button></td></tr>';
+      }).join("") || '<tr><td colspan="6">No donor accounts yet.</td></tr>';
+    }
 
     async function loadDonorAccounts(change = {}) {
       if (!canManagePortal() || donorAccountsBusy) return false;
       donorAccountsBusy = true;
+      donorDonationYear.disabled = donorDonationMonth.disabled = true;
       const token = adminAccessToken;
-      donorAccountStatus.textContent = "Processing…";
+      donorAccountStatus.textContent = "Processing.";
       donorAccountRows.querySelectorAll("button").forEach(button => { button.disabled = true; });
       try {
-        if (change.email) await notificationRpc("trust_admin_add_donor_entry", {p_email:change.email});
-        const accounts = await notificationRpc("trust_admin_donor_accounts", change.email ? {} : change);
+        const accounts = await notificationRpc("trust_admin_donor_accounts", change);
         if (token !== adminAccessToken) return;
-        renderPanelSummary("donor-account-summary", [
-          ["Total Donors", accounts.length],
-          ["Active", accounts.filter(account => account.enabled && account.activated_at).length],
-          ["Pending Activation", accounts.filter(account => account.enabled && !account.activated_at).length],
-          ["Deactivated", accounts.filter(account => !account.enabled).length]
-        ]);
-        donorAccountRows.innerHTML = accounts.map(account => {
-          const status = account.enabled ? (account.activated_at ? "Active" : "Pending activation") : "Deactivated";
-          const id = "SCTD_" + String(account.serial).padStart(3, "0");
-          const activated = account.activated_at ? dateFormat.format(new Date(account.activated_at)) : "—";
-          return '<tr><td>' + escapeHtml(id) + '</td><td>' + escapeHtml(account.email) + '</td><td>' + escapeHtml(activated) + '</td><td>' +
-            status + '</td><td><button type="button" class="btn ' + (account.enabled ? "btn-danger" : "btn-primary") + '" data-donor-serial="' +
-            escapeHtml(String(account.serial)) + '" data-donor-enabled="' + String(!account.enabled) +
-            '">' + (account.enabled ? "Deactivate" : "Reactivate") + '</button></td></tr>';
-        }).join("") || '<tr><td colspan="5">No donor accounts yet.</td></tr>';
-        donorAccountStatus.textContent = change.email ? "Donor entry saved." : change.p_serial ? "Donor access updated successfully." : "";
-        if (change.email || change.p_serial) void refreshNotifications();
-        return true;
-      } catch {
-        if (token === adminAccessToken) {
-          donorAccountStatus.textContent = error.message.includes("No approved donation")
-            ? "No approved donation matches this email." : "Unable to complete the request. Try again.";
+        if (change.p_serial && donorAccountData) {
+          donorAccountData = {...donorAccountData, accounts};
+          renderDonorAccounts();
+          donorAccountStatus.textContent = "Donor access updated successfully.";
+          void refreshNotifications();
+          return true;
         }
+        const results = await Promise.allSettled([
+          loadDonationPages(SUPABASE_DONATION_TABLE + "?select=id,email,amount,created_at&payment_status=eq.published&order=id.asc"),
+          loadDonationPages(FINANCE_TABLE + "?select=id,donor_email,amount,entry_date&entry_type=eq.donation&workflow_status=eq.published&order=id.asc")
+        ]);
+        if (token !== adminAccessToken) return;
+        const donations = results.every(result => result.status === "fulfilled") ? results.flatMap(result => result.value) : null;
+        const selectedYear = donorDonationYear.value || currentDonorYear;
+        const years = new Set([currentDonorYear,selectedYear]);
+        for (const donation of donations || []) years.add(donorDonationPeriod(donation).slice(0,4));
+        donorDonationYear.replaceChildren(...[...years].filter(Boolean).sort().reverse().map(year => new Option(year,year)));
+        donorDonationYear.value = selectedYear;
+        donorAccountData = {accounts, donations};
+        renderDonorAccounts();
+        donorAccountStatus.textContent = donations ? "" : "Donor accounts loaded. Donation totals are temporarily unavailable.";
+        return Boolean(donations);
+      } catch {
+        if (token === adminAccessToken) donorAccountStatus.textContent = "Unable to load donor accounts or save the change. Try again.";
         return false;
       } finally {
         donorAccountsBusy = false;
+        donorDonationYear.disabled = donorDonationMonth.disabled = false;
         if (token === adminAccessToken) donorAccountRows.querySelectorAll("button").forEach(button => { button.disabled = false; });
       }
     }
 
-    donorEntryToggle.addEventListener("click", () => {
-      donorEntry.hidden = !donorEntry.hidden;
-      donorEntryToggle.setAttribute("aria-expanded", String(!donorEntry.hidden));
-      if (!donorEntry.hidden) donorEntry.elements.email.focus();
-    });
-    donorEntry.addEventListener("submit", async event => {
-      event.preventDefault();
-      const button = donorEntry.querySelector('[type="submit"]');
-      button.disabled = true;
-      try {
-        if (await loadDonorAccounts({email:donorEntry.elements.email.value.trim()})) {
-          donorEntry.reset();
-          donorEntry.hidden = true;
-          donorEntryToggle.setAttribute("aria-expanded", "false");
-        }
-      } finally { button.disabled = false; }
-    });
-    document.getElementById("refresh-donors").addEventListener("click", event =>
-      runAdminAction(event.currentTarget, () => loadDonorAccounts()));
+    donorDonationYear.addEventListener("change", renderDonorAccounts);
+    donorDonationMonth.addEventListener("change", renderDonorAccounts);
     donorAccountRows.addEventListener("click", event => {
       const button = event.target.closest("[data-donor-serial]");
       if (!button || button.disabled) return;
@@ -6955,13 +7330,68 @@ for (const tab of Object.keys(tabs)) {
       if (!window.confirm(enabled ? "Reactivate this donor account?" : "Deactivate this donor account?")) return;
       void loadDonorAccounts({p_serial:button.dataset.donorSerial,p_enabled:enabled});
     });
-    document.getElementById("refresh-notifications").addEventListener("click", async event => {
-      const button = event.currentTarget;
-      button.disabled = true;
-      try {
-        await refreshNotifications();
 
-      } finally { button.disabled = false; }
+    function renderTouchRecentDonations() {
+      const recent = [...allDonations].sort((a,b) => new Date(b.created_at || b.createdAt) - new Date(a.created_at || a.createdAt)).slice(0,3);
+      document.getElementById("touch-recent-donations").innerHTML = recent.map(donation => {
+        const reference = donation.certificate_id || donation.certificateId || donation.donor_name || donation.name || "Donation";
+        const amount = formatCurrency(Number(donation.amount));
+        const date = new Date(donation.created_at || donation.createdAt);
+        const index = allDonations.indexOf(donation);
+        return '<article class="touch-recent-card"><div><strong>' + escapeHtml(reference) + '</strong><small>' +
+          escapeHtml(donation.purpose || "Donation") + '</small></div><div><strong>' + escapeHtml(amount) + '</strong><small>' +
+          escapeHtml(Number.isNaN(date.getTime()) ? "—" : dateFormat.format(date)) +
+          '</small><button type="button" class="btn btn-primary" data-touch-donation="' + index + '">View Details</button></div></article>';
+      }).join("") || "<p>No donations yet.</p>";
+    }
+
+    const touchAdminHeader = document.querySelector(".admin-header");
+    if (typeof ResizeObserver === "function") {
+      new ResizeObserver(() => {
+        document.getElementById("dashboard").style.setProperty("--touch-admin-header", Math.ceil(touchAdminHeader.getBoundingClientRect().height) + "px");
+      }).observe(touchAdminHeader);
+    }
+    const touchAdminMenu = document.getElementById("touch-admin-menu");
+    const touchAdminNav = document.getElementById("touch-admin-nav");
+    touchAdminMenu.addEventListener("click", () => {
+      const open = touchAdminMenu.getAttribute("aria-expanded") !== "true";
+      touchAdminMenu.setAttribute("aria-expanded", String(open));
+      touchAdminNav.classList.toggle("touch-admin-nav-open", open);
+      if (open) touchAdminNav.scrollIntoView({block:"nearest"});
+    });
+    document.getElementById("dashboard").addEventListener("click", event => {
+      const module = event.target.closest("[data-touch-module]");
+      const pending = event.target.closest("[data-touch-notification]");
+      const recent = event.target.closest("[data-touch-donation]");
+      if (module) {
+        const target = document.getElementById(module.dataset.touchModule);
+        if (!target) return;
+        event.preventDefault();
+        if (target.id === "workflow-admin-support") {
+          openVolunteerSupportRequests();
+          return;
+        }
+        const panel = target.closest("section.panel") || target;
+        panel.querySelector('.dashboard-section-toggle[aria-expanded="false"]')?.click();
+        touchAdminNav.querySelector("[aria-current]")?.removeAttribute("aria-current");
+        touchAdminNav.querySelector('[data-touch-module="' + module.dataset.touchModule + '"]')?.setAttribute("aria-current","location");
+        if (target.id === "dashboard") window.scrollTo({top:0});
+        else { target.tabIndex = -1; target.scrollIntoView({block:"start"}); target.focus({preventScroll:true}); }
+      } else if (pending && canManagePortal()) {
+        openTouchAdminNotification(Number(pending.dataset.touchNotification));
+      } else if (recent) {
+        const donation = allDonations[Number(recent.dataset.touchDonation)];
+        if (donation) showEntryDetails("Donor Details", '<div class="entry-detail-grid">' +
+          Object.entries({Donor:donation.donor_name || donation.name,...donorContactDetails(donation)})
+            .map(([label,value]) => '<p><strong>' + escapeHtml(label) + ':</strong> ' + escapeHtml(value || "-") + '</p>').join("") + '</div>');
+      } else if (event.target.closest(".touch-admin-logout")) {
+        document.getElementById("admin-logout").click();
+      }
+    });
+    document.getElementById("admin-logout").addEventListener("click", () => {
+      document.getElementById("touch-recent-donations").replaceChildren();
+      document.querySelectorAll("[data-touch-count] strong").forEach(count => {count.textContent = "–";});
+      touchAdminNav.querySelector("[aria-current]")?.removeAttribute("aria-current");
     });
 
     installDashboardPanelControls();
@@ -6978,13 +7408,14 @@ for (const tab of Object.keys(tabs)) {
           ["Expense Report", loadFinanceEntries],
           ["Volunteers", renderVolunteers],
           ["Financial & Compliance Records", loadFinancialDocuments],
-          ["Legal & Statutory Compliance", () => window.loadLegalRecords?.()]
+          ["Legal & Statutory Compliance", () => window.loadLegalRecords?.()],
+          ["Notifications", refreshNotifications]
         ];
         if (canManagePortal()) {
           sections.push(
             ["Impact Data", loadStatsForm], ["Notice Format", loadNoticeForm],
             ["Core Team", loadTeamAdmin], ["Partners & Supporters", loadPartners], ["Reviews", renderReviews],
-            ["Donor Management", loadDonorAccounts], ["Notifications", refreshNotifications]
+            ["Donor Management", loadDonorAccounts]
           );
           const frame = mediaStudioContainer.firstElementChild;
           const media = frame?.contentWindow;
@@ -7011,7 +7442,7 @@ for (const tab of Object.keys(tabs)) {
     });
     window.setInterval(async () => {
       if (document.hidden || !portalRole || dashboardReportPoll || document.getElementById("admin-refresh").disabled) return;
-      dashboardReportPoll = Promise.allSettled([renderDonationReport(true), loadFinanceEntries()]);
+      dashboardReportPoll = Promise.allSettled([renderDonationReport(true), loadFinanceEntries(), refreshNotifications()]);
       try { await dashboardReportPoll; }
       finally { dashboardReportPoll = null; }
     }, 20000);
@@ -7205,5 +7636,63 @@ for (const tab of Object.keys(tabs)) {
   </script>
 <dialog id="legal-preview" class="legal-ui" aria-labelledby="legal-preview-title"><div class="row"><strong>Sarvahit Charitable Trust</strong><form method="dialog"><button aria-label="Close preview">×</button></form></div><div class="paper"><h2 id="legal-preview-title"></h2><p id="legal-preview-meta"></p><div id="legal-preview-file"></div></div></dialog>
 <script src="legal-compliance.js?v=admin-actions-1"></script>
+<script>
+  const adminStatusControls = 'button, a, input[type="button"], input[type="submit"]';
+  const adminStatusGroups = {
+    pending: /^(?:pending(?: approval| activation| verification| review| payment| delivery| 80g)?|awaiting (?:approval|verification|review|payment)|submitted|verify(?: & approve)?|verify & publish|verify & complete|send (?:80g|certificate))$/,
+    success: /^(?:approved|verified|published|accepted|active|completed|complete|done|sent|already sent|paid|connected|success(?:ful)?|approve|publish|mark completed|reactivate)$/,
+    danger: /^(?:rejected|declined|cancelled|canceled|failed(?:[: ].*)?|expired|overdue|deactivated|disabled|reject|deactivate|delete)$/,
+    progress: /^(?:in progress|under review|processing|processing[.]+|in review|scheduled|assigned|upcoming|start direct help|return for follow-up)$/,
+    neutral: /^(?:draft|save draft|save as draft|archived|archive|closed|inactive|unconnected|not selected|not applicable)$/,
+  };
+
+  function adminStatusTone(value) {
+    const label = value.trim().toLowerCase().replace(/\s+/g," ");
+    return Object.keys(adminStatusGroups).find(tone => adminStatusGroups[tone].test(label));
+  }
+
+  function updateAdminStatus(element, colorClass, label) {
+    const tone = adminStatusTone(label);
+    element.classList.toggle(colorClass, Boolean(tone));
+    if (tone) element.dataset.statusTone = tone;
+    else element.removeAttribute("data-status-tone");
+  }
+
+  function styleAdminStatuses(root) {
+    root.querySelectorAll("table").forEach(table => {
+      const headers = Array.from(table.tHead?.rows || []).findLast(row => row.querySelector("th"));
+      if (!headers) return;
+      let column = 0;
+      const statusColumns = [];
+      for (const cell of headers.cells) {
+        if (/^(?:status|approval status|payment status|certificate status|80g certificate|80g status|appreciation certificate|appreciation status|application status)$/i.test(cell.textContent.trim())) {
+          statusColumns.push(column);
+        }
+        column += cell.colSpan;
+      }
+      if (!statusColumns.length) return;
+      for (const body of table.tBodies) for (const row of body.rows) {
+        if (row.cells.length !== column) continue;
+        for (const index of statusColumns) {
+          const cell = row.cells[index];
+          if (!cell.querySelector(adminStatusControls)) updateAdminStatus(cell, "admin-status-cell", cell.textContent);
+        }
+      }
+    });
+  }
+
+  const adminStatusRoot = document.querySelector("main");
+  const statusObserver = new MutationObserver(records => {
+    const scopes = new Set();
+    for (const record of records) {
+      const target = record.target.nodeType === Node.ELEMENT_NODE ? record.target : record.target.parentElement;
+      if (!target) continue;
+      scopes.add(target.closest("table,dialog,section.panel") || adminStatusRoot);
+    }
+    for (const scope of scopes) if (scope.isConnected) styleAdminStatuses(scope);
+  });
+  styleAdminStatuses(adminStatusRoot);
+  statusObserver.observe(adminStatusRoot,{subtree:true,childList:true,characterData:true});
+</script>
 </body>
 </html>

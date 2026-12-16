@@ -1,0 +1,159 @@
+.touch-home-menu,
+.touch-home-bottom,
+.touch-admin-menu,
+.touch-admin-nav,
+.touch-admin-pending,
+.touch-admin-recent { display: none; }
+
+/* Apply the alternate layouts to touch phones and tablets. */
+@media (pointer: coarse) and (max-width: 1400px) {
+  #home { display: flex; flex-direction: column; }
+  #home > * { order: 3; }
+  #home > .hero { order: 0; }
+  #home > #work { order: 1; }
+  #home > #campaigns { order: 2; }
+  body:has(#home) > .topbar { display: none; }
+
+  header > .nav { position: relative; gap: 8px; padding: 8px 14px; }
+  header > .nav .brand { min-width: 0; font-size: clamp(.8rem, 1.8vw, 1rem); line-height: 1.2; }
+  header > .nav .nav-logo { width: 42px; height: 42px; flex: none; }
+  header > .nav .nav-controls { min-width: 0; gap: 6px; }
+  header > .nav .nav-links { gap: 8px; }
+  header > .nav .nav-links :is(a, button) { font-size: .83rem; }
+  header > .nav .nav-donate { min-height: 38px; padding: 6px 11px; background: #efbc41; color: #17231e; }
+
+  #home .hero { display: block; min-height: 0; padding: 0; overflow: visible; background: #f5f8f4; }
+  #home .hero-inner { display: block; width: 100%; padding: 0; }
+  #home .hero-content {
+    max-width: none;
+    padding: clamp(23px, 5vw, 56px) clamp(14px, 4vw, 56px) 28px;
+    background: linear-gradient(90deg, #09392cf2 0%, #0b3b2cbe 48%, #0b3b2c36 100%),
+      url("https://drive.google.com/thumbnail?id=1RpPaivO-Ja7T-aGYLKUYOmjqnJrrG7Xo&sz=w1800") center 45% / cover;
+  }
+  #home .hero h1 { max-width: 15ch; margin-block: 5px 8px; font-size: clamp(1.7rem, 4.4vw, 2.9rem); line-height: 1.08; }
+  #home .hero p { max-width: 45ch; font-size: clamp(.85rem, 2vw, 1.06rem); line-height: 1.45; }
+  #home .hero .eyebrow { color: #ffdc72; font-size: .77rem; }
+  #home .hero-actions { display: flex; gap: 8px; margin-top: 12px; }
+  #home .hero-actions .btn { min-height: 40px; padding: 7px 11px; font-size: .84rem; }
+  #home .hero-actions .btn-primary { color: #13231a; background: #efbc41; }
+  #home .hero-actions .btn-light { color: white; background: #123d2daf; border-color: #fff; }
+  #home .hero-highlights { display: block; width: auto; max-width: none; margin: 10px 12px 0; padding: 12px; color: #173d30; background: white; border: 1px solid #d7e5da; border-radius: 12px; box-shadow: 0 4px 14px #173d3014; }
+  #home .hero-highlights h2 { margin: 0; font-size: 1rem; }
+  #home .hero-finance-periods { display: flex; flex-wrap: wrap; margin: 0 0 8px; }
+  #home .hero-finance-periods label { color: #173d30; font-size: .82rem; }
+  #home .hero-finance-periods select { color: #173d30; background: #f4f8f4; border-color: #b8cfc2; }
+  #home .hero-finance-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  #home .hero-finance-item { position: relative; min-height: 58px; padding: 7px; gap: 6px; border-color: #dbe8df; color: #173d30; background: #eef7ef; box-shadow: none; }
+  #home .hero-finance-icon { color: #12614a; width: 23px; height: 23px; flex: 0 0 23px; }
+  #home .hero-finance-icon svg { width: 100%; }
+  #home .hero-finance-copy { padding-inline-end: 14px; min-width: 0; }
+  #home .hero-finance-copy span { color: #173d30; font-size: .75rem; }
+  #home .hero-finance-item strong { color: #0d503b; font-size: clamp(.8rem, 2vw, 1.2rem); text-shadow: none; }
+  #home .finance-more { color: #0d503b; }
+  #home .hero-highlight-cta { display: none; }
+  #home :is(#work,#campaigns) { padding: 18px 12px; }
+  #home :is(#work,#campaigns) .section-head { margin-bottom: 10px; }
+  #home :is(#work,#campaigns) h2 { font-size: clamp(1.1rem, 2.7vw, 1.6rem); line-height: 1.2; }
+  #work .work-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 7px; }
+  #work .work-card { min-width: 0; padding: 10px 6px; text-align: center; border-radius: 9px; }
+  #work .work-card .icon { width: 34px; height: 34px; margin: 0 auto 5px; font-size: 20px; }
+  #work .work-card h3 { margin: 0; font-size: .85rem; overflow-wrap: anywhere; line-height: 1.25; }
+  #work .work-card p { display: none; }
+  #homepage-campaign-list.campaign-carousel { --campaign-slots: 2; }
+  #campaigns .campaign-card { padding: 10px; border-radius: 9px; }
+  #campaigns .campaign-card h3 { font-size: 1rem; }
+
+  #dashboard.is-visible { position: relative; gap: 12px; }
+  body:has(#dashboard.is-visible) main { padding: 12px 12px 30px; }
+  #dashboard .admin-dashboard-title-row h1 { margin: 0; font-size: clamp(1.1rem,3vw,1.7rem); }
+  #dashboard #dashboard-subtitle { margin: 4px 0 0; font-size: .9rem; }
+  #dashboard .admin-dashboard-title-row { min-height: 44px; }
+  #dashboard #open-notifications { margin-inline-end: 7px; min-width: 42px; padding: 6px; }
+  .touch-admin-pending,.touch-admin-nav,.touch-admin-recent { display: block; min-width: 0; }
+  .touch-admin-pending,.touch-admin-recent { padding: 12px; border: 1px solid #dbe6dd; border-radius: 10px; background: white; }
+  :is(.touch-admin-pending,.touch-admin-recent,.touch-admin-nav) h2 { margin: 0 0 9px; font-size: 1rem; }
+  .touch-pending-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 7px; }
+  .touch-pending-grid button {
+    display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 74px; padding: 6px;
+    font: inherit; font-size: .84rem; line-height: 1.18; font-weight: 700; color: #124431; background: #e3f2de;
+    border: 1px solid #dce9df; border-radius: 8px; cursor: pointer;
+  }
+  .touch-pending-grid strong { font-size: 1.24rem; }
+  .touch-pending-grid button:nth-child(2) { background: #fff0d5; }
+  .touch-pending-grid button:nth-child(3) { background: #edeafd; }
+  .touch-pending-grid button:nth-child(4) { background: #e4f3f5; }
+  .touch-admin-nav :is(a,button) { display: flex; align-items: center; gap: 9px; min-height: 42px; width: 100%; padding: 7px 9px; border-radius: 7px; text-align: left; font: inherit; font-weight: 700; }
+  .touch-admin-nav svg { flex: none; }
+  .touch-admin-nav small,.touch-recent-card small { display: block; font-size: .82rem; font-weight: 500; }
+  .touch-chevron { margin-inline-start: auto; }
+  .touch-recent-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .touch-recent-heading a { color: #12614a; font-weight: 700; }
+  .touch-recent-card { display: flex; justify-content: space-between; gap: 8px; border: 1px solid #e0ebe3; border-radius: 8px; padding: 8px; margin-top: 6px; overflow-wrap: anywhere; }
+  .touch-recent-card > div:last-child { flex: none; text-align: right; }
+  .touch-recent-card .btn { min-height: 32px; padding: 3px 8px; font-size: .8rem; }
+  #dashboard :is(section[id],#workflow-admin-support) { scroll-margin-top: calc(var(--touch-admin-header,92px) + 10px); }
+}
+
+@media (pointer: coarse) and (min-width: 661px) and (max-width: 1400px) {
+  #dashboard.is-visible { padding-inline-start: clamp(150px, 20vw, 215px); }
+  .touch-admin-nav {
+    position: fixed; inset: var(--touch-admin-header,92px) auto 0 0; z-index: 20; overflow: auto;
+    width: clamp(145px, 19vw, 210px); padding: 12px 8px max(12px,env(safe-area-inset-bottom)); background: #0c4b3b; color: white;
+  }
+  .touch-admin-nav h2,.touch-admin-nav small,.touch-chevron { display: none; }
+  .touch-admin-nav :is(a,button) { color: white; font-size: .9rem; margin: 2px 0; overflow-wrap: anywhere; }
+  .touch-admin-nav :is(a,button):hover,.touch-admin-nav [aria-current] { background: #1a7452; }
+  .touch-admin-nav .touch-admin-logout { border: 0; border-top: 1px solid #548877; background: transparent; cursor: pointer; }
+}
+
+@media (pointer: coarse) and (max-width: 660px) {
+  body:has(#home) { padding-bottom: calc(58px + env(safe-area-inset-bottom)); }
+  header > .nav { display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: center; }
+  header > .nav .brand small { display: none; }
+  header > .nav .nav-controls { display: contents; }
+  header > .nav .nav-donate { grid-column: 2; grid-row: 1; font-size: .75rem; white-space: nowrap; }
+  header > .nav .touch-home-menu { display: grid; place-items: center; grid-column: 3; grid-row: 1; min-width: 42px; min-height: 42px; background: white; color: #104b39; border: 1px solid #d6e4d9; border-radius: 8px; }
+  header > .nav .nav-links { display: none; grid-column: 1/-1; white-space: normal; overflow: visible; }
+  header > .nav .nav-links.touch-menu-open { display: flex; flex-wrap: wrap; }
+  header > .nav .dropdown-menu { max-width: calc(100vw - 20px); }
+  .touch-home-bottom {
+    position: fixed; inset: auto 0 0; z-index: 25; display: grid; grid-template-columns: repeat(5,1fr);
+    padding: 4px 3px calc(4px + env(safe-area-inset-bottom)); background: #0c4b3b; color: white; box-shadow: 0 -3px 14px #0c4b3b29;
+  }
+  .touch-home-bottom a { display: grid; min-height: 46px; place-content: center; justify-items: center; color: inherit; font-size: .75rem; font-weight: 700; }
+  .touch-home-bottom a:nth-child(3) { color: #ffdc72; }
+  #home .hero-finance-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #home .hero-finance-item:nth-child(3) { grid-column: 1/-1; }
+  #work .work-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  #homepage-campaign-list.campaign-carousel { --campaign-slots: 1; }
+
+  #dashboard .admin-dashboard-title-row { justify-content: flex-start; }
+  #dashboard #open-notifications { margin-inline-start: auto; }
+  #dashboard .touch-admin-menu { display: inline-flex; flex: none; padding: 6px; }
+  .touch-admin-pending { order: 1; }
+  .touch-admin-nav { order: 2; }
+  .touch-admin-recent { order: 3; }
+  #dashboard > section.panel { order: 4; }
+  .touch-pending-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .touch-admin-nav a { margin-top: 5px; border: 1px solid #dbe6dd; background: white; color: #134a39; }
+  .touch-admin-nav .touch-admin-home,.touch-admin-nav .touch-admin-logout,.touch-admin-nav a:nth-of-type(n+6) { display: none; }
+  .touch-admin-nav.touch-admin-nav-open a:nth-of-type(n+6) { display: flex; }
+}
+
+.touch-finance-title { display: none; }
+@media (pointer: coarse) and (max-width: 1400px) {
+  #home .touch-finance-title { display: block; margin-bottom: 6px; }
+}
+
+@media (pointer: coarse) and (min-width: 661px) and (max-width: 1400px) {
+  header > .nav { display: flex; flex-direction: row; align-items: center; }
+  header > .nav .nav-controls { flex: 1 1 0; flex-wrap: nowrap; }
+  header > .nav .nav-links { flex: 1 1 0; width: auto; }
+  #dashboard .touch-admin-nav .touch-admin-home { background: #1a7452; }
+  #dashboard .touch-admin-nav:has([aria-current]:not(.touch-admin-home)) .touch-admin-home { background: transparent; }
+}
+@media (pointer: coarse) and (max-width: 660px) {
+  header > .nav .nav-links.touch-menu-open { width: auto; }
+  header > .nav .brand { overflow-wrap: anywhere; }
+  #home .hero-actions { flex-wrap: wrap; }
+}

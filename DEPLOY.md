@@ -51,3 +51,10 @@ Apply the final **Volunteer support requests, assigned tasks and QR attendance**
 ## QR event windows and automatic close
 
 Apply the final **Scheduled QR attendance windows and exact event-close checkout** transaction. It configures a Supabase Cron job every minute. The database stores the event close timestamp as the checkout time, even if the job runs later. The QR history derives the effective close time and hours immediately when the window ends. Deploy index.html, admin.html, volunteer-portal.html and volunteer-portal.js together. Test camera scanning on HTTPS with permission granted. If camera permission or QR decoding is unavailable, use the manual event code.
+
+## Donor Portal activation and certificate downloads
+
+1. Apply the Donor Portal SQL beginning with `trust_donor_accounts` through the end of `supabase-all-in-one.sql`. This updates the profile and document RPCs and adds the service-role activation RPC.
+2. Update the active Drive upload project with `google-drive-upload.gs` and deploy a new version of the existing web app at the same URL. The deployment owner needs read access to the existing 80G certificate files and permission to create the Appreciation Certificates folder in their Drive root.
+3. Deploy the updated HTML, CSS, browser JavaScript, and `api/donor-auth.js` to Vercel. Keep the Donor Portal redirect URL allowed in Supabase Auth. The activation email uses that verified return link before password setup.
+4. Verify one approved donation through the appreciation email, activation and confirmation email, and repeat 80G PDF download. Verify password recovery on an already active donor account.

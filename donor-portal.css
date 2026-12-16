@@ -81,3 +81,44 @@ body:has(.donor-auth:not([hidden])){background:var(--paper)}
   .donor-main:has(#donor-login:not([hidden])){padding:24px 12px 48px}
   #donor-login{margin-top:16px}
 }
+
+body:has(#donor-dashboard:not([hidden])){background:var(--paper)}
+.donor-main:has(#donor-dashboard:not([hidden])){width:min(1050px,100%);margin:16px auto;padding:0 16px 36px}
+.donor-welcome{padding:14px 16px}
+.donor-welcome h1{font-family:"Poppins",system-ui,sans-serif;font-size:clamp(16px,4vw,20px)}
+.donor-stats{gap:12px;margin:14px 0 18px}
+.donor-stats div{flex-direction:column;text-align:left;padding:14px 16px;border-radius:12px;border-color:#a6b9af}
+.donor-stats dt{color:var(--green-dark);font-size:1rem;font-weight:700}
+.donor-stats dd{margin:8px 0 0;font-size:clamp(16px,4vw,27px)}
+.donor-workspace{display:grid;grid-template-columns:minmax(155px,24%) minmax(0,1fr);gap:16px;min-height:440px}
+#donor-navigation{display:flex;flex-direction:column;gap:7px;background:white;border:1px solid #a6b9af;border-radius:12px;padding:8px}
+#donor-navigation button{display:flex;align-items:center;gap:9px;padding:11px;border:0;border-radius:10px;background:#d6e8de;color:#0c4b3b;text-align:left;font:inherit;font-weight:600;cursor:pointer}
+#donor-navigation button[aria-pressed="true"],#donor-navigation button:hover{background:#12614b;color:white}
+#donor-navigation button span:last-child{overflow-wrap:anywhere}
+#donor-content{min-width:0;border:1px solid #a6b9af;border-radius:12px;background:#d6e8de;padding:clamp(10px,3vw,22px)}
+#donor-content h2{margin:0 0 12px;font-size:clamp(18px,4vw,28px)}
+.donor-section-body{padding:14px;background:white;border:1px solid #a6b9af;border-radius:10px}
+.donor-section-body tr:nth-child(even){background:#f4f8f5}
+@media(max-width:560px){
+  .donor-workspace{grid-template-columns:minmax(93px,35%) minmax(0,1fr);gap:7px}
+  #donor-navigation{padding:5px}
+  #donor-navigation button{padding:6px;gap:5px;font-size:.8rem;line-height:1.25}
+  .donor-stats div,.donor-section-body{padding:7px}
+  .donor-stats dt{font-size:.8rem}
+}
+@media print{
+  #donor-navigation{display:none!important}
+  .donor-workspace{display:block;min-height:0}
+  #donor-content,.donor-section-body{border:0;background:white}
+}
+
+#donor-recovery-dialog{width:min(calc(100% - 32px),460px);padding:clamp(20px,5vw,36px);border:1px solid #d8e4db;border-radius:16px;color:#17231f;background:#fff;box-shadow:var(--shadow);font:16px/1.5 system-ui,sans-serif}
+#donor-recovery-dialog::backdrop{background:rgba(12,40,32,.24);backdrop-filter:blur(4px)}
+#donor-recovery{display:grid;gap:14px;width:100%;margin:0;padding:0;border:0;box-shadow:none}
+#donor-recovery h1{margin:0;padding-inline-end:24px}
+#donor-recovery label{margin:0 0 -8px;font-weight:500}
+#donor-recovery input{border-color:#a9b9b0}
+#donor-recovery .donor-back{justify-self:start;margin:2px 0 0}
+#donor-recovery .donor-message{margin:0}
+#donor-recovery .donor-recovery-close{position:absolute;top:9px;right:12px;width:36px;height:36px;padding:0;border:0;background:#eef5ef;color:#0c4b3b;font:700 23px/1 system-ui;cursor:pointer}
+#donor-recovery .donor-recovery-close:hover{background:#0c4b3b;color:#fff}

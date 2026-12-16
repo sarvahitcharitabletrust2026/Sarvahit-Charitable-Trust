@@ -2441,6 +2441,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
   @media (max-width: 860px) { #homepage-campaign-list.campaign-carousel { --campaign-slots: 2; } }
   @media (max-width: 560px) { #homepage-campaign-list.campaign-carousel { --campaign-slots: 1; } }
 </style>
+<link rel="stylesheet" href="responsive-portals.css">
 </head>
 <body>
   <div class="topbar">
@@ -2472,8 +2473,9 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
           <small>Working for the Welfare of Everyone</small>
         </span>
       </a>
+      <button class="touch-home-menu" id="touch-home-menu" type="button" aria-label="Menu" aria-controls="home-nav-links" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
       <div class="nav-controls">
-      <div class="nav-links">
+      <div class="nav-links" id="home-nav-links">
         <a href="#home">Home</a>
         <a href="#about">About</a>
         <a href="#work">Work</a>
@@ -2498,6 +2500,12 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     </nav>
   </header>
 
+  <nav class="touch-home-bottom" aria-label="Quick navigation">
+    <a href="#home"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7v10h-6v-6H9v6H3z"/></svg>Home</a><a href="#work"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Work</a>
+    <a href="#donor-window" data-open-modal="donor-window"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 3.8 13a5 5 0 0 1 7-7l1.2 1.2L13.2 6a5 5 0 0 1 7 7z"/></svg>Donate</a>
+    <a href="#volunteer-window" data-open-modal="volunteer-window"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4M8.9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm9-8a4 4 0 0 1 0 8"/></svg>Join</a>
+    <a href="#contact"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l4-3 4 5-3 3c1 2 3 4 5 5l3-3 5 4-3 4C9 21 3 15 3 6z"/></svg>Contact</a>
+  </nav>
   <main id="home">
     <section class="hero" aria-label="Sarvahit Charitable Trust introduction">
       <div class="hero-inner">
@@ -2511,6 +2519,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
           </div>
         </div>
         <aside class="hero-highlights" aria-label="Financial transparency and our work">
+          <h2 class="touch-finance-title">Financial Summary</h2>
           <div class="hero-finance-periods" aria-label="Select reporting period">
               <label>Year<select id="hero-finance-year" aria-label="Select year"></select></label>
               <label>Month<select id="hero-finance-month" aria-label="Select month"></select></label>
@@ -3225,7 +3234,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     // Paste your deployed Google Apps Script Web App URL here.
     // The gallery will show one photo at a time for each work-wise folder.
     const GOOGLE_DRIVE_GALLERY_API_URL = "https://script.google.com/macros/s/AKfycby-g5wS4xmG9Y0zrGXkJIe-dKmI8QkXGGlHbNGp4Gav6QknLYVry0td3KvFm7VeGDGXGQ/exec";
-    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbxWHhoKGkcQlHt7jcrWg9a0qQT19ODz_q2wOdO-iHZxFjg5i8YjPdM9ifG9ddo4wwYe/exec";
+    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbyH-B1rNu4qusW4AMhhVX-UbypOD2Qt1rQz-e9D64YAdsxTFB07MDJE---m6hbGXnFK/exec";
     const GOOGLE_DRIVE_TEAM_API_URL = GOOGLE_DRIVE_UPLOAD_URL;
     const volunteerCount = document.getElementById("volunteer-count");
     const impactStrip = document.querySelector(".impact-strip");
@@ -5808,5 +5817,25 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
   </div>
 </dialog>
 <script src="legal-compliance.js?v=public-documents"></script>
+<script>
+  const touchHomeMenu = document.getElementById("touch-home-menu");
+  if (touchHomeMenu) {
+    const homeLinks = document.getElementById("home-nav-links");
+    function setTouchHomeMenu(expanded) {
+      touchHomeMenu.setAttribute("aria-expanded", String(expanded));
+      homeLinks.classList.toggle("touch-menu-open", expanded);
+    }
+    touchHomeMenu.addEventListener("click", () => setTouchHomeMenu(touchHomeMenu.getAttribute("aria-expanded") !== "true"));
+    document.addEventListener("click", event => {
+      if (!event.target.closest("header > .nav") || event.target.closest("#home-nav-links a, #get-involved-menu a, #legal-menu a")) setTouchHomeMenu(false);
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && touchHomeMenu.getAttribute("aria-expanded") === "true") {
+        setTouchHomeMenu(false);
+        touchHomeMenu.focus();
+      }
+    });
+  }
+</script>
 </body>
 </html>
