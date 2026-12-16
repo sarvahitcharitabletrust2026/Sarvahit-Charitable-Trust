@@ -244,6 +244,7 @@ function renderDashboard(profile) {
   message(byId("donor-dashboard-status"),"");
   const profileBody = addSection("♙", "My Profile");
   const fields = element("dl");
+  fields.className = "donor-profile-fields";
   for (const [label,value] of [["Donor ID",profile.donor_id],["Full Name",profile.name],["PAN",profile.pan],["Email",profile.email],
     ["Mobile Number",profile.phone],["Address",profile.address],["Activation Date",date.format(new Date(profile.activated_at))],["Status","Active"]]) {
     const pair = element("div");
@@ -264,17 +265,26 @@ function renderDashboard(profile) {
   filter.className = "no-print";
   for (const year of [...new Set(rows.map(row => row.date.slice(0,4)))].sort().reverse()) filter.add(new Option(year,year));
   const print = element("button","Print / Save PDF");
-  print.className = "btn btn-light no-print";
+  print.type = "button";
+  print.className = "btn btn-primary";
   print.disabled = !rows.length;
   print.onclick = () => window.print();
   const statementRows = element("div");
   function renderStatement() {
     const yearRows = rows.filter(row => row.date.startsWith(filter.value));
     statementRows.replaceChildren(element("p",filter.value ? "Year " + filter.value + " · Total " + money.format(yearRows.reduce((sum,row) => sum + Number(row.amount),0)) : ""));
-    table(statementRows,["Date","Purpose","Amount","Status"],history(yearRows).map(row => [...row,"Approved"]));
+    table(statementRows,["Date","Purpose","Amount","Status"],history(yearRows).map(row => {
+      const status = element("span","Approved");
+      status.className = "donor-statement-status";
+      return [...row,status];
+    }));
   }
   filter.addEventListener("change",renderStatement);
-  statement.append(filter,print,statementRows);
+  const toolbar = element("div");
+  toolbar.className = "donor-statement-toolbar no-print";
+  toolbar.append(filter,print);
+  statementRows.className = "donor-statement-records";
+  statement.append(toolbar,statementRows);
   renderStatement();
   show(dashboard);
   function addSection(icon,title) {
