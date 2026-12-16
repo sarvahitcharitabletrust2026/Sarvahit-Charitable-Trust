@@ -232,6 +232,9 @@ function renderDashboard(profile) {
   }
   const rows = profile.donations;
   byId("donor-welcome-name").textContent = "Donor Dashboard";
+  const fullName = byId("donor-header-full-name");
+  fullName.textContent = String(profile.name || "").trim();
+  fullName.hidden = !fullName.textContent;
   byId("donor-code").textContent = "Donor ID: " + profile.donor_id;
   byId("donor-count").textContent = rows.length;
   byId("donor-total").textContent = money.format(rows.reduce((sum,row) => sum + Number(row.amount),0));
