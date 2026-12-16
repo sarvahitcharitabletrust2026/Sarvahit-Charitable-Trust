@@ -1,6 +1,6 @@
 const SUPABASE_URL = "https://oqumyvitsaflllgihlgi.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_tGTPBACxYOVNqQsQubUeaQ_GII9Q_Jt";
-const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbyXWFN0Jn9AeKaXJ9TIAawDX7jjjc7VXRHBmNmclMrmwXyGFUOG-vGyLFQl2YJjB9uh/exec";
+const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbyjP8NeYUNaz6ojX7kfVVyuwSIbgSN6RyXsxJkmFxxutN8SR4N9xGzCxQJ9mBuuy8FA/exec";
 
 let accessToken = '';
 
@@ -203,6 +203,8 @@ function documentButton(record, kind) {
   button.addEventListener("click", async () => {
     const token = accessToken;
     button.disabled = true;
+    const status = byId("donor-dashboard-status");
+    message(status,"Preparing your PDF…");
     try {
       const file = await driveRequest("donor_portal_document", {donationId:record.id,manual:record.manual,kind});
       if (!token || token !== accessToken) return;
@@ -213,9 +215,11 @@ function documentButton(record, kind) {
       link.href = url;
       link.download = file.name;
       link.click();
+      message(status,"");
       setTimeout(() => URL.revokeObjectURL(url),1000);
     } catch (error) {
-      message(byId("donor-dashboard-status"),error.message,true);
+      if (token === accessToken) message(status, error.message === "Unsupported upload type."
+        ? "PDF downloads are temporarily unavailable. Please contact the Trust." : error.message, true);
     } finally { button.disabled = false; }
   });
   return button;

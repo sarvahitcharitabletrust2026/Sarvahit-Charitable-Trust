@@ -6228,7 +6228,6 @@ for (const tab of Object.keys(tabs)) {
       list.innerHTML = "<p>Loading reviews...</p>";
       try {
         const reviews = await loadReviews();
-        applyDashboardCount("reviews-panel", reviews.length);
         renderPanelSummary("reviews-rating-summary", [5, 4, 3, 2, 1].map(stars => [
           stars + (stars === 1 ? " Star" : " Stars"),
           reviews.filter(review => Number(review.rating) === stars).length
@@ -6304,7 +6303,11 @@ for (const tab of Object.keys(tabs)) {
       notificationBell.hidden = !canViewNotifications();
       void refreshNotifications();
       if (canManagePortal()) void loadDonorAccounts();
-      if (canManagePortal()) { await loadStatsForm(); await loadNoticeForm(); await loadTeamAdmin(); await loadPartners(); await loadCampaignAdmin(); void loadVolunteerWorkflowsAdmin(); await renderReviews(); }
+      if (canManagePortal()) {
+        void renderReviews();
+        await loadStatsForm(); await loadNoticeForm(); await loadTeamAdmin();
+        await loadPartners(); await loadCampaignAdmin(); void loadVolunteerWorkflowsAdmin();
+      }
       document.getElementById("financial-doc-new").hidden = !canManagePortal();
       docYear.querySelector('option[value="archived"]')?.remove();
       if (canManagePortal()) docYear.add(new Option("Archived Documents", "archived"));

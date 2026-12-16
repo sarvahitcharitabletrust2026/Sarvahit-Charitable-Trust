@@ -58,3 +58,7 @@ Apply the final **Scheduled QR attendance windows and exact event-close checkout
 2. Update the active Drive upload project with `google-drive-upload.gs` and deploy a new version of the existing web app at the same URL. The deployment owner needs read access to the existing 80G certificate files and permission to create the Appreciation Certificates folder in their Drive root.
 3. Deploy the updated HTML, CSS, browser JavaScript, and `api/donor-auth.js` to Vercel. Keep the Donor Portal redirect URL allowed in Supabase Auth. The activation email uses that verified return link before password setup.
 4. Verify one approved donation through the appreciation email, activation and confirmation email, and repeat 80G PDF download. Verify password recovery on an already active donor account.
+
+### Donor PDF download troubleshooting
+
+The Donor Portal uses the same Drive upload web app URL as Admin. Deploy the current Certificate Creation Folder project code from google-drive-upload.gs or Sarvahit-Combined-Apps-Script-Projects.json to that existing web app URL. The PDF buttons require the donor_portal_document handler in that deployed version. Verify all three PDFs with an authorized donor account after redeploying the Apps Script and website.
