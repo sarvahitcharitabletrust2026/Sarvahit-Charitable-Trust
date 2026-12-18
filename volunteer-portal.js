@@ -101,6 +101,31 @@ const tabs = {
   attendance: "Attendance", service: "Service History", certificate: "Certificates",
   notification: "Notifications", "support-requests": "Support Requests", "assigned-tasks": "Assigned Tasks", "qr-attendance": "QR Attendance", settings: "Account Settings"
 };
+const volunteerMenuToggle = document.querySelector(".portal-tabs-toggle");
+const volunteerNav = byId("tabs");
+const volunteerMenuLayout = window.matchMedia("(pointer: coarse) and (max-width: 700px)");
+const volunteerNavPosition = document.createComment("Volunteer dashboard navigation position");
+volunteerNav.before(volunteerNavPosition);
+function placeVolunteerNavigation() {
+  volunteerMenuToggle.setAttribute("aria-expanded", "false");
+  if (volunteerMenuLayout.matches) document.querySelector(".volunteer-topbar").append(volunteerNav);
+  else volunteerNavPosition.after(volunteerNav);
+}
+volunteerMenuLayout.addEventListener("change", placeVolunteerNavigation);
+placeVolunteerNavigation();
+volunteerMenuToggle.addEventListener("click", () => {
+  volunteerMenuToggle.setAttribute("aria-expanded", String(volunteerMenuToggle.getAttribute("aria-expanded") !== "true"));
+});
+document.addEventListener("click", event => {
+  if (!volunteerMenuToggle.contains(event.target) && !volunteerNav.contains(event.target)) {
+    volunteerMenuToggle.setAttribute("aria-expanded", "false");
+  }
+});
+document.addEventListener("keydown", event => {
+  if (event.key !== "Escape" || volunteerMenuToggle.getAttribute("aria-expanded") !== "true") return;
+  volunteerMenuToggle.setAttribute("aria-expanded", "false");
+  volunteerMenuToggle.focus();
+});
 for (const [id, label] of Object.entries(tabs)) {
   const button = document.createElement("button");
   button.type = "button";
@@ -114,6 +139,8 @@ for (const [id, label] of Object.entries(tabs)) {
       byId(item.dataset.tab).hidden = !selected;
     }
     byId("volunteer-dashboard-content").scrollTop = 0;
+    volunteerMenuToggle.setAttribute("aria-expanded", "false");
+    if (volunteerMenuToggle.getClientRects().length) volunteerMenuToggle.focus();
   });
   byId("tabs").append(button);
 }
@@ -170,6 +197,21 @@ function renderYearFilter(section, rows, render) {
 
 let savedVolunteerActivity = [];
 
+function labelVolunteerTable(table) {
+  table.setAttribute("role", "table");
+  const columns = Array.from(table.tHead.rows[0].cells);
+  for (const group of [table.tHead, ...table.tBodies]) {
+    group.setAttribute("role", "rowgroup");
+    for (const row of group.rows) {
+      row.setAttribute("role", "row");
+      for (const [index, cell] of Array.from(row.cells).entries()) {
+        cell.setAttribute("role", cell.tagName === "TH" ? "columnheader" : "cell");
+        if (cell.tagName === "TD" && cell.colSpan === 1) cell.dataset.column = columns[index].textContent;
+      }
+    }
+  }
+}
+
 function volunteerRecordsTable(container, label, columns, rows, renderRow, emptyMessage) {
   const table = document.createElement("table");
   table.className = "volunteer-records-table";
@@ -183,10 +225,27 @@ function volunteerRecordsTable(container, label, columns, rows, renderRow, empty
   const body = table.createTBody();
   for (const record of rows) {
     const row = body.insertRow();
-    for (const value of renderRow(record)) {
+    for (const [index, value] of renderRow(record).entries()) {
       const cell = row.insertCell();
       if (value instanceof Node) cell.append(value);
-      else cell.textContent = value ?? "—";
+      else {
+        const text = document.createElement("span");
+        text.className = "volunteer-record-value";
+        text.textContent = value ?? "-";
+        cell.append(text);
+        if (value == null || value === "-") continue;
+        const preview = document.createElement("button");
+        preview.type = "button";
+        preview.className = "volunteer-record-preview";
+        preview.setAttribute("aria-haspopup", "dialog");
+        preview.textContent = text.textContent;
+        preview.addEventListener("click", () => {
+          byId("volunteer-record-detail-title").textContent = columns[index];
+          byId("volunteer-record-detail-text").textContent = text.textContent;
+          byId("volunteer-record-detail").showModal();
+        });
+        cell.append(preview);
+      }
     }
   }
   if (!rows.length) {
@@ -197,6 +256,7 @@ function volunteerRecordsTable(container, label, columns, rows, renderRow, empty
   container.classList.add("volunteer-records-table-wrap");
   container.tabIndex = 0;
   container.setAttribute("role", "region");
+  labelVolunteerTable(table);
   container.setAttribute("aria-label", label);
   container.replaceChildren(table);
 }
@@ -376,6 +436,7 @@ async function loadVolunteerWorkflows() {
       });
       row.insertCell().append(open);
     }
+    labelVolunteerTable(list.querySelector("table"));
   }
   if (tasks.status === "fulfilled") {
     volunteerRecordsTable(byId("volunteer-task-list"), "Assigned tasks",

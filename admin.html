@@ -711,7 +711,16 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     :is(#event-admin-table, #campaign-admin-list) { overflow:auto; }
     :is(#event-admin-table, #campaign-admin-list) thead th { position:sticky; top:0; z-index:1; }
     #event-admin-dialog .form-grid :is(input, select, textarea) { background:#fff; border-color:#a9c2b6; color:var(--ink); }
-    #event-admin-dialog .form-grid small { color:var(--muted); }
+    #event-admin-dialog .form-grid { align-items:start; }
+    #event-admin-dialog .form-grid > * { min-width:0; }
+    #event-admin-dialog .form-grid :is(input:not([type=checkbox]), select) { min-height:44px; }
+    #event-admin-dialog .form-grid > label { align-content:start; }
+    #event-custom-requirement[hidden] { display:none; }
+    .event-volunteer-picker { border:1px solid #a9c2b6; border-radius:8px; background:#fff; }
+    .event-volunteer-picker summary { padding:10px 12px; min-height:44px; cursor:pointer; }
+    #event-admin-dialog .event-volunteer-picker label { display:flex; align-items:center; gap:8px; margin:0; padding:6px 10px; }
+    .event-volunteer-picker input[type=checkbox] { width:18px; height:18px; flex:none; }
+    #event-volunteer-options { max-height:160px; overflow:auto; overscroll-behavior:contain; border-top:1px solid #dce8df; }
   .volunteer-record-toolbar { display:flex; align-items:flex-end; gap:10px; margin-bottom:10px; }
   .volunteer-record-toolbar label { flex:1; min-width:0; margin:0; }
   .volunteer-management-records > summary { cursor:pointer; font-weight:700; }
@@ -1029,7 +1038,7 @@ body .admin-status-cell[data-status-tone]{color:var(--status-ink)!important;font
         <img class="admin-logo" src="https://drive.google.com/thumbnail?id=1I_lCkSE4CkeuXxuXMg8KVJZI_jCKUKDu&amp;sz=w512" alt="Sarvahit Charitable Trust logo" onerror="this.onerror=null;this.src='assets/SarvahitCharitableTrust_Logo.png'" />
         <span>Sarvahit Charitable Trust Admin | sarvahitcharitabletrust2026@gmail.com</span>
       </strong>
-      <div class="topbar-actions"><button class="btn btn-light" type="button" id="admin-refresh" hidden>Refresh</button><button class="btn btn-light" type="button" id="admin-logout" hidden>Logout</button><a class="btn btn-light" href="index.html">Back to Website</a></div>
+      <div class="topbar-actions"><a class="btn btn-light portal-home-arrow" href="index.html" aria-label="Back to Website" title="Back to Website"><span aria-hidden="true">←</span></a><button class="btn btn-light" type="button" id="admin-refresh" hidden>Refresh</button><button class="btn btn-light" type="button" id="admin-logout" hidden>Logout</button></div>
     </div>
   </div>
     <p class="portal-identity" id="portal-identity" aria-live="polite" hidden></p>
@@ -1371,7 +1380,7 @@ body .admin-status-cell[data-status-tone]{color:var(--status-ink)!important;font
           <p id="event-admin-status" role="status"></p>
           <div class="dashboard-panel-content" id="event-admin-content">
           <div class="dashboard-panel-actions">
-            <button class="btn btn-primary" id="event-admin-new" type="button">Add New Event</button>
+            <button class="btn btn-primary" id="event-admin-new" type="button" disabled>Add New Event</button>
           </div>
           <dialog id="event-admin-dialog" class="entry-dialog finance-dialog" aria-labelledby="event-admin-title">
             <div class="financial-document-header">
@@ -1382,18 +1391,23 @@ body .admin-status-cell[data-status-tone]{color:var(--status-ink)!important;font
             <div class="form-grid">
               <label>Event / Program Name<input name="title" maxlength="150" required></label>
               <label>Category<select name="category"><option>Community Welfare</option><option>Food &amp; Ration</option><option>Education</option><option>Health</option><option>Other</option></select></label>
-              <label>Event Date<input name="event_date" type="date" required></label>
-              <label>Start Time (IST)<input name="start_time" type="time" required></label>
+              <label>Event Start (IST)<input name="event_start" type="datetime-local" required></label>
+              <label>QR Attendance Close (IST)<input name="qr_close" type="datetime-local"></label>
               <label>Venue<input name="venue" maxlength="200" required></label>
               <label>City<input name="city" maxlength="100"></label>
-              <label>Volunteer Requirement<input name="volunteers_required" type="number" min="0" max="100000" value="0" required></label>
-              <label>Assign Volunteers<select name="assigned_volunteers" multiple size="5" aria-describedby="event-volunteer-help"></select>
-                <small id="event-volunteer-help">Select one or more volunteers with active portal accounts.</small>
-              </label>
-              <label>QR Attendance Close (IST)<input name="qr_close" type="datetime-local" aria-describedby="event-qr-help">
-                <small id="event-qr-help">Set a close time to create a QR when publishing. The event start time opens check-in.</small>
-              </label>
-              <label>Public Banner URL<input name="banner_url" type="url" placeholder="https://"></label>
+              <div>
+                <label>Volunteer Requirement<select name="volunteers_required" required></select></label>
+                <label id="event-custom-requirement" hidden>Number of volunteers<input name="custom_requirement" type="number" min="0" max="100000" step="1" disabled required></label>
+              </div>
+              <div>
+                <label id="event-volunteer-label">Assign Volunteers</label>
+                <details class="event-volunteer-picker">
+                  <summary id="event-volunteer-selection" aria-labelledby="event-volunteer-label event-volunteer-selection">Select volunteers</summary>
+                  <label><input type="checkbox" id="event-volunteer-all">Select all</label>
+                  <div id="event-volunteer-options"></div>
+                </details>
+              </div>
+              <label>Public Banner URL<input name="banner_url" type="url" placeholder="https://example.org/images/event-banner.jpg"></label>
               <label>Description<textarea name="description" maxlength="5000" required></textarea></label>
               <label>Private Completion Notes<textarea name="completion_notes" maxlength="5000"></textarea></label>
               <label>Status<select name="status"><option>Draft</option><option>Published</option><option>Completed</option><option>Cancelled</option></select></label>
@@ -4029,6 +4043,33 @@ for (const tab of Object.keys(tabs)) {
     const eventAdminRows = document.getElementById("event-admin-rows");
     let editingPublicEvent = null;
     let eventVolunteerOptions = [];
+    const eventRequirement = eventAdminForm.elements.volunteers_required;
+    const eventCustomRequirement = eventAdminForm.elements.custom_requirement;
+    const eventRequirementPresets = [0, 1, 2, 3, 4, 5, 10, 15, 20, 25, 30, 40, 50, 75, 100];
+    eventRequirement.replaceChildren(...eventRequirementPresets.map(count => new Option(String(count), String(count))), new Option("Custom number", "custom"));
+    function updateEventRequirement() {
+      const custom = eventRequirement.value === "custom";
+      document.getElementById("event-custom-requirement").hidden = !custom;
+      eventCustomRequirement.disabled = !custom;
+    }
+    eventRequirement.addEventListener("change", updateEventRequirement);
+
+    const eventPickerOptions = document.getElementById("event-volunteer-options");
+    const eventSelectAll = document.getElementById("event-volunteer-all");
+    function updateEventVolunteerSelection() {
+      const choices = eventPickerOptions.querySelectorAll("input");
+      const count = eventPickerOptions.querySelectorAll("input:checked").length;
+      eventSelectAll.disabled = choices.length === 0;
+      eventSelectAll.checked = choices.length > 0 && count === choices.length;
+      eventSelectAll.indeterminate = count > 0 && count < choices.length;
+      document.getElementById("event-volunteer-selection").textContent =
+        choices.length === 0 ? "No active volunteers" : eventSelectAll.checked ? "All volunteers selected" : count + " selected";
+    }
+    eventPickerOptions.addEventListener("change", updateEventVolunteerSelection);
+    eventSelectAll.addEventListener("change", () => {
+      for (const choice of eventPickerOptions.querySelectorAll("input")) choice.checked = eventSelectAll.checked;
+      updateEventVolunteerSelection();
+    });
 
     function publicEventQr(record) {
       const related = record?.volunteer_qr_events;
@@ -4040,21 +4081,33 @@ for (const tab of Object.keys(tabs)) {
       editingPublicEvent = record;
       eventAdminForm.reset();
       const assigned = new Set(record?.trust_public_event_volunteers?.map(row => row.volunteer_id));
-      const picker = eventAdminForm.elements.assigned_volunteers;
-      picker.replaceChildren(...eventVolunteerOptions.map(row => new Option(row.name, row.id, false, assigned.has(row.id))));
+      eventPickerOptions.replaceChildren(...eventVolunteerOptions.map(row => {
+        const label = document.createElement("label");
+        const box = document.createElement("input");
+        box.type = "checkbox";
+        box.name = "assigned_volunteers";
+        box.value = row.id;
+        box.checked = !record || assigned.has(row.id);
+        label.append(box, row.name);
+        return label;
+      }));
+      eventPickerOptions.closest("details").open = false;
+      updateEventVolunteerSelection();
       const linkedQr = publicEventQr(record);
       const qrClose = eventAdminForm.elements.qr_close;
       qrClose.disabled = Boolean(linkedQr);
-      eventAdminForm.elements.event_date.readOnly = Boolean(linkedQr);
-      eventAdminForm.elements.start_time.readOnly = Boolean(linkedQr);
-      document.getElementById("event-qr-help").textContent = linkedQr
-        ? "QR already linked. Use View QR in the event table."
-        : "Set a close time to create a QR when publishing. The event start time opens check-in.";
-      for (const control of eventAdminForm.elements) {
-        if (!control.name || !record || control === picker || control === qrClose) continue;
-        const value = record[control.name];
-        control.value = control.name === "start_time" ? value.slice(0, 5) : value ?? "";
+      const eventStart = eventAdminForm.elements.event_start;
+      eventStart.readOnly = Boolean(linkedQr);
+      if (record) {
+        for (const name of ["title", "category", "venue", "city", "banner_url", "description", "completion_notes", "status"]) {
+          eventAdminForm.elements[name].value = record[name] ?? "";
+        }
+        eventStart.value = record.event_date + "T" + record.start_time.slice(0, 8);
       }
+      const needed = record?.volunteers_required ?? 0;
+      eventRequirement.value = eventRequirementPresets.includes(needed) ? String(needed) : "custom";
+      eventCustomRequirement.value = needed;
+      updateEventRequirement();
       eventFormStatus.textContent = "";
       document.getElementById("event-admin-title").textContent = record ? "Edit Event" : "Add New Event";
       eventAdminDialog.showModal();
@@ -4072,6 +4125,7 @@ for (const tab of Object.keys(tabs)) {
         if (!canManagePortal()) return;
         const active = new Set(accounts.map(row => row.volunteer_id));
         eventVolunteerOptions = volunteers.filter(row => active.has(row.id));
+        document.getElementById("event-admin-new").disabled = false;
         const today = new Intl.DateTimeFormat("sv-SE", {timeZone:"Asia/Kolkata"}).format(new Date());
         renderPanelSummary("event-admin-summary", [
           ["Total Events", records.length],
@@ -4129,7 +4183,10 @@ for (const tab of Object.keys(tabs)) {
       fields.delete("assigned_volunteers");
       fields.delete("qr_close");
       const data = Object.fromEntries([...fields].map(([key, value]) => [key, value.trim()]));
-      data.volunteers_required = Number(data.volunteers_required);
+      [data.event_date, data.start_time] = data.event_start.split("T");
+      delete data.event_start;
+      data.volunteers_required = Number(data.volunteers_required === "custom" ? data.custom_requirement : data.volunteers_required);
+      delete data.custom_requirement;
       data.banner_url ||= null;
       if (data.banner_url && !data.banner_url.startsWith("https://")) {
         eventFormStatus.textContent = "Enter a public HTTPS banner URL.";
@@ -7590,13 +7647,39 @@ for (const tab of Object.keys(tabs)) {
     }
     const touchAdminMenu = document.getElementById("touch-admin-menu");
     const touchAdminNav = document.getElementById("touch-admin-nav");
-    touchAdminMenu.addEventListener("click", () => {
-      const open = touchAdminMenu.getAttribute("aria-expanded") !== "true";
+    const compactAdminLayout = window.matchMedia("(pointer: coarse) and (max-width: 860px)");
+    const adminMenuPosition = document.createComment("Management menu position");
+    const adminNavPosition = document.createComment("Management navigation position");
+    touchAdminMenu.before(adminMenuPosition);
+    touchAdminNav.before(adminNavPosition);
+    function setAdminMenu(open) {
       touchAdminMenu.setAttribute("aria-expanded", String(open));
       touchAdminNav.classList.toggle("touch-admin-nav-open", open);
-      if (open) touchAdminNav.scrollIntoView({block:"nearest"});
+    }
+    function placeAdminMenu() {
+      setAdminMenu(false);
+      if (compactAdminLayout.matches) {
+        touchAdminHeader.querySelector(".topbar-actions").append(touchAdminMenu);
+        touchAdminHeader.querySelector(".topbar-inner").append(touchAdminNav);
+      } else {
+        adminMenuPosition.after(touchAdminMenu);
+        adminNavPosition.after(touchAdminNav);
+      }
+    }
+    compactAdminLayout.addEventListener("change", placeAdminMenu);
+    placeAdminMenu();
+    touchAdminMenu.addEventListener("click", () => {
+      const open = touchAdminMenu.getAttribute("aria-expanded") !== "true";
+      setAdminMenu(open);
     });
-    document.getElementById("dashboard").addEventListener("click", event => {
+    document.addEventListener("keydown", event => {
+      if (event.key !== "Escape" || touchAdminMenu.getAttribute("aria-expanded") !== "true") return;
+      setAdminMenu(false);
+      touchAdminMenu.focus();
+    });
+    document.addEventListener("click", event => {
+      if (!touchAdminMenu.contains(event.target) && !touchAdminNav.contains(event.target)) setAdminMenu(false);
+      if (!event.target.closest("#dashboard, #touch-admin-nav")) return;
       const module = event.target.closest("[data-touch-module]");
       const pending = event.target.closest("[data-touch-notification]");
       const recent = event.target.closest("[data-touch-donation]");
@@ -7604,6 +7687,7 @@ for (const tab of Object.keys(tabs)) {
         const target = document.getElementById(module.dataset.touchModule);
         if (!target) return;
         event.preventDefault();
+        setAdminMenu(false);
         if (target.id === "workflow-admin-support") {
           openVolunteerSupportRequests();
           return;
@@ -7626,6 +7710,7 @@ for (const tab of Object.keys(tabs)) {
       }
     });
     document.getElementById("admin-logout").addEventListener("click", () => {
+      setAdminMenu(false);
       document.getElementById("touch-recent-donations").replaceChildren();
       document.querySelectorAll("[data-touch-count] strong").forEach(count => {count.textContent = "–";});
       touchAdminNav.querySelector("[aria-current]")?.removeAttribute("aria-current");

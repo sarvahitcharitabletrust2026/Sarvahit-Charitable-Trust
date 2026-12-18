@@ -176,6 +176,11 @@ function element(tag, value) {
   if (value != null) node.textContent = value;
   return node;
 }
+const donorMenuToggle = document.querySelector(".portal-tabs-toggle");
+donorMenuToggle.addEventListener("click", () => {
+  donorMenuToggle.setAttribute("aria-expanded", String(donorMenuToggle.getAttribute("aria-expanded") !== "true"));
+});
+
 function table(container, heads, records) {
   if (!records.length) { container.append(element("p","No records available.")); return; }
   const grid = element("table");
@@ -320,7 +325,11 @@ function renderDashboard(profile) {
     }
     panel.hidden = true;
     button.setAttribute("aria-pressed","false");
-    button.addEventListener("click",select);
+    button.addEventListener("click", () => {
+      select();
+      donorMenuToggle.setAttribute("aria-expanded", "false");
+      if (donorMenuToggle.getClientRects().length) donorMenuToggle.focus();
+    });
     if (title === (previousSection || "My Profile")) select();
     return body;
   }

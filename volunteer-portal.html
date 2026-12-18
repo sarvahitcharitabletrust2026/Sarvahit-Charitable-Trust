@@ -216,9 +216,10 @@
 <header class="volunteer-topbar">
   <strong class="volunteer-brand"><img src="assets/SarvahitCharitableTrust_Logo.png" alt="">Sarvahit Charitable Trust Volunteer Portal</strong>
   <div class="volunteer-topbar-actions">
-    <a class="btn btn-light" href="index.html">Back to Website</a>
+    <a class="btn btn-light portal-home-arrow" href="index.html" aria-label="Back to Website" title="Back to Website"><span aria-hidden="true">←</span></a>
     <button class="btn btn-light" id="refresh-volunteer" type="button">Refresh</button>
     <button class="btn btn-light" id="logout" type="button" hidden>Logout</button>
+    <button class="btn btn-light portal-tabs-toggle" type="button" aria-label="Dashboard options" aria-controls="tabs" aria-expanded="false"><span aria-hidden="true">☰</span></button>
   </div>
 </header>
 <main>
@@ -367,5 +368,11 @@
   </div>
 </div>
 </main>
+<dialog id="volunteer-record-detail" aria-labelledby="volunteer-record-detail-title">
+  <header><h2 id="volunteer-record-detail-title">Record details</h2><form method="dialog">
+    <button type="submit" class="btn btn-light" aria-label="Close record details">&times;</button>
+  </form></header>
+  <p id="volunteer-record-detail-text"></p>
+</dialog>
 </body>
 </html>

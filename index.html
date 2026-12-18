@@ -2420,15 +2420,31 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
   #partners .partner-group::before { border-color: #76ac93; }
 </style>
 <style>
-  #campaigns .campaign-cards-box:has(.campaign-card) {
+  :is(.campaign-cards-box, .public-event-cards-box):has(:is(.campaign-card, .public-event-card)) {
     padding: clamp(12px, 2vw, 20px); background: #b9dac8;
     border: 1px solid #54826c; border-radius: 14px;
   }
-  #campaigns .campaign-cards-box:has(.campaign-carousel:not(.is-static)) {
+  :is(.campaign-cards-box, .public-event-cards-box):has(.campaign-carousel:not(.is-static)) {
     padding-inline: 0;
     overflow: clip;
   }
   .campaign-viewport:has(.campaign-carousel) { overflow: clip; }
+  .public-event-viewport:has(> .campaign-carousel:not(.is-static)) {
+    position:relative; isolation:isolate;
+  }
+  .public-event-viewport:has(> .campaign-carousel:not(.is-static))::before,
+  .public-event-viewport:has(> .campaign-carousel:not(.is-static))::after {
+    content:""; position:absolute; z-index:2; inset-block:0; width:clamp(12px, 6%, 58px);
+    pointer-events:none; background:color-mix(in srgb, var(--carousel-edge-color, #e6f2e9) 68%, transparent);
+    -webkit-backdrop-filter:blur(5px); backdrop-filter:blur(5px);
+  }
+  .public-event-viewport { --carousel-edge-color:#b9dac8; }
+  .public-event-viewport:has(> .campaign-carousel:not(.is-static))::before {
+    inset-inline-start:0; mask-image:linear-gradient(90deg, #000 8%, transparent);
+  }
+  .public-event-viewport:has(> .campaign-carousel:not(.is-static))::after {
+    inset-inline-end:0; mask-image:linear-gradient(270deg, #000 8%, transparent);
+  }
   #homepage-campaign-list.campaign-carousel:not(.is-static) { padding-inline: 0; }
   #homepage-campaign-list.campaign-carousel {
     display: flex;
@@ -2452,14 +2468,96 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
   .public-event-card-body { display:grid; align-content:start; gap:6px; padding:14px; flex:1; }
   .public-event-card-body h3, .public-event-card-body p { margin:0; }
   .public-event-card-body .btn { margin-top:6px; }
+  #public-event-list { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .public-event-viewport { overflow:clip; }
+  #public-event-list.campaign-carousel:not(.is-static) { display:flex; --campaign-slots:3; }
+  #public-event-list.campaign-carousel:not(.is-static) .public-event-card {
+    flex:0 0 calc((100% - (var(--campaign-visible, var(--campaign-slots)) - 1) * 14px) / var(--campaign-visible, var(--campaign-slots)));
+  }
+  #public-event-list .public-event-card { min-width:0; }
+  #public-event-list .public-event-card-body { overflow-wrap:anywhere; }
+  #public-event-list .public-event-category { color:var(--green-dark); font-weight:700; }
+  #public-event-list .public-event-card-body .btn { justify-self:start; min-height:44px; }
+  @media (max-width:760px) {
+    #public-event-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    #public-event-list.campaign-carousel:not(.is-static) { --campaign-slots:2; }
+  }
+  @media (max-width:480px) {
+    #public-event-list { grid-template-columns:minmax(0,1fr); }
+    #public-event-list.campaign-carousel:not(.is-static) { --campaign-slots:1; }
+  }
   #public-event-all { display:flex; margin:16px auto 0; }
   #public-event-all[hidden] { display:none; }
-  #public-event-dialog { width:min(880px,94vw); max-height:88dvh; overflow:auto; padding:clamp(14px,3vw,24px); border:1px solid #91afa2; border-radius:12px; color:var(--ink); }
-  #public-event-dialog::backdrop { background:#14261db3; }
-  .public-event-dialog-header { display:flex; align-items:start; justify-content:space-between; gap:12px; }
-  .public-event-dialog-header h2 { margin:0 0 12px; }
-  #public-event-dialog-close { min-width:44px; min-height:44px; font-size:24px; padding:0; }
-  #public-event-dialog-content { margin-bottom:12px; }
+  #public-event-dialog { width:min(940px,94vw); max-height:88dvh; overflow:auto; padding:0; border:1px solid #91afa2; border-radius:18px; color:var(--ink); background:#f4f8f3; box-shadow:0 20px 60px #081e1ac0; }
+  #public-event-dialog::backdrop {
+    background:
+      var(--event-confetti, linear-gradient(transparent,transparent)) center / 100% 100% no-repeat,
+      radial-gradient(circle at 18px 24px,#f1ca6a88 0 2px,transparent 3px) 12px 6px / 137px 101px,
+      radial-gradient(ellipse at 29px 18px,#a9e0bf80 0 2px,transparent 3px) 58px 37px / 163px 119px,
+      radial-gradient(circle at 12px 16px,#fff4c45e 0 1px,transparent 2px) 33px 14px / 91px 83px,
+      radial-gradient(ellipse at 16% 22%,#377e5280,transparent 48%),
+      radial-gradient(ellipse at 89% 72%,#a9854370,transparent 42%),
+      #102e24bd;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #public-event-dialog[open]::backdrop { animation:event-backdrop-in .45s ease-out both; }
+    @keyframes event-backdrop-in { from { opacity:0; } to { opacity:1; } }
+  }
+  .public-event-dialog-header {
+    display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px;
+    background:linear-gradient(115deg,#0c4b3b,#137359); color:#fff;
+    border-bottom:4px solid #e5b74f; padding:clamp(12px,3vw,24px);
+  }
+  .public-event-dialog-header h2 { margin:0; color:inherit; font-size:clamp(1.15rem,4vw,1.85rem); line-height:1.2; }
+  #public-event-dialog-close { width:44px; min-height:44px; font-size:24px; padding:0; }
+  #public-event-dialog-content { padding:clamp(10px,2.7vw,22px); }
+  #public-event-dialog.has-single-event-photo {
+    --event-photo-fit: min(var(--event-photo-width), calc(43dvh * var(--event-photo-ratio)),
+      calc(420px * var(--event-photo-ratio)));
+    width:min(94vw, 940px, max(260px, calc(var(--event-photo-fit) + 2 * clamp(10px,2.7vw,22px) + 4px)));
+  }
+  #public-event-dialog .public-event-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr)); }
+  #public-event-dialog .public-event-card { border:1px solid #a8c7b6; box-shadow:0 4px 12px #113b2d16; }
+  #public-event-dialog .public-event-artwork {
+    display:grid; place-items:center; overflow:hidden;
+    width:fit-content; max-width:100%; justify-self:center;
+    background:
+      var(--event-confetti, linear-gradient(transparent,transparent))
+      var(--event-layer-left, 0px) var(--event-layer-top, 0px) /
+      var(--event-layer-width, 100%) var(--event-layer-height, 100%) no-repeat,
+      radial-gradient(ellipse at center,#307b60,#103e31);
+  }
+  #public-event-dialog .public-event-card .public-event-artwork img {
+    width:auto; height:auto; max-width:100%; max-height:min(43dvh,420px); aspect-ratio:auto;
+    object-fit:contain; position:relative; filter:drop-shadow(0 4px 8px #08271a70);
+  }
+  #public-event-dialog .public-event-card-body { padding:clamp(12px,2vw,18px); gap:9px; }
+  #public-event-dialog .public-event-card:not(:has(img)) .public-event-card-body {
+    background:radial-gradient(ellipse at top right,#cceddb,transparent 65%),#fff;
+  }
+  #public-event-dialog .public-event-card-body h3 { color:#0c4b3b; font-size:clamp(1.12rem,3vw,1.45rem); overflow-wrap:anywhere; }
+  #public-event-dialog .public-event-category { justify-self:start; padding:3px 9px; border-radius:6px; background:#e1f1e6; color:#0c4b3b; font-weight:700; }
+  #public-event-dialog .public-event-date { color:#325c4d; font-weight:700; }
+  #public-event-dialog .public-event-card-body .btn { min-height:44px; }
+  @media (max-width:560px) {
+    #public-event-dialog.has-single-event-photo {
+      --event-photo-fit:min(var(--event-photo-width), calc(32dvh * var(--event-photo-ratio)),
+        calc(280px * var(--event-photo-ratio)));
+    }
+    #public-event-dialog, #public-event-dialog.has-single-event-photo {
+      max-width:calc(100% - 24px); max-height:78dvh; overflow-x:hidden;
+      overscroll-behavior:contain; border-radius:14px;
+    }
+    .public-event-dialog-header {
+      position:sticky; top:0; z-index:2; gap:8px; padding:8px 10px;
+    }
+    .public-event-dialog-header h2 { font-size:clamp(1rem,4.5vw,1.25rem); }
+    #public-event-dialog-content { padding:10px; }
+    #public-event-dialog .public-event-grid { grid-template-columns:minmax(0,1fr); }
+    #public-event-dialog .public-event-card .public-event-artwork img { max-height:min(32dvh,280px); }
+    #public-event-dialog .public-event-card-body { padding:10px 12px; }
+    #public-event-dialog .public-event-card-body .btn { width:100%; }
+  }
 </style>
 </head>
 <body>
@@ -2591,7 +2689,9 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
           <h2 id="upcoming-events-title" tabindex="-1">Upcoming Events &amp; Programs</h2>
           <p>Join us in making a difference through community service.</p>
         </div>
-        <div class="public-event-grid" id="public-event-list"></div>
+        <div class="public-event-cards-box">
+          <div class="public-event-viewport"><div class="public-event-grid" id="public-event-list"></div></div>
+        </div>
         <p id="public-event-status" role="status">Loading upcoming events…</p>
         <button type="button" class="btn btn-primary" id="public-event-all" hidden>All Events</button>
       </div>
@@ -2602,7 +2702,6 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         <button type="button" class="btn btn-light" id="public-event-dialog-close" aria-label="Close events popup" autofocus>&times;</button>
       </div>
       <div id="public-event-dialog-content"></div>
-      <button type="button" class="btn btn-primary" id="public-event-jump">See events on homepage</button>
     </dialog>
     <section id="campaigns" aria-labelledby="campaigns-title">
       <div class="wrap">
@@ -5226,12 +5325,12 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
       document.body.style.overflow = "";
     }
 
-    let stopCampaignCarousel;
-    function startCampaignCarousel(list) {
-      stopCampaignCarousel?.();
+    const activeCardCarousels = new WeakMap();
+    function startCardCarousel(list, cardSelector) {
+      activeCardCarousels.get(list)?.();
       const viewport = list.parentElement;
       const motion = matchMedia("(prefers-reduced-motion: reduce)");
-      const cards = Array.from(list.querySelectorAll(":scope > .campaign-card"));
+      const cards = Array.from(list.querySelectorAll(":scope > " + cardSelector));
       list.classList.toggle("campaign-carousel", cards.length > 0);
       list.classList.remove("is-static");
       if (!cards.length) return;
@@ -5277,14 +5376,14 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
 
       function updateLayout() {
         cancelAnimationFrame(frame);
-        const slots = Number(getComputedStyle(list).getPropertyValue("--campaign-slots"));
         wrapCard?.remove();
         wrapCard = undefined;
-        const visible = Math.min(slots, cards.length);
         const moving = cards.length > 1 && !motion.matches;
+        list.classList.toggle("is-static", !moving);
+        const slots = Number(getComputedStyle(list).getPropertyValue("--campaign-slots"));
+        const visible = Math.min(slots, cards.length);
         list.style.setProperty("--campaign-visible", visible);
         if (moving && cards.length === visible) appendWrapCard();
-        list.classList.toggle("is-static", !moving);
         offset = 0;
         previousTime = undefined;
         list.style.removeProperty("transform");
@@ -5299,7 +5398,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
       observer.observe(viewport);
       motion.addEventListener("change", updateLayout);
       updateLayout();
-      stopCampaignCarousel = () => {
+      activeCardCarousels.set(list, () => {
         cancelAnimationFrame(frame);
         observer.disconnect();
         motion.removeEventListener("change", updateLayout);
@@ -5307,8 +5406,8 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         list.style.removeProperty("--campaign-visible");
         for (const card of cards) card.inert = false;
         list.style.removeProperty("transform");
-        stopCampaignCarousel = null;
-      };
+        activeCardCarousels.delete(list);
+      });
     }
 
     async function loadHomepageCampaigns() {
@@ -5319,7 +5418,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         const status = document.createElement("p");
         status.textContent = message;
         list.replaceChildren(status);
-        startCampaignCarousel(list);
+        startCardCarousel(list, ".campaign-card");
       };
       try {
         const campaigns = await supabaseRequest("rpc/trust_public_campaigns");
@@ -5356,7 +5455,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
           });
           return card;
         }));
-        startCampaignCarousel(list);
+        startCardCarousel(list, ".campaign-card");
       } catch (error) {
         console.warn("Campaigns could not be loaded.", error);
         sectionMessage("Campaigns are temporarily unavailable.");
@@ -5816,15 +5915,86 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     void loadPublicEvents();
 
     async function loadPublicEvents() {
-      const section = document.getElementById("upcoming-events");
       const list = document.getElementById("public-event-list");
       const status = document.getElementById("public-event-status");
       const all = document.getElementById("public-event-all");
       const dialog = document.getElementById("public-event-dialog");
       const title = document.getElementById("public-event-dialog-title");
       const content = document.getElementById("public-event-dialog-content");
-      const jump = document.getElementById("public-event-jump");
-      const heading = document.getElementById("upcoming-events-title");
+      async function fitEventDialogToPhoto() {
+        dialog.classList.remove("has-single-event-photo");
+        const photo = content.querySelector("img");
+        if (!photo || content.querySelectorAll(".public-event-card").length !== 1) return;
+        if (!photo.complete) await photo.decode().catch(() => {});
+        if (!content.contains(photo) || !photo.naturalWidth || !photo.naturalHeight) return;
+        dialog.style.setProperty("--event-photo-width", photo.naturalWidth + "px");
+        dialog.style.setProperty("--event-photo-ratio", photo.naturalWidth / photo.naturalHeight);
+        dialog.classList.add("has-single-event-photo");
+      }
+      async function openEventDialog() {
+        dialog.showModal();
+        await fitEventDialogToPhoto();
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          const image = content.querySelector("img");
+          if (image && !image.complete) await image.decode().catch(() => {});
+          if (!dialog.open || (image && !content.contains(image))) return;
+          const origin = (image || dialog).getBoundingClientRect();
+          const centerX = (origin.left + origin.width / 2) / window.innerWidth * 1000;
+          const centerY = (origin.top + origin.height / 2) / window.innerHeight * 650;
+          const compactEffect = window.innerWidth <= 560;
+          const paperScale = compactEffect ? "scale(1.8 .72)" : "scale(1)";
+          const colors = ["#ffd13b", "#ff842e", "#e64989", "#a574f0", "#28c7d8", "#70e3a7", "#fff0b3"];
+          const gradients = colors.map((color, index) =>
+            '<linearGradient id="confetti-' + index + '" x2="100%" y2="100%">' +
+            '<stop stop-color="' + color + '"/><stop offset=".55" stop-color="' +
+            colors[(index + 1) % colors.length] + '"/><stop offset="1" stop-color="' +
+            colors[(index + 2) % colors.length] + '"/></linearGradient>'
+          ).join("");
+          const particles = [];
+          for (const [direction, delay, paper] of [[-1,.04,true],[1,.12,true],[0,.22,false]]) {
+            const count = paper ? 24 : 28;
+            for (let i = 0; i < count; i++) {
+              const x = centerX + direction * 26;
+              const y = centerY;
+              const angle = paper
+                ? -Math.PI / 2 + direction * (.12 + i / (count - 1) * (compactEffect ? 1.1 : 1.7))
+                : i * 2 * Math.PI / count;
+              const distance = 280 + Math.random() * (paper ? 295 : 225);
+              const dx = Math.cos(angle) * distance;
+              const dy = Math.sin(angle) * distance;
+              const duration = paper ? 2.45 : 1.55;
+              const timing = ' begin="' + delay + 's" dur="' + duration + 's"';
+              const gradient = "url(#confetti-" + i % colors.length + ")";
+              const rotation = '<animateTransform attributeName="transform" type="rotate" from="0" to="' +
+                (i % 2 ? 420 : -420) + '"' + timing + '/>';
+              const shape = paper && i % 3 === 0
+                ? '<path d="M-18 22 C-40 1 29-9 20 10 C12 28-23-3-11-22 C-2-37 24-25 17-12 C11 0-11-10-6-24 C-4-32 1-37 7-39" fill="none" stroke="' +
+                  gradient + '" stroke-width="5" stroke-linecap="round">' + rotation + '</path>'
+                : paper
+                  ? '<path d="M-5-10 L7-8 L4 10 L-7 7Z">' + rotation + '</path>'
+                  : '<circle r="' + (3 + Math.random() * 3).toFixed(1) + '"/>';
+              const endY = y + dy + (paper ? 260 : 38);
+              particles.push('<g opacity="0" fill="' + gradient + '">' +
+                '<animate attributeName="opacity" values="0;1;.85;0" keyTimes="0;.08;.6;1"' + timing + '/>' +
+                '<animateTransform attributeName="transform" type="translate" values="' + x + ' ' + y + ';' +
+                (x + dx * .74).toFixed(1) + ' ' + (y + dy).toFixed(1) + ';' +
+                (x + dx).toFixed(1) + ' ' + endY.toFixed(1) + '" keyTimes="0;.45;1"' + timing + '/>' +
+                '<g transform="' + paperScale + '">' + shape + '</g></g>');
+            }
+          }
+          const artwork = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 650" preserveAspectRatio="none"><defs>' +
+            gradients + '</defs>' + particles.join("") + '</svg>';
+          for (const stage of content.querySelectorAll(".public-event-artwork")) {
+            const bounds = stage.getBoundingClientRect();
+            stage.style.setProperty("--event-layer-left", -bounds.left + "px");
+            stage.style.setProperty("--event-layer-top", -bounds.top + "px");
+            stage.style.setProperty("--event-layer-width", window.innerWidth + "px");
+            stage.style.setProperty("--event-layer-height", window.innerHeight + "px");
+          }
+          dialog.style.setProperty("--event-confetti", 'url("data:image/svg+xml,' + encodeURIComponent(artwork) + '")');
+        }
+      }
+      dialog.addEventListener("close", () => dialog.style.removeProperty("--event-confetti"));
       let events;
       try {
         events = await supabaseRequest("trust_public_events?select=id,title,category,event_date,start_time,venue,city,description,banner_url&order=event_date.asc,start_time.asc,id.asc");
@@ -5841,14 +6011,24 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
 
       const dateFormat = new Intl.DateTimeFormat("en-IN", {dateStyle:"medium", timeZone:"Asia/Kolkata"});
       const eventTime = new Intl.DateTimeFormat("en-IN", {timeStyle:"short", timeZone:"Asia/Kolkata"});
+      function showEventDetails(event) {
+        title.textContent = "Event Details";
+        content.replaceChildren(createCard(event, true));
+        if (!dialog.open) openEventDialog();
+        else void fitEventDialogToPhoto();
+        document.getElementById("public-event-dialog-close").focus();
+      }
       function createCard(event, showDescription = false) {
         const card = document.createElement("article");
         card.className = "public-event-card";
         if (event.banner_url?.startsWith("https://")) {
+          const artwork = document.createElement("div");
+          artwork.className = "public-event-artwork";
           const image = document.createElement("img");
           image.src = event.banner_url;
           image.alt = "";
-          card.append(image);
+          artwork.append(image);
+          card.append(artwork);
         }
         const body = document.createElement("div");
         body.className = "public-event-card-body";
@@ -5862,6 +6042,8 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
           body.append(item);
         }
         body.children[0].after(eventTitle);
+        body.children[0].className = "public-event-category";
+        body.children[2].className = "public-event-date";
         if (showDescription) {
           const description = document.createElement("p");
           description.textContent = event.description;
@@ -5872,13 +6054,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
           details.type = "button";
           details.className = "btn btn-primary";
           details.textContent = "View Details";
-          details.addEventListener("click", () => {
-            title.textContent = event.title;
-            content.replaceChildren(createCard(event, true));
-            jump.hidden = true;
-            if (!dialog.open) dialog.showModal();
-            document.getElementById("public-event-dialog-close").focus();
-          });
+          details.addEventListener("click", () => showEventDetails(event));
           body.append(details);
         }
         card.append(body);
@@ -5886,18 +6062,16 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
       }
       let expanded = false;
       function renderList() {
+        activeCardCarousels.get(list)?.();
         list.replaceChildren(...(expanded ? events : events.slice(0, 3)).map(event => createCard(event)));
+        if (expanded) list.classList.remove("campaign-carousel", "is-static");
+        else startCardCarousel(list, ".public-event-card");
         all.textContent = expanded ? "Show Less" : "All Events";
         all.setAttribute("aria-expanded", String(expanded));
       }
       all.hidden = events.length <= 3;
       all.addEventListener("click", () => { expanded = !expanded; renderList(); });
       document.getElementById("public-event-dialog-close").addEventListener("click", () => dialog.close());
-      jump.addEventListener("click", () => {
-        dialog.close();
-        heading.focus();
-        section.scrollIntoView({block:"start"});
-      });
       renderList();
       if (location.hash && location.hash !== "#home" && location.hash !== "#upcoming-events") return;
       if (document.querySelector("dialog[open], .modal-overlay:not([hidden])")) return;
@@ -5905,7 +6079,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
       preview.className = "public-event-grid";
       preview.append(...events.slice(0, 3).map(event => createCard(event)));
       content.replaceChildren(preview);
-      dialog.showModal();
+      openEventDialog();
     }
     renderReviews().catch(() => {});
     updateVolunteerCount().catch(() => {
@@ -5950,6 +6124,25 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
 </dialog>
 <script src="legal-compliance.js?v=public-documents"></script>
 <script>
+  const mobileNoticeLayout = window.matchMedia("(pointer: coarse) and (max-width: 700px)");
+  const homepageNotice = document.querySelector("#home > .notice-band");
+  const homepageImpact = document.querySelector("#home > .impact-strip");
+  const homepageFinance = document.querySelector("#home .hero-highlights");
+  if (homepageNotice && homepageImpact && homepageFinance) {
+    const originalNoticePosition = document.createComment("Homepage notice position");
+    const originalImpactPosition = document.createComment("Homepage impact position");
+    homepageNotice.before(originalNoticePosition);
+    homepageImpact.before(originalImpactPosition);
+    function positionHomepageNotice() {
+      if (mobileNoticeLayout.matches) homepageFinance.before(homepageNotice, homepageImpact);
+      else {
+        originalNoticePosition.after(homepageNotice);
+        originalImpactPosition.after(homepageImpact);
+      }
+    }
+    mobileNoticeLayout.addEventListener("change", positionHomepageNotice);
+    positionHomepageNotice();
+  }
   const touchHomeMenu = document.getElementById("touch-home-menu");
   if (touchHomeMenu) {
     const homeLinks = document.getElementById("home-nav-links");
