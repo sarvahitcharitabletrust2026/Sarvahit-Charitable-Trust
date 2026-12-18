@@ -179,17 +179,27 @@ function element(tag, value) {
 function table(container, heads, records) {
   if (!records.length) { container.append(element("p","No records available.")); return; }
   const grid = element("table");
-  const heading = grid.createTHead().insertRow();
+  grid.className = "donor-record-table";
+  grid.setAttribute("role", "table");
+  const head = grid.createTHead();
+  head.setAttribute("role", "rowgroup");
+  const heading = head.insertRow();
+  heading.setAttribute("role", "row");
   for (const title of heads) {
     const th = element("th",title);
     th.scope = "col";
+    th.setAttribute("role", "columnheader");
     heading.append(th);
   }
   const body = grid.createTBody();
+  body.setAttribute("role", "rowgroup");
   for (const record of records) {
     const row = body.insertRow();
-    for (const value of record) {
+    row.setAttribute("role", "row");
+    for (const [index, value] of record.entries()) {
       const cell = row.insertCell();
+      cell.setAttribute("role", "cell");
+      cell.dataset.column = heads[index] || "";
       if (value instanceof Node) cell.append(value);
       else cell.textContent = value ?? "—";
     }

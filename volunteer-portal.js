@@ -131,7 +131,8 @@ function renderYearFilter(section, rows, render) {
     label = document.createElement("label");
     label.className = "record-year-filter";
     const select = document.createElement("select");
-    label.append("Year", select);
+    select.setAttribute("aria-label", "Filter by year");
+    label.append(select);
     section.querySelector("h2").after(label);
   }
   const select = label.querySelector("select");
@@ -150,7 +151,8 @@ function renderYearFilter(section, rows, render) {
       for (let month = 1; month <= 12; month++) {
         control.append(new Option(monthName.format(new Date(Date.UTC(2000, month - 1, 1))), String(month).padStart(2, "0")));
       }
-      monthLabel.append("Month", control);
+      control.setAttribute("aria-label", "Filter by month");
+      monthLabel.append(control);
       const filters = document.createElement("div");
       filters.className = "service-period-filters";
       label.before(filters);
@@ -448,10 +450,28 @@ const qrVideo = byId("volunteer-qr-video");
 const qrCameraStatus = byId("volunteer-qr-camera-status");
 const qrStartButton = byId("start-volunteer-qr-camera");
 const qrStopButton = byId("stop-volunteer-qr-camera");
+const qrExample = byId("volunteer-qr-example");
+const qrExampleValue = "SARVAHIT-ATTENDANCE-EXAMPLE";
 let qrStream;
 let qrCameraSession = 0;
 let qrCloseTimer;
 const qrTime = value => new Date(value).toLocaleString("en-IN", {timeZone:"Asia/Kolkata"});
+
+function drawVolunteerQrExample() {
+  const canvas = byId("volunteer-qr-example-image");
+  const matrix = volunteerQrMatrix(qrExampleValue);
+  const scale = 5;
+  const quietZone = 4;
+  canvas.width = canvas.height = (matrix.length + 2 * quietZone) * scale;
+  const context = canvas.getContext("2d");
+  context.fillStyle = "#fff";
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.fillStyle = "#142d25";
+  matrix.forEach((row, y) => row.forEach((dark, x) => {
+    if (dark) context.fillRect((x + quietZone) * scale, (y + quietZone) * scale, scale, scale);
+  }));
+}
+drawVolunteerQrExample();
 
 function stopVolunteerQrCamera() {
   qrCameraSession++;
@@ -459,6 +479,7 @@ function stopVolunteerQrCamera() {
   qrStream = undefined;
   qrVideo.srcObject = null;
   qrVideo.hidden = qrStopButton.hidden = true;
+  qrExample.hidden = false;
   qrStartButton.disabled = false;
 }
 
@@ -579,8 +600,10 @@ qrStartButton.addEventListener("click", async () => {
     }
     qrStream = stream;
     qrVideo.srcObject = stream;
+    qrExample.hidden = true;
     qrVideo.hidden = false;
     await qrVideo.play();
+    if (session !== qrCameraSession) return;
     qrCameraStatus.textContent = "Point the camera at the event QR.";
     const canvas = document.createElement("canvas");
     const context = canvas.getContext("2d", {willReadFrequently:true});
@@ -599,7 +622,9 @@ qrStartButton.addEventListener("click", async () => {
           }
         }
         if (session !== qrCameraSession) return;
-        if (value) {
+        if (value === qrExampleValue) {
+          qrCameraStatus.textContent = "Example QR detected. Scan the QR provided for your event.";
+        } else if (value) {
           openAttendanceStart(value);
           return;
         }
@@ -637,6 +662,13 @@ async function loadDashboard({refresh = false} = {}) {
     const page = await request("/rest/v1/volunteer_portal_activity?select=id,kind,title,details,activity_date,hours&order=activity_date.desc,id.asc&limit=100&offset=" + offset, undefined, "GET");
     rows.push(...page);
     if (page.length < 100) break;
+  }
+  try {
+    const assignedEvents = await request("/rest/v1/rpc/trust_my_public_event_assignments", {});
+    rows.push(...assignedEvents);
+    rows.sort((a, b) => b.activity_date.localeCompare(a.activity_date));
+  } catch (error) {
+    console.warn("Assigned public events could not be loaded.", error);
   }
   const fields = {
     volunteer_code: "Volunteer ID", name: "Full Name", email: "Email", phone: "Mobile Number", date_of_birth: "Date of Birth",

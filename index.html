@@ -444,7 +444,7 @@
     .hero-finance-item:nth-child(4) { border-color: rgba(205,225,255,.5); }
     .hero-finance-periods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .hero-finance-periods label { display: block; padding: 8px 10px 9px; border: 1px solid rgba(255,255,255,.3); border-radius: 11px; background: rgba(255,255,255,.15); color: #fff; font-size: 13px; font-weight: 700; backdrop-filter: blur(9px); }
-    .hero-finance-periods select { width: 100%; min-height: 34px; margin-top: 4px; padding: 4px 7px; border: 0; border-radius: 5px; background: #fff; color: #263238; font: inherit; }
+    .hero-finance-periods select { width: 100%; min-height: 34px; padding: 4px 7px; border: 0; border-radius: 5px; background: #fff; color: #263238; font: inherit; }
 
     section {
       padding: 70px 20px;
@@ -459,15 +459,15 @@
       border-block: 1px solid var(--line);
     }
 
-    #about { background: #f7fbf7; }
-    #work { background: #f7fbf7; }
-    #donate { background: #e6f2e9; }
-    #gallery, #partners { background: #f7fbf7; }
-    #blog, #team { background: #e6f2e9; }
+    #home { --section-light: #f7fbf7; --section-green: #e6f2e9; }
+    #home > :is(#about, #campaigns, #donate, #blog, #team, #contact) { background: var(--section-light); }
+    #home > :is(#upcoming-events, #work, #gallery, #partners, #reviews) { background: var(--section-green); }
     #team { padding-block: 82px; }
-    #reviews { background: #f7fbf7; padding-block: 82px; }
-    #campaigns { background: #e6f2e9; }
-    #contact { background: #e6f2e9; }
+    #reviews { padding-block: 82px; }
+    @media (pointer: coarse) and (max-width: 1400px) {
+      #home > #work { background: var(--section-light); }
+      #home > #campaigns { background: var(--section-green); }
+    }
 
     #team .section-head { max-width: none; margin: 0 0 36px; text-align: left; }
     #team .section-head p { margin-top: 8px; }
@@ -862,6 +862,7 @@
 
     .impact-strip { max-width: 1408px; margin: -58px auto 0; position: relative; z-index: 3; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
     .impact-strip .stats { display: contents; }
+    .impact-strip, .impact-strip .stat { background: color-mix(in srgb, var(--green) 15%, white); }
     .impact-strip .stat { min-width: 0; padding: 22px 12px; border-right: 1px solid var(--line); text-align: center; color: var(--muted); font-weight: 700; }
     .impact-strip .stat:last-child { border-right: 0; }
     .impact-strip .stat strong { display: block; color: var(--green-dark); font: 800 clamp(24px, 2.5vw, 34px)/1 "Poppins", sans-serif; margin-bottom: 8px; }
@@ -2430,18 +2431,36 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
   .campaign-viewport:has(.campaign-carousel) { overflow: clip; }
   #homepage-campaign-list.campaign-carousel:not(.is-static) { padding-inline: 0; }
   #homepage-campaign-list.campaign-carousel {
-    display: grid; grid-auto-flow: column; grid-template-columns: none;
+    display: flex;
     --campaign-slots: 3;
-    grid-auto-columns: calc((100% - (var(--campaign-visible, var(--campaign-slots)) - 1) * 16px) / var(--campaign-visible, var(--campaign-slots)));
     gap: 16px;
     padding: 4px 2px 14px;
   }
-  #homepage-campaign-list.campaign-carousel.is-static { grid-auto-flow: row; grid-template-columns: repeat(var(--campaign-slots), minmax(0, 1fr)); }
-  #homepage-campaign-list.campaign-carousel .campaign-card { min-width: 0; }
+  #homepage-campaign-list.campaign-carousel.is-static { flex-wrap: wrap; }
+  #homepage-campaign-list.campaign-carousel .campaign-card {
+    flex: 0 0 calc((100% - (var(--campaign-visible, var(--campaign-slots)) - 1) * 16px) / var(--campaign-visible, var(--campaign-slots)));
+    min-width: 0;
+  }
   @media (max-width: 860px) { #homepage-campaign-list.campaign-carousel { --campaign-slots: 2; } }
   @media (max-width: 560px) { #homepage-campaign-list.campaign-carousel { --campaign-slots: 1; } }
 </style>
 <link rel="stylesheet" href="responsive-portals.css">
+<style>
+  .public-event-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:14px; }
+  .public-event-card { background:#fff; border:1px solid #a9c2b6; border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
+  .public-event-card img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; }
+  .public-event-card-body { display:grid; align-content:start; gap:6px; padding:14px; flex:1; }
+  .public-event-card-body h3, .public-event-card-body p { margin:0; }
+  .public-event-card-body .btn { margin-top:6px; }
+  #public-event-all { display:flex; margin:16px auto 0; }
+  #public-event-all[hidden] { display:none; }
+  #public-event-dialog { width:min(880px,94vw); max-height:88dvh; overflow:auto; padding:clamp(14px,3vw,24px); border:1px solid #91afa2; border-radius:12px; color:var(--ink); }
+  #public-event-dialog::backdrop { background:#14261db3; }
+  .public-event-dialog-header { display:flex; align-items:start; justify-content:space-between; gap:12px; }
+  .public-event-dialog-header h2 { margin:0 0 12px; }
+  #public-event-dialog-close { min-width:44px; min-height:44px; font-size:24px; padding:0; }
+  #public-event-dialog-content { margin-bottom:12px; }
+</style>
 </head>
 <body>
   <div class="topbar">
@@ -2521,8 +2540,8 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         <aside class="hero-highlights" aria-label="Financial transparency and our work">
           <h2 class="touch-finance-title">Financial Summary</h2>
           <div class="hero-finance-periods" aria-label="Select reporting period">
-              <label>Year<select id="hero-finance-year" aria-label="Select year"></select></label>
-              <label>Month<select id="hero-finance-month" aria-label="Select month"></select></label>
+            <label><select id="hero-finance-year" aria-label="Select year"></select></label>
+            <label><select id="hero-finance-month" aria-label="Select month"></select></label>
           </div>
           <div class="hero-finance-grid">
             <div class="hero-finance-item"><span class="hero-finance-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/><path d="M8 12h2l1.5-2 2.2 4 1.3-2H18"/></svg></span><div class="hero-finance-copy"><span>Total Donations</span><strong data-finance-mirror="finance-income">₹0.00</strong></div><button class="finance-more" type="button" aria-label="Donation Received" aria-haspopup="dialog" data-finance-report="donation"><span aria-hidden="true">&bull;&bull;&bull;</span></button></div>
@@ -2566,6 +2585,25 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
       </div>
     </section>
 
+    <section id="upcoming-events" aria-labelledby="upcoming-events-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="upcoming-events-title" tabindex="-1">Upcoming Events &amp; Programs</h2>
+          <p>Join us in making a difference through community service.</p>
+        </div>
+        <div class="public-event-grid" id="public-event-list"></div>
+        <p id="public-event-status" role="status">Loading upcoming events…</p>
+        <button type="button" class="btn btn-primary" id="public-event-all" hidden>All Events</button>
+      </div>
+    </section>
+    <dialog id="public-event-dialog" aria-labelledby="public-event-dialog-title">
+      <div class="public-event-dialog-header">
+        <h2 id="public-event-dialog-title">Upcoming Events &amp; Programs</h2>
+        <button type="button" class="btn btn-light" id="public-event-dialog-close" aria-label="Close events popup" autofocus>&times;</button>
+      </div>
+      <div id="public-event-dialog-content"></div>
+      <button type="button" class="btn btn-primary" id="public-event-jump">See events on homepage</button>
+    </dialog>
     <section id="campaigns" aria-labelledby="campaigns-title">
       <div class="wrap">
         <div class="campaign-heading"><div class="section-head">
@@ -5775,6 +5813,100 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     if (languageSelect) languageSelect.value = savedLanguage;
     applyLanguage(savedLanguage);
     void loadHomepageCampaigns();
+    void loadPublicEvents();
+
+    async function loadPublicEvents() {
+      const section = document.getElementById("upcoming-events");
+      const list = document.getElementById("public-event-list");
+      const status = document.getElementById("public-event-status");
+      const all = document.getElementById("public-event-all");
+      const dialog = document.getElementById("public-event-dialog");
+      const title = document.getElementById("public-event-dialog-title");
+      const content = document.getElementById("public-event-dialog-content");
+      const jump = document.getElementById("public-event-jump");
+      const heading = document.getElementById("upcoming-events-title");
+      let events;
+      try {
+        events = await supabaseRequest("trust_public_events?select=id,title,category,event_date,start_time,venue,city,description,banner_url&order=event_date.asc,start_time.asc,id.asc");
+      } catch (error) {
+        console.warn("Upcoming events could not be loaded.", error);
+        status.textContent = "Upcoming events are temporarily unavailable.";
+        return;
+      }
+      if (!events.length) {
+        status.textContent = "No upcoming events are currently scheduled.";
+        return;
+      }
+      status.hidden = true;
+
+      const dateFormat = new Intl.DateTimeFormat("en-IN", {dateStyle:"medium", timeZone:"Asia/Kolkata"});
+      const eventTime = new Intl.DateTimeFormat("en-IN", {timeStyle:"short", timeZone:"Asia/Kolkata"});
+      function createCard(event, showDescription = false) {
+        const card = document.createElement("article");
+        card.className = "public-event-card";
+        if (event.banner_url?.startsWith("https://")) {
+          const image = document.createElement("img");
+          image.src = event.banner_url;
+          image.alt = "";
+          card.append(image);
+        }
+        const body = document.createElement("div");
+        body.className = "public-event-card-body";
+        const eventTitle = document.createElement("h3");
+        eventTitle.textContent = event.title;
+        const startsAt = new Date(event.event_date + "T" + event.start_time + "+05:30");
+        for (const line of [event.category, dateFormat.format(startsAt) + " · " + eventTime.format(startsAt) + " IST",
+          [event.venue, event.city].filter(Boolean).join(", ")]) {
+          const item = document.createElement("p");
+          item.textContent = line;
+          body.append(item);
+        }
+        body.children[0].after(eventTitle);
+        if (showDescription) {
+          const description = document.createElement("p");
+          description.textContent = event.description;
+          description.style.whiteSpace = "pre-wrap";
+          body.append(description);
+        } else {
+          const details = document.createElement("button");
+          details.type = "button";
+          details.className = "btn btn-primary";
+          details.textContent = "View Details";
+          details.addEventListener("click", () => {
+            title.textContent = event.title;
+            content.replaceChildren(createCard(event, true));
+            jump.hidden = true;
+            if (!dialog.open) dialog.showModal();
+            document.getElementById("public-event-dialog-close").focus();
+          });
+          body.append(details);
+        }
+        card.append(body);
+        return card;
+      }
+      let expanded = false;
+      function renderList() {
+        list.replaceChildren(...(expanded ? events : events.slice(0, 3)).map(event => createCard(event)));
+        all.textContent = expanded ? "Show Less" : "All Events";
+        all.setAttribute("aria-expanded", String(expanded));
+      }
+      all.hidden = events.length <= 3;
+      all.addEventListener("click", () => { expanded = !expanded; renderList(); });
+      document.getElementById("public-event-dialog-close").addEventListener("click", () => dialog.close());
+      jump.addEventListener("click", () => {
+        dialog.close();
+        heading.focus();
+        section.scrollIntoView({block:"start"});
+      });
+      renderList();
+      if (location.hash && location.hash !== "#home" && location.hash !== "#upcoming-events") return;
+      if (document.querySelector("dialog[open], .modal-overlay:not([hidden])")) return;
+      const preview = document.createElement("div");
+      preview.className = "public-event-grid";
+      preview.append(...events.slice(0, 3).map(event => createCard(event)));
+      content.replaceChildren(preview);
+      dialog.showModal();
+    }
     renderReviews().catch(() => {});
     updateVolunteerCount().catch(() => {
       if (volunteerCount) {
@@ -5821,10 +5953,21 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
   const touchHomeMenu = document.getElementById("touch-home-menu");
   if (touchHomeMenu) {
     const homeLinks = document.getElementById("home-nav-links");
+    function markTouchMenuLocation() {
+      const current = location.hash || "#home";
+      for (const link of homeLinks.querySelectorAll("a")) {
+        if (link.getAttribute("href") === current) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      }
+    }
     function setTouchHomeMenu(expanded) {
       touchHomeMenu.setAttribute("aria-expanded", String(expanded));
       homeLinks.classList.toggle("touch-menu-open", expanded);
+      if (expanded) markTouchMenuLocation();
     }
+    window.addEventListener("hashchange", () => {
+      if (touchHomeMenu.getAttribute("aria-expanded") === "true") markTouchMenuLocation();
+    });
     touchHomeMenu.addEventListener("click", () => setTouchHomeMenu(touchHomeMenu.getAttribute("aria-expanded") !== "true"));
     document.addEventListener("click", event => {
       if (!event.target.closest("header > .nav") || event.target.closest("#home-nav-links a, #get-involved-menu a, #legal-menu a")) setTouchHomeMenu(false);
