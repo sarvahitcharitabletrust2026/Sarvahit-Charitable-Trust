@@ -5,6 +5,16 @@
 .touch-admin-pending,
 .touch-admin-recent { display: none; }
 .portal-tabs-toggle, .volunteer-record-preview { display:none; }
+.admin-header .topbar-inner, .donor-top .topbar-inner, .volunteer-topbar {
+  width:100%; max-width:none; min-height:64px; margin:0 auto;
+  padding:8px clamp(10px,3vw,48px) 8px clamp(10px,1.4vw,20px);
+  display:flex; justify-content:space-between; align-items:center; gap:8px;
+}
+.donor-top .donor-brand, .volunteer-topbar .volunteer-brand { gap:9px; line-height:1.2; }
+.admin-header .admin-brand img, .donor-top .donor-brand img, .volunteer-topbar .volunteer-brand img {
+  width:38px; height:38px; object-fit:contain; flex:none;
+}
+.admin-header .topbar-actions, .donor-top .topbar-actions, .volunteer-topbar-actions { gap:8px; align-items:center; }
 .portal-menu-logout { display:none !important; }
 .admin-page button[data-portal-refresh-control]:not(#admin-refresh),
 .admin-page button[data-portal-action="refresh"]:not(#admin-refresh) { display:none !important; }
@@ -29,21 +39,61 @@
   width:1% !important; white-space:nowrap;
 }
 .portal-row-action-list {
-  position:fixed; inset:0 auto auto 0; margin:0; width:max-content; min-width:140px;
-  max-width:calc(100vw - 16px); max-height:55dvh; overflow:auto; padding:6px;
-  background:#fff; border:1px solid #aec9b8; border-radius:9px; box-shadow:0 8px 24px #163f3333;
+  display:grid; gap:5px; margin-top:5px; padding:4px;
+  background:#f0f7f2; border:1px solid #aec9b8; border-radius:7px;
 }
-.portal-row-action-list:popover-open { display:grid; gap:5px; }
+.portal-row-action-list.portal-row-action-floating {
+  position:fixed; inset:0 auto auto 0; margin:0; width:max-content;
+  min-width:94px; max-width:calc(100vw - 16px); max-height:55dvh; overflow:auto;
+  box-shadow:0 8px 24px #163f3333;
+}
+.portal-row-action-floating:not(:popover-open) { display:none; }
+:is(#team-admin-panel,#partners-admin-panel,#donation-list) .portal-row-action-list {
+  width:max-content; min-width:0; padding:5px;
+}
+:is(#team-admin-panel,#partners-admin-panel,#donation-list) .portal-row-action-list
+  :is(div,span):has(> :is(button,a.btn)) {
+  width:max-content; max-width:100%; margin:0;
+}
+:is(#team-admin-panel,#partners-admin-panel,#donation-list) .portal-row-action-list :is(button,a.btn) {
+  width:auto; justify-self:stretch;
+}
 .portal-row-action-list > :is(div,span) { display:grid; gap:5px; min-width:0; width:auto; }
 .portal-row-action-list :is(button,a.btn) { white-space:normal; max-width:100%; text-align:start; }
+.portal-row-action-list :is(div,span):has(> :is(button,a.btn)) {
+  display:grid !important; gap:5px; width:100%; min-width:0;
+}
+body .portal-row-action-list :is(button,a.btn) {
+  display:grid; place-items:center; width:100%; min-width:0 !important;
+  padding:5px 9px; border-radius:7px; text-align:center; font-weight:700;
+  font-family:inherit; font-size:.85rem !important; line-height:1.25;
+}
+body .portal-row-action-list [data-action-tone="attention"] { background:#fff1ce !important; border-color:#eacb78 !important; color:#664900 !important; }
+body .portal-row-action-list [data-action-tone="info"] { background:#e2eef8 !important; border-color:#a9c5e0 !important; color:#16496e !important; }
+body .portal-row-action-list [data-action-tone="warning"] { background:#fce9db !important; border-color:#edbea2 !important; color:#843c1d !important; }
+body .portal-row-action-list [data-action-tone="danger"] { background:#fbe3e5 !important; border-color:#e4afb5 !important; color:#8a2533 !important; }
+body .portal-row-action-list [data-action-tone="edit"] { background:#eee2f6 !important; border-color:#cebadc !important; color:#593775 !important; }
+body .portal-action-trigger {
+  background:#fff8e6 !important; border-color:#d9b354 !important; color:#0c4b3b !important;
+  font-family:inherit; font-size:.85rem !important; font-weight:700; line-height:1.25;
+}
 table :is(th.portal-action-heading,td.portal-action-cell) { width:105px; text-align:center; }
 #volunteer-panel .volunteer-registration-table .portal-action-heading { width:105px; }
-.portal-action-trigger { white-space:nowrap; padding-inline:8px; }
+.portal-action-trigger { white-space:nowrap; padding-inline:8px; cursor:pointer; list-style:none; }
+.portal-action-trigger::-webkit-details-marker { display:none; }
+.portal-action-trigger::after { content:"▾"; margin-inline-start:5px; }
+.portal-row-action-dropdown[open] > .portal-action-trigger::after { content:"▴"; }
 .admin-header .portal-home-arrow span { font-size:1.6rem; font-weight:800; }
 .admin-header #admin-refresh.portal-refresh-icon::before { font-size:1.6rem; font-weight:900; }
-body #dashboard #open-notifications { color:#126a51; }
-body #dashboard #open-notifications[data-has-pending] { color:#946008; }
-body #dashboard #open-notifications svg { width:28px; height:28px; stroke-width:2.35; }
+.admin-header #open-notifications {
+  position:relative; display:inline-grid; place-items:center; flex:none;
+  width:38px; height:38px; min-height:38px; margin:0; padding:0; color:#fff;
+}
+.admin-header #open-notifications svg { width:18px; height:18px; }
+.admin-header #notification-count {
+  position:absolute; inset:0 0 auto auto; min-width:15px; padding:0 3px;
+  border-radius:12px; color:#fff; background:#a72e35; font:700 10px/15px system-ui,sans-serif;
+}
 
 @media screen and (pointer:coarse) and (max-width:860px) {
   .admin-header #admin-logout { display:none !important; }
@@ -749,4 +799,18 @@ body :is(.btn, form button[type="submit"]):not(.portal-notification-toggle,.port
   #volunteer-dashboard-content :is(.volunteer-records-table,.support-request-table) td .btn {
     max-width:100%; justify-self:start; padding-inline:8px; font-size:.8rem;
   }
+  #volunteer-dashboard-content > section > h2 {
+    margin:0 0 12px; font-size:clamp(18px,4vw,28px); line-height:1.25;
+  }
+  #volunteer-dashboard-content :is(.volunteer-records-table,.support-request-table) td[data-column] {
+    grid-template-columns:minmax(0,36%) minmax(0,1fr); gap:8px;
+    font-size:inherit; line-height:1.4;
+  }
+  #volunteer-dashboard-content :is(.volunteer-records-table,.support-request-table) td[data-column]::before {
+    font-size:inherit;
+  }
+  #volunteer-dashboard-content .volunteer-record-preview {
+    height:auto; min-height:22px; color:inherit; font:inherit; text-decoration:none;
+  }
+  #volunteer-dashboard-content .volunteer-record-preview:is(:hover,:focus-visible) { text-decoration:underline; }
 }

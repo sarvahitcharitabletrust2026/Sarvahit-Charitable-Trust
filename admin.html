@@ -1039,7 +1039,7 @@ body .admin-status-cell[data-status-tone]{color:var(--status-ink)!important;font
         <img class="admin-logo" src="https://drive.google.com/thumbnail?id=1I_lCkSE4CkeuXxuXMg8KVJZI_jCKUKDu&amp;sz=w512" alt="Sarvahit Charitable Trust logo" onerror="this.onerror=null;this.src='assets/SarvahitCharitableTrust_Logo.png'" />
         <span>Sarvahit Charitable Trust Admin | sarvahitcharitabletrust2026@gmail.com</span>
       </strong>
-      <div class="topbar-actions"><a class="btn btn-light portal-home-arrow" href="index.html" aria-label="Back to Website" title="Back to Website"><span aria-hidden="true">←</span></a><button class="btn btn-light" type="button" id="admin-refresh" hidden>Refresh</button><button class="btn btn-light" type="button" id="admin-logout" hidden>Logout</button></div>
+      <div class="topbar-actions"><a class="btn btn-light portal-home-arrow" href="index.html" aria-label="Back to Website" title="Back to Website"><span aria-hidden="true">←</span></a><button class="btn btn-light" type="button" id="admin-refresh" hidden>Refresh</button><button class="btn btn-light" id="open-notifications" type="button" aria-label="Notifications" aria-haspopup="dialog" aria-controls="admin-notifications" hidden><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></svg><span id="notification-count" aria-hidden="true">–</span></button><button class="btn btn-light" type="button" id="admin-logout" hidden>Logout</button></div>
     </div>
   </div>
     <p class="portal-identity" id="portal-identity" aria-live="polite" hidden></p>
@@ -1081,7 +1081,7 @@ body .admin-status-cell[data-status-tone]{color:var(--status-ink)!important;font
           <div class="admin-dashboard-title-row">
             <button type="button" id="touch-admin-menu" class="btn btn-light touch-admin-menu" aria-label="Management menu" aria-controls="touch-admin-nav" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
             <h1 id="dashboard-title">Admin Dashboard</h1>
-            <button class="btn btn-light" id="open-notifications" type="button" aria-label="Notifications" aria-haspopup="dialog" aria-controls="admin-notifications" hidden><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></svg><span id="notification-count" aria-hidden="true">–</span></button>
+            
           </div>
           <p id="dashboard-subtitle">Update home page impact data, notice format, and manage volunteer registrations.</p>
 
@@ -5712,6 +5712,7 @@ for (const tab of Object.keys(tabs)) {
       frame.addEventListener("load", () => {
         const doc = frame.contentDocument;
         const body = doc.body;
+        body.classList.add("admin-page", "admin-embedded-page");
         const portalStyles = doc.createElement("link");
         portalStyles.rel = "stylesheet";
         portalStyles.href = new URL("responsive-portals.css", location.href).href;

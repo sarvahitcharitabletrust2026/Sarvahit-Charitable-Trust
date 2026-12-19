@@ -276,7 +276,7 @@ function volunteerRecordsTable(container, label, columns, rows, renderRow, empty
         text.className = "volunteer-record-value";
         text.textContent = value ?? "-";
         cell.append(text);
-        if (value == null || value === "-") continue;
+        if (value == null || /^[-–—]$/.test(String(value)) || /^actions?$/i.test(columns[index])) continue;
         const preview = document.createElement("button");
         preview.type = "button";
         preview.className = "volunteer-record-preview";

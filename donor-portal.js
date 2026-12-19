@@ -315,6 +315,7 @@ function renderDashboard(profile) {
   const filter = element("select");
   filter.setAttribute("aria-label","Statement year");
   filter.className = "no-print";
+  filter.add(new Option("All Years", ""));
   for (const year of [...new Set(rows.map(row => row.date.slice(0,4)))].sort().reverse()) filter.add(new Option(year,year));
   const print = element("button","Print / Save PDF");
   print.type = "button";
@@ -324,7 +325,8 @@ function renderDashboard(profile) {
   const statementRows = element("div");
   function renderStatement() {
     const yearRows = rows.filter(row => row.date.startsWith(filter.value));
-    statementRows.replaceChildren(element("p",filter.value ? "Year " + filter.value + " · Total " + money.format(yearRows.reduce((sum,row) => sum + Number(row.amount),0)) : ""));
+    const period = filter.value ? "Year " + filter.value : "All Years";
+    statementRows.replaceChildren(element("p", period + " · Total " + money.format(yearRows.reduce((sum,row) => sum + Number(row.amount),0))));
     table(statementRows,["Date","Purpose","Amount","Status"],history(yearRows).map(row => {
       const status = element("span","Approved");
       status.className = "donor-statement-status";
