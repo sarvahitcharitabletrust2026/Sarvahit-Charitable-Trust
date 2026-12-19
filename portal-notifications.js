@@ -40,6 +40,10 @@ function createPortalNotifications(portal) {
         try { localStorage.setItem(accountKey, JSON.stringify([...read])); } catch {}
         updateBadge(items);
         row.classList.remove("is-unread");
+        if (item.open) {
+          dialog.close();
+          item.open();
+        }
       });
       list.append(row);
     }
@@ -55,4 +59,14 @@ function createPortalNotifications(portal) {
     }
     update(Array.from(new Map(items.map(item => [item.id, item])).values()));
   };
+}
+
+function focusPortalRecord(panel, recordId) {
+  if (!panel) return false;
+  const row = [...panel.querySelectorAll("[data-portal-record]")].find(item => item.dataset.portalRecord === String(recordId));
+  const target = row || panel;
+  target.tabIndex = -1;
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:"nearest"});
+  return Boolean(row);
 }

@@ -79,6 +79,11 @@
       overflow: visible;
     }
 
+    body > header:has(> .nav) {
+      background: #e4f0e8;
+      border-bottom-color: #b9d2c3;
+    }
+
     .nav-logo {
       width: 72px;
       height: 72px;
@@ -862,12 +867,12 @@
 
     .impact-strip { max-width: 1408px; margin: -58px auto 0; position: relative; z-index: 3; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
     .impact-strip .stats { display: contents; }
-    .impact-strip, .impact-strip .stat { background: color-mix(in srgb, var(--green) 15%, white); }
+    .impact-strip, .impact-strip .stat { background: color-mix(in srgb, var(--green) 10%, white); }
     .impact-strip .stat { min-width: 0; padding: 22px 12px; border-right: 1px solid var(--line); text-align: center; color: var(--muted); font-weight: 700; }
     .impact-strip .stat:last-child { border-right: 0; }
     .impact-strip .stat strong { display: block; color: var(--green-dark); font: 800 clamp(24px, 2.5vw, 34px)/1 "Poppins", sans-serif; margin-bottom: 8px; }
     
-    #partners { padding-block: 76px; border-bottom: 1px solid #c8dfcf; }
+    #partners { padding-block: clamp(18px, 3vw, 34px); border-bottom: 1px solid #c8dfcf; }
     :is(#partners, #team) { border-top: 2px solid #acc7b6; }
     :is(#partners, #team) .section-head { padding-bottom: 16px; border-bottom: 1px solid #adc8b7; }
     #partners .section-head { position: relative; max-width: none; margin: 0 0 42px; text-align: left; }
@@ -882,43 +887,34 @@
     [data-partner-directory][hidden] { display: none; }
     .partners-toolbar { display: flex; justify-content: flex-end; margin-block: 12px; }
     .partner-group {
-      --partner-group-surface: #e6f2eb;
-      position: relative;
-      isolation: isolate;
-      margin-top: 20px;
-      padding: 0 clamp(14px, 3vw, 30px) 18px;
+      --partner-group-surface: #d7eade;
+      margin: 12px 0 0;
+      padding: 0;
     }
-    .partner-group::before {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      inset: 22px 0 0;
+    .partner-group-panel {
       background: var(--partner-group-surface);
-      border: 1px solid #85ab99;
+      border: 1px solid #7ea691;
       border-radius: 16px;
+      padding: 0 clamp(10px, 2.4vw, 28px) 14px;
       box-shadow: 0 4px 14px rgba(13, 67, 53, .08);
     }
     .partner-group .partner-group-toolbar {
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
       flex-wrap: wrap;
       gap: 8px 16px;
-      min-height: 44px;
-      margin: 0 0 10px;
+      margin: 0 0 12px;
     }
-    .partner-group-toolbar h3 {
-      margin: 0;
+    .partner-group-toolbar:has(button[hidden]) { display:none; }
+    .partner-group-panel h3 {
+      width:fit-content;
+      margin: -13px 0 12px;
       padding: 3px 8px;
       border-radius: 6px;
       background: var(--partner-group-surface);
       color: var(--green-dark);
     }
     .partner-group-toolbar .btn { margin-inline-start: auto; }
-    @media (max-width: 520px) {
-      .partner-group { padding-top: 14px; }
-      .partner-group::before { inset-block-start: 0; }
-      .partner-group-toolbar h3 { padding-inline: 0; }
-    }
     .public-review-dialog.partner-application { width: min(860px, calc(100% - 32px)); max-height: min(86vh, 760px); padding: 0; background: #f0f6f2; border-radius: 14px; }
     .partner-application .modal-head { background: var(--green-dark); color: #fff; padding: 15px 20px; }
     .partner-application .modal-close { border: 0; background: transparent; color: #fff; font-size: 28px; }
@@ -967,7 +963,7 @@
       display: grid;
       grid-template-columns: auto 1fr;
       gap: 14px;
-      align-items: start;
+      align-items: center;
     }
 
     .notice-label {
@@ -2417,7 +2413,6 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
 <style>
   #gallery .media-preview-panel { background: #e6f2eb; border: 1px solid #76ac93; }
   #gallery .drive-gallery-card, #partners .partner-card { background: #fff; }
-  #partners .partner-group::before { border-color: #76ac93; }
 </style>
 <style>
   :is(.campaign-cards-box, .public-event-cards-box):has(:is(.campaign-card, .public-event-card)) {
@@ -2474,7 +2469,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
   #public-event-list.campaign-carousel:not(.is-static) .public-event-card {
     flex:0 0 calc((100% - (var(--campaign-visible, var(--campaign-slots)) - 1) * 14px) / var(--campaign-visible, var(--campaign-slots)));
   }
-  #public-event-list .public-event-card { min-width:0; }
+  #public-event-list .public-event-card { min-width:0; border:1px solid #76ac93; }
   #public-event-list .public-event-card-body { overflow-wrap:anywhere; }
   #public-event-list .public-event-category { color:var(--green-dark); font-weight:700; }
   #public-event-list .public-event-card-body .btn { justify-self:start; min-height:44px; }
@@ -2489,6 +2484,12 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
   #public-event-all { display:flex; margin:16px auto 0; }
   #public-event-all[hidden] { display:none; }
   #public-event-dialog { width:min(940px,94vw); max-height:88dvh; overflow:auto; padding:0; border:1px solid #91afa2; border-radius:18px; color:var(--ink); background:#f4f8f3; box-shadow:0 20px 60px #081e1ac0; }
+  #public-event-dialog { scrollbar-width:none; }
+  #public-event-dialog[open] {
+    --event-popup-image-height:min(43dvh, 420px, max(72px, calc(88dvh - 17rem)));
+    display:flex; flex-direction:column; overflow:hidden;
+  }
+  #public-event-dialog-content::-webkit-scrollbar { display:none; }
   #public-event-dialog::backdrop {
     background:
       var(--event-confetti, linear-gradient(transparent,transparent)) center / 100% 100% no-repeat,
@@ -2505,15 +2506,18 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
   }
   .public-event-dialog-header {
     display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px;
+    flex:none;
     background:linear-gradient(115deg,#0c4b3b,#137359); color:#fff;
     border-bottom:4px solid #e5b74f; padding:clamp(12px,3vw,24px);
   }
-  .public-event-dialog-header h2 { margin:0; color:inherit; font-size:clamp(1.15rem,4vw,1.85rem); line-height:1.2; }
+  .public-event-dialog-header h2 { margin:0; color:inherit; font-size:clamp(1.15rem,4vw,1.85rem); line-height:1.2; overflow-wrap:anywhere; }
   #public-event-dialog-close { width:44px; min-height:44px; font-size:24px; padding:0; }
-  #public-event-dialog-content { padding:clamp(10px,2.7vw,22px); }
+  #public-event-dialog-content {
+    min-height:0; min-width:0; padding:clamp(10px,2.7vw,22px);
+    overflow:auto; overscroll-behavior:contain; scrollbar-width:none;
+  }
   #public-event-dialog.has-single-event-photo {
-    --event-photo-fit: min(var(--event-photo-width), calc(43dvh * var(--event-photo-ratio)),
-      calc(420px * var(--event-photo-ratio)));
+    --event-photo-fit:min(var(--event-photo-width), calc(var(--event-popup-image-height) * var(--event-photo-ratio)));
     width:min(94vw, 940px, max(260px, calc(var(--event-photo-fit) + 2 * clamp(10px,2.7vw,22px) + 4px)));
   }
   #public-event-dialog .public-event-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr)); }
@@ -2528,10 +2532,10 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
       radial-gradient(ellipse at center,#307b60,#103e31);
   }
   #public-event-dialog .public-event-card .public-event-artwork img {
-    width:auto; height:auto; max-width:100%; max-height:min(43dvh,420px); aspect-ratio:auto;
+    width:auto; height:auto; max-width:100%; max-height:var(--event-popup-image-height); aspect-ratio:auto;
     object-fit:contain; position:relative; filter:drop-shadow(0 4px 8px #08271a70);
   }
-  #public-event-dialog .public-event-card-body { padding:clamp(12px,2vw,18px); gap:9px; }
+  #public-event-dialog .public-event-card-body { min-width:0; padding:clamp(12px,2vw,18px); gap:9px; overflow-wrap:anywhere; }
   #public-event-dialog .public-event-card:not(:has(img)) .public-event-card-body {
     background:radial-gradient(ellipse at top right,#cceddb,transparent 65%),#fff;
   }
@@ -2540,10 +2544,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
   #public-event-dialog .public-event-date { color:#325c4d; font-weight:700; }
   #public-event-dialog .public-event-card-body .btn { min-height:44px; }
   @media (max-width:560px) {
-    #public-event-dialog.has-single-event-photo {
-      --event-photo-fit:min(var(--event-photo-width), calc(32dvh * var(--event-photo-ratio)),
-        calc(280px * var(--event-photo-ratio)));
-    }
+    #public-event-dialog[open] { --event-popup-image-height:min(32dvh,280px,max(64px,calc(78dvh - 15rem))); }
     #public-event-dialog, #public-event-dialog.has-single-event-photo {
       max-width:calc(100% - 24px); max-height:78dvh; overflow-x:hidden;
       overscroll-behavior:contain; border-radius:14px;
@@ -2554,11 +2555,16 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     .public-event-dialog-header h2 { font-size:clamp(1rem,4.5vw,1.25rem); }
     #public-event-dialog-content { padding:10px; }
     #public-event-dialog .public-event-grid { grid-template-columns:minmax(0,1fr); }
-    #public-event-dialog .public-event-card .public-event-artwork img { max-height:min(32dvh,280px); }
     #public-event-dialog .public-event-card-body { padding:10px 12px; }
     #public-event-dialog .public-event-card-body .btn { width:100%; }
   }
+  @media (max-height:650px) {
+    .public-event-dialog-header { padding:8px 12px; }
+    #public-event-dialog-content { padding:8px; }
+    #public-event-dialog .public-event-card-body { padding:8px 10px; gap:5px; }
+  }
 </style>
+<script src="portal-refresh-icons.js" defer></script><script src="portal-table-actions.js" defer></script>
 </head>
 <body>
   <div class="topbar">
@@ -2693,7 +2699,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
           <div class="public-event-viewport"><div class="public-event-grid" id="public-event-list"></div></div>
         </div>
         <p id="public-event-status" role="status">Loading upcoming events…</p>
-        <button type="button" class="btn btn-primary" id="public-event-all" hidden>All Events</button>
+        <button type="button" class="btn btn-primary" id="public-event-all" aria-label="View all events" hidden>View</button>
       </div>
     </section>
     <dialog id="public-event-dialog" aria-labelledby="public-event-dialog-title">
@@ -2850,7 +2856,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
           <h2>Photos from Our Community Service Programs</h2>
           <p>Browse photos from our community service programs below.</p>
         </div>
-        <div class="partners-toolbar directory-toolbar"><button class="btn btn-primary" id="open-photo-directory" type="button" aria-haspopup="dialog" hidden></button></div>
+        <div class="partners-toolbar directory-toolbar"><button class="btn btn-primary" id="open-photo-directory" type="button" aria-haspopup="dialog" aria-label="View photo folders" hidden>View</button></div>
         <div class="directory-preview media-preview-panel">
           <div class="drive-gallery" id="social-activity-gallery" aria-live="polite">
             <p class="drive-gallery-message">Loading community service photos...</p>
@@ -2865,7 +2871,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
           <h2>Sarvahit Trust Blog and Video Updates</h2>
           <p>Watch our social work, donation activities, community programs, and latest trust updates on YouTube.</p>
         </div>
-        <div class="video-count-row"><button class="btn btn-primary" id="youtube-count" type="button" aria-haspopup="dialog" hidden></button></div>
+        <div class="video-count-row"><button class="btn btn-primary" id="youtube-count" type="button" aria-haspopup="dialog" aria-label="View videos" hidden>View</button></div>
         <div class="directory-preview media-preview-panel">
           <div class="blog-gallery" id="youtube-gallery" aria-live="polite">
             <p class="youtube-gallery-message">Loading latest YouTube videos...</p>
@@ -2879,17 +2885,21 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
           <div class="section-head"><h2>Partners and Supporters</h2><p>Working with organisations and community supporters to reach more people.</p></div>
         <section class="partner-group" aria-labelledby="collaboration-group-title">
           <div class="partners-toolbar partner-group-toolbar">
-            <h3 id="collaboration-group-title">Collaboration Partners</h3>
-            <button class="btn btn-primary" data-partner-directory="collaboration" type="button" aria-haspopup="dialog" hidden>View all partners</button>
+            <button class="btn btn-primary" data-partner-directory="collaboration" type="button" aria-haspopup="dialog" aria-label="View collaboration partners" hidden>View</button>
           </div>
-          <div class="partners-grid" id="partners-grid"></div>
+          <div class="partner-group-panel">
+            <h3 id="collaboration-group-title">Collaboration Partners</h3>
+            <div class="partners-grid" id="partners-grid"></div>
+          </div>
         </section>
         <section class="partner-group" aria-labelledby="supporter-group-title">
           <div class="partners-toolbar partner-group-toolbar">
-            <h3 id="supporter-group-title">Supporters</h3>
-            <button class="btn btn-primary" data-partner-directory="supporter" type="button" aria-haspopup="dialog" hidden>View all supporters</button>
+            <button class="btn btn-primary" data-partner-directory="supporter" type="button" aria-haspopup="dialog" aria-label="View supporters" hidden>View</button>
           </div>
-          <div class="partners-grid" id="supporters-grid"></div>
+          <div class="partner-group-panel">
+            <h3 id="supporter-group-title">Supporters</h3>
+            <div class="partners-grid" id="supporters-grid"></div>
+          </div>
         </section>
       </div>
     </section>
@@ -2907,7 +2917,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
             <p>Guiding Sarvahit Trust’s mission to serve people and strengthen communities.</p>
           </div>
         </article>
-        <div class="team-heading-row"><h3 class="team-subhead">Core Team Members</h3><button class="btn btn-primary" id="open-team-directory" type="button" aria-haspopup="dialog">View all team members</button></div>
+        <div class="team-heading-row"><h3 class="team-subhead">Core Team Members</h3><button class="btn btn-primary" id="open-team-directory" type="button" aria-haspopup="dialog" aria-label="View all team members">View</button></div>
         <div class="directory-preview">
           <div class="team-grid" id="team-grid" aria-label="Core team profiles">
           <article class="team-card"><div class="team-photo" data-team-photo="1" aria-label="Secretary photo placeholder">S</div><h4>Name to be added</h4><p>Secretary</p></article>
@@ -2962,7 +2972,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
           <div class="save-message" id="review-success" role="status"></div>
           <div class="review-viewer">
             
-            <p id="sct-review-summary" role="status"></p><div id="review-list" class="sct-review-cards" aria-live="polite">Loading reviews…</div><div class="sct-review-controls"><button class="btn btn-light" id="sct-prev" type="button" aria-label="Previous review page">&larr;</button><span id="sct-dots"></span><span id="sct-page"></span><button class="btn btn-light" id="sct-next" type="button" aria-label="Next review page">&rarr;</button><button class="btn btn-primary" id="sct-all" type="button">View All Reviews</button></div>
+            <p id="sct-review-summary" role="status"></p><div id="review-list" class="sct-review-cards" aria-live="polite">Loading reviews…</div><div class="sct-review-controls"><button class="btn btn-light" id="sct-prev" type="button" aria-label="Previous review page">&larr;</button><span id="sct-dots"></span><span id="sct-page"></span><button class="btn btn-light" id="sct-next" type="button" aria-label="Next review page">&rarr;</button><button class="btn btn-primary" id="sct-all" type="button" aria-label="View all reviews">View</button></div>
           </div>
         </div>
       </div>
@@ -3900,7 +3910,6 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
           const group = publicPartnerGroups[type];
           const grid = type === "supporter" ? supportersGrid : partnersGrid;
           grid.innerHTML = group.slice(0, 5).map(renderPartnerCard).join("") || "<p>No published records yet.</p>";
-          button.textContent = "View all " + (type === "supporter" ? "supporters" : "partners") + " (" + group.length + ")";
           button.hidden = !group.length;
         }
       } catch {
@@ -4572,7 +4581,6 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
       });
 
       const videoCount = youtubeGallery.children.length;
-      youtubeCount.textContent = "View all videos (" + videoCount + ")";
       youtubeCount.hidden = !videoCount;
       if (!youtubeGallery.children.length) {
         showYoutubeGalleryFallback("No public videos were found yet.");
@@ -4738,7 +4746,6 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
 
     const teamGrid = document.getElementById("team-grid");
     const teamDirectoryButton = document.getElementById("open-team-directory");
-    teamDirectoryButton.textContent = "View all team members (" + teamGrid.children.length + ")";
     connectContentDirectory(teamDirectoryButton, teamGrid, document.querySelector(".team-subhead").textContent);
 
     const photoDirectoryButton = document.getElementById("open-photo-directory");
@@ -4835,7 +4842,6 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
       }
 
       const folderCount = gallery.querySelectorAll(".drive-gallery-card").length;
-      photoDirectoryButton.textContent = "View all photo folders (" + folderCount + ")";
       photoDirectoryButton.hidden = !folderCount;
     }
 
@@ -6066,7 +6072,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         list.replaceChildren(...(expanded ? events : events.slice(0, 3)).map(event => createCard(event)));
         if (expanded) list.classList.remove("campaign-carousel", "is-static");
         else startCardCarousel(list, ".public-event-card");
-        all.textContent = expanded ? "Show Less" : "All Events";
+        all.setAttribute("aria-label", expanded ? "View featured events" : "View all events");
         all.setAttribute("aria-expanded", String(expanded));
       }
       all.hidden = events.length <= 3;

@@ -1029,8 +1029,9 @@ body .admin-status-cell[data-status-tone]{color:var(--status-ink)!important;font
   #volunteer-workflow-detail-body > p:has(> strong) { padding:0; }
 }
 </style>
+<script src="portal-refresh-icons.js" defer></script><script src="portal-table-actions.js" defer></script>
 </head>
-<body>
+<body class="admin-page">
   <header class="admin-header">
   <div class="topbar">
     <div class="topbar-inner">
@@ -1111,7 +1112,7 @@ body .admin-status-cell[data-status-tone]{color:var(--status-ink)!important;font
           <button type="button" class="touch-admin-logout"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l4-3 4 5-3 3c1 2 3 4 5 5l3-3 5 4-3 4C9 21 3 15 3 6z"/></svg><span>Logout</span></button>
         </nav>
         <section class="touch-admin-recent" aria-labelledby="touch-admin-recent-title">
-          <div class="touch-recent-heading"><h2 id="touch-admin-recent-title">Recent Donations</h2><a href="#donation-report-panel" data-touch-module="donation-report-panel">View All</a></div>
+          <div class="touch-recent-heading"><h2 id="touch-admin-recent-title">Recent Donations</h2><a href="#donation-report-panel" data-touch-module="donation-report-panel" aria-label="View all donations">View</a></div>
           <div id="touch-recent-donations"></div>
         </section>
 
@@ -5711,6 +5712,15 @@ for (const tab of Object.keys(tabs)) {
       frame.addEventListener("load", () => {
         const doc = frame.contentDocument;
         const body = doc.body;
+        const portalStyles = doc.createElement("link");
+        portalStyles.rel = "stylesheet";
+        portalStyles.href = new URL("responsive-portals.css", location.href).href;
+        doc.head.append(portalStyles);
+        for (const file of ["portal-refresh-icons.js", "portal-table-actions.js"]) {
+          const script = doc.createElement("script");
+          script.src = new URL(file, location.href).href;
+          doc.head.append(script);
+        }
         const mediaStats = doc.querySelector("#dashboard > #stats");
         if (mediaStats) {
           const sync = () => renderPanelSummary("media-dashboard-summary", Array.from(mediaStats.children, card => [
@@ -7737,7 +7747,9 @@ for (const tab of Object.keys(tabs)) {
           sections.push(
             ["Impact Data", loadStatsForm], ["Notice Format", loadNoticeForm],
             ["Core Team", loadTeamAdmin], ["Partners & Supporters", loadPartners], ["Reviews", renderReviews],
-            ["Donor Management", loadDonorAccounts]
+            ["Donor Management", loadDonorAccounts],
+            ["Campaigns & Fundraising", loadCampaignAdmin],
+            ["Upcoming Events & Programs", loadPublicEventAdmin]
           );
           const frame = mediaStudioContainer.firstElementChild;
           const media = frame?.contentWindow;

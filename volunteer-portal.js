@@ -106,6 +106,7 @@ const tabs = {
   notification: "Notifications", "support-requests": "Support Requests", "assigned-tasks": "Assigned Tasks", "qr-attendance": "QR Attendance", settings: "Account Settings"
 };
 const volunteerMenuToggle = document.querySelector(".portal-tabs-toggle");
+const volunteerTabIcons = ["♟","▣","▦","✓","◷","▤","♢","♡","☑","▦","⚙"];
 const volunteerNav = byId("tabs");
 const volunteerMenuLayout = window.matchMedia("(pointer: coarse) and (max-width: 700px)");
 const volunteerNavPosition = document.createComment("Volunteer dashboard navigation position");
@@ -133,11 +134,16 @@ document.addEventListener("keydown", event => {
 for (const [id, label] of Object.entries(tabs)) {
   const button = document.createElement("button");
   button.type = "button";
-  button.textContent = label;
+  const icon = document.createElement("span");
+  icon.textContent = volunteerTabIcons[Object.keys(tabs).indexOf(id)];
+  icon.setAttribute("aria-hidden", "true");
+  const caption = document.createElement("span");
+  caption.textContent = label;
+  button.append(icon, caption);
   button.dataset.tab = id;
   button.setAttribute("aria-pressed", String(id === "profile"));
   button.addEventListener("click", () => {
-    for (const item of byId("tabs").children) {
+    for (const item of volunteerNav.querySelectorAll("[data-tab]")) {
       const selected = item === button;
       item.setAttribute("aria-pressed", String(selected));
       byId(item.dataset.tab).hidden = !selected;
@@ -148,6 +154,12 @@ for (const [id, label] of Object.entries(tabs)) {
   });
   byId("tabs").append(button);
 }
+const volunteerMenuLogout = document.createElement("button");
+volunteerMenuLogout.type = "button";
+volunteerMenuLogout.className = "portal-menu-logout";
+volunteerMenuLogout.textContent = "↪  Logout";
+volunteerMenuLogout.addEventListener("click", () => byId("logout").click());
+volunteerNav.append(volunteerMenuLogout);
 
 async function updateChangeStatus() {
   const rows = await request("/rest/v1/volunteer_profile_requests?select=status,requested_at&order=requested_at.desc&limit=1", undefined, "GET");
@@ -202,12 +214,26 @@ function renderYearFilter(section, rows, render) {
 let savedVolunteerActivity = [];
 const updateVolunteerNotifications = createPortalNotifications("volunteer");
 let volunteerWorkflowNotices = [];
+function openVolunteerNotice(tab, row) {
+  volunteerNav.querySelector('[data-tab="' + tab + '"]')?.click();
+  const panel = byId(tab);
+  for (const select of panel.querySelectorAll(".record-year-filter select, .record-month-filter select")) {
+    if (!select.value) continue;
+    select.value = "";
+    select.dispatchEvent(new Event("change"));
+  }
+  if (!focusPortalRecord(panel, row.id)) {
+    byId("volunteer-record-detail-title").textContent = row.title;
+    byId("volunteer-record-detail-text").textContent = row.details || row.activity_date || row.status || "";
+    byId("volunteer-record-detail").showModal();
+  }
+}
 function renderVolunteerNotifications() {
   if (!workflowVolunteerId) return;
   const titles = {event:"Upcoming event", certificate:"Certificate available", notification:"Volunteer notice"};
   updateVolunteerNotifications(workflowVolunteerId, [
     ...savedVolunteerActivity.filter(row => titles[row.kind]).map(row => ({
-      id:row.kind + ":" + row.id, title:titles[row.kind] + ": " + row.title, detail:row.activity_date
+      id:row.kind + ":" + row.id, title:titles[row.kind] + ": " + row.title, detail:row.activity_date, open:() => openVolunteerNotice(row.kind, row)
     })),
     ...volunteerWorkflowNotices
   ]);
@@ -241,6 +267,7 @@ function volunteerRecordsTable(container, label, columns, rows, renderRow, empty
   const body = table.createTBody();
   for (const record of rows) {
     const row = body.insertRow();
+    if (record.id != null) row.dataset.portalRecord = record.id;
     for (const [index, value] of renderRow(record).entries()) {
       const cell = row.insertCell();
       if (value instanceof Node) cell.append(value);
@@ -406,10 +433,10 @@ async function loadVolunteerWorkflows() {
   const [support, tasks, attendance] = result;
   volunteerWorkflowNotices = [
     ...(tasks.status === "fulfilled" ? tasks.value.map(row => ({
-      id:"task:" + row.id + ":" + row.status, title:"Task: " + row.title, detail:row.status
+      id:"task:" + row.id + ":" + row.status, title:"Task: " + row.title, detail:row.status, open:() => openVolunteerNotice("assigned-tasks", row)
     })) : []),
     ...(support.status === "fulfilled" ? support.value.map(row => ({
-      id:"support:" + row.id + ":" + row.status, title:"Support request: " + row.title, detail:row.status
+      id:"support:" + row.id + ":" + row.status, title:"Support request: " + row.title, detail:row.status, open:() => openVolunteerNotice("support-requests", row)
     })) : [])
   ];
   renderVolunteerNotifications();
@@ -432,6 +459,7 @@ async function loadVolunteerWorkflows() {
     }
     for (const record of support.value) {
       const row = body.insertRow();
+      row.dataset.portalRecord = record.id;
       for (const value of [dateFormat.format(new Date(record.created_at)), record.title, record.beneficiary, record.category, money.format(record.goal)]) {
         row.insertCell().textContent = value;
       }

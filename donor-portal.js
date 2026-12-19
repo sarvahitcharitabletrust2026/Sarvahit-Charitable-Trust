@@ -201,7 +201,7 @@ document.addEventListener("keydown", event => {
 });
 const updateDonorNotifications = createPortalNotifications("donor");
 
-function table(container, heads, records) {
+function table(container, heads, records, recordIds = []) {
   if (!records.length) { container.append(element("p","No records available.")); return; }
   const grid = element("table");
   grid.className = "donor-record-table";
@@ -218,8 +218,9 @@ function table(container, heads, records) {
   }
   const body = grid.createTBody();
   body.setAttribute("role", "rowgroup");
-  for (const record of records) {
+  for (const [recordIndex, record] of records.entries()) {
     const row = body.insertRow();
+    if (recordIds[recordIndex] != null) row.dataset.portalRecord = recordIds[recordIndex];
     row.setAttribute("role", "row");
     for (const [index, value] of record.entries()) {
       const cell = row.insertCell();
@@ -266,12 +267,17 @@ function renderDashboard(profile) {
     });
   }
   const rows = profile.donations;
+  function openDonorRecord(section, id) {
+    [...byId("donor-navigation").querySelectorAll("[data-section]")]
+      .find(button => button.dataset.section === section)?.click();
+    focusPortalRecord(byId("donor-content").querySelector("section:not([hidden])"), id);
+  }
   updateDonorNotifications(profile.donor_id, rows.flatMap(row => {
     const detail = row.date + " · " + (row.purpose || "Donation");
     return [
-      {id:"donation:" + row.id, title:"Donation received", detail},
-      ...(row.appreciation ? [{id:"appreciation:" + row.id, title:"Appreciation certificate available", detail}] : []),
-      ...(row.eighty_g ? [{id:"80g:" + row.id, title:"80G certificate available", detail}] : [])
+      {id:"donation:" + row.id, title:"Donation received", detail, open:() => openDonorRecord("Donation History", row.id)},
+      ...(row.appreciation ? [{id:"appreciation:" + row.id, title:"Appreciation certificate available", detail, open:() => openDonorRecord("Appreciation Certificates", row.id)}] : []),
+      ...(row.eighty_g ? [{id:"80g:" + row.id, title:"80G certificate available", detail, open:() => openDonorRecord("80G Certificates", row.id)}] : [])
     ];
   }));
   byId("donor-welcome-name").textContent = "Donor Dashboard";
@@ -299,11 +305,11 @@ function renderDashboard(profile) {
   }
   profileBody.append(fields);
   const history = records => records.map(row => [row.date,row.purpose,money.format(row.amount)]);
-  table(addSection("◷","Donation History"),["Date","Purpose","Amount"],history(rows));
+  table(addSection("◷","Donation History"),["Date","Purpose","Amount"],history(rows),rows.map(row => row.id));
   table(addSection("▤","Donation Receipts"),["Date","Receipt Reference","Receipt"],rows.map(row => [row.date,row.id,documentButton(row,"receipt")]));
   for (const [icon,title,kind,filter] of [["♧","Appreciation Certificates","appreciation","appreciation"],["✓","80G Certificates","80g","eighty_g"]]) {
     const docs = rows.filter(row => row[filter]);
-    table(addSection(icon,title),["Date","Purpose","PDF"],docs.map(row => [row.date,row.purpose,documentButton(row,kind)]));
+    table(addSection(icon,title),["Date","Purpose","PDF"],docs.map(row => [row.date,row.purpose,documentButton(row,kind)]),docs.map(row => row.id));
   }
   const statement = addSection("▥","Annual Donation Statement");
   const filter = element("select");
@@ -332,6 +338,11 @@ function renderDashboard(profile) {
   statementRows.className = "donor-statement-records";
   statement.append(toolbar,statementRows);
   renderStatement();
+  const menuLogout = element("button", "↪  Logout");
+  menuLogout.type = "button";
+  menuLogout.className = "portal-menu-logout";
+  menuLogout.addEventListener("click", () => byId("donor-signout").click());
+  navigation.append(menuLogout);
   show(dashboard);
   function addSection(icon,title) {
     const button = element("button");
@@ -348,7 +359,7 @@ function renderDashboard(profile) {
     navigation.append(button);
     sections.append(panel);
     function select() {
-      for (const item of navigation.children) item.setAttribute("aria-pressed", String(item === button));
+      for (const item of navigation.querySelectorAll("[data-section]")) item.setAttribute("aria-pressed", String(item === button));
       for (const item of sections.children) item.hidden = item !== panel;
     }
     panel.hidden = true;
