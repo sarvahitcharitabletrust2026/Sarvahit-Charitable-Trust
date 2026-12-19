@@ -87,13 +87,17 @@ function objectUrl(file) {
   return URL.createObjectURL(new Blob([bytes], { type: file.mimeType }));
 }
 
-async function run(button, action) {
+async function run(button, action, progress) {
   if (button.disabled) return;
   button.disabled = true;
-  status("Processing…");
+  if (progress) progress.textContent = "Processing…";
+  else status("Processing…");
   try { await action(); }
   catch (error) { status(error.message); }
-  finally { button.disabled = false; }
+  finally {
+    if (progress) progress.textContent = "";
+    button.disabled = false;
+  }
 }
 
 const tabs = {
@@ -196,6 +200,18 @@ function renderYearFilter(section, rows, render) {
 }
 
 let savedVolunteerActivity = [];
+const updateVolunteerNotifications = createPortalNotifications("volunteer");
+let volunteerWorkflowNotices = [];
+function renderVolunteerNotifications() {
+  if (!workflowVolunteerId) return;
+  const titles = {event:"Upcoming event", certificate:"Certificate available", notification:"Volunteer notice"};
+  updateVolunteerNotifications(workflowVolunteerId, [
+    ...savedVolunteerActivity.filter(row => titles[row.kind]).map(row => ({
+      id:row.kind + ":" + row.id, title:titles[row.kind] + ": " + row.title, detail:row.activity_date
+    })),
+    ...volunteerWorkflowNotices
+  ]);
+}
 
 function labelVolunteerTable(table) {
   table.setAttribute("role", "table");
@@ -388,6 +404,15 @@ async function loadVolunteerWorkflows() {
   const result = await Promise.allSettled(endpoints.map(endpoint => request("/rest/v1/" + endpoint, undefined, "GET", token)));
   if (!token || token !== accessToken) return;
   const [support, tasks, attendance] = result;
+  volunteerWorkflowNotices = [
+    ...(tasks.status === "fulfilled" ? tasks.value.map(row => ({
+      id:"task:" + row.id + ":" + row.status, title:"Task: " + row.title, detail:row.status
+    })) : []),
+    ...(support.status === "fulfilled" ? support.value.map(row => ({
+      id:"support:" + row.id + ":" + row.status, title:"Support request: " + row.title, detail:row.status
+    })) : [])
+  ];
+  renderVolunteerNotifications();
   byId("summary-tasks").textContent = tasks.status === "fulfilled"
     ? tasks.value.filter(row => row.status !== "Completed").length : "—";
   byId("summary-attendance").textContent = attendance.status === "fulfilled" ? attendance.value.length : "—";
@@ -755,6 +780,8 @@ async function loadDashboard({refresh = false} = {}) {
   byId("login").hidden = byId("setup").hidden = true;
   byId("dashboard").hidden = byId("logout").hidden = false;
   workflowVolunteerId = profile.id;
+  volunteerWorkflowNotices = [];
+  renderVolunteerNotifications();
   byId("summary-tasks").textContent = byId("summary-attendance").textContent = "—";
   if (!refresh && initialAttendanceCode) {
     volunteerQrForm.elements.code.value = initialAttendanceCode;
@@ -800,7 +827,7 @@ function onSubmit(id, handler) {
         errorBox.textContent = error instanceof TypeError ? "Unable to connect. Check your connection and try again." :
           error instanceof SyntaxError ? "The server returned an unexpected response. Please try again." : error.message;
       }
-    });
+    }, form.querySelector("[data-login-progress]"));
   });
 }
 

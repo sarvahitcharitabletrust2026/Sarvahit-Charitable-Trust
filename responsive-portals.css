@@ -5,6 +5,29 @@
 .touch-admin-pending,
 .touch-admin-recent { display: none; }
 .portal-tabs-toggle, .volunteer-record-preview { display:none; }
+.portal-notification-toggle.btn { display:none; }
+body:has(#donor-dashboard:not([hidden])) .donor-top .portal-notification-toggle.btn,
+body:has(#dashboard:not([hidden])) .volunteer-topbar .portal-notification-toggle.btn {
+  display:inline-grid; place-items:center; flex:none; width:38px; position:relative; padding:0;
+}
+.portal-notification-toggle span {
+  position:absolute; inset:0 0 auto auto; min-width:15px; padding:0 3px;
+  border-radius:12px; color:#fff; background:#a72e35; font:700 10px/15px system-ui,sans-serif;
+}
+.portal-notifications { width:min(460px,calc(100% - 24px)); max-height:82dvh; padding:0; border:1px solid #aec9b8; border-radius:12px; }
+.portal-notifications::backdrop { background:#102e2480; }
+.portal-notifications-header { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:9px 13px; background:#0c4b3b; color:#fff; }
+.portal-notifications-header h2 { margin:0; color:#fff; font-size:1.12rem; }
+.portal-notifications-header form { margin:0; }
+.portal-notification-list { display:grid; gap:6px; padding:10px; background:#f7fbf7; }
+.portal-notification-row {
+  display:grid; gap:3px; width:100%; padding:8px 10px; border:1px solid #bfd5c8; border-radius:8px;
+  background:#fff; color:#0c4b3b; text-align:start; overflow-wrap:anywhere; cursor:pointer;
+}
+.portal-notification-row.is-unread { background:#fff0c4; border-inline-start:4px solid #ba861c; }
+.portal-notification-row span { font-size:.83rem; }
+.volunteer-login-progress { margin:8px 0; color:#0c4b3b; font-weight:700; }
+.volunteer-login-progress:empty { display:none; }
 .portal-home-arrow { min-width:42px; justify-content:center; font-size:1.35rem; line-height:1; }
 #volunteer-dashboard-content #profile-details {
   border:1px solid #bdd4c6; border-radius:8px; overflow:hidden; background:#fff;
@@ -23,6 +46,16 @@
 #volunteer-record-detail h2 { margin:0; font-size:1.1rem; color:#fff; }
 #volunteer-record-detail header button { min-width:44px; min-height:44px; font-size:1.3rem; }
 #volunteer-record-detail-text { padding:12px; margin:0; white-space:pre-wrap; overflow-wrap:anywhere; }
+
+/* Compact the standard action buttons without shrinking form controls or icon hit areas. */
+body :is(.btn, form button[type="submit"]):not(.portal-notification-toggle,.portal-tabs-toggle,.touch-home-menu,.touch-admin-menu,.password-toggle,.modal-close,.entry-dialog-close) {
+  min-height:36px !important; padding-block:5px !important;
+}
+@media (pointer:coarse) {
+  body :is(.btn, form button[type="submit"]):not(.portal-notification-toggle,.portal-tabs-toggle,.touch-home-menu,.touch-admin-menu,.password-toggle,.modal-close,.entry-dialog-close) {
+    min-height:38px !important;
+  }
+}
 #home > :is(#about,#gallery,#partners,#team) { border-block-start:1px solid #c2d9ca; }
 #home #gallery .media-preview-panel,
 #home #partners .partner-group,
@@ -582,4 +615,27 @@
     content:attr(data-column); color:#0c4b3b; font-size:.8rem; font-weight:700;
   }
   #volunteer-dashboard-content :is(.volunteer-records-table,.support-request-table) td button { min-width:0; max-width:100%; }
+}
+
+@media screen and (pointer:coarse) and (max-width:700px) {
+  .donor-top .topbar-inner { position:relative; }
+  .donor-top #donor-navigation,
+  .volunteer-topbar #tabs { grid-template-columns:minmax(0,1fr); }
+  .donor-top #donor-navigation {
+    display:none; position:absolute; inset:calc(100% + 5px) 8px auto auto;
+    width:min(235px,calc(100% - 16px)); max-height:65dvh; overflow:auto;
+    padding:6px; background:#f0f7f2; border:1px solid #aec9b8; border-radius:11px;
+    box-shadow:0 8px 24px #163f3333;
+  }
+  .donor-top:has(.portal-tabs-toggle[aria-expanded="true"]) #donor-navigation { display:grid; gap:3px; }
+  .donor-top #donor-navigation button, .volunteer-topbar #tabs button {
+    width:100%; min-height:38px; margin:0; padding:6px 10px; text-align:start; font-size:.88rem; overflow-wrap:anywhere;
+  }
+  .donor-top #donor-navigation button:not([aria-pressed="true"]):nth-child(even),
+  .volunteer-topbar #tabs button:not([aria-pressed="true"]):nth-child(even) { background:#e6f2e9; }
+  #volunteer-dashboard-content :is(.volunteer-records-table,.support-request-table) tbody { gap:7px; }
+  #volunteer-dashboard-content :is(.volunteer-records-table,.support-request-table) tbody tr {
+    border:1px solid #bfd5c8; border-radius:8px; background:#f7fbf7;
+  }
+  #volunteer-dashboard-content :is(.volunteer-records-table,.support-request-table) tbody tr:nth-child(even) { background:#e6f2e9; }
 }

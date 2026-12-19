@@ -177,9 +177,29 @@ function element(tag, value) {
   return node;
 }
 const donorMenuToggle = document.querySelector(".portal-tabs-toggle");
+const donorNav = byId("donor-navigation");
+const donorMenuLayout = window.matchMedia("(pointer: coarse) and (max-width: 700px)");
+const donorNavPosition = document.createComment("Donor dashboard navigation position");
+donorNav.before(donorNavPosition);
+function placeDonorNavigation() {
+  donorMenuToggle.setAttribute("aria-expanded", "false");
+  if (donorMenuLayout.matches) document.querySelector(".donor-top .topbar-inner").append(donorNav);
+  else donorNavPosition.after(donorNav);
+}
+donorMenuLayout.addEventListener("change", placeDonorNavigation);
+placeDonorNavigation();
 donorMenuToggle.addEventListener("click", () => {
   donorMenuToggle.setAttribute("aria-expanded", String(donorMenuToggle.getAttribute("aria-expanded") !== "true"));
 });
+document.addEventListener("click", event => {
+  if (!donorMenuToggle.contains(event.target) && !donorNav.contains(event.target)) donorMenuToggle.setAttribute("aria-expanded", "false");
+});
+document.addEventListener("keydown", event => {
+  if (event.key !== "Escape" || donorMenuToggle.getAttribute("aria-expanded") !== "true") return;
+  donorMenuToggle.setAttribute("aria-expanded", "false");
+  donorMenuToggle.focus();
+});
+const updateDonorNotifications = createPortalNotifications("donor");
 
 function table(container, heads, records) {
   if (!records.length) { container.append(element("p","No records available.")); return; }
@@ -246,6 +266,14 @@ function renderDashboard(profile) {
     });
   }
   const rows = profile.donations;
+  updateDonorNotifications(profile.donor_id, rows.flatMap(row => {
+    const detail = row.date + " · " + (row.purpose || "Donation");
+    return [
+      {id:"donation:" + row.id, title:"Donation received", detail},
+      ...(row.appreciation ? [{id:"appreciation:" + row.id, title:"Appreciation certificate available", detail}] : []),
+      ...(row.eighty_g ? [{id:"80g:" + row.id, title:"80G certificate available", detail}] : [])
+    ];
+  }));
   byId("donor-welcome-name").textContent = "Donor Dashboard";
   const fullName = byId("donor-header-full-name");
   fullName.textContent = String(profile.name || "").trim();

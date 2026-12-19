@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="trust-portal.css">
 <link rel="stylesheet" href="donor-portal.css">
 <link rel="stylesheet" href="responsive-portals.css">
+<script src="portal-notifications.js" defer></script>
 <script src="donor-portal.js" defer></script>
 </head>
 <body>
@@ -22,6 +23,7 @@
       <a class="btn btn-light portal-home-arrow" href="index.html" aria-label="Back to Website" title="Back to Website"><span aria-hidden="true">←</span></a>
       <button class="btn btn-light" id="donor-signout" type="button" hidden>Logout</button>
       <button class="btn btn-light" id="refresh-donor" type="button" hidden>Refresh</button>
+      <button type="button" class="btn btn-light portal-notification-toggle" aria-label="Notifications" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></svg><span hidden></span></button>
       <button class="btn btn-light portal-tabs-toggle" type="button" aria-label="Dashboard options" aria-controls="donor-navigation" aria-expanded="false"><span aria-hidden="true">☰</span></button>
     </div>
   </div>
