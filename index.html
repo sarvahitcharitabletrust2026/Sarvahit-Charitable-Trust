@@ -2344,10 +2344,10 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
   #sct-review-summary, #sct-page { color: var(--green-dark); font-weight: 700; }
   #reviews .sct-review-controls :is(#sct-prev, #sct-next) {
     display: inline-grid; place-items: center; min-width: 44px; min-height: 44px;
-    padding: 4px 10px; border: 1px solid var(--green-dark); background: #fff;
-    color: var(--green-dark); font-size: 22px; line-height: 1;
+    padding: 4px 10px; border: 0; background: transparent; box-shadow: none;
+    color: var(--green-dark); font-size: 24px; font-weight: 800; line-height: 1;
   }
-  #reviews .sct-review-controls button:disabled { opacity: 1; background: #edf3ee; color: #52665d; border-color: #91aa9d; }
+  #reviews .sct-review-controls :is(#sct-prev, #sct-next):disabled { opacity: 1; background: transparent; color: #52665d; }
   #sct-dots button { width: 20px; height: 24px; background: transparent; }
   #sct-dots button[aria-current=true] { background: transparent; }
   #sct-dots button::after { content: ""; display: block; width: 11px; height: 11px; margin: auto; border: 2px solid var(--green-dark); border-radius: 50%; }
@@ -2511,7 +2511,12 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     border-bottom:4px solid #e5b74f; padding:clamp(12px,3vw,24px);
   }
   .public-event-dialog-header h2 { margin:0; color:inherit; font-size:clamp(1.15rem,4vw,1.85rem); line-height:1.2; overflow-wrap:anywhere; }
-  #public-event-dialog-close { width:44px; min-height:44px; font-size:24px; padding:0; }
+  #public-event-dialog-close {
+    width:44px; min-height:44px; font-size:24px; padding:0;
+    background:transparent; border-color:transparent; box-shadow:none; color:#fff;
+  }
+  #public-event-dialog-close:hover { color:#ffdc72; }
+  #public-event-dialog-close:focus-visible { outline:2px solid #ffdc72; outline-offset:-3px; }
   #public-event-dialog-content {
     min-height:0; min-width:0; padding:clamp(10px,2.7vw,22px);
     overflow:auto; overscroll-behavior:contain; scrollbar-width:none;
@@ -2853,7 +2858,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     <section id="gallery">
       <div class="wrap">
         <div class="section-head">
-          <h2>Photos from Our Community Service Programs</h2>
+          <h2>Community Service Programs</h2>
           <p>Browse photos from our community service programs below.</p>
         </div>
         <div class="partners-toolbar directory-toolbar"><button class="btn btn-primary" id="open-photo-directory" type="button" aria-haspopup="dialog" aria-label="View photo folders" hidden>View</button></div>
@@ -3460,7 +3465,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         whyText: "Sarvahit Charitable Trust was started after seeing families around us struggle for basic needs like food, education, medical help, and timely support. The motivation behind this trust is simple: no person should feel alone during a difficult time. We began this work to connect caring people with real needs in the community and to serve with honesty, respect, and responsibility.",
         workTitle: "Our Charitable Activities",
         workText: "The Trust is committed to providing practical support that reaches those in need directly, respectfully, and in a timely manner.",
-        galleryTitle: "Photos from Our Community Service Programs",
+        galleryTitle: "Community Service Programs",
         reviewsTitle: "Trusted Person Review",
         reviewsText: "Visitors can share their name and review for the trust. Admin can remove unsuitable reviews from the admin page.",
         giveReview: "Give Your Review",
