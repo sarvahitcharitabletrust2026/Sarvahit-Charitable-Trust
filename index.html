@@ -983,20 +983,13 @@
     .impact-strip .stat { position: relative; }
     .impact-strip .stat > svg { display: block; margin-inline: auto; color: var(--green-dark); }
     .impact-stat-label {
-      position: absolute;
-      z-index: 1;
-      inset: 100% 0 auto;
-      padding: 5px 7px;
-      border-radius: 6px;
-      background: var(--green-dark);
-      color: white;
-      font-size: .78rem;
+      display: block;
+      margin-top: 6px;
+      font-size: .85rem;
+      font-weight: 400;
       line-height: 1.3;
-      opacity: 0;
-      pointer-events: none;
+      overflow-wrap: anywhere;
     }
-    .impact-strip .stat:is(:hover, :focus) { z-index: 2; }
-    .impact-strip .stat:is(:hover, :focus) .impact-stat-label { opacity: 1; }
     .notice-ticker { min-width: 0; overflow: hidden; }
     .notice-track {
       display: flex;
@@ -2601,7 +2594,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
   }
   #public-event-dialog .public-event-card-body h3 { color:#0c4b3b; font-size:clamp(1.12rem,3vw,1.45rem); overflow-wrap:anywhere; }
   #public-event-dialog .public-event-category { justify-self:start; padding:3px 9px; border-radius:6px; background:#e1f1e6; color:#0c4b3b; font-weight:700; }
-  #public-event-dialog .public-event-date { color:#325c4d; font-weight:700; }
+  .public-event-card-body .public-event-field-label { color:#325c4d; font:inherit; font-weight:700; }
   #public-event-dialog .public-event-card-body .btn { min-height:44px; }
   @media (max-width:560px) {
     #public-event-dialog[open] { --event-popup-image-height:min(32dvh,280px,max(64px,calc(78dvh - 15rem))); }
@@ -2720,13 +2713,13 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
 
     <div class="impact-strip" aria-label="Trust impact highlights">
       <div class="stats">
-        <div class="stat" tabindex="0" aria-describedby="food-stat-label"><strong id="food-count">0+</strong><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16a8 8 0 0 1-16 0Zm5 8h6M9 9c-2-2 2-3 0-5m5 5c-2-2 2-3 0-5"/></svg><span class="impact-stat-label" role="tooltip" id="food-stat-label">Food packets distributed</span></div>
-        <div class="stat" tabindex="0" aria-describedby="student-stat-label"><strong id="student-count">0+</strong><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6c4 3 8 3 12 0v-6m4-2v7"/></svg><span class="impact-stat-label" role="tooltip" id="student-stat-label">Students supported</span></div>
-        <div class="stat" tabindex="0" aria-describedby="medical-stat-label"><strong id="medical-count">0+</strong><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v5h5v8h-5v5H8v-5H3V8h5V3Z"/></svg><span class="impact-stat-label" role="tooltip" id="medical-stat-label">Medical help cases</span></div>
-        <div class="stat" tabindex="0" aria-describedby="awareness-stat-label"><strong id="awareness-count">0+</strong><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4h5l9 4V6l-9 4H3Zm5 4 2 6h3m7-9 2-1m-2 5 2 1"/></svg><span class="impact-stat-label" role="tooltip" id="awareness-stat-label">Awareness drives</span></div>
-        <div class="stat" tabindex="0" aria-describedby="community-stat-label"><strong id="community-count">0+</strong><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20 4 12a4.5 4.5 0 0 1 8-4 4.5 4.5 0 0 1 8 4l-8 8Z"/></svg><span class="impact-stat-label" role="tooltip" id="community-stat-label">Community welfare</span></div>
-        <div class="stat" tabindex="0" aria-describedby="tree-stat-label"><strong id="tree-count">0+</strong><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V10m0 6C5 16 3 11 3 7c6 0 9 3 9 9Zm0-3c0-6 4-9 9-9 0 6-3 9-9 9Z"/></svg><span class="impact-stat-label" role="tooltip" id="tree-stat-label">Tree plantation</span></div>
-        <div class="stat" tabindex="0" aria-describedby="volunteer-stat-label"><strong id="volunteer-count">0</strong><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2m15-9v6m-3-3h6M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg><span class="impact-stat-label" role="tooltip" id="volunteer-stat-label">Volunteers joined trust</span></div>
+        <div class="stat"><strong id="food-count">0+</strong><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16a8 8 0 0 1-16 0Zm5 8h6M9 9c-2-2 2-3 0-5m5 5c-2-2 2-3 0-5"/></svg><span class="impact-stat-label">Food packets distributed</span></div>
+        <div class="stat"><strong id="student-count">0+</strong><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6c4 3 8 3 12 0v-6m4-2v7"/></svg><span class="impact-stat-label">Students supported</span></div>
+        <div class="stat"><strong id="medical-count">0+</strong><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v5h5v8h-5v5H8v-5H3V8h5V3Z"/></svg><span class="impact-stat-label">Medical help cases</span></div>
+        <div class="stat"><strong id="awareness-count">0+</strong><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4h5l9 4V6l-9 4H3Zm5 4 2 6h3m7-9 2-1m-2 5 2 1"/></svg><span class="impact-stat-label">Awareness drives</span></div>
+        <div class="stat"><strong id="community-count">0+</strong><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20 4 12a4.5 4.5 0 0 1 8-4 4.5 4.5 0 0 1 8 4l-8 8Z"/></svg><span class="impact-stat-label">Community welfare</span></div>
+        <div class="stat"><strong id="tree-count">0+</strong><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V10m0 6C5 16 3 11 3 7c6 0 9 3 9 9Zm0-3c0-6 4-9 9-9 0 6-3 9-9 9Z"/></svg><span class="impact-stat-label">Tree plantation</span></div>
+        <div class="stat"><strong id="volunteer-count">0</strong><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2m15-9v6m-3-3h6M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg><span class="impact-stat-label">Volunteers joined trust</span></div>
       </div>
     </div>
 
@@ -6098,6 +6091,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
 
       const dateFormat = new Intl.DateTimeFormat("en-IN", {dateStyle:"medium", timeZone:"Asia/Kolkata"});
       const eventTime = new Intl.DateTimeFormat("en-IN", {timeStyle:"short", timeZone:"Asia/Kolkata"});
+      const eventDay = new Intl.DateTimeFormat("en-IN", {weekday:"long", timeZone:"Asia/Kolkata"});
       function showEventDetails(event) {
         title.textContent = "Event Details";
         content.replaceChildren(createCard(event, true));
@@ -6122,21 +6116,27 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         const eventTitle = document.createElement("h3");
         eventTitle.textContent = event.title;
         const startsAt = new Date(event.event_date + "T" + event.start_time + "+05:30");
-        for (const line of [event.category, dateFormat.format(startsAt) + " · " + eventTime.format(startsAt) + " IST",
-          [event.venue, event.city].filter(Boolean).join(", ")]) {
+        const dateAndTime = dateFormat.format(startsAt) + " · " + eventTime.format(startsAt);
+        const category = document.createElement("p");
+        category.className = "public-event-category";
+        category.textContent = event.category;
+        body.append(category, eventTitle);
+
+        const fields = [["Date & Time", dateAndTime + " | " + eventDay.format(startsAt)], ["Venue", event.venue], ["City", event.city], ["Description", event.description]];
+        fields.forEach(([label, value]) => {
+          if (!value) return;
           const item = document.createElement("p");
-          item.textContent = line;
+          if (label) {
+            const heading = document.createElement("strong");
+            heading.className = "public-event-field-label";
+            heading.textContent = label + ": ";
+            item.append(heading);
+          }
+          if (label === "Description") item.style.whiteSpace = "pre-wrap";
+          item.append(value);
           body.append(item);
-        }
-        body.children[0].after(eventTitle);
-        body.children[0].className = "public-event-category";
-        body.children[2].className = "public-event-date";
-        if (showDescription) {
-          const description = document.createElement("p");
-          description.textContent = event.description;
-          description.style.whiteSpace = "pre-wrap";
-          body.append(description);
-        } else {
+        });
+        if (!showDescription) {
           const details = document.createElement("button");
           details.type = "button";
           details.className = "btn btn-primary";
