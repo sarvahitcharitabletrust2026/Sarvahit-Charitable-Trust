@@ -15,6 +15,7 @@
   width:38px; height:38px; object-fit:contain; flex:none;
 }
 .admin-header .topbar-actions, .donor-top .topbar-actions, .volunteer-topbar-actions { gap:8px; align-items:center; }
+.admin-header .topbar-actions { margin-inline-start:auto; justify-content:flex-end; }
 .portal-menu-logout { display:none !important; }
 .admin-page button[data-portal-refresh-control]:not(#admin-refresh),
 .admin-page button[data-portal-action="refresh"]:not(#admin-refresh) { display:none !important; }
@@ -92,7 +93,7 @@ table :is(th.portal-action-heading,td.portal-action-cell) { width:105px; text-al
 .admin-header #open-notifications svg { width:18px; height:18px; }
 .admin-header #notification-count {
   position:absolute; inset:0 0 auto auto; min-width:15px; padding:0 3px;
-  border-radius:12px; color:#fff; background:#a72e35; font:700 10px/15px system-ui,sans-serif;
+  border-radius:0; color:#fff; background:transparent; font:700 10px/15px system-ui,sans-serif;
 }
 
 @media screen and (pointer:coarse) and (max-width:860px) {
@@ -112,7 +113,7 @@ body:has(#dashboard:not([hidden])) .volunteer-topbar .portal-notification-toggle
 }
 .portal-notification-toggle span {
   position:absolute; inset:0 0 auto auto; min-width:15px; padding:0 3px;
-  border-radius:12px; color:#fff; background:#a72e35; font:700 10px/15px system-ui,sans-serif;
+  border-radius:0; color:#fff; background:transparent; font:700 10px/15px system-ui,sans-serif;
 }
 .portal-notifications { width:min(460px,calc(100% - 24px)); max-height:82dvh; padding:0; border:1px solid #aec9b8; border-radius:12px; }
 .portal-notifications::backdrop { background:#102e2480; }
@@ -527,7 +528,7 @@ body :is(.btn, form button[type="submit"]):not(.portal-notification-toggle,.port
     text-align:start; overflow-wrap:anywhere;
   }
   #donor-content .donor-record-table td + td { border-top:1px solid #dbe8df; }
-  #donor-content .donor-record-table td::before { content:attr(data-column); color:#0c4b3b; font-weight:700; }
+  #donor-content .donor-record-table td::before { content:attr(data-column) " :"; color:#0c4b3b; font-weight:700; }
   #donor-content .donor-record-table td .btn { min-width:0; white-space:normal; }
 }
 
@@ -580,15 +581,28 @@ body :is(.btn, form button[type="submit"]):not(.portal-notification-toggle,.port
   }
   #dashboard #tabs button:not([aria-pressed="true"]):nth-child(even),
   #donor-navigation button:not([aria-pressed="true"]):nth-child(even) { background:#e6f2e9; }
-  .volunteer-summary { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin-block-end:10px; }
-  .volunteer-summary div { padding:7px 9px; min-width:0; background:#f7fbf7; }
-  .volunteer-summary div:nth-child(even) { background:#e6f2e9; }
-  .volunteer-summary div:last-child { grid-column:1/-1; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:8px; }
-  .volunteer-summary div:last-child dt { grid-column:2; text-align:center; }
-  .volunteer-summary div:last-child dd { grid-column:3; justify-self:end; }
-  .volunteer-summary dt { font-size:.84rem; }
-  .volunteer-summary dd { margin:0; font-size:1.05rem; }
-  #donor-dashboard .donor-stats div:nth-child(even),
+  .volunteer-summary {
+    grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px;
+    margin-block-end:10px;
+  }
+  .volunteer-summary > div { grid-column:span 2; }
+  .volunteer-summary > div:nth-child(3) { grid-area:2 / 2 / auto / span 2; }
+  .volunteer-summary > div:nth-child(4) { grid-area:2 / 4 / auto / span 2; }
+  .volunteer-summary > div:nth-child(5) { grid-area:1 / 5 / auto / span 2; }
+  #donor-dashboard .donor-stats { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .volunteer-summary > div,
+  #donor-dashboard .donor-stats > div {
+    min-width:0; padding:5px 7px; background:#f7fbf7; text-align:left;
+  }
+  .volunteer-summary > div:nth-child(even),
+  #donor-dashboard .donor-stats > div:nth-child(even) { background:#e6f2e9; }
+  .volunteer-summary dt,
+  #donor-dashboard .donor-stats dt { font-size:.72rem; line-height:1.25; }
+  .volunteer-summary dd,
+  #donor-dashboard .donor-stats dd {
+    margin:3px 0 0; font-size:.85rem; line-height:1.25; overflow-wrap:anywhere;
+  }
+
   #donor-content .donor-record-table tbody tr:nth-child(even) { background:#e6f2e9; }
   #donor-content .donor-record-table tbody tr:nth-child(odd) { background:#f7fbf7; }
   #donor-content .donor-record-table tbody tr + tr { border-top:2px solid #8ab49e; }
@@ -692,6 +706,21 @@ body :is(.btn, form button[type="submit"]):not(.portal-notification-toggle,.port
 }
 
 @media screen and (pointer: coarse) and (max-width: 700px) {
+  .admin-page #dashboard.is-visible .admin-dashboard-title-row h1 {
+    font-size:clamp(.875rem,2.8vw,1.26rem);
+  }
+  .admin-page #dashboard.is-visible .expense-report-heading:has(.dashboard-section-toggle) {
+    display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start; gap:8px;
+  }
+  .admin-page #dashboard.is-visible .expense-report-heading:has(.dashboard-section-toggle) h2 {
+    min-width:0; font-size:18.2px; line-height:1.2; overflow-wrap:break-word;
+  }
+  .admin-page #dashboard.is-visible .expense-report-heading .dashboard-panel-actions:has(.dashboard-section-toggle) {
+    width:auto; align-self:start; justify-self:end; margin:0;
+  }
+}
+
+@media screen and (pointer: coarse) and (max-width: 700px) {
   body:has(.admin-header) :is(#dashboard,.dashboard-panel-content) .form-grid { grid-template-columns:minmax(0,1fr); }
   body:has(.admin-header) #dashboard > section.panel { padding-inline:clamp(8px,2.5vw,16px); }
   body:has(.admin-header) .dashboard-panel-content :is(.stats,.summary-grid) {
@@ -737,7 +766,7 @@ body :is(.btn, form button[type="submit"]):not(.portal-notification-toggle,.port
     display:grid; grid-template-columns:minmax(0,37%) minmax(0,1fr); align-items:center; gap:7px;
   }
   #volunteer-dashboard-content :is(.volunteer-records-table,.support-request-table) td[data-column]::before {
-    content:attr(data-column); color:#0c4b3b; font-size:.8rem; font-weight:700;
+    content:attr(data-column) " :"; color:#0c4b3b; font-size:.8rem; font-weight:700;
   }
   #volunteer-dashboard-content :is(.volunteer-records-table,.support-request-table) td button { min-width:0; max-width:100%; }
 }
@@ -810,7 +839,7 @@ body :is(.btn, form button[type="submit"]):not(.portal-notification-toggle,.port
     font-size:inherit; line-height:1.4;
   }
   #volunteer-dashboard-content :is(.volunteer-records-table,.support-request-table) td[data-column]::before {
-    font-size:inherit;
+    content:attr(data-column) " :"; font-size:inherit;
   }
   #volunteer-dashboard-content .volunteer-record-preview {
     height:auto; min-height:22px; color:inherit; font:inherit; text-decoration:none;

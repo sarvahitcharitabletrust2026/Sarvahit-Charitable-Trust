@@ -208,6 +208,7 @@
   #volunteer-qr-camera-status:empty { display:none; }
 </style>
 <link rel="stylesheet" href="responsive-portals.css">
+<link rel="stylesheet" href="portal-login.css">
 <script defer src="volunteer-id-card.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script defer src="portal-notifications.js"></script>
@@ -215,6 +216,16 @@
 <script src="portal-refresh-icons.js" defer></script><script src="portal-table-actions.js" defer></script>
 </head>
 <body>
+<header class="shared-login-header">
+  <div class="shared-login-brand">
+    <img src="assets/SarvahitCharitableTrust_Logo.png" alt="">
+    <strong>Sarvahit Charitable Trust</strong>
+  </div>
+  <nav aria-label="Login page controls">
+    <a href="index.html" aria-label="Back to Website" title="Back to Website"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg></a>
+    <button type="button" onclick="location.reload()" aria-label="Refresh" title="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5m5 0a8 8 0 1 0-2 5"/></svg></button>
+  </nav>
+</header>
 <header class="volunteer-topbar">
   <strong class="volunteer-brand"><img src="assets/SarvahitCharitableTrust_Logo.png" alt="">Sarvahit Charitable Trust Volunteer Portal</strong>
   <div class="volunteer-topbar-actions">
@@ -227,7 +238,7 @@
 </header>
 <main>
 <p id="status" role="status"></p>
-<form class="auth login-card panel" id="login">
+<form class="shared-login auth login-card panel" id="login">
   <h1>Volunteer Login</h1>
   <label>Email ID <input name="email" type="email" required autocomplete="username"></label>
   <label>Password <input name="password" type="password" required autocomplete="current-password"></label>

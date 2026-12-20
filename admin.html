@@ -832,6 +832,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
 #donor-account-table thead th{position:sticky;top:0;z-index:1}
 </style>
 <link rel="stylesheet" href="responsive-portals.css">
+<link rel="stylesheet" href="portal-login.css">
 <style>
 .admin-header .topbar-actions { gap: clamp(6px, 1vw, 10px); flex-wrap: wrap; }
 .admin-header .topbar-actions > .btn {
@@ -849,6 +850,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
   .admin-header:has(+ main #dashboard.is-visible) .topbar { padding: 8px 0; }
   .admin-header:has(+ main #dashboard.is-visible) .topbar-inner,
   main:has(#dashboard.is-visible) > .wrap { width: min(94%, 1480px); }
+  .admin-header:has(+ main #dashboard.is-visible) .topbar-inner { padding-inline-end:0; }
   .admin-header:has(+ main #dashboard.is-visible) .portal-identity { padding-block: 7px; }
   main:has(#dashboard.is-visible) { padding: 26px 0 70px; }
   #dashboard .admin-dashboard-title-row { min-height: 62px; margin: 0 0 12px; }
@@ -859,7 +861,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
   #dashboard #notification-count { background:#f6e2cf; color:#824913; }
   #dashboard #open-notifications[data-has-pending] #notification-count { background:#ffcc62; color:#422400; }
   #homepage-content-panel > .expense-report-heading { min-height: 86px; margin-bottom: 16px; }
-  #homepage-content-panel > .expense-report-heading h2 { font-size: clamp(23px, 2.2vw, 31px); }
+  #dashboard .expense-report-heading:has(.dashboard-section-toggle) > h2 { font-size: clamp(23px, 2.2vw, 31px); }
   #impact-dashboard-summary { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:14px; }
   #impact-dashboard-summary .stat { min-width:0; min-height:110px; padding:18px; border-radius:12px; }
   #impact-dashboard-summary .stat small { display:block; overflow-wrap:anywhere; }
@@ -1032,7 +1034,17 @@ body .admin-status-cell[data-status-tone]{color:var(--status-ink)!important;font
 <script src="portal-refresh-icons.js" defer></script><script src="portal-table-actions.js" defer></script>
 </head>
 <body class="admin-page">
-  <header class="admin-header">
+  <header class="shared-login-header">
+  <div class="shared-login-brand">
+    <img src="assets/SarvahitCharitableTrust_Logo.png" alt="">
+    <strong>Sarvahit Charitable Trust</strong>
+  </div>
+  <nav aria-label="Login page controls">
+    <a href="index.html" aria-label="Back to Website" title="Back to Website"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg></a>
+    <button type="button" onclick="location.reload()" aria-label="Refresh" title="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5m5 0a8 8 0 1 0-2 5"/></svg></button>
+  </nav>
+</header>
+<header class="admin-header">
   <div class="topbar">
     <div class="topbar-inner">
       <strong class="admin-brand">
@@ -1047,8 +1059,8 @@ body .admin-status-cell[data-status-tone]{color:var(--status-ink)!important;font
 
   <main>
     <div class="wrap">
-      <section class="login-card panel" id="login-panel">
-        <h1>Trust Portal Login</h1>
+      <section class="shared-login login-card panel" id="login-panel">
+        <h1>Admin Login</h1>
         <form id="login-form">
           <div class="form-grid">
             <label class="full login-email">

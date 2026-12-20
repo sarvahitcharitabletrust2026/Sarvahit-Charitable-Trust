@@ -1,0 +1,178 @@
+/* Shared signed-out layout for the Admin, Volunteer and Donor portals. */
+.shared-login-header { display: none; }
+
+body:has(.shared-login:not([hidden])):not(:has(#dashboard.is-visible)) {
+  min-height: 100dvh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: #f8f7f4;
+  font-family: "Hind", system-ui, sans-serif;
+}
+
+body:has(.shared-login:not([hidden])):not(:has(#dashboard.is-visible))
+  > :is(.admin-header, .donor-top, .volunteer-topbar) { display: none; }
+
+body:has(.shared-login:not([hidden])):not(:has(#dashboard.is-visible)) > .shared-login-header {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  min-height: 4rem;
+  padding: .5rem clamp(.625rem, 2vw, 1.5rem);
+  background: #0c4b3b;
+  color: #fff;
+}
+
+.shared-login-header .shared-login-brand,
+.shared-login-header nav {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-width: 0;
+}
+
+.shared-login-header .shared-login-brand {
+  font: 700 clamp(.875rem, 2.5vw, 1.125rem)/1.2 "Hind", system-ui, sans-serif;
+}
+.shared-login-header .shared-login-brand strong { overflow-wrap: anywhere; }
+.shared-login-header .shared-login-brand img {
+  width: clamp(1.75rem, 8vw, 2.375rem);
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: .375rem;
+  background: white;
+  flex: none;
+}
+.shared-login-header nav { flex: none; width: auto; margin: 0; padding: 0; border: 0; background: transparent; }
+.shared-login-header nav :is(a, button) {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: clamp(2rem, 9vw, 2.75rem);
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: .375rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.shared-login-header nav svg {
+  width: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+body:has(.shared-login:not([hidden])):not(:has(#dashboard.is-visible)) > main {
+  box-sizing: border-box;
+  display: grid;
+  align-content: center;
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: clamp(1rem, 4vw, 2rem) clamp(.625rem, 3vw, 1.5rem);
+}
+body:has(#login-panel.shared-login):not(:has(#dashboard.is-visible)) > main > .wrap {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+body:has(.shared-login:not([hidden])) > main > #status:empty { display: none; }
+
+:is(#login-panel, #login.auth, #donor-login).shared-login:not([hidden]) {
+  box-sizing: border-box;
+  width: min(100%, 28rem);
+  max-width: none;
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 1.5rem);
+  border: 1px solid #dddeda;
+  border-radius: .5rem;
+  background: white;
+  box-shadow: 0 .75rem 2rem #173e3420;
+  color: #17211e;
+  font: 400 1rem/1.4 "Hind", system-ui, sans-serif;
+}
+.shared-login #login-form { margin: 0; }
+.shared-login #login-form .form-grid { display: contents; }
+:is(#login-panel, #login.auth, #donor-login).shared-login h1 {
+  margin: 0 0 .75rem;
+  color: #0c4b3b;
+  font: 700 clamp(1.4rem, 4.5vw, 1.75rem)/1.25 system-ui, sans-serif;
+  white-space: normal;
+}
+:is(#login-panel, #login.auth, #donor-login).shared-login label {
+  display: block;
+  margin: .75rem 0 .25rem;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+}
+#login-panel.shared-login #login-form .password-row label { margin-bottom: .25rem; }
+:is(#login-panel, #login.auth, #donor-login).shared-login label:has(input) { margin-bottom: 0; }
+:is(#login-panel, #login.auth, #donor-login).shared-login label > input { margin-top: .25rem; }
+:is(#login-panel, #login.auth, #donor-login).shared-login input {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: 2.875rem;
+  margin-bottom: 0;
+  padding: .5rem .75rem;
+  border: 1px solid #dddeda;
+  border-radius: .5rem;
+  background: white;
+  color: inherit;
+  font: inherit;
+}
+:is(#login-panel, #login.auth, #donor-login).shared-login
+  :is(.password-field, .volunteer-password-field, .donor-password) { margin: 0; position: relative; }
+:is(#login-panel, #login.auth, #donor-login).shared-login
+  :is(.password-field, .volunteer-password-field, .donor-password) input { padding-inline-end: 3rem; }
+:is(#login-panel, #login.auth, #donor-login).shared-login
+  :is(.password-field, .volunteer-password-field, .donor-password) button {
+  position: absolute;
+  inset: 50% .125rem auto auto;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #0c4b3b;
+}
+:is(#login-panel, #login.auth, #donor-login).shared-login p:empty { display: none; }
+#donor-login.shared-login .donor-links { display: block; margin: 0; }
+.shared-login p:has(> #open-recovery) { margin: 0; }
+:is(#login-panel, #login.auth, #donor-login).shared-login button[type="submit"] {
+  width: auto;
+  min-height: 2.75rem !important;
+  margin: .75rem 0 0;
+  padding: .35rem .875rem !important;
+  border: 0;
+  border-radius: .5rem;
+  background: #11654f;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+}
+:is(#login-panel, #login.auth, #donor-login).shared-login :is(.recovery-link, .donor-links button) {
+  display: block;
+  min-height: 2.75rem;
+  margin: .375rem 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #0c4b3b;
+  font: inherit;
+  text-decoration: underline;
+}
+.shared-login-header :focus-visible,
+.shared-login :focus-visible { outline: 2px solid #22866b; outline-offset: 2px; }

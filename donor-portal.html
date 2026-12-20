@@ -9,11 +9,22 @@
 <link rel="stylesheet" href="trust-portal.css">
 <link rel="stylesheet" href="donor-portal.css">
 <link rel="stylesheet" href="responsive-portals.css">
+<link rel="stylesheet" href="portal-login.css">
 <script src="portal-notifications.js" defer></script>
 <script src="donor-portal.js" defer></script>
 <script src="portal-refresh-icons.js" defer></script><script src="portal-table-actions.js" defer></script>
 </head>
 <body>
+<header class="shared-login-header">
+  <div class="shared-login-brand">
+    <img src="assets/SarvahitCharitableTrust_Logo.png" alt="">
+    <strong>Sarvahit Charitable Trust</strong>
+  </div>
+  <nav aria-label="Login page controls">
+    <a href="index.html" aria-label="Back to Website" title="Back to Website"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg></a>
+    <button type="button" onclick="location.reload()" aria-label="Refresh" title="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5m5 0a8 8 0 1 0-2 5"/></svg></button>
+  </nav>
+</header>
 <header class="donor-top topbar">
   <div class="topbar-inner">
     <strong class="admin-brand donor-brand">
@@ -30,7 +41,7 @@
   </div>
 </header>
 <main class="donor-main">
-  <form class="panel login-card donor-auth" id="donor-login">
+  <form class="shared-login panel login-card donor-auth" id="donor-login">
     <h1>Donor Login</h1>
     <label>Email ID / Donor ID<input name="identifier" required autocomplete="username" maxlength="254"></label>
     <label for="donor-password">Password</label>

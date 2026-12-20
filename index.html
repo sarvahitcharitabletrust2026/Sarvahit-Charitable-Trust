@@ -980,6 +980,45 @@
       font-weight: 700;
     }
 
+    .impact-strip .stat { position: relative; }
+    .impact-strip .stat > svg { display: block; margin-inline: auto; color: var(--green-dark); }
+    .impact-stat-label {
+      position: absolute;
+      z-index: 1;
+      inset: 100% 0 auto;
+      padding: 5px 7px;
+      border-radius: 6px;
+      background: var(--green-dark);
+      color: white;
+      font-size: .78rem;
+      line-height: 1.3;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .impact-strip .stat:is(:hover, :focus) { z-index: 2; }
+    .impact-strip .stat:is(:hover, :focus) .impact-stat-label { opacity: 1; }
+    .notice-ticker { min-width: 0; overflow: hidden; }
+    .notice-track {
+      display: flex;
+      width: max-content;
+      animation: scroll-notice var(--notice-duration, 12s) linear infinite;
+    }
+    .notice-box:is(:hover, :focus-within) .notice-track { animation-play-state: paused; }
+    .notice-box .notice-track > p {
+      flex: none;
+      width: max-content;
+      max-width: none;
+      white-space: nowrap;
+    }
+    @keyframes scroll-notice {
+      from { transform: translateX(var(--notice-start, 0px)); }
+      to { transform: translateX(-100%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .notice-track { display: block; width: auto; min-width: 0; animation: none; }
+      .notice-box .notice-track > p { width: auto; padding: 0; white-space: normal; }
+    }
+
     .review-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -2375,10 +2414,26 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     border-top: 1px solid var(--line);
     background: #f0f6f2;
   }
-  .volunteer-form-actions { display: flex; justify-content: flex-end; gap: 10px; }
-  .volunteer-form-actions .btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
-  @media (max-width: 500px) {
-    .volunteer-form-actions .btn { flex: 1; padding-inline: 8px; text-align: center; }
+  #volunteer-window .volunteer-form-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: end;
+    width: min(100%, 19rem);
+    margin-inline-start: auto;
+    gap: 10px;
+  }
+  #volunteer-window .volunteer-form-actions > .btn {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 44px;
+    margin: 0;
+    padding: 8px;
+    font: 700 .95rem/1.2 "Hind", system-ui, sans-serif;
+    text-align: center;
+    white-space: normal;
   }
 </style>
 <style>
@@ -2618,8 +2673,9 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         <a class="btn btn-primary nav-donate" href="#donor-window" data-open-modal="donor-window">Donate Now</a>
       </div>
       <div class="dropdown-menu" id="get-involved-menu" hidden>
-            <a href="donor-portal.html" class="involved-option">Donor Login</a>
             <a href="#donor-window" class="involved-option" data-open-modal="donor-window">Donation</a>
+            <a href="donor-portal.html" class="involved-option" target="_blank" rel="noopener">Donor Login</a>
+            <a href="volunteer-portal.html" class="involved-option" target="_blank" rel="noopener">Volunteer Login</a>
             <a href="#volunteer-window" class="involved-option" data-open-modal="volunteer-window">Become a Volunteer</a>
             <a href="#collaboration-application" class="involved-option" data-partner-application="collaboration">Become a Collaboration Partner</a>
             <a href="#supporter-application" class="involved-option" data-partner-application="supporter">Become a Supporter</a>
@@ -2664,20 +2720,24 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
 
     <div class="impact-strip" aria-label="Trust impact highlights">
       <div class="stats">
-        <div class="stat"><strong id="food-count">0+</strong>Food packets distributed</div>
-        <div class="stat"><strong id="student-count">0+</strong>Students supported</div>
-        <div class="stat"><strong id="medical-count">0+</strong>Medical help cases</div>
-        <div class="stat"><strong id="awareness-count">0+</strong>Awareness drives</div>
-        <div class="stat"><strong id="community-count">0+</strong>Community welfare</div>
-        <div class="stat"><strong id="tree-count">0+</strong>Tree plantation</div>
-        <div class="stat"><strong id="volunteer-count">0</strong>Volunteers joined trust</div>
+        <div class="stat" tabindex="0" aria-describedby="food-stat-label"><strong id="food-count">0+</strong><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16a8 8 0 0 1-16 0Zm5 8h6M9 9c-2-2 2-3 0-5m5 5c-2-2 2-3 0-5"/></svg><span class="impact-stat-label" role="tooltip" id="food-stat-label">Food packets distributed</span></div>
+        <div class="stat" tabindex="0" aria-describedby="student-stat-label"><strong id="student-count">0+</strong><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6c4 3 8 3 12 0v-6m4-2v7"/></svg><span class="impact-stat-label" role="tooltip" id="student-stat-label">Students supported</span></div>
+        <div class="stat" tabindex="0" aria-describedby="medical-stat-label"><strong id="medical-count">0+</strong><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v5h5v8h-5v5H8v-5H3V8h5V3Z"/></svg><span class="impact-stat-label" role="tooltip" id="medical-stat-label">Medical help cases</span></div>
+        <div class="stat" tabindex="0" aria-describedby="awareness-stat-label"><strong id="awareness-count">0+</strong><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4h5l9 4V6l-9 4H3Zm5 4 2 6h3m7-9 2-1m-2 5 2 1"/></svg><span class="impact-stat-label" role="tooltip" id="awareness-stat-label">Awareness drives</span></div>
+        <div class="stat" tabindex="0" aria-describedby="community-stat-label"><strong id="community-count">0+</strong><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20 4 12a4.5 4.5 0 0 1 8-4 4.5 4.5 0 0 1 8 4l-8 8Z"/></svg><span class="impact-stat-label" role="tooltip" id="community-stat-label">Community welfare</span></div>
+        <div class="stat" tabindex="0" aria-describedby="tree-stat-label"><strong id="tree-count">0+</strong><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V10m0 6C5 16 3 11 3 7c6 0 9 3 9 9Zm0-3c0-6 4-9 9-9 0 6-3 9-9 9Z"/></svg><span class="impact-stat-label" role="tooltip" id="tree-stat-label">Tree plantation</span></div>
+        <div class="stat" tabindex="0" aria-describedby="volunteer-stat-label"><strong id="volunteer-count">0</strong><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2m15-9v6m-3-3h6M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg><span class="impact-stat-label" role="tooltip" id="volunteer-stat-label">Volunteers joined trust</span></div>
       </div>
     </div>
 
     <section class="notice-band" aria-label="Trust notice">
       <div class="notice-box">
         <span class="notice-label" id="notice-title">Notice</span>
-        <p class="notice-text" id="notice-text">New food distribution and education support activities will be announced here.</p>
+        <div class="notice-ticker" tabindex="0">
+          <div class="notice-track">
+            <p class="notice-text" id="notice-text">New food distribution and education support activities will be announced here.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -3304,7 +3364,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
           </div>
           <div class="volunteer-form-footer">
             <div class="volunteer-form-actions">
-              <a class="btn btn-primary" href="volunteer-portal.html">Volunteer Login</a>
+              <a class="btn btn-primary" href="volunteer-portal.html" target="_blank" rel="noopener">Volunteer Login</a>
               <button class="btn btn-primary" type="submit">Save Volunteer</button>
             </div>
             <div class="save-message" id="save-message">Volunteer details saved successfully. The details are not shown publicly.</div>
@@ -3389,6 +3449,23 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbyjP8NeYUNaz6ojX7kfVVyuwSIbgSN6RyXsxJkmFxxutN8SR4N9xGzCxQJ9mBuuy8FA/exec";
     const GOOGLE_DRIVE_TEAM_API_URL = GOOGLE_DRIVE_UPLOAD_URL;
     const volunteerCount = document.getElementById("volunteer-count");
+    const noticeMessage = document.getElementById("notice-text");
+    const noticeTrack = noticeMessage.parentElement;
+    const noticeViewport = noticeTrack.parentElement;
+    const reducedNoticeMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function updateNoticeTicker() {
+      const viewportWidth = noticeViewport.clientWidth;
+      const messageWidth = noticeMessage.getBoundingClientRect().width;
+      noticeTrack.style.setProperty("--notice-start", viewportWidth + "px");
+      noticeTrack.style.setProperty("--notice-duration", (viewportWidth + messageWidth) / 65 + "s");
+    }
+
+    const noticeObserver = new ResizeObserver(updateNoticeTicker);
+    noticeObserver.observe(noticeViewport);
+    noticeObserver.observe(noticeMessage);
+    reducedNoticeMotion.addEventListener("change", updateNoticeTicker);
+
     const impactStrip = document.querySelector(".impact-strip");
     if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const animated = new WeakSet();
@@ -5224,9 +5301,8 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
 
     function setStatLabel(id, value) {
       const count = document.getElementById(id);
-      if (count?.parentNode?.lastChild) {
-        count.parentNode.lastChild.nodeValue = value;
-      }
+      const label = count?.parentElement.querySelector(".impact-stat-label");
+      if (label && value) label.textContent = value;
     }
 
     function setLabelText(selector, value) {
