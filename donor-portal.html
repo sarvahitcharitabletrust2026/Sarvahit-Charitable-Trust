@@ -29,7 +29,7 @@
   <div class="topbar-inner">
     <strong class="admin-brand donor-brand">
       <img class="admin-logo" src="assets/SarvahitCharitableTrust_Logo.png" alt="">
-      <span>Sarvahit Charitable Trust Donor Portal</span>
+      <span class="portal-full-brand">Sarvahit Charitable Trust Donor Portal</span><span class="portal-short-brand">Donor Portal</span>
     </strong>
     <div class="topbar-actions">
       <a class="btn btn-light portal-home-arrow" href="index.html" aria-label="Back to Website" title="Back to Website"><span aria-hidden="true">←</span></a>
@@ -47,8 +47,10 @@
     <label for="donor-password">Password</label>
     <div class="donor-password"><input id="donor-password" name="password" required type="password" autocomplete="current-password"><button type="button" data-password="donor-password" aria-label="Show password" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/><path class="eye-slash" d="m3 3 18 18"/></svg></button></div>
     <p class="donor-message" role="status"></p>
-    <button class="btn btn-primary" type="submit">Login</button>
-    <div class="donor-links"><button type="button" data-auth="reset">Forgot Password?</button></div>
+    <div class="shared-login-actions">
+      <button class="recovery-link" type="button" data-auth="reset">Forgot Password?</button>
+      <button class="btn btn-primary" type="submit">Login</button>
+    </div>
   </form>
   <dialog id="donor-recovery-dialog" aria-labelledby="donor-recovery-title">
   <form class="donor-auth" id="donor-recovery">

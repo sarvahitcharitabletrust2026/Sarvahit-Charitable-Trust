@@ -176,3 +176,12 @@ body:has(.shared-login:not([hidden])) > main > #status:empty { display: none; }
 }
 .shared-login-header :focus-visible,
 .shared-login :focus-visible { outline: 2px solid #22866b; outline-offset: 2px; }
+
+.shared-login .shared-login-actions {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap;
+  gap:.5rem 1rem; margin-top:.75rem;
+}
+:is(#login-panel,#login.auth,#donor-login).shared-login .shared-login-actions > button { margin:0; }
+:is(#login-panel,#login.auth,#donor-login).shared-login .shared-login-actions > button[type=submit] {
+  margin-inline-start:auto;
+}

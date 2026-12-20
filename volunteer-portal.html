@@ -227,7 +227,7 @@
   </nav>
 </header>
 <header class="volunteer-topbar">
-  <strong class="volunteer-brand"><img src="assets/SarvahitCharitableTrust_Logo.png" alt="">Sarvahit Charitable Trust Volunteer Portal</strong>
+  <strong class="volunteer-brand"><img src="assets/SarvahitCharitableTrust_Logo.png" alt=""><span class="portal-full-brand">Sarvahit Charitable Trust Volunteer Portal</span><span class="portal-short-brand">Volunteer Portal</span></strong>
   <div class="volunteer-topbar-actions">
     <a class="btn btn-light portal-home-arrow" href="index.html" aria-label="Back to Website" title="Back to Website"><span aria-hidden="true">←</span></a>
     <button class="btn btn-light" id="refresh-volunteer" type="button">Refresh</button>
@@ -244,8 +244,10 @@
   <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
   <p class="volunteer-login-progress" role="status" data-login-progress></p>
   <p class="auth-error" role="alert" data-auth-error></p>
-  <button type="submit">Login</button>
-  <button type="button" class="recovery-link" id="open-volunteer-recovery">Forgot Password?</button>
+  <div class="shared-login-actions">
+    <button type="button" class="recovery-link" id="open-volunteer-recovery">Forgot Password?</button>
+    <button class="btn btn-primary" type="submit">Login</button>
+  </div>
 </form>
 <form class="auth" id="setup" hidden>
   <button type="button" class="auth-close" data-back-to-login aria-label="Close password setup">&times;</button>
@@ -266,8 +268,7 @@
 </form>
 <div id="dashboard" hidden>
   <div class="volunteer-dashboard-heading">
-    <h1>Volunteer Dashboard</h1>
-    <p id="welcome"></p>
+    <h1 id="welcome"></h1>
   </div>
   <dl class="volunteer-summary" aria-label="Volunteer activity summary">
     <div><dt>Upcoming Events</dt><dd id="summary-events">0</dd></div>
@@ -283,7 +284,6 @@
     <h2>My Profile</h2>
     <div class="volunteer-profile-card">
       <dl id="profile-details"></dl>
-      <img class="photo" data-volunteer-photo alt="Volunteer profile photo" hidden>
     </div>
   </section>
   <section id="digital-id" tabindex="-1" hidden>

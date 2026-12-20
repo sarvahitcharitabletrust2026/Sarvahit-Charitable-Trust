@@ -828,10 +828,6 @@ async function loadDashboard({refresh = false} = {}) {
       if (accessToken !== token) return;
       if (!["image/jpeg", "image/png"].includes(file.mimeType) || !file.base64) throw new Error("Invalid profile photo.");
       photo = "data:" + file.mimeType + ";base64," + file.base64;
-      document.querySelectorAll("[data-volunteer-photo]").forEach((image) => {
-        image.src = photo;
-        image.hidden = false;
-      });
     } catch (error) {
       if (accessToken !== token) return;
       status("Profile photo could not be loaded: " + error.message);
