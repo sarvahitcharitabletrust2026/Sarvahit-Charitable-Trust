@@ -82,8 +82,8 @@ body:has(.donor-auth:not([hidden])){background:var(--paper)}
   #donor-login{margin-top:16px}
 }
 
-body:has(#donor-dashboard:not([hidden])){background:var(--paper)}
-.donor-main:has(#donor-dashboard:not([hidden])){width:min(1050px,100%);margin:16px auto;padding:0 16px 36px}
+body:has(#donor-dashboard:not([hidden])){--donor-dashboard-width:1050px;background:var(--paper)}
+.donor-main:has(#donor-dashboard:not([hidden])){box-sizing:border-box;width:min(var(--donor-dashboard-width),100%);margin:16px auto;padding:0 var(--donor-dashboard-gutter,16px) 36px}
 .donor-welcome{padding:14px 16px}
 .donor-welcome h1{font-family:"Poppins",system-ui,sans-serif;font-size:clamp(16px,4vw,20px)}
 .donor-stats{gap:12px;margin:14px 0 18px}

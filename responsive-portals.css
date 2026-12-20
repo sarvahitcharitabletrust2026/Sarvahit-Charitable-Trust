@@ -512,7 +512,7 @@ body :is(.btn, form button[type="submit"]):not(.portal-notification-toggle,.port
   #volunteer-dashboard-content #profile-details { flex:auto; }
   #volunteer-dashboard-content .volunteer-profile-card .photo { align-self:center; }
   #volunteer-dashboard-content .volunteer-qr-entry { grid-template-columns:minmax(0,1fr); }
-  .donor-main:has(#donor-dashboard:not([hidden])) { padding-inline:10px; }
+  body:has(#donor-dashboard:not([hidden])) { --donor-dashboard-gutter:10px; }
   #donor-dashboard .donor-stats { gap:6px; }
   #donor-dashboard .donor-stats div { min-width:0; padding:7px 5px; }
   #donor-dashboard .donor-stats :is(dt,dd) { font-size:clamp(.73rem,2.6vw,.95rem); }
@@ -528,7 +528,7 @@ body :is(.btn, form button[type="submit"]):not(.portal-notification-toggle,.port
     text-align:start; overflow-wrap:anywhere;
   }
   #donor-content .donor-record-table td + td { border-top:1px solid #dbe8df; }
-  #donor-content .donor-record-table td::before { content:attr(data-column) " :"; color:#0c4b3b; font-weight:700; }
+  #donor-content .donor-record-table td::before { content:attr(data-column); color:#0c4b3b; font-weight:700; }
   #donor-content .donor-record-table td .btn { min-width:0; white-space:normal; }
 }
 
@@ -766,7 +766,7 @@ body :is(.btn, form button[type="submit"]):not(.portal-notification-toggle,.port
     display:grid; grid-template-columns:minmax(0,37%) minmax(0,1fr); align-items:center; gap:7px;
   }
   #volunteer-dashboard-content :is(.volunteer-records-table,.support-request-table) td[data-column]::before {
-    content:attr(data-column) " :"; color:#0c4b3b; font-size:.8rem; font-weight:700;
+    content:attr(data-column); color:#0c4b3b; font-size:.8rem; font-weight:700;
   }
   #volunteer-dashboard-content :is(.volunteer-records-table,.support-request-table) td button { min-width:0; max-width:100%; }
 }
@@ -839,10 +839,39 @@ body :is(.btn, form button[type="submit"]):not(.portal-notification-toggle,.port
     font-size:inherit; line-height:1.4;
   }
   #volunteer-dashboard-content :is(.volunteer-records-table,.support-request-table) td[data-column]::before {
-    content:attr(data-column) " :"; font-size:inherit;
+    content:attr(data-column); font-size:inherit;
   }
   #volunteer-dashboard-content .volunteer-record-preview {
     height:auto; min-height:22px; color:inherit; font:inherit; text-decoration:none;
   }
   #volunteer-dashboard-content .volunteer-record-preview:is(:hover,:focus-visible) { text-decoration:underline; }
+}
+
+/* Align the signed-in header with the dashboard content at every zoom level. */
+body:has(#donor-dashboard:not([hidden])) .donor-top .topbar-inner {
+  box-sizing: border-box;
+  width: min(100%, var(--donor-dashboard-width));
+  padding-inline: var(--donor-dashboard-gutter, 16px);
+}
+
+@media screen and (pointer: coarse) and (max-width: 700px) {
+  #donor-content .donor-record-table td[data-column],
+  #volunteer-dashboard-content :is(.volunteer-records-table,.support-request-table) td[data-column] {
+    grid-template-columns: minmax(0, 34%) max-content minmax(0, 1fr);
+    column-gap: 5px;
+    text-align: start;
+  }
+  #donor-content .donor-record-table td[data-column]::before,
+  #volunteer-dashboard-content :is(.volunteer-records-table,.support-request-table) td[data-column]::before {
+    order: -2;
+    text-align: start;
+  }
+  #donor-content .donor-record-table td[data-column]::after,
+  #volunteer-dashboard-content :is(.volunteer-records-table,.support-request-table) td[data-column]::after {
+    content: ":";
+    order: -1;
+    color: #0c4b3b;
+    font-weight: 700;
+  }
+  #volunteer-dashboard-content #service .volunteer-records-table td:last-child { text-align: start; }
 }
