@@ -17,7 +17,7 @@ function createPortalNotifications(portal) {
 
   function updateBadge(items) {
     const unread = items.filter(item => !read.has(item.id)).length;
-    badge.hidden = !unread;
+    badge.hidden = portal !== "donor" && !unread;
     badge.textContent = unread > 99 ? "99+" : unread;
     bell.setAttribute("aria-label", "Notifications, " + unread + " unread");
   }

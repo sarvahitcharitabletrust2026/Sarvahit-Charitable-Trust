@@ -854,14 +854,14 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
   .admin-header:has(+ main #dashboard.is-visible) .portal-identity { padding-block: 7px; }
   main:has(#dashboard.is-visible) { padding: 26px 0 70px; }
   #dashboard .admin-dashboard-title-row { min-height: 62px; margin: 0 0 12px; }
-  #dashboard > div:first-child #dashboard-title { margin: 0; font-size: clamp(32px, 3vw, 42px); }
+  #dashboard > div:first-child #dashboard-title { margin: 0; font-size: clamp(25.6px, 2.4vw, 33.6px); }
   #dashboard #dashboard-subtitle { display: none; }
   #dashboard #open-notifications { background: white; color: #0c4b3b; border-color: var(--line); box-shadow: none; }
   #dashboard #open-notifications:is(:hover,:focus-visible) { background:#e9f3ed; color:#0c4b3b; border-color:#78a993; }
   #dashboard #notification-count { background:#f6e2cf; color:#824913; }
   #dashboard #open-notifications[data-has-pending] #notification-count { background:#ffcc62; color:#422400; }
   #homepage-content-panel > .expense-report-heading { min-height: 86px; margin-bottom: 16px; }
-  #dashboard .expense-report-heading:has(.dashboard-section-toggle) > h2 { font-size: clamp(23px, 2.2vw, 31px); }
+  #dashboard .expense-report-heading:has(.dashboard-section-toggle) > h2 { font-size: clamp(18.4px, 1.76vw, 24.8px); }
   #impact-dashboard-summary { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:14px; }
   #impact-dashboard-summary .stat { min-width:0; min-height:110px; padding:18px; border-radius:12px; }
   #impact-dashboard-summary .stat small { display:block; overflow-wrap:anywhere; }
@@ -1049,7 +1049,7 @@ body .admin-status-cell[data-status-tone]{color:var(--status-ink)!important;font
     <div class="topbar-inner">
       <strong class="admin-brand">
         <img class="admin-logo" src="https://drive.google.com/thumbnail?id=1I_lCkSE4CkeuXxuXMg8KVJZI_jCKUKDu&amp;sz=w512" alt="Sarvahit Charitable Trust logo" onerror="this.onerror=null;this.src='assets/SarvahitCharitableTrust_Logo.png'" />
-        <span>Sarvahit Charitable Trust Admin | sarvahitcharitabletrust2026@gmail.com</span>
+        <span>Sarvahit Charitable Trust Admin</span>
       </strong>
       <div class="topbar-actions"><a class="btn btn-light portal-home-arrow" href="index.html" aria-label="Back to Website" title="Back to Website"><span aria-hidden="true">←</span></a><button class="btn btn-light" type="button" id="admin-refresh" hidden>Refresh</button><button class="btn btn-light" id="open-notifications" type="button" aria-label="Notifications" aria-haspopup="dialog" aria-controls="admin-notifications" hidden><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></svg><span id="notification-count" aria-hidden="true">–</span></button><button class="btn btn-light" type="button" id="admin-logout" hidden>Logout</button></div>
     </div>
