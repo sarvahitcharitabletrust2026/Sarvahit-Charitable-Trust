@@ -242,6 +242,7 @@
   <h1>Volunteer Login</h1>
   <label>Email ID <input name="email" type="email" required autocomplete="username"></label>
   <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
+  <p id="volunteer-login-result" role="status"></p>
   <p class="volunteer-login-progress" role="status" data-login-progress></p>
   <p class="auth-error" role="alert" data-auth-error></p>
   <div class="shared-login-actions">
@@ -249,14 +250,14 @@
     <button class="btn btn-primary" type="submit">Login</button>
   </div>
 </form>
-<form class="auth" id="setup" hidden>
-  <button type="button" class="auth-close" data-back-to-login aria-label="Close password setup">&times;</button>
+<form class="auth shared-login login-card panel" id="setup" hidden>
   <h1>Set Your Password</h1>
   <p>Use at least 8 characters.</p>
   <label>New password <input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
   <label>Confirm new password <input name="confirm" type="password" minlength="8" required autocomplete="new-password"></label>
   <p class="auth-error" role="alert" data-auth-error></p>
-  <button>Set Password</button>
+  <p role="status" data-login-progress></p>
+  <div class="shared-login-actions"><button type="button" class="recovery-link" data-back-to-login>Back to Login</button><button class="btn btn-primary" type="submit">Set Password</button></div>
 </form>
 <form class="auth" id="volunteer-recovery" hidden>
   <button type="button" class="auth-close" data-back-to-login aria-label="Close password reset">&times;</button>
@@ -389,5 +390,6 @@
   </form></header>
   <p id="volunteer-record-detail-text"></p>
 </dialog>
+<script src="trust-processing.js"></script>
 </body>
 </html>

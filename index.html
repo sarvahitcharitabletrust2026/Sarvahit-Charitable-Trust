@@ -321,7 +321,7 @@
       overflow: hidden;
       background:
         linear-gradient(90deg, rgba(10, 34, 29, 0.88), rgba(10, 34, 29, 0.62) 46%, rgba(10, 34, 29, 0.22)),
-        url("https://drive.google.com/thumbnail?id=1RpPaivO-Ja7T-aGYLKUYOmjqnJrrG7Xo&sz=w1800") center/cover;
+        url("https://raw.githubusercontent.com/sarvahitcharitabletrust2026/Sarvahit-Charitable-Trust/main/assets/home%20background%20image.png") center/cover;
       color: #fff;
     }
 
@@ -2472,22 +2472,6 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     overflow: clip;
   }
   .campaign-viewport:has(.campaign-carousel) { overflow: clip; }
-  .public-event-viewport:has(> .campaign-carousel:not(.is-static)) {
-    position:relative; isolation:isolate;
-  }
-  .public-event-viewport:has(> .campaign-carousel:not(.is-static))::before,
-  .public-event-viewport:has(> .campaign-carousel:not(.is-static))::after {
-    content:""; position:absolute; z-index:2; inset-block:0; width:clamp(12px, 6%, 58px);
-    pointer-events:none; background:color-mix(in srgb, var(--carousel-edge-color, #e6f2e9) 68%, transparent);
-    -webkit-backdrop-filter:blur(5px); backdrop-filter:blur(5px);
-  }
-  .public-event-viewport { --carousel-edge-color:#b9dac8; }
-  .public-event-viewport:has(> .campaign-carousel:not(.is-static))::before {
-    inset-inline-start:0; mask-image:linear-gradient(90deg, #000 8%, transparent);
-  }
-  .public-event-viewport:has(> .campaign-carousel:not(.is-static))::after {
-    inset-inline-end:0; mask-image:linear-gradient(270deg, #000 8%, transparent);
-  }
   #homepage-campaign-list.campaign-carousel:not(.is-static) { padding-inline: 0; }
   #homepage-campaign-list.campaign-carousel {
     display: flex;
@@ -2511,14 +2495,15 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
   .public-event-card-body { display:grid; align-content:start; gap:6px; padding:14px; flex:1; }
   .public-event-card-body h3, .public-event-card-body p { margin:0; }
   .public-event-card-body .btn { margin-top:6px; }
-  #public-event-list { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  #public-event-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .public-event-viewport { overflow:clip; }
-  #public-event-list.campaign-carousel:not(.is-static) { display:flex; --campaign-slots:3; }
+  #public-event-list.campaign-carousel:not(.is-static) { display:flex; --campaign-slots:2; }
   #public-event-list.campaign-carousel:not(.is-static) .public-event-card {
     flex:0 0 calc((100% - (var(--campaign-visible, var(--campaign-slots)) - 1) * 14px) / var(--campaign-visible, var(--campaign-slots)));
   }
   #public-event-list .public-event-card { min-width:0; border:1px solid #76ac93; }
-  #public-event-list .public-event-card-body { overflow-wrap:anywhere; }
+  #public-event-list .public-event-card-body { overflow-wrap:anywhere; padding:10px 12px; gap:4px; }
+  #public-event-list .public-event-card img { aspect-ratio:2.2; }
   #public-event-list .public-event-category { color:var(--green-dark); font-weight:700; }
   #public-event-list .public-event-card-body .btn { justify-self:start; min-height:44px; }
   @media (max-width:760px) {
@@ -3439,7 +3424,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     // Paste your deployed Google Apps Script Web App URL here.
     // The gallery will show one photo at a time for each work-wise folder.
     const GOOGLE_DRIVE_GALLERY_API_URL = "https://script.google.com/macros/s/AKfycby-g5wS4xmG9Y0zrGXkJIe-dKmI8QkXGGlHbNGp4Gav6QknLYVry0td3KvFm7VeGDGXGQ/exec";
-    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbyjP8NeYUNaz6ojX7kfVVyuwSIbgSN6RyXsxJkmFxxutN8SR4N9xGzCxQJ9mBuuy8FA/exec";
+    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbxU7ujv9GOCTi7BQ4fd4u-WUefZ9ztoZS5clOtKzsNACiYqfNAi2RqN_V9eipP_ovyZ/exec";
     const GOOGLE_DRIVE_TEAM_API_URL = GOOGLE_DRIVE_UPLOAD_URL;
     const volunteerCount = document.getElementById("volunteer-count");
     const noticeMessage = document.getElementById("notice-text");
@@ -4178,6 +4163,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
       button.disabled = true;
       clear.disabled = true;
       status.textContent = "Submitting application…";
+      const finish = window.beginTrustProcessing?.();
       try {
         const [logo, documentFile, proof] = await Promise.all([
           readPartnerAttachment(data.logo, imageTypes, 512 * 1024),
@@ -4215,6 +4201,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         }
         status.textContent = "Could not submit the application. Check your entries and attachment limits, then try again.";
       } finally {
+        finish?.();
         clear.disabled = button.disabled = false;
       }
     }));
@@ -5062,10 +5049,10 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         });
       };
       const logoData = await loadCertificateImage(
-        "/outputs/assets/certificate-logo-transparent.png",
-        "/outputs/assets/SarvahitCharitableTrust_Logo.png"
+        "/assets/certificate-logo-transparent.png",
+        "/assets/SarvahitCharitableTrust_Logo.png"
       );
-      const watermarkData = await loadCertificateImage("/outputs/assets/certificate-watermark.png").catch(() => null);
+      const watermarkData = await loadCertificateImage("/assets/certificate-watermark.png").catch(() => null);
       const date = new Intl.DateTimeFormat("en-IN", {
         day: "2-digit",
         month: "long",
@@ -5718,6 +5705,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
       button.textContent = "Processing...";
       clearTimeout(volunteerMessageTimer);
       volunteerMessage.style.display = "none";
+      const finish = window.beginTrustProcessing?.();
       try {
         volunteerRegistrationId ||= createRequestId();
         await addVolunteer(data, volunteerRegistrationId);
@@ -5726,6 +5714,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
       } catch (error) {
         showVolunteerMessage("Volunteer registration failed: " + (error.message || "Please try again."));
       } finally {
+        finish?.();
         button.disabled = false;
         button.textContent = originalLabel;
       }
@@ -5879,6 +5868,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
       if (!data.rating) { message.textContent = "Please select a star rating."; message.style.display = "block"; return; }
       const submit = form.querySelector('[type="submit"]');
       submit.disabled = true;
+      const finish = window.beginTrustProcessing?.();
       try {
         await addReview(data);
         form.reset();
@@ -5895,6 +5885,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         message.textContent = "Review submit failed: " + (error.message || "Please check settings and try again.");
         message.style.display = "block";
       } finally {
+        finish?.();
         submit.disabled = false;
       }
     });
@@ -6101,14 +6092,23 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
       }
       function createCard(event, showDescription = false) {
         const card = document.createElement("article");
-        card.className = "public-event-card";
-        if (event.banner_url?.startsWith("https://")) {
+        card.className = showDescription ? "public-event-card" : "public-event-card public-event-summary";
+        if (!showDescription || event.banner_url?.startsWith("https://")) {
           const artwork = document.createElement("div");
           artwork.className = "public-event-artwork";
-          const image = document.createElement("img");
-          image.src = event.banner_url;
-          image.alt = "";
-          artwork.append(image);
+          const showFallback = () => {
+            artwork.classList.add("public-event-banner-fallback");
+            artwork.textContent = "Upcoming Charitable Event";
+          };
+          if (event.banner_url?.startsWith("https://")) {
+            const image = document.createElement("img");
+            image.alt = "";
+            image.addEventListener("error", showFallback, {once:true});
+            image.src = event.banner_url;
+            artwork.append(image);
+          } else {
+            showFallback();
+          }
           card.append(artwork);
         }
         const body = document.createElement("div");
@@ -6123,7 +6123,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         body.append(category, eventTitle);
 
         const fields = [["Date & Time", dateAndTime + " | " + eventDay.format(startsAt)], ["Venue", event.venue], ["City", event.city], ["Description", event.description]];
-        fields.forEach(([label, value]) => {
+        (showDescription ? fields : fields.slice(0, 1)).forEach(([label, value]) => {
           if (!value) return;
           const item = document.createElement("p");
           if (label) {
@@ -6260,5 +6260,6 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     });
   }
 </script>
+<script src="trust-processing.js"></script>
 </body>
 </html>

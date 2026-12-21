@@ -90,11 +90,13 @@ function objectUrl(file) {
 async function run(button, action, progress) {
   if (button.disabled) return;
   button.disabled = true;
+  const finish = window.beginTrustProcessing?.();
   if (progress) progress.textContent = "Processing…";
   else status("Processing…");
   try { await action(); }
   catch (error) { status(error.message); }
   finally {
+    finish?.();
     if (progress) progress.textContent = "";
     button.disabled = false;
   }
@@ -473,13 +475,19 @@ async function loadVolunteerWorkflows() {
       open.textContent = "View details";
       open.setAttribute("aria-haspopup", "dialog");
       const details = document.createElement("div");
+      const table = document.createElement("table");
+      table.className = "support-detail-fields";
+      details.append(table);
       for (const [label,value] of [["Beneficiary type",record.beneficiary_type],["Beneficiary",record.beneficiary],
         ["Mobile",record.phone],["City / District",record.city],["Priority",record.priority],["Requirement",record.description],
         ["Proof reference",record.proof],["Admin remarks",record.remarks],["Completion",record.completion]]) {
         if (!value) continue;
-        const line = document.createElement("p");
-        line.textContent = label + ": " + value;
-        details.append(line);
+        const line = table.insertRow();
+        const heading = document.createElement("th");
+        heading.scope = "row";
+        heading.textContent = label;
+        line.append(heading);
+        line.insertCell().textContent = value;
       }
       if (record.status === "In Progress") workflowVolunteerAction(details, "support", record.id, "Completion Submitted", "Submit Completion Details", true);
       open.addEventListener("click", () => {
@@ -932,7 +940,8 @@ onSubmit("setup", async (form, data) => {
   form.reset();
   form.hidden = true;
   byId("login").hidden = false;
-  status("Password set. Sign in with your registered email.");
+  status("");
+  byId("volunteer-login-result").textContent = "Password set successfully. Sign in with your registered email.";
 });
 
 onSubmit("change-password", async (form, data) => {

@@ -86,7 +86,7 @@ body:has(#login-panel.shared-login):not(:has(#dashboard.is-visible)) > main > .w
 }
 body:has(.shared-login:not([hidden])) > main > #status:empty { display: none; }
 
-:is(#login-panel, #login.auth, #donor-login).shared-login:not([hidden]) {
+:is(#login-panel, #login.auth, #setup.auth, #donor-login).shared-login:not([hidden]) {
   box-sizing: border-box;
   width: min(100%, 28rem);
   max-width: none;
@@ -101,13 +101,13 @@ body:has(.shared-login:not([hidden])) > main > #status:empty { display: none; }
 }
 .shared-login #login-form { margin: 0; }
 .shared-login #login-form .form-grid { display: contents; }
-:is(#login-panel, #login.auth, #donor-login).shared-login h1 {
+:is(#login-panel, #login.auth, #setup.auth, #donor-login).shared-login h1 {
   margin: 0 0 .75rem;
   color: #0c4b3b;
   font: 700 clamp(1.4rem, 4.5vw, 1.75rem)/1.25 system-ui, sans-serif;
   white-space: normal;
 }
-:is(#login-panel, #login.auth, #donor-login).shared-login label {
+:is(#login-panel, #login.auth, #setup.auth, #donor-login).shared-login label {
   display: block;
   margin: .75rem 0 .25rem;
   color: inherit;
@@ -115,9 +115,9 @@ body:has(.shared-login:not([hidden])) > main > #status:empty { display: none; }
   font-weight: 700;
 }
 #login-panel.shared-login #login-form .password-row label { margin-bottom: .25rem; }
-:is(#login-panel, #login.auth, #donor-login).shared-login label:has(input) { margin-bottom: 0; }
-:is(#login-panel, #login.auth, #donor-login).shared-login label > input { margin-top: .25rem; }
-:is(#login-panel, #login.auth, #donor-login).shared-login input {
+:is(#login-panel, #login.auth, #setup.auth, #donor-login).shared-login label:has(input) { margin-bottom: 0; }
+:is(#login-panel, #login.auth, #setup.auth, #donor-login).shared-login label > input { margin-top: .25rem; }
+:is(#login-panel, #login.auth, #setup.auth, #donor-login).shared-login input {
   box-sizing: border-box;
   display: block;
   width: 100%;
@@ -130,11 +130,11 @@ body:has(.shared-login:not([hidden])) > main > #status:empty { display: none; }
   color: inherit;
   font: inherit;
 }
-:is(#login-panel, #login.auth, #donor-login).shared-login
+:is(#login-panel, #login.auth, #setup.auth, #donor-login).shared-login
   :is(.password-field, .volunteer-password-field, .donor-password) { margin: 0; position: relative; }
-:is(#login-panel, #login.auth, #donor-login).shared-login
+:is(#login-panel, #login.auth, #setup.auth, #donor-login).shared-login
   :is(.password-field, .volunteer-password-field, .donor-password) input { padding-inline-end: 3rem; }
-:is(#login-panel, #login.auth, #donor-login).shared-login
+:is(#login-panel, #login.auth, #setup.auth, #donor-login).shared-login
   :is(.password-field, .volunteer-password-field, .donor-password) button {
   position: absolute;
   inset: 50% .125rem auto auto;
@@ -148,10 +148,10 @@ body:has(.shared-login:not([hidden])) > main > #status:empty { display: none; }
   background: transparent;
   color: #0c4b3b;
 }
-:is(#login-panel, #login.auth, #donor-login).shared-login p:empty { display: none; }
+:is(#login-panel, #login.auth, #setup.auth, #donor-login).shared-login p:empty { display: none; }
 #donor-login.shared-login .donor-links { display: block; margin: 0; }
 .shared-login p:has(> #open-recovery) { margin: 0; }
-:is(#login-panel, #login.auth, #donor-login).shared-login button[type="submit"] {
+:is(#login-panel, #login.auth, #setup.auth, #donor-login).shared-login button[type="submit"] {
   width: auto;
   min-height: 2.75rem !important;
   margin: .75rem 0 0;
@@ -163,7 +163,7 @@ body:has(.shared-login:not([hidden])) > main > #status:empty { display: none; }
   font: inherit;
   font-weight: 700;
 }
-:is(#login-panel, #login.auth, #donor-login).shared-login :is(.recovery-link, .donor-links button) {
+:is(#login-panel, #login.auth, #setup.auth, #donor-login).shared-login :is(.recovery-link, .donor-links button) {
   display: block;
   min-height: 2.75rem;
   margin: .375rem 0 0;
@@ -181,7 +181,7 @@ body:has(.shared-login:not([hidden])) > main > #status:empty { display: none; }
   display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap;
   gap:.5rem 1rem; margin-top:.75rem;
 }
-:is(#login-panel,#login.auth,#donor-login).shared-login .shared-login-actions > button { margin:0; }
-:is(#login-panel,#login.auth,#donor-login).shared-login .shared-login-actions > button[type=submit] {
+:is(#login-panel,#login.auth,#setup.auth,#donor-login).shared-login .shared-login-actions > button { margin:0; }
+:is(#login-panel,#login.auth,#setup.auth,#donor-login).shared-login .shared-login-actions > button[type=submit] {
   margin-inline-start:auto;
 }

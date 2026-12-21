@@ -1405,14 +1405,7 @@ body .admin-status-cell[data-status-tone]{color:var(--status-ink)!important;font
               <label>Event / Program Name<input name="title" maxlength="150" required></label>
               <label>Category<select name="category"><option>Community Welfare</option><option>Food &amp; Ration</option><option>Education</option><option>Health</option><option>Other</option></select></label>
               <label>Event Start (IST)<input name="event_start" type="datetime-local" required></label>
-              <fieldset class="event-qr-close">
-                <legend>QR Attendance Close (IST)</legend>
-                <div>
-                  <input name="qr_close_date" type="date" aria-label="QR close date (IST)" disabled>
-                  <select name="qr_close_hour" aria-label="QR close hour (IST, 24-hour)" disabled></select>
-                  <select name="qr_close_minute" aria-label="QR close minute (IST)" disabled></select>
-                </div>
-              </fieldset>
+              <label>QR Attendance Close (IST)<input name="qr_close" type="datetime-local" disabled></label>
               <label>Venue<input name="venue" maxlength="200" required></label>
               <label>City<input name="city" maxlength="100"></label>
               <div>
@@ -1423,8 +1416,7 @@ body .admin-status-cell[data-status-tone]{color:var(--status-ink)!important;font
                 <label id="event-volunteer-label">Assign Volunteers</label>
                 <details class="event-volunteer-picker">
                   <summary id="event-volunteer-selection" aria-labelledby="event-volunteer-label event-volunteer-selection">Select volunteers</summary>
-                  <label><input type="checkbox" id="event-volunteer-all">Select all</label>
-                  <div id="event-volunteer-options"></div>
+                  <div class="event-volunteer-menu"><label><input type="checkbox" id="event-volunteer-all">Select all</label><div id="event-volunteer-options"></div></div>
                 </details>
               </div>
               <label class="event-field-banner">Public Banner URL<input name="banner_url" type="url" placeholder="https://example.org/images/event-banner.jpg"></label>
@@ -1644,7 +1636,7 @@ body .admin-status-cell[data-status-tone]{color:var(--status-ink)!important;font
             </div>
             <p id="donor-account-status" role="status"></p>
             <div class="table-wrap" id="donor-account-table" tabindex="0" role="region" aria-label="Donor accounts">
-              <table class="donation-table"><thead><tr><th>Donor ID</th><th>Email</th><th>Activation Date</th><th>Donation Total</th><th>Status</th><th>Actions</th></tr></thead>
+              <table class="donation-table"><thead><tr><th>Donor ID</th><th>Donor Name</th><th>Email</th><th>Activation Date</th><th>Donation Total</th><th>Status</th><th>Actions</th></tr></thead>
                 <tbody id="donor-account-rows"></tbody>
               </table>
             </div>
@@ -3335,13 +3327,14 @@ for (const tab of Object.keys(tabs)) {
     async function runAdminAction(button, action, success) {
       if (button?.getAttribute("aria-busy") === "true") return;
       const restore = beginAdminAction(button);
+      const finish = window.beginTrustProcessing?.();
       try {
         await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         const result = await action();
         if (result !== false && success) showAdminSuccess(success);
       } catch (error) {
         showAdminError(error.message || "The action could not be completed.");
-      } finally { restore(); }
+      } finally { finish?.(); restore(); }
     }
     function showAdminError(message, targetDocument = document) {
       const existing = targetDocument.getElementById("admin-error-popup");
@@ -3545,7 +3538,7 @@ for (const tab of Object.keys(tabs)) {
     const PAYMENT_BUCKET = "payment-screenshots";
     const FINANCE_BUCKET = "trust-finance-private";
     const FINANCE_TABLE = "trust_financial_entries";
-    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbyjP8NeYUNaz6ojX7kfVVyuwSIbgSN6RyXsxJkmFxxutN8SR4N9xGzCxQJ9mBuuy8FA/exec";
+    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbxU7ujv9GOCTi7BQ4fd4u-WUefZ9ztoZS5clOtKzsNACiYqfNAi2RqN_V9eipP_ovyZ/exec";
     let adminAccessToken = sessionStorage.getItem("trustAdminAccessToken") || "";
     let portalRole = "";
     let portalIdentity = null;
@@ -3570,7 +3563,8 @@ for (const tab of Object.keys(tabs)) {
     }
 
     async function supabaseRequest(path, options = {}) {
-      const response = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+      const token = adminAccessToken;
+      const send = () => fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
         ...options,
         headers: {
           apikey: SUPABASE_ANON_KEY,
@@ -3580,8 +3574,19 @@ for (const tab of Object.keys(tabs)) {
           ...(options.headers || {})
         }
       });
-      if (!response.ok) throw new Error(await response.text());
-      const body = await response.text();
+      let response = await send();
+      let body = await response.text();
+      if (token && response.status === 401 && /PGRST303|JWT expired/i.test(body) && !options.headers?.Authorization) {
+        if (!adminAccessToken) throw new Error("Your admin session expired. Sign in again and retry.");
+        if (adminAccessToken === token) await refreshFinancialSession();
+        response = await send();
+        body = await response.text();
+      }
+      if (!response.ok) {
+        let detail;
+        try { detail = JSON.parse(body); } catch {}
+        throw new Error(detail?.message || body || "The request could not be completed.");
+      }
       return body.trim() ? JSON.parse(body) : null;
     }
 
@@ -4096,50 +4101,22 @@ for (const tab of Object.keys(tabs)) {
       return Array.isArray(related) ? related[0] : related;
     }
 
-    const {
-      event_start: eventStartInput, qr_close_date: qrCloseDate,
-      qr_close_hour: qrCloseHour, qr_close_minute: qrCloseMinute
-    } = eventAdminForm.elements;
-
-    function restrictQrTimeOptions(select, count, minimum, preferred) {
-      if (!select.options.length) {
-        select.replaceChildren(...Array.from({ length: count }, (_, value) => {
-          const text = String(value).padStart(2, "0");
-          return new Option(text, text);
-        }));
-      }
-      for (const option of select.options) option.disabled = Number(option.value) < minimum;
-      const value = preferred ?? Number(select.value);
-      select.value = String(Math.max(minimum, value)).padStart(2, "0");
-    }
-
+    const {event_start: eventStartInput, qr_close: qrCloseInput} = eventAdminForm.elements;
     function syncEventQrMinimum(prefill = false) {
-      const linkedQr = publicEventQr(editingPublicEvent);
-      const hasStart = Number.isFinite(eventStartInput.valueAsNumber);
-      qrCloseDate.disabled = Boolean(linkedQr) || !hasStart;
-      if (qrCloseDate.disabled) {
-        qrCloseDate.value = "";
-        qrCloseDate.removeAttribute("min");
-        qrCloseHour.disabled = qrCloseMinute.disabled = true;
-        return;
+      const start = eventStartInput.valueAsNumber;
+      qrCloseInput.disabled = Boolean(publicEventQr(editingPublicEvent)) || !Number.isFinite(start);
+      if (qrCloseInput.disabled) {
+        qrCloseInput.value = "";
+        qrCloseInput.removeAttribute("min");
+      } else {
+        const step = 15 * 60000;
+        const next = (Math.floor(start / step) + 1) * step;
+        qrCloseInput.min = new Date(next).toISOString().slice(0, 16);
+        if ((prefill && !qrCloseInput.value) || qrCloseInput.valueAsNumber < next) qrCloseInput.value = qrCloseInput.min;
       }
-      const nextMinute = (Math.floor(eventStartInput.valueAsNumber / 60000) + 1) * 60000;
-      const [minDate, minTime] = new Date(nextMinute).toISOString().slice(0, 16).split("T");
-      const [minHour, minMinute] = minTime.split(":").map(Number);
-      qrCloseDate.min = minDate;
-      const reset = (prefill && !qrCloseDate.value) ||
-        (qrCloseDate.value && qrCloseDate.value < minDate);
-      if (reset) qrCloseDate.value = minDate;
-      const firstDay = qrCloseDate.value === minDate;
-      restrictQrTimeOptions(qrCloseHour, 24, firstDay ? minHour : 0, reset ? minHour : undefined);
-      const earliestHour = firstDay && Number(qrCloseHour.value) === minHour;
-      restrictQrTimeOptions(qrCloseMinute, 60, earliestHour ? minMinute : 0, reset ? minMinute : undefined);
-      qrCloseHour.disabled = qrCloseMinute.disabled = !qrCloseDate.value;
+      window.syncTrustDateTime?.(qrCloseInput);
     }
-    eventStartInput.addEventListener("input", () => syncEventQrMinimum(true));
     eventStartInput.addEventListener("change", () => syncEventQrMinimum(true));
-    qrCloseDate.addEventListener("change", () => syncEventQrMinimum());
-    qrCloseHour.addEventListener("change", () => syncEventQrMinimum());
 
     function editPublicEvent(record = null) {
       if (!canManagePortal()) return;
@@ -4167,6 +4144,7 @@ for (const tab of Object.keys(tabs)) {
         }
         eventStart.value = record.event_date + "T" + record.start_time.slice(0, 8);
       }
+      window.syncTrustDateTime?.(eventStartInput);
       syncEventQrMinimum();
       const needed = record?.volunteers_required ?? 0;
       eventRequirement.value = eventRequirementPresets.includes(needed) ? String(needed) : "custom";
@@ -4243,14 +4221,13 @@ for (const tab of Object.keys(tabs)) {
       eventFormStatus.textContent = "";
       const fields = new FormData(eventAdminForm);
       const volunteerIds = fields.getAll("assigned_volunteers");
-      const closeDate = fields.get("qr_close_date");
-      const closesAt = closeDate ? closeDate + "T" + fields.get("qr_close_hour") + ":" + fields.get("qr_close_minute") : "";
+      const closesAt = fields.get("qr_close");
       if (closesAt && Date.parse(closesAt + "+05:30") <= Date.parse(fields.get("event_start") + "+05:30")) {
         eventFormStatus.textContent = "Choose a QR close date and time after the event start.";
         return;
       }
       fields.delete("assigned_volunteers");
-      for (const name of ["qr_close_date", "qr_close_hour", "qr_close_minute"]) fields.delete(name);
+      fields.delete("qr_close");
       const data = Object.fromEntries([...fields].map(([key, value]) => [key, value.trim()]));
       [data.event_date, data.start_time] = data.event_start.split("T");
       delete data.event_start;
@@ -6634,6 +6611,7 @@ for (const tab of Object.keys(tabs)) {
       const loginMessage = document.getElementById("login-message");
       loginMessage.hidden = true;
       loginMessage.textContent = "";
+      const finish = window.beginTrustProcessing?.();
       try {
         const response = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, { method: "POST", headers: { apikey: SUPABASE_ANON_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ email: data.email, password: data.password }) });
         const auth = await response.json();
@@ -6654,7 +6632,7 @@ for (const tab of Object.keys(tabs)) {
         loginMessage.textContent = error instanceof TypeError ? "Unable to connect. Check your connection and try again." :
           error instanceof SyntaxError ? "Sign-in is unavailable. Please try again." : error.message || "Could not sign in.";
         return;
-      }
+      } finally { finish?.(); }
       document.getElementById("login-panel").style.display = "none";
       document.getElementById("dashboard").classList.add("is-visible");
       document.getElementById("dashboard").dataset.role = portalRole;
@@ -7001,14 +6979,14 @@ for (const tab of Object.keys(tabs)) {
     async function refreshFinancialSession() {
       if (financialSessionRefresh) return financialSessionRefresh;
       const refreshToken = sessionStorage.getItem("trustAdminRefreshToken");
-      if (!refreshToken) throw new Error("Your admin session expired. Sign in again before uploading the document.");
+      if (!refreshToken) throw new Error("Your admin session expired. Sign in again and retry.");
       financialSessionRefresh = (async () => {
         const response = await fetch(SUPABASE_URL + "/auth/v1/token?grant_type=refresh_token", {
           method: "POST", headers: { apikey: SUPABASE_ANON_KEY, "Content-Type": "application/json" },
           body: JSON.stringify({ refresh_token: refreshToken })
         });
         const auth = await response.json();
-        if (!response.ok || !auth.access_token) throw new Error("Your admin session expired. Sign in again before uploading the document.");
+        if (!response.ok || !auth.access_token) throw new Error("Your admin session expired. Sign in again and retry.");
         adminAccessToken = auth.access_token;
         sessionStorage.setItem("trustAdminAccessToken", auth.access_token);
         if (auth.refresh_token) sessionStorage.setItem("trustAdminRefreshToken", auth.refresh_token);
@@ -7634,6 +7612,11 @@ for (const tab of Object.keys(tabs)) {
     function renderDonorAccounts() {
       if (!donorAccountData) return;
       const {accounts, donations} = donorAccountData;
+      const names = new Map();
+      for (const donation of donations || []) {
+        const email = String(donation.email || donation.donor_email || "").trim().toLowerCase();
+        if (donation.donor_name && (!names.has(email) || donorDonationPeriod(donation) >= donorDonationPeriod(names.get(email)))) names.set(email, donation);
+      }
       const totals = donations ? new Map() : null;
       if (totals) {
         const period = donorDonationYear.value + (donorDonationMonth.value ? "-" + donorDonationMonth.value : "");
@@ -7655,23 +7638,23 @@ for (const tab of Object.keys(tabs)) {
         const status = account.enabled ? (account.activated_at ? "Active" : "Pending activation") : "Deactivated";
         const id = "SCTD_" + String(account.serial).padStart(3, "0");
         const activated = account.activated_at ? dateFormat.format(new Date(account.activated_at)) : "—";
-        return '<tr><td>' + escapeHtml(id) + '</td><td>' + escapeHtml(account.email) + '</td><td>' + escapeHtml(activated) + '</td><td>' + (totals ? escapeHtml(formatCurrency(totals.get(account.email) || 0)) : "—") + '</td><td>' +
+        return '<tr><td>' + escapeHtml(id) + '</td><td>' + escapeHtml(account.name || names.get(account.email)?.donor_name || '-') + '</td><td>' + escapeHtml(account.email) + '</td><td>' + escapeHtml(activated) + '</td><td>' + (totals ? escapeHtml(formatCurrency(totals.get(account.email) || 0)) : "—") + '</td><td>' +
           status + '</td><td><button type="button" class="btn ' + (account.enabled ? "btn-danger" : "btn-primary") + '" data-donor-serial="' +
           escapeHtml(String(account.serial)) + '" data-donor-enabled="' + String(!account.enabled) +
           '">' + (account.enabled ? "Deactivate" : "Reactivate") + '</button></td></tr>';
-      }).join("") || '<tr><td colspan="6">No donor accounts yet.</td></tr>';
+      }).join("") || '<tr><td colspan="7">No donor accounts yet.</td></tr>';
     }
 
     async function loadDonorAccounts(change = {}) {
       if (!canManagePortal() || donorAccountsBusy) return false;
       donorAccountsBusy = true;
       donorDonationYear.disabled = donorDonationMonth.disabled = true;
-      const token = adminAccessToken;
+      const identityAtStart = portalIdentity;
       donorAccountStatus.textContent = "Processing.";
       donorAccountRows.querySelectorAll("button").forEach(button => { button.disabled = true; });
       try {
         const accounts = await notificationRpc("trust_admin_donor_accounts", change);
-        if (token !== adminAccessToken) return;
+        if (identityAtStart !== portalIdentity) return;
         if (change.p_serial && donorAccountData) {
           donorAccountData = {...donorAccountData, accounts};
           renderDonorAccounts();
@@ -7680,10 +7663,10 @@ for (const tab of Object.keys(tabs)) {
           return true;
         }
         const results = await Promise.allSettled([
-          loadDonationPages(SUPABASE_DONATION_TABLE + "?select=id,email,amount,created_at&payment_status=eq.published&order=id.asc"),
-          loadDonationPages(FINANCE_TABLE + "?select=id,donor_email,amount,entry_date&entry_type=eq.donation&workflow_status=eq.published&order=id.asc")
+          loadDonationPages(SUPABASE_DONATION_TABLE + "?select=id,email,donor_name,amount,created_at&payment_status=eq.published&order=id.asc"),
+          loadDonationPages(FINANCE_TABLE + "?select=id,donor_email,donor_name,amount,entry_date&entry_type=eq.donation&workflow_status=eq.published&order=id.asc")
         ]);
-        if (token !== adminAccessToken) return;
+        if (identityAtStart !== portalIdentity) return;
         const donations = results.every(result => result.status === "fulfilled") ? results.flatMap(result => result.value) : null;
         const selectedYear = donorDonationYear.value || currentDonorYear;
         const years = new Set([currentDonorYear,selectedYear]);
@@ -7695,12 +7678,12 @@ for (const tab of Object.keys(tabs)) {
         donorAccountStatus.textContent = donations ? "" : "Donor accounts loaded. Donation totals are temporarily unavailable.";
         return Boolean(donations);
       } catch {
-        if (token === adminAccessToken) donorAccountStatus.textContent = "Unable to load donor accounts or save the change. Try again.";
+        if (identityAtStart === portalIdentity) donorAccountStatus.textContent = "Unable to load donor accounts or save the change. Try again.";
         return false;
       } finally {
         donorAccountsBusy = false;
         donorDonationYear.disabled = donorDonationMonth.disabled = false;
-        if (token === adminAccessToken) donorAccountRows.querySelectorAll("button").forEach(button => { button.disabled = false; });
+        if (identityAtStart === portalIdentity) donorAccountRows.querySelectorAll("button").forEach(button => { button.disabled = false; });
       }
     }
 
@@ -8107,5 +8090,7 @@ for (const tab of Object.keys(tabs)) {
   styleAdminStatuses(adminStatusRoot);
   statusObserver.observe(adminStatusRoot,{subtree:true,childList:true,characterData:true});
 </script>
+<script src="trust-date-time.js"></script>
+<script src="trust-processing.js"></script>
 </body>
 </html>

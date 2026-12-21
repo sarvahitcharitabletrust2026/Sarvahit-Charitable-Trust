@@ -86,9 +86,10 @@ function bind(form, action) {
     if (button.disabled) return;
     button.disabled = true;
     message(status, "Processing…");
+    const finish = window.beginTrustProcessing?.();
     try { await action(Object.fromEntries(new FormData(form)), status); }
     catch (error) { message(status, error.message, true); }
-    finally { button.disabled = false; }
+    finally { finish?.(); button.disabled = false; }
   });
 }
 document.querySelectorAll("[data-password]").forEach(button => button.addEventListener("click", () => {

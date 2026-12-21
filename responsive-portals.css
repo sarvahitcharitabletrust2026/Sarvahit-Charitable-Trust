@@ -976,3 +976,106 @@ body:has(#donor-dashboard:not([hidden])) .donor-top .topbar-inner {
     aspect-ratio:1; border-radius:50%; margin:0;
   }
 }
+
+.trust-date-time {
+  display:grid; grid-template-columns:minmax(0, 1.15fr) minmax(0, 1fr);
+  min-height:44px; border:1px solid #a9c2b6; border-radius:8px; background:#fff;
+}
+.trust-date-part, .trust-time-part { position:relative; display:block; min-width:0; }
+.trust-time-part { border-inline-start:1px solid #d4e2da; }
+#event-admin-dialog .trust-date-time :is(input,select),
+.trust-date-time :is(input,select) {
+  box-sizing:border-box; width:100%; min-width:0; min-height:44px; margin:0;
+  border:0; border-radius:8px; padding:6px 29px 6px 8px;
+  font:inherit; font-size:clamp(.75rem, 1.45vw, 1rem); line-height:1.2; background:transparent;
+}
+.trust-time-part select { appearance:none; cursor:pointer; }
+.trust-calendar-control {
+  position:absolute; inset:0 3px 0 auto; width:24px; display:grid; place-items:center;
+}
+#event-admin-dialog .trust-calendar-control input,
+.trust-calendar-control input {
+  position:absolute; inset:0; width:100%; height:100%; padding:0; opacity:0; cursor:pointer;
+}
+.trust-date-time svg {
+  width:17px; height:17px; fill:none; stroke:#0c4b3b; stroke-width:1.8;
+  stroke-linecap:round; stroke-linejoin:round; pointer-events:none;
+}
+.trust-time-part svg { position:absolute; inset:50% 7px auto auto; translate:0 -50%; }
+.trust-calendar-control:focus-within { outline:2px solid #12614b; outline-offset:-2px; border-radius:5px; }
+.trust-date-time:has(input:disabled) { background:#edf2ee; }
+.trust-date-time + input[hidden] { display:none !important; }
+
+#event-admin-dialog .event-volunteer-picker { position:relative; }
+#event-admin-dialog .event-volunteer-menu {
+  position:absolute; inset:100% 0 auto; z-index:3; border:1px solid #a9c2b6; border-radius:8px;
+  background:white; box-shadow:0 8px 20px #173b3033;
+}
+#volunteer-support-detail-body .support-detail-fields { width:100%; border-collapse:collapse; margin-bottom:12px; }
+#volunteer-support-detail-body .support-detail-fields :is(th,td) {
+  padding:8px 10px; border:1px solid #d8e5dd; text-align:start; overflow-wrap:anywhere; white-space:pre-wrap;
+}
+#volunteer-support-detail-body .support-detail-fields th { width:40%; background:#e5f1e8; color:#0c4b3b; }
+#volunteer-support-detail-body .support-detail-fields tr:nth-child(even) td { background:#f3f8f4; }
+body:has(#home) header > .nav { background:#bfcfca; box-shadow:0 2px 8px #173b3029; }
+@media (pointer:coarse), (max-width:700px) {
+  #dashboard .dashboard-panel-actions .dashboard-section-toggle {
+    flex:0 0 31px; inline-size:31px; block-size:31px; min-inline-size:31px;
+    min-block-size:31px; max-inline-size:31px; max-block-size:31px; border-radius:50%;
+  }
+}
+
+.trust-processing-dialog {
+  position:fixed; inset:0; margin:auto; width:min(190px,75vw); padding:22px;
+  border:1px solid #b6d0c2; border-radius:14px; background:#fff; color:#0c4b3b;
+  text-align:center; font-weight:700; box-shadow:0 12px 38px #10251b50;
+}
+.trust-processing-dialog::backdrop { background:#10251b80; }
+.trust-processing-spinner {
+  display:block; width:42px; height:42px; margin:0 auto 10px; border:4px solid #d6eade;
+  border-top-color:#10654d; border-right-color:#61a887; border-radius:50%;
+  animation:trust-processing-spin .8s linear infinite;
+}
+@keyframes trust-processing-spin { to { transform:rotate(1turn); } }
+@media (prefers-reduced-motion:reduce) { .trust-processing-spinner { animation:none; } }
+
+.trust-time-part {
+  display:grid; grid-template-columns:minmax(22px,.75fr) auto minmax(24px,.85fr) minmax(28px,1fr);
+  align-items:center; padding-inline:3px 23px;
+}
+#event-admin-dialog .trust-time-part select,
+.trust-time-part select {
+  min-width:0; padding:4px 1px; text-align:center;
+}
+.trust-time-part svg { inset-inline-end:4px; width:15px; height:15px; }
+
+.trust-time-part { grid-template-columns:minmax(20px,.75fr) auto minmax(20px,.8fr) minmax(35px,1.2fr) 24px; padding-inline:3px; }
+.trust-time-part > .trust-clock-button,
+#event-admin-dialog .trust-time-part > .trust-clock-button {
+  display:grid; place-items:center; width:24px; min-width:0; height:34px; padding:0;
+  border:0; border-radius:4px; background:transparent; color:#0c4b3b; cursor:pointer;
+}
+.trust-clock-button:disabled { cursor:default; opacity:.55; }
+.trust-time-part .trust-clock-button svg { position:static; translate:none; }
+
+#public-event-list .public-event-summary .public-event-artwork,
+#public-event-dialog .public-event-summary .public-event-artwork {
+  display:grid; place-items:center; width:100%; aspect-ratio:2.2; overflow:hidden;
+  background:#154e31; color:white;
+}
+#public-event-list .public-event-summary .public-event-artwork img,
+#public-event-dialog .public-event-summary .public-event-artwork img {
+  width:100%; height:100%; max-height:none; aspect-ratio:auto; object-fit:cover;
+}
+.public-event-banner-fallback { padding:8px; font-weight:700; text-align:center; }
+#public-event-list .public-event-summary .public-event-card-body,
+#public-event-dialog .public-event-summary .public-event-card-body {
+  display:flex; flex-direction:column;
+}
+#public-event-list .public-event-summary .public-event-category,
+#public-event-dialog .public-event-summary .public-event-category { align-self:start; }
+#public-event-list .public-event-summary .public-event-card-body > .btn,
+#public-event-dialog .public-event-summary .public-event-card-body > .btn {
+  align-self:flex-end; margin-top:auto; width:auto;
+}
+#campaigns .campaign-card button.btn { display:block; margin-inline-start:auto; }
