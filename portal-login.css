@@ -185,3 +185,18 @@ body:has(.shared-login:not([hidden])) > main > #status:empty { display: none; }
 :is(#login-panel,#login.auth,#setup.auth,#donor-login).shared-login .shared-login-actions > button[type=submit] {
   margin-inline-start:auto;
 }
+
+:is(#donor-setup, #setup.auth) .shared-login-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1rem;
+  margin-top: .75rem;
+}
+:is(#donor-setup, #setup.auth) .shared-login-actions > button {
+  width: auto;
+  margin: 0;
+}
+:is(#donor-setup, #setup.auth) .shared-login-actions > button[type="submit"] {
+  margin-inline-start: auto;
+}
