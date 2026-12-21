@@ -41,7 +41,7 @@
       for (const value of values) field.add(new Option(value, value));
       return field;
     };
-    const hour = select("hour", Array.from({length:12}, (_, i) => String(i + 1)));
+    const hour = select("hour", Array.from({length:12}, (_, i) => pad(i + 1)));
     const minute = select("minute", ["00", "15", "30", "45"]);
     const period = select("AM or PM", ["AM", "PM"]);
     const minuteSeparator = document.createElement("span");
@@ -75,7 +75,7 @@
       const minimum = day && day === minDay ? minHour * 60 + minMinute : 0;
       const allowed = (h, m, marker) => hour24(h, marker) * 60 + Number(m) >= minimum;
       const possiblePeriods = (period.value ? [period.value] : ["AM", "PM"]);
-      const possibleHours = hour.value ? [hour.value] : Array.from({length:12}, (_, i) => String(i + 1));
+      const possibleHours = hour.value ? [hour.value] : Array.from({length:12}, (_, i) => pad(i + 1));
       for (const option of period.options) option.disabled = option.value === "AM" && minimum >= 720;
       for (const option of hour.options) option.disabled = Boolean(option.value && !possiblePeriods.some(marker => allowed(option.value,45,marker)));
       for (const option of minute.options) option.disabled = Boolean(option.value && !possiblePeriods.some(marker => possibleHours.some(h => allowed(h,option.value,marker))));
@@ -116,7 +116,7 @@
         existing.dataset.existing = "true";
         minute.add(existing);
       }
-      hour.value = h ? String(Number(h) % 12 || 12) : "";
+      hour.value = h ? pad(Number(h) % 12 || 12) : "";
       minute.value = m;
       period.value = h ? (Number(h) < 12 ? "AM" : "PM") : "";
       restrictTimes(day);

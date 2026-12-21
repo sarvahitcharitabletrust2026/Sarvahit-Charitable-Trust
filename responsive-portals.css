@@ -1017,7 +1017,7 @@ body:has(#donor-dashboard:not([hidden])) .donor-top .topbar-inner {
 }
 #volunteer-support-detail-body .support-detail-fields th { width:40%; background:#e5f1e8; color:#0c4b3b; }
 #volunteer-support-detail-body .support-detail-fields tr:nth-child(even) td { background:#f3f8f4; }
-body:has(#home) header > .nav { background:#bfcfca; box-shadow:0 2px 8px #173b3029; }
+body:has(#home) header > .nav { box-shadow:0 2px 8px #173b3029; }
 @media (pointer:coarse), (max-width:700px) {
   #dashboard .dashboard-panel-actions .dashboard-section-toggle {
     flex:0 0 31px; inline-size:31px; block-size:31px; min-inline-size:31px;
