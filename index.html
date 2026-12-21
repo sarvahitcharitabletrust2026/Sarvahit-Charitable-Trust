@@ -2467,12 +2467,8 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     padding: clamp(12px, 2vw, 20px); background: #b9dac8;
     border: 1px solid #54826c; border-radius: 14px;
   }
-  :is(.campaign-cards-box, .public-event-cards-box):has(.campaign-carousel:not(.is-static)) {
-    padding-inline: 0;
-    overflow: clip;
-  }
   .campaign-viewport:has(.campaign-carousel) { overflow: clip; }
-  #homepage-campaign-list.campaign-carousel:not(.is-static) { padding-inline: 0; }
+
   #homepage-campaign-list.campaign-carousel {
     display: flex;
     --campaign-slots: 3;
@@ -2518,6 +2514,31 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
   #public-event-all[hidden] { display:none; }
   #public-event-dialog { width:min(940px,94vw); max-height:88dvh; overflow:auto; padding:0; border:1px solid #91afa2; border-radius:18px; color:var(--ink); background:#f4f8f3; box-shadow:0 20px 60px #081e1ac0; }
   #public-event-dialog { scrollbar-width:none; }
+  :is(#public-event-dialog, #public-event-list) .public-event-card-footer {
+    flex:none; margin:0; padding:0; border-top:2px solid #103f31; background:#12634e;
+  }
+  #public-event-dialog:has(.public-event-summary) #public-event-dialog-close {
+    border:2px solid #f1d479; border-radius:8px;
+  }
+  :is(#public-event-dialog, #public-event-list) .public-event-card-footer > .btn {
+    box-sizing:border-box; display:block; width:100%; min-height:25.2px !important; margin:0; padding:2px 10px; padding-block:2px !important; font-size:.8rem; line-height:1.2; border:0; border-radius:0; box-shadow:none; text-align:center;
+  }
+
+
+  @media (min-width:701px) {
+    #public-event-dialog:has(.public-event-summary) { width:min(611px,94vw); border-radius:12px; }
+    #public-event-dialog:has(.public-event-summary) .public-event-dialog-header { padding:8px 12px; gap:8px; }
+    #public-event-dialog:has(.public-event-summary) .public-event-dialog-header h2 { font-size:1.25rem; }
+    #public-event-dialog:has(.public-event-summary) #public-event-dialog-content { padding:8px; }
+    #public-event-dialog:has(.public-event-summary) .public-event-grid {
+      grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); gap:9px;
+    }
+    #public-event-dialog .public-event-summary .public-event-card-body { padding:8px; gap:5px; font-size:.88rem; }
+    #public-event-dialog .public-event-summary .public-event-card-body h3 { font-size:1.05rem; }
+    #public-event-dialog .public-event-summary .public-event-card-body > .btn {
+      min-height:36px; padding:6px 10px; font-size:.85rem;
+    }
+  }
   #public-event-dialog[open] {
     --event-popup-image-height:min(43dvh, 420px, max(72px, calc(88dvh - 17rem)));
     display:flex; flex-direction:column; overflow:hidden;
@@ -5445,10 +5466,10 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         cancelAnimationFrame(frame);
         wrapCard?.remove();
         wrapCard = undefined;
-        const moving = cards.length > 1 && !motion.matches;
+        const moving = cards.length > 3 && !motion.matches;
         list.classList.toggle("is-static", !moving);
         const slots = Number(getComputedStyle(list).getPropertyValue("--campaign-slots"));
-        const visible = Math.min(slots, cards.length);
+        const visible = slots;
         list.style.setProperty("--campaign-visible", visible);
         if (moving && cards.length === visible) appendWrapCard();
         offset = 0;
@@ -6142,18 +6163,22 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
           details.className = "btn btn-primary";
           details.textContent = "View Details";
           details.addEventListener("click", () => showEventDetails(event));
-          body.append(details);
+          const footer = document.createElement("footer");
+          footer.className = "public-event-card-footer";
+          footer.append(details);
+          card.append(body, footer);
+        } else {
+          card.append(body);
         }
-        card.append(body);
         return card;
       }
       let expanded = false;
       function renderList() {
         activeCardCarousels.get(list)?.();
-        list.replaceChildren(...(expanded ? events : events.slice(0, 3)).map(event => createCard(event)));
+        list.replaceChildren(...events.map(event => createCard(event)));
         if (expanded) list.classList.remove("campaign-carousel", "is-static");
         else startCardCarousel(list, ".public-event-card");
-        all.setAttribute("aria-label", expanded ? "View featured events" : "View all events");
+        all.setAttribute("aria-label", expanded ? "View event carousel" : "View all events");
         all.setAttribute("aria-expanded", String(expanded));
       }
       all.hidden = events.length <= 3;
