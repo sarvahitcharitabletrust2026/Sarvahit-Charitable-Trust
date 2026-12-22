@@ -3153,7 +3153,7 @@ for (const tab of Object.keys(tabs)) {
           <div class="dashboard-panel-content" id="database-monitoring-content">
             <div class="dashboard-panel-actions">
               <button class="btn btn-primary" type="button" id="database-check">Check Health</button>
-              <button class="btn btn-primary" type="button" id="database-backup" disabled>Backup Now</button>
+              <button class="btn btn-primary" type="button" id="database-backup">Backup Now</button>
             </div>
             <h3>Backup History</h3>
             <div class="table-wrap">
@@ -3584,7 +3584,7 @@ for (const tab of Object.keys(tabs)) {
     const PAYMENT_BUCKET = "payment-screenshots";
     const FINANCE_BUCKET = "trust-finance-private";
     const FINANCE_TABLE = "trust_financial_entries";
-    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbwF8Kjz9u6EO1LD8agXHhSslmH7GXH1FyL5sbUGxoL9rg9GLXkKSEXO3XFPRCdcAzOk/exec";
+    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbxI8KCeTnS9s9iceFIwWfb4UeNzrUaVRJrc29Jm8oxCOY0U7yFy7fo8_GEZYsPW1iyc/exec";
     let adminAccessToken = sessionStorage.getItem("trustAdminAccessToken") || "";
     let portalRole = "";
     let portalIdentity = null;
@@ -7501,7 +7501,7 @@ for (const tab of Object.keys(tabs)) {
           ["Database Usage", size], ["Active Users (30 days)", result.metrics.active_accounts],
           ["Application Records", result.metrics.record_count], ["Supabase Connection", "Connected"]
         ]);
-        databaseBackupButton.disabled = !result.driveUrl;
+
         const history = document.getElementById("database-backup-history");
         history.replaceChildren();
         for (const entry of result.history) {
@@ -7526,15 +7526,33 @@ for (const tab of Object.keys(tabs)) {
         if (identity !== portalIdentity) return false;
         databaseStatus.textContent = error.message;
         const connection = document.querySelector("#database-monitoring-metrics .stat:last-child b");
-        if (connection) connection.textContent = "Unavailable";
+        if (type === "database_health" && connection) connection.textContent = "Unavailable";
         throw error;
       }
     }
     document.getElementById("database-check").addEventListener("click", event =>
       runAdminAction(event.currentTarget, () => updateDatabaseMonitoring("database_health"), "Database health checked."));
+    async function saveDatabaseBackup() {
+      if (portalRole !== "admin") return false;
+      databaseStatus.textContent = "";
+      try {
+        const result = await sendFinanceDriveUpload({type:"database_backup", accessToken:adminAccessToken});
+        if (!result.backup?.url) throw new Error("Drive did not confirm a saved backup.");
+      } catch (error) {
+        databaseStatus.textContent = error.message;
+        throw error;
+      }
+      try {
+        await updateDatabaseMonitoring("database_health");
+      } catch {
+        databaseStatus.textContent = "Backup saved. Use Check Health to reload the history.";
+      }
+      return true;
+    }
+
     databaseBackupButton.addEventListener("click", event => {
       if (!confirm("Save a database snapshot in the private Google Drive backup folder?")) return;
-      runAdminAction(event.currentTarget, () => updateDatabaseMonitoring("database_backup"), "Backup saved in Google Drive.");
+      runAdminAction(event.currentTarget, () => saveDatabaseBackup(), "Backup saved in Google Drive.");
     });
 
     const dashboardPanelDisplays = [];
