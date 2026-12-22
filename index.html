@@ -19,6 +19,7 @@
       --gold: #d89a2b;
       --rose: #b94b5f;
       --line: #e6e0d6;
+      --home-menu-background: #e4f0e8;
       --shadow: 0 18px 50px rgba(20, 30, 36, 0.12);
     }
 
@@ -80,7 +81,7 @@
     }
 
     body > header:has(> .nav) {
-      background: #e4f0e8;
+      background: var(--home-menu-background);
       border-bottom-color: #b9d2c3;
     }
 
@@ -323,6 +324,10 @@
         linear-gradient(90deg, rgba(10, 34, 29, 0.88), rgba(10, 34, 29, 0.62) 46%, rgba(10, 34, 29, 0.22)),
         url("https://raw.githubusercontent.com/sarvahitcharitabletrust2026/Sarvahit-Charitable-Trust/main/assets/home%20background%20image.png") center/cover;
       color: #fff;
+    }
+
+    @media (min-width: 901px) and (pointer: fine) {
+      #home > .hero { padding-block-end: 90px; }
     }
 
     .hero-inner {
@@ -867,7 +872,7 @@
 
     .impact-strip { max-width: 1408px; margin: -58px auto 0; position: relative; z-index: 3; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
     .impact-strip .stats { display: contents; }
-    .impact-strip, .impact-strip .stat { background: color-mix(in srgb, var(--green) 10%, white); }
+    .impact-strip, .impact-strip .stat { background: var(--home-menu-background); }
     .impact-strip .stat { min-width: 0; padding: 22px 12px; border-right: 1px solid var(--line); text-align: center; color: var(--muted); font-weight: 700; }
     .impact-strip .stat:last-child { border-right: 0; }
     .impact-strip .stat strong { display: block; color: var(--green-dark); font: 800 clamp(24px, 2.5vw, 34px)/1 "Poppins", sans-serif; margin-bottom: 8px; }
@@ -2510,6 +2515,15 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     #public-event-list { grid-template-columns:minmax(0,1fr); }
     #public-event-list.campaign-carousel:not(.is-static) { --campaign-slots:1; }
   }
+  @media (pointer:coarse) and (max-width:1400px) {
+    #homepage-campaign-list.campaign-carousel,
+    #public-event-list.campaign-carousel:not(.is-static) { --campaign-slots:1; }
+  }
+  @media (min-width:1600px) and (pointer:fine) {
+    header .nav { width:100%; min-width:0; }
+    header .nav-links { min-width:0; flex-wrap:wrap; justify-content:center; }
+    header .nav-controls { min-width:0; }
+  }
   #public-event-all { display:flex; margin:16px auto 0; }
   #public-event-all[hidden] { display:none; }
   #public-event-dialog { width:min(940px,94vw); max-height:88dvh; overflow:auto; padding:0; border:1px solid #91afa2; border-radius:18px; color:var(--ink); background:#f4f8f3; box-shadow:0 20px 60px #081e1ac0; }
@@ -3445,7 +3459,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     // Paste your deployed Google Apps Script Web App URL here.
     // The gallery will show one photo at a time for each work-wise folder.
     const GOOGLE_DRIVE_GALLERY_API_URL = "https://script.google.com/macros/s/AKfycby-g5wS4xmG9Y0zrGXkJIe-dKmI8QkXGGlHbNGp4Gav6QknLYVry0td3KvFm7VeGDGXGQ/exec";
-    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbxU7ujv9GOCTi7BQ4fd4u-WUefZ9ztoZS5clOtKzsNACiYqfNAi2RqN_V9eipP_ovyZ/exec";
+    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbwF8Kjz9u6EO1LD8agXHhSslmH7GXH1FyL5sbUGxoL9rg9GLXkKSEXO3XFPRCdcAzOk/exec";
     const GOOGLE_DRIVE_TEAM_API_URL = GOOGLE_DRIVE_UPLOAD_URL;
     const volunteerCount = document.getElementById("volunteer-count");
     const noticeMessage = document.getElementById("notice-text");
@@ -5192,7 +5206,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     }
 
     let sctReviewCards = [];
-    function sctDrawReviews(){const n=sctReviewCards.length, size=6; const pages=Math.max(1,Math.ceil(n/size)); activeReviewIndex=Math.max(0,Math.min(activeReviewIndex,pages-1)); document.getElementById('review-list').innerHTML=sctReviewCards.slice(activeReviewIndex*size,(activeReviewIndex+1)*size).join('')||'No reviews yet.'; document.getElementById('sct-page').textContent=`${activeReviewIndex+1} / ${pages}`; const rated=allReviews.filter(r=>r.rating>0); document.getElementById('sct-review-summary').textContent=(rated.length?(rated.reduce((a,r)=>a+r.rating,0)/rated.length).toFixed(1)+' / 5 ★ · ':'')+n+' reviews'; const dots=document.getElementById('sct-dots');dots.replaceChildren();for(let i=0;i<pages;i++){const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Review page '+(i+1));b.setAttribute('aria-current',String(i===activeReviewIndex));b.onclick=()=>{activeReviewIndex=i;sctDrawReviews()};dots.append(b)} document.getElementById('sct-all-list').innerHTML=sctReviewCards.join('')||'No reviews yet.'; document.getElementById('sct-prev').disabled=activeReviewIndex===0; document.getElementById('sct-next').disabled=activeReviewIndex>=pages-1;}
+    function sctDrawReviews(){const n=sctReviewCards.length, size=6; const pages=Math.max(1,n-size+1); activeReviewIndex=Math.max(0,Math.min(activeReviewIndex,pages-1)); document.getElementById('review-list').innerHTML=sctReviewCards.slice(activeReviewIndex,activeReviewIndex+size).join('')||'No reviews yet.'; document.getElementById('sct-page').textContent=`${activeReviewIndex+1} / ${pages}`; const rated=allReviews.filter(r=>r.rating>0); document.getElementById('sct-review-summary').textContent=(rated.length?(rated.reduce((a,r)=>a+r.rating,0)/rated.length).toFixed(1)+' / 5 ★ · ':'')+n+' reviews'; const dots=document.getElementById('sct-dots');dots.replaceChildren();for(let i=0;i<pages;i++){const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Review position '+(i+1));b.setAttribute('aria-current',String(i===activeReviewIndex));b.onclick=()=>{activeReviewIndex=i;sctDrawReviews()};dots.append(b)} document.getElementById('sct-all-list').innerHTML=sctReviewCards.join('')||'No reviews yet.'; document.getElementById('sct-prev').disabled=activeReviewIndex===0; document.getElementById('sct-next').disabled=activeReviewIndex>=pages-1;}
     document.getElementById('sct-prev').onclick=()=>{activeReviewIndex--;sctDrawReviews()}; document.getElementById('sct-next').onclick=()=>{activeReviewIndex++;sctDrawReviews()}; const sctDialog=document.getElementById('sct-all-dialog'); document.getElementById('sct-all').onclick=()=>{sctDialog.showModal()};document.getElementById('sct-all-close').onclick=()=>sctDialog.close();sctDialog.addEventListener('click',e=>{if(e.target===sctDialog){sctDialog.close();return}const b=e.target.closest('[data-reaction]');if(b){castReviewReaction(b);return}const r=e.target.closest('[data-open-public-review]');if(r){const review=allReviews[Number(r.dataset.openPublicReview)];if(review)openPublicReview(review)}});  window.addEventListener('resize',sctDrawReviews); let sctTouchX=0,sctTouchY=0; const sctList=document.getElementById('review-list'); sctList.addEventListener('touchstart',e=>{sctTouchX=e.changedTouches[0].clientX;sctTouchY=e.changedTouches[0].clientY},{passive:true}); sctList.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sctTouchX,dy=e.changedTouches[0].clientY-sctTouchY;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){activeReviewIndex+=dx<0?1:-1;sctDrawReviews()}},{passive:true}); 
     async function renderReviews() {
       const list = document.getElementById("review-list");
@@ -5418,6 +5432,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
       activeCardCarousels.get(list)?.();
       const viewport = list.parentElement;
       const motion = matchMedia("(prefers-reduced-motion: reduce)");
+      const mobile = matchMedia("(pointer: coarse) and (max-width: 1400px)");
       const cards = Array.from(list.querySelectorAll(":scope > " + cardSelector));
       list.classList.toggle("campaign-carousel", cards.length > 0);
       list.classList.remove("is-static");
@@ -5466,7 +5481,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         cancelAnimationFrame(frame);
         wrapCard?.remove();
         wrapCard = undefined;
-        const moving = cards.length > 3 && !motion.matches;
+        const moving = cards.length > (mobile.matches ? 1 : 3) && !motion.matches;
         list.classList.toggle("is-static", !moving);
         const slots = Number(getComputedStyle(list).getPropertyValue("--campaign-slots"));
         const visible = slots;
@@ -5485,11 +5500,13 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
       const observer = new ResizeObserver(updateLayout);
       observer.observe(viewport);
       motion.addEventListener("change", updateLayout);
+      mobile.addEventListener("change", updateLayout);
       updateLayout();
       activeCardCarousels.set(list, () => {
         cancelAnimationFrame(frame);
         observer.disconnect();
         motion.removeEventListener("change", updateLayout);
+        mobile.removeEventListener("change", updateLayout);
         wrapCard?.remove();
         list.style.removeProperty("--campaign-visible");
         for (const card of cards) card.inert = false;
@@ -6181,7 +6198,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         all.setAttribute("aria-label", expanded ? "View event carousel" : "View all events");
         all.setAttribute("aria-expanded", String(expanded));
       }
-      all.hidden = events.length <= 3;
+      all.hidden = events.length <= 1;
       all.addEventListener("click", () => { expanded = !expanded; renderList(); });
       document.getElementById("public-event-dialog-close").addEventListener("click", () => dialog.close());
       renderList();

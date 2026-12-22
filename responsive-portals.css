@@ -383,7 +383,7 @@ body :is(.btn, form button[type="submit"]):not(.portal-notification-toggle,.port
   }
   #home .impact-strip .stat {
     display:grid; align-content:center; min-height:74px; padding:9px 6px; font-size:.85rem;
-    line-height:1.35; border:1px solid #bfd5c8 !important; border-radius:8px; background:#fff;
+    line-height:1.35; border:1px solid #bfd5c8 !important; border-radius:8px; background:var(--home-menu-background);
   }
   #home .impact-strip .stat strong { margin:0 0 4px; font-size:clamp(1.15rem,3vw,1.55rem); }
   #home .impact-strip .stat:last-child { grid-column:span 2; }

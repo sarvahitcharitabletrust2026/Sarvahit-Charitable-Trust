@@ -1032,6 +1032,22 @@ body .admin-status-cell[data-status-tone]{color:var(--status-ink)!important;font
 }
 </style>
 <script src="portal-refresh-icons.js" defer></script><script src="portal-table-actions.js" defer></script>
+<style>#event-admin-new[hidden], #dashboard:not([data-role="admin"]) #event-admin-new { display:none !important; }</style>
+<style>#dashboard:not([data-role="admin"]) #database-monitoring-panel { display:none !important; }</style>
+<style>
+  #database-monitoring-panel :is(#database-check, #database-backup) {
+    min-height:36.8px !important;
+    padding:4.6px 9.2px !important;
+    font-size:clamp(.8625rem, 1.265vw, 1.012rem);
+  }
+  #database-monitoring-panel .donation-table :is(th,td):not(:last-child) {
+    border-inline-end:1px solid #c8d9d0;
+  }
+  #database-monitoring-panel .donation-table thead th,
+  #database-monitoring-panel .donation-table tbody tr:not(:last-child) td {
+    border-block-end:1px solid #c8d9d0;
+  }
+</style>
 </head>
 <body class="admin-page">
   <header class="shared-login-header">
@@ -1387,13 +1403,13 @@ body .admin-status-cell[data-status-tone]{color:var(--status-ink)!important;font
           </div>
         </section>
 
-        <section class="panel admin-only" id="event-admin-panel">
+        <section class="panel" id="event-admin-panel">
           <div class="expense-report-heading"><h2>Upcoming Events &amp; Programs Management</h2></div>
           <div class="panel-dashboard-summary legal-ui"><div class="stats" id="event-admin-summary" aria-live="polite"></div></div>
           <p id="event-admin-status" role="status"></p>
           <div class="dashboard-panel-content" id="event-admin-content">
           <div class="dashboard-panel-actions">
-            <button class="btn btn-primary" id="event-admin-new" type="button" disabled>Add New Event</button>
+            <button class="btn btn-primary" id="event-admin-new" type="button" disabled hidden>Add New Event</button>
           </div>
           <dialog id="event-admin-dialog" class="entry-dialog finance-dialog" aria-labelledby="event-admin-title">
             <div class="financial-document-header">
@@ -1482,9 +1498,9 @@ body .admin-status-cell[data-status-tone]{color:var(--status-ink)!important;font
             <div class="stats admin-only" id="volunteer-support-summary" aria-live="polite"></div>
           </div>
           <div class="dashboard-panel-content" id="volunteer-details">
-            <div class="volunteer-tools"><div class="dashboard-panel-actions"><div class="volunteer-filters"><select id="volunteer-filter-state" aria-label="Filter volunteers by State"><option value="">All States</option></select><select id="volunteer-filter-city" aria-label="Filter volunteers by City"><option value="">All Cities</option></select></div><button class="btn btn-primary" type="button" id="open-volunteer-portal-admin" aria-haspopup="dialog" aria-controls="volunteer-portal-admin" hidden>Volunteer Portal Management</button><button class="btn btn-primary admin-only" type="button" id="open-volunteer-support" aria-haspopup="dialog" aria-controls="volunteer-support-dialog">Volunteer Support Requests</button><button class="btn btn-primary" type="button" id="open-volunteer-annual-report" aria-haspopup="dialog" aria-controls="volunteer-annual-report" hidden>Annual Volunteer Contributions</button><button class="btn btn-primary" type="button" id="export-volunteers" data-portal-action="download excel">Download Excel</button><button class="btn btn-primary" type="button" id="refresh-volunteers" data-portal-action="refresh">Refresh</button></div></div>
+            <div class="volunteer-tools"><div class="dashboard-panel-actions"><div class="volunteer-filters"><select id="volunteer-filter-state" aria-label="Filter volunteers by State"><option value="">All States</option></select><select id="volunteer-filter-city" aria-label="Filter volunteers by City"><option value="">All Cities</option></select></div><button class="btn btn-primary" type="button" id="open-volunteer-portal-admin" aria-haspopup="dialog" aria-controls="volunteer-portal-admin" hidden>Volunteer Portal Management</button><button class="btn btn-primary" type="button" id="open-volunteer-support" aria-haspopup="dialog" aria-controls="volunteer-support-dialog">Volunteer Support Requests</button><button class="btn btn-primary" type="button" id="open-volunteer-annual-report" aria-haspopup="dialog" aria-controls="volunteer-annual-report" hidden>Annual Volunteer Contributions</button><button class="btn btn-primary" type="button" id="export-volunteers" data-portal-action="download excel">Download Excel</button><button class="btn btn-primary" type="button" id="refresh-volunteers" data-portal-action="refresh">Refresh</button></div></div>
             <div class="volunteer-list" id="volunteer-list"></div>
-            <dialog id="volunteer-support-dialog" class="entry-dialog finance-dialog admin-only" aria-labelledby="volunteer-support-title">
+            <dialog id="volunteer-support-dialog" class="entry-dialog finance-dialog" aria-labelledby="volunteer-support-title">
               <div class="financial-document-header">
                 <h2 id="volunteer-support-title">Volunteer Support Requests</h2>
                 <form method="dialog"><button class="entry-dialog-close" type="submit" aria-label="Close support requests">&times;</button></form>
@@ -3128,6 +3144,28 @@ for (const tab of Object.keys(tabs)) {
           <div class="panel-dashboard-summary legal-ui"><div class="stats" id="reviews-rating-summary" aria-live="polite"></div></div>
           <div class="volunteer-list" id="review-list"></div>
         </section>
+
+        <section class="panel admin-only" id="database-monitoring-panel">
+          <div class="expense-report-heading"><h2>Database Health &amp; Monitoring</h2></div>
+          <div class="panel-dashboard-summary legal-ui">
+            <div class="stats" id="database-monitoring-metrics" aria-live="polite"></div>
+          </div>
+          <div class="dashboard-panel-content" id="database-monitoring-content">
+            <div class="dashboard-panel-actions">
+              <button class="btn btn-primary" type="button" id="database-check">Check Health</button>
+              <button class="btn btn-primary" type="button" id="database-backup" disabled>Backup Now</button>
+            </div>
+            <h3>Backup History</h3>
+            <div class="table-wrap">
+              <table class="donation-table">
+                <thead><tr><th>File Name</th><th>Date &amp; Time (IST)</th><th>Type</th><th>Status</th><th>File</th></tr></thead>
+                <tbody id="database-backup-history"></tbody>
+              </table>
+            </div>
+
+            <p id="database-monitoring-status" role="status" aria-live="polite"></p>
+          </div>
+        </section>
       </section>
     </div>
 
@@ -3153,11 +3191,19 @@ for (const tab of Object.keys(tabs)) {
       </div>
       <div id="certificate-delivery-details"></div>
     </dialog>
-    <dialog class="entry-dialog finance-dialog" id="partner-publish-dialog" aria-labelledby="partner-publish-title">
-      <div class="entry-dialog-header"><h2 id="partner-publish-title">Publish Application</h2></div>
-      <form id="partner-publish-form" class="finance-dialog-body">
-        <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="showOnHomepage" style="width:auto"> Show on homepage</label>
-        <div class="partner-reject-actions"><button class="btn btn-light" type="button" id="cancel-partner-publish" data-portal-action="cancel">Cancel</button><button class="btn btn-primary" type="submit" data-portal-action="publish">Publish</button></div>
+    <dialog class="entry-dialog finance-dialog" id="partner-approval-dialog" aria-labelledby="partner-approval-title">
+      <div class="entry-dialog-header"><h2 id="partner-approval-title">Approve Application</h2></div>
+      <form id="partner-approval-form" class="finance-dialog-body">
+        <fieldset><legend>Website Display Settings</legend>
+          <label class="partner-setting"><input name="showOnHomepage" type="checkbox" checked> Show on Website</label>
+          <label class="partner-setting"><input name="featured" type="checkbox"> Featured Partner</label>
+          <label class="partner-setting"><input name="partnerPermission" type="checkbox"> Partner Permission Confirmed</label>
+          <label>Sr. No.<input name="sortOrder" type="number" min="1" max="9007199254740991" step="1" placeholder="Keep assigned number"></label>
+        </fieldset>
+        <div class="partner-reject-actions">
+          <button class="btn btn-light" type="button" id="cancel-partner-approval">Cancel</button>
+          <button class="btn btn-primary" type="submit">Approve</button>
+        </div>
       </form>
     </dialog>
     <dialog class="entry-dialog finance-dialog" id="partner-reject-dialog" aria-labelledby="partner-reject-title">
@@ -3538,7 +3584,7 @@ for (const tab of Object.keys(tabs)) {
     const PAYMENT_BUCKET = "payment-screenshots";
     const FINANCE_BUCKET = "trust-finance-private";
     const FINANCE_TABLE = "trust_financial_entries";
-    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbxU7ujv9GOCTi7BQ4fd4u-WUefZ9ztoZS5clOtKzsNACiYqfNAi2RqN_V9eipP_ovyZ/exec";
+    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbwF8Kjz9u6EO1LD8agXHhSslmH7GXH1FyL5sbUGxoL9rg9GLXkKSEXO3XFPRCdcAzOk/exec";
     let adminAccessToken = sessionStorage.getItem("trustAdminAccessToken") || "";
     let portalRole = "";
     let portalIdentity = null;
@@ -4042,7 +4088,7 @@ for (const tab of Object.keys(tabs)) {
           else actions += action("approve", "Approve");
           actions += action("reject", "Reject", "btn-danger");
         } else if (status === "Approved") {
-          actions += action("publish", "Publish") + action("reject", "Reject", "btn-danger");
+          actions += action("approve", "Approve") + action("reject", "Reject", "btn-danger");
         } else if (!partner.application_status || status === "Published") {
           actions += '<button class="btn btn-primary partner-edit-action" type="button" data-edit-partner="' + id + '" data-portal-action="edit">Edit</button><button class="btn btn-danger partner-delete-action" type="button" data-delete-partner="' + id + '" data-portal-action="delete">Delete</button>';
         }
@@ -4119,7 +4165,7 @@ for (const tab of Object.keys(tabs)) {
     eventStartInput.addEventListener("change", () => syncEventQrMinimum(true));
 
     function editPublicEvent(record = null) {
-      if (!canManagePortal()) return;
+      if (!canManagePortal() || (!record && portalRole !== "admin")) return;
       editingPublicEvent = record;
       eventAdminForm.reset();
       const assigned = new Set(record?.trust_public_event_volunteers?.map(row => row.volunteer_id));
@@ -4157,17 +4203,22 @@ for (const tab of Object.keys(tabs)) {
     }
 
     async function loadPublicEventAdmin() {
-      if (!canManagePortal()) return;
+      if (!portalRole) return;
+      const manager = canManagePortal();
+      const addEvent = document.getElementById("event-admin-new");
+      addEvent.hidden = portalRole !== "admin";
+      addEvent.disabled = true;
+      eventAdminRows.closest("table").tHead.rows[0].cells[5].textContent = manager ? "Actions" : "QR Code";
       try {
-        const [records, volunteers, accounts] = await Promise.all([
+        const [records, volunteers, accounts] = manager ? await Promise.all([
           supabaseRequest("trust_public_events?select=*,trust_public_event_volunteers(volunteer_id),volunteer_qr_events(id,title,starts_at,closes_at,manual_code)&order=event_date.desc,start_time.desc,id.asc"),
           loadVolunteers(),
           supabaseRequest("volunteer_portal_accounts?select=volunteer_id&disabled_at=is.null&setup_sent_at=not.is.null")
-        ]);
-        if (!canManagePortal()) return;
+        ]) : [await notificationRpc("trust_member_event_list"), [], []];
+        if (!portalRole || manager !== canManagePortal()) return;
         const active = new Set(accounts.map(row => row.volunteer_id));
         eventVolunteerOptions = volunteers.filter(row => active.has(row.id));
-        document.getElementById("event-admin-new").disabled = false;
+        addEvent.disabled = portalRole !== "admin";
         const today = new Intl.DateTimeFormat("sv-SE", {timeZone:"Asia/Kolkata"}).format(new Date());
         renderPanelSummary("event-admin-summary", [
           ["Total Events", records.length],
@@ -4181,7 +4232,7 @@ for (const tab of Object.keys(tabs)) {
           const row = eventAdminRows.insertRow();
           for (const value of [record.title, record.event_date + " · " + record.start_time.slice(0, 5),
             [record.venue, record.city].filter(Boolean).join(", "),
-            record.trust_public_event_volunteers.length + " / " + record.volunteers_required, record.status]) {
+            (record.trust_public_event_volunteers?.length ?? record.assigned_count) + " / " + record.volunteers_required, record.status]) {
             row.insertCell().textContent = value;
           }
           const button = document.createElement("button");
@@ -4190,7 +4241,7 @@ for (const tab of Object.keys(tabs)) {
           button.textContent = "Edit";
           button.addEventListener("click", () => editPublicEvent(record));
           const actions = row.insertCell();
-          actions.append(button);
+          if (manager) actions.append(button);
           const qr = publicEventQr(record);
           if (qr) {
             const view = document.createElement("button");
@@ -4543,11 +4594,42 @@ for (const tab of Object.keys(tabs)) {
       });
     });
 
+    async function loadMemberSupportRequests() {
+      const identity = portalIdentity;
+      volunteerSupportRows.replaceChildren();
+      volunteerSupportEmpty.cells[0].colSpan = 7;
+      volunteerSupportEmpty.cells[0].textContent = "Loading support requests.";
+      volunteerSupportEmpty.hidden = false;
+      try {
+        const requests = await notificationRpc("trust_member_support_list");
+        if (identity !== portalIdentity || canManagePortal()) return;
+        for (const record of requests) {
+          const row = volunteerSupportRows.insertRow();
+          row.dataset.year = volunteerRecordYear(record.created_at);
+          for (const value of [dateFormat.format(new Date(record.created_at)), record.volunteer_name, record.title,
+            record.category, formatCurrency(Number(record.goal)), record.priority, record.status]) {
+            row.insertCell().textContent = value;
+          }
+        }
+        const years = [...new Set(requests.map(record => volunteerRecordYear(record.created_at)))].sort().reverse();
+        volunteerSupportYear.replaceChildren(new Option("All Years", ""), ...years.map(year => new Option(year,year)));
+        updateVolunteerSupportTable();
+        volunteerSupportExport.disabled = true;
+      } catch (error) {
+        if (identity === portalIdentity) volunteerSupportEmpty.cells[0].textContent = error.message;
+      }
+    }
+
     function openVolunteerSupportRequests() {
-      if (!canManagePortal()) return;
+      if (!portalRole) return;
+      const manager = canManagePortal();
+      volunteerSupportRows.closest("table").tHead.rows[0].cells[7].hidden = !manager;
+      volunteerSupportEmpty.cells[0].colSpan = manager ? 8 : 7;
+      volunteerSupportExport.hidden = !manager;
       document.querySelector('#volunteer-panel .dashboard-section-toggle[aria-expanded="false"]')?.click();
       if (!volunteerSupportDialog.open) volunteerSupportDialog.showModal();
-      void loadVolunteerWorkflowsAdmin();
+      if (manager) void loadVolunteerWorkflowsAdmin();
+      else void loadMemberSupportRequests();
     }
 
     document.getElementById("open-volunteer-support").addEventListener("click", openVolunteerSupportRequests);
@@ -4823,15 +4905,32 @@ for (const tab of Object.keys(tabs)) {
     }
     document.getElementById("refresh-partners").addEventListener("click", event =>
       runAdminAction(event.currentTarget, loadPartners, "Partners and supporters refreshed."));
-    const partnerPublishDialog = document.getElementById("partner-publish-dialog");
-    const partnerPublishForm = document.getElementById("partner-publish-form");
-    document.getElementById("cancel-partner-publish").addEventListener("click", () => partnerPublishDialog.close());
-    partnerPublishForm.addEventListener("submit", event => {
+    const partnerApprovalDialog = document.getElementById("partner-approval-dialog");
+    const partnerApprovalForm = document.getElementById("partner-approval-form");
+    document.getElementById("cancel-partner-approval").addEventListener("click", () => partnerApprovalDialog.close());
+    partnerApprovalForm.addEventListener("submit", event => {
       event.preventDefault();
-      const id = partnerPublishForm.dataset.partnerId;
-      const action = partnerPublishForm.elements.showOnHomepage.checked ? "publish-show" : "publish";
-      partnerPublishDialog.close();
-      void runAdminAction(null, () => reviewPartner(id, action), "Application published successfully.");
+      if (!canManagePortal()) return;
+      const id = partnerApprovalForm.dataset.partnerId;
+      const fields = partnerApprovalForm.elements;
+      const settings = {
+        p_partner_id: id, p_show_on_website: fields.showOnHomepage.checked,
+        p_featured: fields.featured.checked, p_permission_confirmed: fields.partnerPermission.checked,
+        p_sort_order: fields.sortOrder.value ? Number(fields.sortOrder.value) : null
+      };
+      void runAdminAction(event.submitter, async () => {
+        try {
+          await notificationRpc("approve_trust_partner_application", settings);
+          partnerApprovalDialog.close();
+          try {
+            await sendFinanceDriveUpload({type:"partner_approval_email", partnerId:id, accessToken:adminAccessToken});
+          } catch (error) {
+            throw new Error("Application approved. Approval email could not be confirmed. " + error.message);
+          }
+        } finally {
+          await loadPartners();
+        }
+      }, settings.p_show_on_website ? "Application approved and published. Approval email confirmed." : "Application approved. Approval email confirmed.");
     });
     const partnerRejectDialog = document.getElementById("partner-reject-dialog");
     const partnerRejectForm = document.getElementById("partner-reject-form");
@@ -4869,21 +4968,6 @@ for (const tab of Object.keys(tabs)) {
       if (action === "rejection-email") {
         try {
           await sendFinanceDriveUpload({type: "partner_rejection_email", partnerId: id, accessToken: adminAccessToken});
-        } finally {
-          await loadPartners();
-        }
-        return;
-      }
-      if (action === "approve") {
-        try {
-          await supabaseRequest("rpc/review_trust_partner_application", {
-            method: "POST", body: JSON.stringify({ partner_id: id, review_action: "approve" })
-          });
-          try {
-            await sendFinanceDriveUpload({ type: "partner_approval_email", partnerId: id, accessToken: adminAccessToken });
-          } catch (error) {
-            throw new Error("Application approved. Approval email could not be confirmed. " + error.message);
-          }
         } finally {
           await loadPartners();
         }
@@ -5109,10 +5193,14 @@ for (const tab of Object.keys(tabs)) {
       const review = event.target.closest("[data-partner-review]");
       if (review) {
         const action = review.dataset.partnerReview;
-        if (action === "publish") {
-          partnerPublishForm.reset();
-          partnerPublishForm.dataset.partnerId = review.dataset.partnerId;
-          partnerPublishDialog.showModal();
+        if (action === "approve") {
+          const partner = partnerRecords.find(record => record.id === review.dataset.partnerId);
+          if (!partner || !canManagePortal()) return;
+          partnerApprovalForm.reset();
+          partnerApprovalForm.dataset.partnerId = partner.id;
+          partnerApprovalForm.elements.featured.checked = Boolean(partner.featured);
+          partnerApprovalForm.elements.partnerPermission.checked = Boolean(partner.partner_permission);
+          partnerApprovalDialog.showModal();
           return;
         }
         if (action === "reject") {
@@ -5120,8 +5208,7 @@ for (const tab of Object.keys(tabs)) {
           if (partner) openPartnerReject(partner);
           return;
         }
-        await runAdminAction(review, () => reviewPartner(review.dataset.partnerId, action),
-          action === "approve" ? "Application approved and approval email sent." : "Application updated successfully.");
+        await runAdminAction(review, () => reviewPartner(review.dataset.partnerId, action), "Application updated successfully.");
         return;
       }
       const attachment = event.target.closest("[data-partner-attachment]");
@@ -6202,7 +6289,7 @@ for (const tab of Object.keys(tabs)) {
     }
 
     async function loadAnnualVolunteerReport() {
-      if (!canManagePortal() || !annualYear.reportValidity()) return;
+      if (!portalRole || !annualYear.reportValidity()) return;
       const version = ++annualLoad;
       const token = adminAccessToken;
       const year = annualYear.value;
@@ -6229,7 +6316,7 @@ for (const tab of Object.keys(tabs)) {
     }
 
     document.getElementById("open-volunteer-annual-report").addEventListener("click", () => {
-      if (!canManagePortal()) return;
+      if (!portalRole) return;
       annualReport.showModal();
       void loadAnnualVolunteerReport();
     });
@@ -6636,7 +6723,7 @@ for (const tab of Object.keys(tabs)) {
       document.getElementById("login-panel").style.display = "none";
       document.getElementById("dashboard").classList.add("is-visible");
       document.getElementById("dashboard").dataset.role = portalRole;
-      document.getElementById("open-volunteer-annual-report").hidden = !canManagePortal();
+      document.getElementById("open-volunteer-annual-report").hidden = !portalRole;
       syncDashboardPanelControls();
       window.loadLegalRecords?.(false);
       document.getElementById("dashboard").dataset.permission = canManagePortal() ? "manager" : "member";
@@ -6666,7 +6753,14 @@ for (const tab of Object.keys(tabs)) {
         void renderReviews();
         await loadStatsForm(); await loadNoticeForm(); await loadTeamAdmin();
         await loadPartners(); await loadCampaignAdmin(); void loadVolunteerWorkflowsAdmin();
-        void loadPublicEventAdmin();
+      }
+      void loadPublicEventAdmin();
+      if (portalRole === "admin") {
+        renderPanelSummary("database-monitoring-metrics", [
+          ["Database Usage", "—"], ["Active Users (30 days)", "—"],
+          ["Application Records", "—"], ["Supabase Connection", "Checking…"]
+        ]);
+        void updateDatabaseMonitoring("database_health").catch(() => {});
       }
       document.getElementById("financial-doc-new").hidden = !canManagePortal();
       docYear.querySelector('option[value="archived"]')?.remove();
@@ -7392,6 +7486,57 @@ for (const tab of Object.keys(tabs)) {
       document.getElementById(id + "-count").textContent = "[" + count + "]";
     }
 
+    const databaseStatus = document.getElementById("database-monitoring-status");
+    const databaseBackupButton = document.getElementById("database-backup");
+    async function updateDatabaseMonitoring(type, extra = {}) {
+      if (portalRole !== "admin") return false;
+      const identity = portalIdentity;
+      databaseStatus.textContent = "";
+      try {
+        const result = await sendFinanceDriveUpload({type, ...extra, accessToken:adminAccessToken});
+        if (identity !== portalIdentity) return false;
+        const amount = Number(result.metrics.database_bytes);
+        const size = new Intl.NumberFormat("en-IN", {maximumFractionDigits:1}).format(amount / 1048576) + " MiB";
+        renderPanelSummary("database-monitoring-metrics", [
+          ["Database Usage", size], ["Active Users (30 days)", result.metrics.active_accounts],
+          ["Application Records", result.metrics.record_count], ["Supabase Connection", "Connected"]
+        ]);
+        databaseBackupButton.disabled = !result.driveUrl;
+        const history = document.getElementById("database-backup-history");
+        history.replaceChildren();
+        for (const entry of result.history) {
+          const row = history.insertRow();
+          const timestamp = new Date(entry.timestamp).toLocaleString("en-IN", {timeZone:"Asia/Kolkata"});
+          for (const value of [entry.name, timestamp, entry.type, entry.status]) row.insertCell().textContent = value;
+          const link = document.createElement("a");
+          link.href = entry.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "Open in Drive";
+          row.insertCell().append(link);
+        }
+        if (!history.rows.length) {
+          const empty = history.insertRow();
+          empty.insertCell().textContent = "No backups saved yet.";
+          for (let column = 1; column < 5; column++) empty.insertCell();
+        }
+        databaseStatus.textContent = result.lastAnnualError ? "Last annual attempt: " + result.lastAnnualError : "";
+        return true;
+      } catch (error) {
+        if (identity !== portalIdentity) return false;
+        databaseStatus.textContent = error.message;
+        const connection = document.querySelector("#database-monitoring-metrics .stat:last-child b");
+        if (connection) connection.textContent = "Unavailable";
+        throw error;
+      }
+    }
+    document.getElementById("database-check").addEventListener("click", event =>
+      runAdminAction(event.currentTarget, () => updateDatabaseMonitoring("database_health"), "Database health checked."));
+    databaseBackupButton.addEventListener("click", event => {
+      if (!confirm("Save a database snapshot in the private Google Drive backup folder?")) return;
+      runAdminAction(event.currentTarget, () => updateDatabaseMonitoring("database_backup"), "Backup saved in Google Drive.");
+    });
+
     const dashboardPanelDisplays = [];
 
     function syncDashboardPanelControls() {
@@ -7406,6 +7551,7 @@ for (const tab of Object.keys(tabs)) {
         { id: "donation-report-panel", title: "donation-panel-title", table: "donation-list" },
         { id: "team-admin-panel" },
         { id: "event-admin-panel", content: "#event-admin-content" },
+        { id: "database-monitoring-panel", content: "#database-monitoring-content" },
         { id: "campaign-admin-panel", content: "#campaign-admin-content" },
         { id: "partners-admin-panel" },
         { id: "beneficiary-institutions-panel", content: "#beneficiary-institutions-frame", eager: true, onExpand: () => {
@@ -7803,15 +7949,15 @@ for (const tab of Object.keys(tabs)) {
           ["Volunteers", renderVolunteers],
           ["Financial & Compliance Records", loadFinancialDocuments],
           ["Legal & Statutory Compliance", () => window.loadLegalRecords?.()],
-          ["Notifications", refreshNotifications]
+          ["Notifications", refreshNotifications],
+          ["Upcoming Events & Programs", loadPublicEventAdmin]
         ];
         if (canManagePortal()) {
           sections.push(
             ["Impact Data", loadStatsForm], ["Notice Format", loadNoticeForm],
             ["Core Team", loadTeamAdmin], ["Partners & Supporters", loadPartners], ["Reviews", renderReviews],
             ["Donor Management", loadDonorAccounts],
-            ["Campaigns & Fundraising", loadCampaignAdmin],
-            ["Upcoming Events & Programs", loadPublicEventAdmin]
+            ["Campaigns & Fundraising", loadCampaignAdmin]
           );
           const frame = mediaStudioContainer.firstElementChild;
           const media = frame?.contentWindow;
