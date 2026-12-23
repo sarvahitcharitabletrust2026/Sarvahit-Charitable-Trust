@@ -524,8 +524,8 @@
     #partner-admin-list .partner-action-publish { background:#dceefa; color:#1c5478; border-color:#a8ccdf; }
     #partner-admin-list .partner-action-reject { background:#ffe8d9; color:#8d391a; border-color:#e5baa7; }
     #partner-admin-list .partner-delete-action { background:#fae4e4; color:#8b2525; border-color:#e4b3b3; }
-    :is(#finance-entry-dialog, #cash-donation-dialog, #volunteer-portal-admin, #event-admin-dialog) { padding: 0; background: #f0f6f2; max-height: min(90vh, 800px); }
-    :is(#finance-entry-dialog, #cash-donation-dialog, #volunteer-portal-admin, #event-admin-dialog)[open] { display: flex; flex-direction: column; overflow: hidden; }
+    :is(#finance-entry-dialog, #cash-donation-dialog, #volunteer-portal-admin, #event-admin-dialog, #campaign-editor-dialog) { padding: 0; background: #f0f6f2; max-height: min(90vh, 800px); }
+    :is(#finance-entry-dialog, #cash-donation-dialog, #volunteer-portal-admin, #event-admin-dialog, #campaign-editor-dialog)[open] { display: flex; flex-direction: column; overflow: hidden; }
     .finance-dialog > .financial-document-header { flex: 0 0 auto; }
     .finance-dialog > .financial-document-header h2 { color: #fff; }
     .finance-dialog-body { min-height: 0; padding: 20px; overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
@@ -608,7 +608,7 @@
     #dashboard > .grid-2 > .panel:has(.dashboard-section-toggle[aria-expanded="false"]) { padding-bottom: 12px; }
     #dashboard > .grid-2 > .panel:has(.dashboard-section-toggle[aria-expanded="false"]) > .expense-report-heading { margin-bottom: 12px; }
     .dashboard-panel-content[hidden], .dashboard-section-toggle[hidden] { display: none !important; }
-    #dashboard .report-pending-only tr[data-report-published],
+    #dashboard .report-pending-only tr[data-report-published]:not(.portal-notification-target),
     #dashboard .panel:not(.report-pending-only) tr[data-report-pending-empty] { display: none; }
     #dashboard .expense-report-heading .dashboard-section-toggle { white-space: nowrap; }
     dialog::backdrop { background: rgba(17, 26, 28, 0.57); backdrop-filter: blur(7px); }
@@ -679,6 +679,33 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
   .volunteer-target-panel .volunteer-target-options { border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 4px 0; }
 </style>
 <style>
+  :is(#material-editor,#festival-editor,#festival-preview) { padding:0; background:#f0f6f2; max-height:min(90vh,800px); }
+  :is(#material-editor,#festival-editor,#festival-preview)[open] { display:flex; flex-direction:column; overflow:hidden; }
+  :is(#material-editor,#festival-editor) .form-grid :is(input:not([type=checkbox]),select,textarea) { background:#fff; border-color:#a9c2b6; }
+  #material-editor .form-grid { align-items:start; }
+  #material-editor .form-grid label { min-width:0; }
+  #material-editor .form-grid :is(input,select) { box-sizing:border-box; height:44px; min-height:44px; }
+  #material-unit { font-size:.875em; font-weight:600; color:#48665a; }
+  #material-management-content > .dashboard-panel-actions { gap:8px; flex-wrap:wrap; }
+  .stacked-module-actions { margin-block-start:16px; }
+  .festival-recipients { display:flex; flex-wrap:nowrap; justify-content:space-between; gap:8px; overflow-x:auto; min-width:0; border:1px solid #a9c2b6; border-radius:8px; }
+  #festival-form :is(.festival-recipients label,.festival-repeat) { display:flex; align-items:center; gap:7px; }
+  #festival-form input[type=checkbox] { width:auto; min-height:0; }
+  .festival-recipients label { flex:none; white-space:nowrap; }
+  .festival-email-copy .festival-message { margin-block-start:7px; border:1px solid #a9c2b6; border-radius:8px; background:#fff; overflow:hidden; }
+  .festival-message > p, .festival-message > footer { margin:0; padding:10px 12px; background:#f0f6f2; color:var(--green-dark); }
+  #festival-form .festival-message textarea { display:block; margin:0; min-height:115px; border:solid #a9c2b6; border-width:1px 0; border-radius:0; resize:vertical; }
+  #festival-form .festival-banner-fields { display:grid; gap:7px; }
+  .festival-signature p { margin:5px 0; }
+  #festival-form .festival-actions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  #festival-form .festival-actions button { min-width:0; white-space:normal; }
+  #festival-preview-button { background:#e2effb; border-color:#8fb5d2; color:#194b71; }
+  #festival-test-button { background:#f7e8c6; border-color:#c9a966; color:#69471b; }
+  #festival-preview-button:hover, #festival-test-button:hover { filter:brightness(.93); }
+  #festival-add-option { margin-block-start:8px; }
+  #festival-preview-body { white-space:pre-wrap; }
+  #festival-preview-banner { width:100%; border-radius:7px; }
+  #campaign-admin-form > .financial-document-form-actions { margin-block-start: 14px; }
   .campaign-editor-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:12px; }
   #campaign-admin-list .campaign-action-edit { background:#e0edf9; color:#18486d; border-color:#b7d0e7; }
   #campaign-admin-list .campaign-action-close { background:#ffe7d7; color:#8d391a; border-color:#efbd99; }
@@ -710,10 +737,10 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     #volunteer-portal-admin tr.is-unread-volunteer-record > td:first-child { box-shadow:inset 4px 0 #ad730f; }
     :is(#event-admin-table, #campaign-admin-list) { overflow:auto; }
     :is(#event-admin-table, #campaign-admin-list) thead th { position:sticky; top:0; z-index:1; }
-    #event-admin-dialog .form-grid :is(input, select, textarea) { background:#fff; border-color:#a9c2b6; color:var(--ink); }
+    :is(#event-admin-dialog, #campaign-editor-dialog) .form-grid :is(input, select, textarea) { background:#fff; border-color:#a9c2b6; color:var(--ink); }
     #event-admin-dialog .form-grid { align-items:start; }
     #event-admin-dialog .form-grid > * { min-width:0; }
-    #event-admin-dialog .form-grid :is(input:not([type=checkbox]), select) { min-height:44px; }
+    :is(#event-admin-dialog, #campaign-editor-dialog) .form-grid :is(input:not([type=checkbox]), select) { min-height:44px; }
     #event-admin-dialog .form-grid > label { align-content:start; }
     #event-custom-requirement[hidden] { display:none; }
     .event-volunteer-picker { border:1px solid #a9c2b6; border-radius:8px; background:#fff; }
@@ -736,6 +763,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
   .workflow-admin-table .workflow-money { text-align:right; white-space:nowrap; }
   .workflow-qr-brand { display:flex; justify-content:center; align-items:center; gap:10px; margin-bottom:8px; }
   .workflow-qr-brand img { width:42px; height:42px; padding:3px; border-radius:7px; object-fit:contain; background:#fff; }
+  #admin-event-qr-dialog { width:min(440px, calc(100% - 32px)); max-height:90vh; padding:0; border:0; border-radius:14px; background:transparent; overscroll-behavior:contain; }
   .workflow-qr-preview { max-width:440px; margin:0 auto; overflow:hidden; border:1px solid #76ac93; border-radius:14px; background:#fff; text-align:center; }
   .workflow-qr-preview header { padding:16px 42px; background:#114b3b; color:#fff; position:relative; }
   .workflow-qr-preview .workflow-qr-close { position:absolute; inset-block-start:8px; inset-inline-end:8px; width:30px; height:30px; border:0; border-radius:7px; color:#fff; background:#ffffff20; font-size:22px; line-height:1; cursor:pointer; }
@@ -831,7 +859,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
 #donor-account-table{max-height:230px;overflow:auto}
 #donor-account-table thead th{position:sticky;top:0;z-index:1}
 </style>
-<link rel="stylesheet" href="responsive-portals.css">
+<link rel="stylesheet" href="responsive-portals.css?v=clock-picker-2">
 <link rel="stylesheet" href="portal-login.css">
 <style>
 .admin-header .topbar-actions { gap: clamp(6px, 1vw, 10px); flex-wrap: wrap; }
@@ -1153,7 +1181,7 @@ body .admin-status-cell[data-status-tone]{color:var(--status-ink)!important;font
           <div class="finance-dialog-body">
             <p id="notification-status" role="status"></p>
             <div class="table-wrap notification-work"><table class="donation-table">
-              <thead><tr><th scope="col">Pending Work</th><th scope="col">Count</th></tr></thead>
+              <thead><tr><th scope="col">Pending Work</th><th scope="col">Entry</th></tr></thead>
               <tbody id="notification-work-rows"></tbody>
             </table></div>
           </div>
@@ -1464,7 +1492,10 @@ body .admin-status-cell[data-status-tone]{color:var(--status-ink)!important;font
               <p>Approved campaign donations are counted in the homepage totals.</p>
               <div class="dashboard-panel-actions"><button class="btn btn-primary" type="button" id="refresh-campaigns" data-portal-action="refresh">Refresh</button></div>
             </div>
-            <form id="campaign-admin-form">
+            <div class="dashboard-panel-actions"><button class="btn btn-primary" id="open-campaign-editor" type="button">Add Campaign</button></div>
+            <dialog class="entry-dialog finance-dialog" id="campaign-editor-dialog" aria-labelledby="campaign-editor-title">
+            <div class="financial-document-header"><h2 id="campaign-editor-title">Add Campaign</h2><form method="dialog"><button class="entry-dialog-close" aria-label="Close campaign editor">&times;</button></form></div>
+            <form id="campaign-admin-form" class="finance-dialog-body">
               <div class="form-grid">
                 <label>Campaign Name<input name="title" required maxlength="160"></label>
                 <label>Category<select name="category" required><option>Education</option><option>Food &amp; Ration</option><option>Medical</option><option>Clothes</option><option>Community Welfare</option></select></label>
@@ -1472,9 +1503,12 @@ body .admin-status-cell[data-status-tone]{color:var(--status-ink)!important;font
                 <label>End Date<input name="end_date" type="date" required></label>
                 <label class="full">Description<textarea name="description" required maxlength="2000"></textarea></label>
               </div>
-              <div class="campaign-editor-actions"><button class="btn btn-primary" type="submit">Create &amp; Publish</button>
-              <button class="btn btn-light" type="button" id="cancel-campaign-edit" hidden>Cancel Edit</button></div>
+              <div class="financial-document-form-actions">
+              <button class="btn btn-light" type="button" id="cancel-campaign-edit">Cancel</button>
+                <button class="btn btn-primary" type="submit">Create &amp; Publish</button>
+              </div>
             </form>
+            </dialog>
             <div class="table-wrap" id="campaign-admin-list" style="margin-top:16px" role="region" tabindex="0" aria-label="Campaigns and fundraising" aria-live="polite"></div>
           </div>
         </section>
@@ -1941,7 +1975,7 @@ body{background:#fbfaf7}main{padding:24px 20px;max-width:1440px;margin:auto}.she
   &lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Media&lt;/th&gt;&lt;th&gt;Source&lt;/th&gt;&lt;th&gt;Category&lt;/th&gt;&lt;th&gt;Program Name&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
     &lt;tbody id=&quot;studio-inventory-rows&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;p class=&quot;muted&quot; id=&quot;studio-inventory-empty&quot;&gt;No connected media to display for these filters.&lt;/p&gt;&lt;p id=&quot;studio-videos-status&quot; class=&quot;muted&quot; role=&quot;status&quot; hidden&gt;&lt;/p&gt;&lt;/section&gt;&lt;article&gt;&lt;h3&gt;Recent Programs &lt;small class=&quot;muted&quot;&gt;This month&lt;/small&gt;&lt;/h3&gt;&lt;div id=&quot;recent&quot;&gt;&lt;/div&gt;&lt;/article&gt;&lt;section id=&quot;programs&quot;&gt;&lt;h2&gt;Create &amp; Manage Programs&lt;/h2&gt;&lt;p id=&quot;program-folders-status&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;details class=&quot;card&quot;&gt;&lt;summary&gt;Create a program photo folder in Drive&lt;/summary&gt;&lt;form id=&quot;reference-program-folder&quot;&gt;&lt;label&gt;Program name &lt;input required name=&quot;programName&quot; maxlength=&quot;120&quot;&gt;&lt;/label&gt;&lt;button type=&quot;submit&quot;&gt;Create Drive Folder&lt;/button&gt;&lt;p role=&quot;status&quot;&gt;&lt;/p&gt;&lt;/form&gt;&lt;/details&gt;&lt;form id=&quot;programForm&quot;&gt;&lt;div class=&quot;grid&quot;&gt;&lt;div&gt;&lt;label&gt;Program name *&lt;/label&gt;&lt;input name=&quot;name&quot; required&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Category *&lt;/label&gt;&lt;select name=&quot;category&quot; required&gt;&lt;option value=&quot;&quot;&gt;Select Drive category&lt;/option&gt;&lt;option value=&quot;__new&quot;&gt;Add new category…&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Program date *&lt;/label&gt;&lt;input type=&quot;date&quot; name=&quot;date&quot; required&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Location *&lt;/label&gt;&lt;input name=&quot;location&quot; required&gt;&lt;/div&gt;&lt;div&gt;&lt;label for=&quot;studio-country&quot;&gt;Country&lt;/label&gt;&lt;select id=&quot;studio-country&quot; name=&quot;country&quot; autocomplete=&quot;country-name&quot;&gt;&lt;option selected&gt;India&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div&gt;&lt;label for=&quot;studio-state&quot;&gt;State&lt;/label&gt;&lt;select id=&quot;studio-state&quot; name=&quot;state&quot; autocomplete=&quot;address-level1&quot;&gt;&lt;option value=&quot;&quot;&gt;Select state&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div&gt;&lt;label for=&quot;studio-city&quot;&gt;City&lt;/label&gt;&lt;select id=&quot;studio-city&quot; name=&quot;city&quot; autocomplete=&quot;address-level2&quot;&gt;&lt;option value=&quot;&quot;&gt;Select city&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;p data-location-status role=&quot;status&quot; hidden&gt;&lt;/p&gt;&lt;div&gt;&lt;label&gt;PIN code&lt;/label&gt;&lt;input name=&quot;pin&quot; inputmode=&quot;numeric&quot; pattern=&quot;[0-9]{6}&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Beneficiaries&lt;/label&gt;&lt;input name=&quot;beneficiaries&quot; type=&quot;number&quot; min=&quot;0&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Volunteers&lt;/label&gt;&lt;input name=&quot;volunteers&quot; type=&quot;number&quot; min=&quot;0&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Working partner&lt;/label&gt;&lt;input name=&quot;partner&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Cover photo&lt;input name=&quot;cover&quot; type=&quot;file&quot; accept=&quot;image/*&quot;&gt;&lt;/label&gt;&lt;small&gt;Optional. The first program photo is used by default.&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;&lt;label&gt;Description *&lt;/label&gt;&lt;textarea name=&quot;description&quot; required&gt;&lt;/textarea&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;featured&quot;&gt; Feature on homepage&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;consent&quot; required&gt; Appropriate media publication consent obtained&lt;/label&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button&gt;Save program locally&lt;/button&gt;&lt;/div&gt;&lt;p id=&quot;programSaveStatus&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;/form&gt;&lt;h3 class=&quot;studio-list-title&quot;&gt;Saved Programs&lt;/h3&gt;&lt;div id=&quot;programList&quot; class=&quot;card&quot;&gt;&lt;select id=&quot;savedProgram&quot; aria-label=&quot;Saved program&quot;&gt;&lt;/select&gt;&lt;button type=&quot;button&quot; id=&quot;deleteSavedProgram&quot; class=&quot;danger&quot;&gt;Delete program&lt;/button&gt;&lt;/div&gt;&lt;/section&gt;&lt;/div&gt;&lt;div class=&quot;media-reference-view&quot; hidden&gt;&lt;h2&gt;Content Creator&lt;/h2&gt;&lt;div class=&quot;subtabs&quot;&gt;&lt;button type=&quot;button&quot; data-sub=&quot;0&quot;&gt;Create Content&lt;/button&gt;&lt;button type=&quot;button&quot; data-sub=&quot;1&quot;&gt;Templates&lt;/button&gt;&lt;button type=&quot;button&quot; data-sub=&quot;2&quot; data-portal-action=&quot;history&quot;&gt;History&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;subpane&quot; &gt;&lt;section id=&quot;social&quot;&gt;&lt;h3&gt;AI &amp;amp; Manual Content&lt;/h3&gt;&lt;div class=&quot;grid&quot;&gt;&lt;label&gt;Program&lt;select class=&quot;programSelect&quot; id=&quot;socialProgram&quot;&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Language&lt;select id=&quot;language&quot;&gt;&lt;option&gt;English&lt;/option&gt;&lt;option&gt;Hindi&lt;/option&gt;&lt;option&gt;Marathi&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Content Type&lt;select id=&quot;studio-content-type&quot;&gt;&lt;option&gt;Social Caption&lt;/option&gt;&lt;option&gt;YouTube Title&lt;/option&gt;&lt;option&gt;YouTube Description&lt;/option&gt;&lt;option&gt;Video Script&lt;/option&gt;&lt;option&gt;Poster Text&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Tone&lt;select id=&quot;studio-content-tone&quot;&gt;&lt;option&gt;Professional&lt;/option&gt;&lt;option&gt;Friendly&lt;/option&gt;&lt;option&gt;Inspirational&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Creation Mode&lt;select id=&quot;studio-content-mode&quot;&gt;&lt;option&gt;Manual&lt;/option&gt;&lt;option disabled&gt;AI (integration pending)&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;&lt;label&gt;Instructions&lt;textarea id=&quot;studio-content-instructions&quot; placeholder=&quot;Enter details&quot;&gt;&lt;/textarea&gt;&lt;/label&gt;&lt;div class=&quot;actions studio-publish-actions&quot;&gt;&lt;button class=&quot;btn btn-primary&quot; type=&quot;button&quot; onclick=&quot;generateStudioContent()&quot;&gt;Generate Content&lt;/button&gt;&lt;/div&gt;&lt;label&gt;Content Preview&lt;textarea id=&quot;caption&quot; placeholder=&quot;Enter details&quot;&gt;&lt;/textarea&gt;&lt;/label&gt;&lt;div class=&quot;studio-content-actions&quot;&gt;&lt;div class=&quot;studio-content-draft-actions&quot;&gt;&lt;button class=&quot;btn btn-light&quot; type=&quot;button&quot; onclick=&quot;copyCaption()&quot;&gt;Copy&lt;/button&gt;&lt;button class=&quot;btn btn-light&quot; type=&quot;button&quot; onclick=&quot;saveStudioContent(this)&quot;&gt;Save Draft&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;p id=&quot;studio-content-feedback&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;/section&gt;&lt;/div&gt;&lt;div class=&quot;subpane&quot; hidden&gt;&lt;article class=&quot;studio-content-templates&quot;&gt;&lt;h3 id=&quot;studio-template-heading&quot;&gt;Content Templates&lt;/h3&gt;
+&lt;p class=&quot;muted&quot; id=&quot;studio-inventory-empty&quot;&gt;No connected media to display for these filters.&lt;/p&gt;&lt;p id=&quot;studio-videos-status&quot; class=&quot;muted&quot; role=&quot;status&quot; hidden&gt;&lt;/p&gt;&lt;/section&gt;&lt;article&gt;&lt;h3&gt;Recent Programs &lt;small class=&quot;muted&quot;&gt;This month&lt;/small&gt;&lt;/h3&gt;&lt;div id=&quot;recent&quot;&gt;&lt;/div&gt;&lt;/article&gt;&lt;section id=&quot;programs&quot;&gt;&lt;h2&gt;Create &amp; Manage Programs&lt;/h2&gt;&lt;details class=&quot;card&quot;&gt;&lt;summary&gt;Create &amp; Manage Programs&lt;/summary&gt;&lt;p id=&quot;program-folders-status&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;details class=&quot;card&quot;&gt;&lt;summary&gt;Create a program photo folder in Drive&lt;/summary&gt;&lt;form id=&quot;reference-program-folder&quot;&gt;&lt;label&gt;Program name &lt;input required name=&quot;programName&quot; maxlength=&quot;120&quot;&gt;&lt;/label&gt;&lt;button type=&quot;submit&quot;&gt;Create Drive Folder&lt;/button&gt;&lt;p role=&quot;status&quot;&gt;&lt;/p&gt;&lt;/form&gt;&lt;/details&gt;&lt;form id=&quot;programForm&quot;&gt;&lt;div class=&quot;grid&quot;&gt;&lt;div&gt;&lt;label&gt;Program name *&lt;/label&gt;&lt;input name=&quot;name&quot; required&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Category *&lt;/label&gt;&lt;select name=&quot;category&quot; required&gt;&lt;option value=&quot;&quot;&gt;Select Drive category&lt;/option&gt;&lt;option value=&quot;__new&quot;&gt;Add new category…&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Program date *&lt;/label&gt;&lt;input type=&quot;date&quot; name=&quot;date&quot; required&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Location *&lt;/label&gt;&lt;input name=&quot;location&quot; required&gt;&lt;/div&gt;&lt;div&gt;&lt;label for=&quot;studio-country&quot;&gt;Country&lt;/label&gt;&lt;select id=&quot;studio-country&quot; name=&quot;country&quot; autocomplete=&quot;country-name&quot;&gt;&lt;option selected&gt;India&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div&gt;&lt;label for=&quot;studio-state&quot;&gt;State&lt;/label&gt;&lt;select id=&quot;studio-state&quot; name=&quot;state&quot; autocomplete=&quot;address-level1&quot;&gt;&lt;option value=&quot;&quot;&gt;Select state&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div&gt;&lt;label for=&quot;studio-city&quot;&gt;City&lt;/label&gt;&lt;select id=&quot;studio-city&quot; name=&quot;city&quot; autocomplete=&quot;address-level2&quot;&gt;&lt;option value=&quot;&quot;&gt;Select city&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;p data-location-status role=&quot;status&quot; hidden&gt;&lt;/p&gt;&lt;div&gt;&lt;label&gt;PIN code&lt;/label&gt;&lt;input name=&quot;pin&quot; inputmode=&quot;numeric&quot; pattern=&quot;[0-9]{6}&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Beneficiaries&lt;/label&gt;&lt;input name=&quot;beneficiaries&quot; type=&quot;number&quot; min=&quot;0&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Volunteers&lt;/label&gt;&lt;input name=&quot;volunteers&quot; type=&quot;number&quot; min=&quot;0&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Working partner&lt;/label&gt;&lt;input name=&quot;partner&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;Cover photo&lt;input name=&quot;cover&quot; type=&quot;file&quot; accept=&quot;image/*&quot;&gt;&lt;/label&gt;&lt;small&gt;Optional. The first program photo is used by default.&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;&lt;label&gt;Description *&lt;/label&gt;&lt;textarea name=&quot;description&quot; required&gt;&lt;/textarea&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;featured&quot;&gt; Feature on homepage&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;consent&quot; required&gt; Appropriate media publication consent obtained&lt;/label&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button&gt;Save program locally&lt;/button&gt;&lt;/div&gt;&lt;p id=&quot;programSaveStatus&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;/form&gt;&lt;h3 class=&quot;studio-list-title&quot;&gt;Saved Programs&lt;/h3&gt;&lt;div id=&quot;programList&quot; class=&quot;card&quot;&gt;&lt;select id=&quot;savedProgram&quot; aria-label=&quot;Saved program&quot;&gt;&lt;/select&gt;&lt;button type=&quot;button&quot; id=&quot;deleteSavedProgram&quot; class=&quot;danger&quot;&gt;Delete program&lt;/button&gt;&lt;/div&gt;&lt;/details&gt;&lt;/section&gt;&lt;/div&gt;&lt;div class=&quot;media-reference-view&quot; hidden&gt;&lt;h2&gt;Content Creator&lt;/h2&gt;&lt;div class=&quot;subtabs&quot;&gt;&lt;button type=&quot;button&quot; data-sub=&quot;0&quot;&gt;Create Content&lt;/button&gt;&lt;button type=&quot;button&quot; data-sub=&quot;1&quot;&gt;Templates&lt;/button&gt;&lt;button type=&quot;button&quot; data-sub=&quot;2&quot; data-portal-action=&quot;history&quot;&gt;History&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;subpane&quot; &gt;&lt;section id=&quot;social&quot;&gt;&lt;h3&gt;AI &amp;amp; Manual Content&lt;/h3&gt;&lt;div class=&quot;grid&quot;&gt;&lt;label&gt;Program&lt;select class=&quot;programSelect&quot; id=&quot;socialProgram&quot;&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Language&lt;select id=&quot;language&quot;&gt;&lt;option&gt;English&lt;/option&gt;&lt;option&gt;Hindi&lt;/option&gt;&lt;option&gt;Marathi&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Content Type&lt;select id=&quot;studio-content-type&quot;&gt;&lt;option&gt;Social Caption&lt;/option&gt;&lt;option&gt;YouTube Title&lt;/option&gt;&lt;option&gt;YouTube Description&lt;/option&gt;&lt;option&gt;Video Script&lt;/option&gt;&lt;option&gt;Poster Text&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Tone&lt;select id=&quot;studio-content-tone&quot;&gt;&lt;option&gt;Professional&lt;/option&gt;&lt;option&gt;Friendly&lt;/option&gt;&lt;option&gt;Inspirational&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;Creation Mode&lt;select id=&quot;studio-content-mode&quot;&gt;&lt;option&gt;Manual&lt;/option&gt;&lt;option disabled&gt;AI (integration pending)&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;&lt;label&gt;Instructions&lt;textarea id=&quot;studio-content-instructions&quot; placeholder=&quot;Enter details&quot;&gt;&lt;/textarea&gt;&lt;/label&gt;&lt;div class=&quot;actions studio-publish-actions&quot;&gt;&lt;button class=&quot;btn btn-primary&quot; type=&quot;button&quot; onclick=&quot;generateStudioContent()&quot;&gt;Generate Content&lt;/button&gt;&lt;/div&gt;&lt;label&gt;Content Preview&lt;textarea id=&quot;caption&quot; placeholder=&quot;Enter details&quot;&gt;&lt;/textarea&gt;&lt;/label&gt;&lt;div class=&quot;studio-content-actions&quot;&gt;&lt;div class=&quot;studio-content-draft-actions&quot;&gt;&lt;button class=&quot;btn btn-light&quot; type=&quot;button&quot; onclick=&quot;copyCaption()&quot;&gt;Copy&lt;/button&gt;&lt;button class=&quot;btn btn-light&quot; type=&quot;button&quot; onclick=&quot;saveStudioContent(this)&quot;&gt;Save Draft&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;p id=&quot;studio-content-feedback&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;/section&gt;&lt;/div&gt;&lt;div class=&quot;subpane&quot; hidden&gt;&lt;article class=&quot;studio-content-templates&quot;&gt;&lt;h3 id=&quot;studio-template-heading&quot;&gt;Content Templates&lt;/h3&gt;
   &lt;div class=&quot;studio-template-options&quot; role=&quot;group&quot; aria-labelledby=&quot;studio-template-heading&quot;&gt;
     &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;studio-content-template&quot; value=&quot;Festival wishes&quot;&gt;Festival wishes&lt;/label&gt;
     &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;studio-content-template&quot; value=&quot;Donor appreciation&quot;&gt;Donor appreciation&lt;/label&gt;
@@ -3145,6 +3179,138 @@ for (const tab of Object.keys(tabs)) {
           <div class="volunteer-list" id="review-list"></div>
         </section>
 
+
+        <section class="panel trustee-report" id="material-management-panel">
+          <h2>Inventory &amp; Material Donation Management</h2>
+          <div class="panel-dashboard-summary legal-ui"><div class="stats" id="material-summary" aria-live="polite"></div></div>
+          <div class="dashboard-panel-content" id="material-management-content">
+            <div class="dashboard-panel-actions">
+              <button class="btn btn-primary" type="button" id="material-receive">Receive Material</button>
+              <button class="btn btn-primary" type="button" id="material-distribute">Distribute Material</button>
+              <button class="btn btn-primary" type="button" id="material-export" data-portal-action="download excel">Download Excel</button>
+            </div>
+            <p id="material-status" role="status"></p>
+            <div class="table-wrap"><table class="donation-table">
+              <thead><tr><th>Material</th><th>Unit</th><th>Received</th><th>Distributed</th><th>Balance</th></tr></thead>
+              <tbody id="material-stock"></tbody>
+            </table></div>
+            <h3>Transaction History</h3>
+            <div class="table-wrap"><table class="donation-table">
+              <thead><tr><th>Date</th><th>Material</th><th>Type</th><th>Quantity</th><th>Donor / Beneficiary</th><th>Submitted By</th></tr></thead>
+              <tbody id="material-history"></tbody>
+            </table></div>
+            <dialog class="entry-dialog finance-dialog" id="material-editor" aria-labelledby="material-editor-title">
+              <div class="financial-document-header"><h2 id="material-editor-title">Receive Material</h2>
+                <form method="dialog"><button class="entry-dialog-close" aria-label="Close">&times;</button></form>
+              </div>
+              <form class="finance-dialog-body" id="material-form">
+                <div class="form-grid">
+                  <label>Material<select name="material"><option>Blankets</option><option>Ration Kits</option><option>School Kits</option><option>Rice</option></select></label>
+                  <label><span>Quantity <span id="material-unit"></span></span><input name="quantity" type="number" required></label>
+                  <label><span id="material-party-label">Donor</span><input name="party" required maxlength="160"></label>
+                  <label>Date<input name="date" type="date" required></label>
+                </div>
+                <div class="financial-document-form-actions stacked-module-actions">
+                  <button class="btn btn-light" type="button" data-close-module-dialog>Cancel</button>
+                  <button class="btn btn-primary" type="submit">Save Record</button>
+                </div>
+              </form>
+            </dialog>
+          </div>
+        </section>
+
+        <section class="panel admin-only" id="festival-email-panel">
+          <h2>Festival &amp; Special Day Email Management</h2>
+          <div class="panel-dashboard-summary legal-ui"><div class="stats" id="festival-summary" aria-live="polite"></div></div>
+          <div class="dashboard-panel-content" id="festival-email-content">
+            <div class="dashboard-panel-actions"><button class="btn btn-primary" id="festival-new" type="button">Add Email Schedule</button>
+              <button class="btn btn-primary" type="button" id="festival-export" data-portal-action="download excel">Download Excel</button></div>
+            <p id="festival-status" role="status"></p>
+            <h3>Saved Schedules</h3>
+            <div class="table-wrap"><table class="donation-table">
+              <thead><tr><th>Festival</th><th>Scheduled Time (IST)</th><th>Recipients</th><th>Subject</th><th>Repeat</th><th>Status</th></tr></thead>
+              <tbody id="festival-history"></tbody>
+            </table></div>
+            <dialog class="entry-dialog finance-dialog" id="festival-editor" aria-labelledby="festival-editor-title">
+              <div class="financial-document-header"><h2 id="festival-editor-title">Add Email Schedule</h2>
+                <form method="dialog"><button class="entry-dialog-close" aria-label="Close">&times;</button></form>
+              </div>
+              <form class="finance-dialog-body" id="festival-form">
+                <div class="form-grid">
+                  <label>Festival or Special Day
+                    <select name="festival" required>
+                      <option value="">Select a festival or special day</option>
+                      <option>New Year</option><option>Makar Sankranti</option><option>Republic Day</option>
+                      <option>Maha Shivaratri</option><option>Holi</option><option>Gudi Padwa</option>
+                      <option>Eid al-Fitr</option><option>Ram Navami</option><option>Ambedkar Jayanti</option>
+                      <option>Maharashtra Day</option><option>Buddha Purnima</option><option>Eid al-Adha</option>
+                      <option>Independence Day</option><option>Raksha Bandhan</option><option>Janmashtami</option>
+                      <option>Ganesh Chaturthi</option><option>Gandhi Jayanti</option><option>Dussehra</option>
+                      <option>Diwali</option><option>Children’s Day</option><option>Guru Nanak Jayanti</option>
+                      <option>Christmas</option><option value="__new__">Add New Festival or Special Day</option>
+                    </select>
+                  </label>
+                  <label>Scheduled Date and Time (IST)<input name="send_at" type="datetime-local" required></label>
+                  <div class="full" id="festival-custom-field" hidden>
+                    <label>New festival or special day<input name="custom_festival" maxlength="120" disabled></label>
+                    <button class="btn btn-primary" type="button" id="festival-add-option">Add to List</button>
+                  </div>
+                  <fieldset class="full festival-recipients"><legend>Recipients</legend>
+                    <label><input type="checkbox" name="audience" value="donors"> Donors</label>
+                    <label><input type="checkbox" name="audience" value="volunteers"> Volunteers</label>
+                    <label><input type="checkbox" name="audience" value="trustees"> Trustees</label>
+                    <label><input type="checkbox" name="audience" value="partners"> Partners</label>
+                    <label><input type="checkbox" name="audience" value="supporters"> Supporters</label>
+                  </fieldset>
+                  <label class="full">Subject<input name="subject" required maxlength="180"></label>
+                  <div class="full festival-email-copy">
+                    <label for="festival-email-body">Email Content</label>
+                    <div class="festival-message">
+                      <p>Dear {{recipient_name}},</p>
+                      <textarea id="festival-email-body" name="body" required maxlength="6000" rows="5"></textarea>
+                      <footer class="festival-signature">
+                      <p><strong>Warm Regards,</strong></p>
+                      <p><strong>Sarvahit Charitable Trust 💚</strong></p>
+                      <p>🌐 <a href="https://sarvahitcharitabletrust.vercel.app/">https://sarvahitcharitabletrust.vercel.app/</a></p>
+                      <p><em>Your Kindness. Their Hope. Our Mission.</em></p>
+                      <p>© 2026 Sarvahit Charitable Trust. All Rights Reserved.</p>
+                    </footer>
+                    </div>
+                  </div>
+                  <div class="full festival-banner-fields">
+                    <label>Banner URL (optional)<input name="banner_url" type="url" placeholder="https://" maxlength="2048"></label>
+                    <label>Browse for a banner<input name="banner_file" type="file" accept="image/png,image/jpeg,image/gif"></label>
+                  </div>
+                  <label class="full festival-repeat"><input type="checkbox" name="repeat_yearly"> Repeat yearly on this calendar date</label>
+                </div>
+                <div class="financial-document-form-actions stacked-module-actions festival-actions">
+                  <button class="btn btn-light" type="button" id="festival-preview-button">Preview Email</button>
+                  <button class="btn btn-light" type="button" id="festival-test-button">Send Test to Me</button>
+                  <button class="btn btn-primary" type="submit">Save Schedule</button>
+                </div>
+              </form>
+            </dialog>
+            <dialog class="entry-dialog finance-dialog" id="festival-preview" aria-labelledby="festival-preview-title">
+              <div class="financial-document-header"><h2 id="festival-preview-title">Sarvahit Charitable Trust</h2>
+                <form method="dialog"><button class="entry-dialog-close" aria-label="Close preview">&times;</button></form>
+              </div>
+              <div class="finance-dialog-body">
+                <img id="festival-preview-banner" alt="" hidden>
+                <h3 id="festival-preview-subject"></h3>
+                <p>Dear {{recipient_name}},</p>
+                <p id="festival-preview-body"></p>
+                <footer class="festival-signature">
+                      <p><strong>Warm Regards,</strong></p>
+                      <p><strong>Sarvahit Charitable Trust 💚</strong></p>
+                      <p>🌐 <a href="https://sarvahitcharitabletrust.vercel.app/">https://sarvahitcharitabletrust.vercel.app/</a></p>
+                      <p><em>Your Kindness. Their Hope. Our Mission.</em></p>
+                      <p>© 2026 Sarvahit Charitable Trust. All Rights Reserved.</p>
+                    </footer>
+              </div>
+            </dialog>
+          </div>
+        </section>
+
         <section class="panel admin-only" id="database-monitoring-panel">
           <div class="expense-report-heading"><h2>Database Health &amp; Monitoring</h2></div>
           <div class="panel-dashboard-summary legal-ui">
@@ -3559,7 +3725,8 @@ for (const tab of Object.keys(tabs)) {
   </script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
-  <script>
+  <script src="portal-notifications.js?v=entry-highlight-1"></script>
+<script>
     document.addEventListener("beforeinput", (event) => {
       if (event.target.matches("input[data-integer-amount]") && event.data && /\D/.test(event.data)) event.preventDefault();
     });
@@ -3584,7 +3751,7 @@ for (const tab of Object.keys(tabs)) {
     const PAYMENT_BUCKET = "payment-screenshots";
     const FINANCE_BUCKET = "trust-finance-private";
     const FINANCE_TABLE = "trust_financial_entries";
-    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbzvzbczrBm0Ide0aq0-czMZnC1cdOP5J43A1R67sU_QBB7HCemCU4rD9RJ1hWSPn5R8/exec";
+    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbzYyQ5tFuuApKF50JBTYKUdTPBNIaylBpuOPDAlm6UT7OIBtnw5DC_-NrhWVFpFi4KM/exec";
     let adminAccessToken = sessionStorage.getItem("trustAdminAccessToken") || "";
     let portalRole = "";
     let portalIdentity = null;
@@ -4101,7 +4268,7 @@ for (const tab of Object.keys(tabs)) {
         }
         const payment = supporter && partner.payment_amount != null ?
           (partner.payment_verified ? "Verified" : "Unverified") + " · " + formatCurrency(partner.payment_amount) : "—";
-        return '<tr><td>' + escapeHtml(String(partner.sort_order)) + '</td><td>' + logo + '</td><td>' + escapeHtml(partner.name) + '</td><td>' + escapeHtml(partner.category || "—") + '</td><td>' + '<button class="certificate-details-button" type="button" aria-haspopup="dialog" data-view-partner="' + id + '" aria-label="View contact details for ' + escapeHtml(partner.name) + '">' + (contact || '&mdash;') + '</button>' + '</td><td>' + escapeHtml(location || "—") + '</td><td>' + escapeHtml(partner.partnership_start_date || "—") + '</td><td>' + (supporter ? 'Supporter' : 'Collaboration Partner') +
+        return '<tr data-portal-record="' + escapeHtml(String(partner.id)) + '"><td>' + escapeHtml(String(partner.sort_order)) + '</td><td>' + logo + '</td><td>' + escapeHtml(partner.name) + '</td><td>' + escapeHtml(partner.category || "—") + '</td><td>' + '<button class="certificate-details-button" type="button" aria-haspopup="dialog" data-view-partner="' + id + '" aria-label="View contact details for ' + escapeHtml(partner.name) + '">' + (contact || '&mdash;') + '</button>' + '</td><td>' + escapeHtml(location || "—") + '</td><td>' + escapeHtml(partner.partnership_start_date || "—") + '</td><td>' + (supporter ? 'Supporter' : 'Collaboration Partner') +
           '</td><td><span class="partner-status partner-status-' + status.toLowerCase() + '">' + status + '</span>' + emailStatus + '</td><td>' + escapeHtml(payment) + '</td><td>' +
           escapeHtml(partner.membership_expires_on || '—') +
           '</td><td><div class="finance-actions">' + actions + '</div></td></tr>';
@@ -4248,7 +4415,7 @@ for (const tab of Object.keys(tabs)) {
             view.type = "button";
             view.className = "btn btn-primary";
             view.textContent = "View QR";
-            view.addEventListener("click", () => showWorkflowQr(qr, document.getElementById("event-admin-qr")));
+            view.addEventListener("click", () => showWorkflowQr(qr));
             actions.append(" ", view);
           }
         }
@@ -4394,7 +4561,7 @@ for (const tab of Object.keys(tabs)) {
     document.addEventListener("keydown", acknowledgeVolunteerRecord);
     const workflowQrEvents = new Map();
 
-    function showWorkflowQr(eventRecord, target = document.getElementById("workflow-admin-qr")) {
+    function showWorkflowQr(eventRecord) {
       const url = new URL("volunteer-portal.html", location.href);
       url.hash = "attendance=" + eventRecord.id;
       const matrix = volunteerQrMatrix(url.href);
@@ -4428,17 +4595,23 @@ for (const tab of Object.keys(tabs)) {
           <div><button class="btn btn-primary" type="button">Download PDF</button></div>
         </div>`;
       preview.querySelector("[data-qr-image]").append(canvas);
-      const previousFocus = document.activeElement;
+      let qrDialog = document.getElementById("admin-event-qr-dialog");
+      if (!qrDialog) {
+        qrDialog = document.createElement("dialog");
+        qrDialog.id = "admin-event-qr-dialog";
+        qrDialog.className = "entry-dialog";
+        qrDialog.setAttribute("aria-label", "Event attendance QR code");
+        qrDialog.addEventListener("close", () => qrDialog.replaceChildren());
+        document.body.append(qrDialog);
+      }
       preview.querySelector(".workflow-qr-close").addEventListener("click", () => {
-        target.replaceChildren();
-        if (previousFocus?.isConnected && previousFocus !== document.body && !previousFocus.disabled) previousFocus.focus();
-        else document.getElementById("workflow-admin-event").elements.title.focus();
+        qrDialog.close();
       });
       const download = preview.querySelector(".workflow-qr-preview-body button");
       download.addEventListener("click", () => runAdminAction(download,
         () => downloadWorkflowQrPdf(canvas, preview.querySelector(".workflow-qr-brand img"), eventRecord.title, code, starts, closes), "Attendance QR PDF downloaded."));
-      target.replaceChildren(preview);
-      preview.scrollIntoView({block:"nearest"});
+      qrDialog.replaceChildren(preview);
+      if (!qrDialog.open) qrDialog.showModal();
     }
 
     async function downloadWorkflowQrPdf(qr, logo, title, code, starts, closes) {
@@ -4628,8 +4801,7 @@ for (const tab of Object.keys(tabs)) {
       volunteerSupportExport.hidden = !manager;
       document.querySelector('#volunteer-panel .dashboard-section-toggle[aria-expanded="false"]')?.click();
       if (!volunteerSupportDialog.open) volunteerSupportDialog.showModal();
-      if (manager) void loadVolunteerWorkflowsAdmin();
-      else void loadMemberSupportRequests();
+      return manager ? loadVolunteerWorkflowsAdmin() : loadMemberSupportRequests();
     }
 
     document.getElementById("open-volunteer-support").addEventListener("click", openVolunteerSupportRequests);
@@ -4661,7 +4833,7 @@ for (const tab of Object.keys(tabs)) {
           Approved: [["Create Campaign","Create Campaign","btn-primary"],["In Progress","Start Direct Help","btn-light"]],
           "Completion Submitted": [["Completed","Mark Completed","btn-primary"],["In Progress","Return for Follow-up","btn-light"]]
         };
-        volunteerSupportRows.innerHTML = requests.map(row => `<tr data-year="${escapeHtml(volunteerRecordYear(row.created_at))}">
+        volunteerSupportRows.innerHTML = requests.map(row => `<tr data-portal-record="${escapeHtml(String(row.id))}" data-year="${escapeHtml(volunteerRecordYear(row.created_at))}">
             <td>${escapeHtml(dateFormat.format(new Date(row.created_at)))}</td>
             <td>${escapeHtml(names.get(row.volunteer_id) || "Volunteer")}</td><td>${escapeHtml(row.title)}</td>
             <td>${escapeHtml(row.category)}</td><td class="workflow-money" data-amount="${Number(row.goal)}">${escapeHtml(formatCurrency(Number(row.goal)))}</td>
@@ -4844,7 +5016,7 @@ for (const tab of Object.keys(tabs)) {
         });
         if (!saved?.length) throw new Error("The campaign could not be saved.");
         const loaded = await loadCampaignAdmin();
-        setTimeout(resetCampaignEditor, 0);
+        campaignEditor.close();
         return loaded;
       }, editingCampaignId ? "Campaign updated." : "Campaign created and published.");
     });
@@ -4856,9 +5028,17 @@ for (const tab of Object.keys(tabs)) {
       campaignAdminForm.reset();
       campaignAdminForm.elements.end_date.required = true;
       campaignSaveButton.textContent = "Create & Publish";
-      cancelCampaignEdit.hidden = true;
+      document.getElementById("campaign-editor-title").textContent = "Add Campaign";
     }
-    cancelCampaignEdit.addEventListener("click", resetCampaignEditor);
+    const campaignEditor = document.getElementById("campaign-editor-dialog");
+    cancelCampaignEdit.addEventListener("click", () => campaignEditor.close());
+    campaignEditor.addEventListener("close", resetCampaignEditor);
+    document.getElementById("open-campaign-editor").addEventListener("click", () => {
+      if (!canManagePortal()) return;
+      resetCampaignEditor();
+      document.getElementById("campaign-editor-title").textContent = "Add Campaign";
+      campaignEditor.showModal();
+    });
 
     campaignAdminList.addEventListener("click", event => {
       const edit = event.target.closest("[data-edit-campaign]");
@@ -4871,7 +5051,8 @@ for (const tab of Object.keys(tabs)) {
         }
         campaignAdminForm.elements.end_date.required = false;
         campaignSaveButton.textContent = "Save Changes";
-        cancelCampaignEdit.hidden = false;
+        document.getElementById("campaign-editor-title").textContent = "Edit Campaign";
+        campaignEditor.showModal();
         campaignAdminForm.elements.title.focus();
         return;
       }
@@ -5323,12 +5504,13 @@ for (const tab of Object.keys(tabs)) {
         const record = allDonations.find((item) => item.id === cancelButton.dataset.cancelDonation);
         if (!record || !confirm("Cancel this donation? It will stay in the report and will not be included in totals.")) return;
         const restore = beginAdminAction(cancelButton);
+        const finish = window.beginTrustProcessing?.();
         try {
           await supabaseRequest(`${SUPABASE_DONATION_TABLE}?id=eq.${encodeURIComponent(record.id)}`, { method: "PATCH", body: JSON.stringify({ payment_status: "cancelled" }) });
           await renderDonationReport(true);
           showAdminSuccess("Donation cancelled successfully.");
         } catch (error) { showAdminError("Could not cancel donation: " + error.message); }
-        finally { restore(); }
+        finally { finish?.(); restore(); }
         return;
       }
       const open80G = event.target.closest("[data-open-eighty-g]");
@@ -5657,7 +5839,7 @@ for (const tab of Object.keys(tabs)) {
           const certificateNumber = donation.certificate_id || donation.certificateId;
           const certificateLabel = certificateFailed ? "Certificate delivery failed. View details" : "View certificate delivery details";
           const { appreciationStatus, eightyGEligible, eightyGStatus } = donationCertificateStatuses(donation);
-          return `<tr${hideWhenDonationReportCollapsed(donation) ? " data-report-published" : ""} class="${isNewOnline ? "donation-new-online" : ""}${isPendingTrustee ? " finance-pending-entry" : ""}">
+          return `<tr data-portal-record="${escapeHtml(String(donation.id))}"${hideWhenDonationReportCollapsed(donation) ? " data-report-published" : ""} class="${isNewOnline ? "donation-new-online" : ""}${isPendingTrustee ? " finance-pending-entry" : ""}">
             <td>${escapeHtml(date.toLocaleDateString("en-IN"))}</td>
             <td>${escapeHtml((donation.recorded_at || donation.created_at) ? new Date(donation.recorded_at || donation.created_at).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }) : "—")}</td>
             <td>${escapeHtml(donation.donor_name || donation.name)}</td>
@@ -6614,7 +6796,7 @@ for (const tab of Object.keys(tabs)) {
           <tbody>${rows.length ? rows.map(volunteer => {
             const account = portalAccounts.get(volunteer.id);
             const status = volunteerPortalStatus(volunteer, account);
-            return `<tr>
+            return `<tr data-portal-record="${escapeHtml(String(volunteer.id))}">
             <td><button class="entry-name" type="button" data-open-volunteer="${escapeHtml(volunteer.id)}">${escapeHtml(volunteer.name)}${volunteer.volunteerId ? " (" + escapeHtml(volunteer.volunteerId) + ")" : ""}</button></td>
             <td>${escapeHtml(volunteer.city || "-")}</td>
             <td><span class="${status === "Approved" || status === "Verified" ? "volunteer-verified" : "volunteer-pending"}">${status}</span></td>
@@ -7555,6 +7737,311 @@ for (const tab of Object.keys(tabs)) {
       runAdminAction(event.currentTarget, () => saveDatabaseBackup(), "Backup saved in Google Drive.");
     });
 
+    const materials = new Map([["Blankets","pieces"], ["Ration Kits","kits"], ["School Kits","kits"], ["Rice","kg"]]);
+    const materialForm = document.getElementById("material-form");
+    const materialEditor = document.getElementById("material-editor");
+    const festivalForm = document.getElementById("festival-form");
+    const festivalEditor = document.getElementById("festival-editor");
+    const festivalPreview = document.getElementById("festival-preview");
+    const istDateTime = new Intl.DateTimeFormat("en-IN", {
+      timeZone:"Asia/Kolkata", dateStyle:"medium", timeStyle:"short"
+    });
+    let materialDirection = "Received";
+    let materialLoadVersion = 0;
+    let festivalLoadVersion = 0;
+
+    function moduleRpc(name, data = {}) {
+      return supabaseRequest("rpc/" + name, {method:"POST", body:JSON.stringify(data)});
+    }
+
+    function renderManagementRows(id, rows, columns, empty) {
+      const tbody = document.getElementById(id);
+      tbody.replaceChildren();
+      if (!rows.length) {
+        const cell = tbody.insertRow().insertCell();
+        cell.colSpan = columns;
+        cell.textContent = empty;
+        return;
+      }
+      for (const row of rows) {
+        const tr = tbody.insertRow();
+        for (const value of row) tr.insertCell().textContent = value ?? "";
+      }
+    }
+
+    function materialHistoryCells(row) {
+      return [row.transaction_date, row.material, row.direction, row.quantity, row.party, row.submitted_by];
+    }
+
+    async function loadMaterialManagement() {
+      const token = adminAccessToken;
+      if (!token || !portalRole) return;
+      const version = ++materialLoadVersion;
+      const status = document.getElementById("material-status");
+      status.textContent = "Loading inventory…";
+      try {
+        const [totals, history] = await Promise.all([
+          moduleRpc("trust_material_stock"),
+          supabaseRequest("trust_material_transactions?order=transaction_date.desc,created_at.desc,id.asc&limit=100")
+        ]);
+        if (token !== adminAccessToken || version !== materialLoadVersion) return;
+        const stock = [...materials].map(([name, unit]) => {
+          const totalsForMaterial = totals.find(item => item.material === name);
+          const received = Number(totalsForMaterial?.received ?? 0);
+          const distributed = Number(totalsForMaterial?.distributed ?? 0);
+          return [name, unit, received, distributed, Number((received - distributed).toFixed(2))];
+        });
+        renderPanelSummary("material-summary", stock.map(([name, unit, , , balance]) => [name + " Balance", balance + " " + unit]));
+        renderManagementRows("material-stock", stock, 5, "No materials.");
+        renderManagementRows("material-history", history.map(materialHistoryCells), 6, "No transactions yet.");
+        status.textContent = history.length === 100 ? "Showing the latest 100 transactions. Download Excel for the full history." : "";
+        return true;
+      } catch {
+        if (token === adminAccessToken && version === materialLoadVersion) status.textContent = "Unable to load inventory.";
+        return false;
+      }
+    }
+
+    function syncMaterialQuantity() {
+      const rice = materialForm.elements.material.value === "Rice";
+      materialForm.elements.quantity.step = rice ? "0.01" : "1";
+      materialForm.elements.quantity.min = rice ? "0.01" : "1";
+      document.getElementById("material-unit").textContent = rice ? "(kg)" : "(whole units)";
+    }
+
+    function openMaterialEditor(direction) {
+      if (!adminAccessToken || !portalRole) return;
+      materialDirection = direction;
+      materialForm.reset();
+      materialForm.elements.date.value = new Intl.DateTimeFormat("sv-SE", {timeZone:"Asia/Kolkata"}).format(new Date());
+      document.getElementById("material-editor-title").textContent = direction === "Received" ? "Receive Material" : "Distribute Material";
+      document.getElementById("material-party-label").textContent = direction === "Received" ? "Donor" : "Beneficiary";
+      syncMaterialQuantity();
+      materialEditor.showModal();
+    }
+
+    document.getElementById("material-receive").addEventListener("click", () => openMaterialEditor("Received"));
+    document.getElementById("material-distribute").addEventListener("click", () => openMaterialEditor("Distributed"));
+    materialForm.elements.material.addEventListener("change", syncMaterialQuantity);
+    materialEditor.querySelector("[data-close-module-dialog]").addEventListener("click", () => materialEditor.close());
+    materialForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const data = new FormData(materialForm);
+      runAdminAction(event.submitter, async () => {
+        await moduleRpc("trust_record_material", {
+          p_material:data.get("material"), p_quantity:Number(data.get("quantity")),
+          p_party:data.get("party").trim(), p_date:data.get("date"), p_direction:materialDirection
+        });
+        materialEditor.close();
+        await loadMaterialManagement();
+      }, "Material transaction saved.");
+    });
+
+    document.getElementById("material-export").addEventListener("click", event => {
+      runAdminAction(event.currentTarget, async () => {
+        const records = [];
+        for (let offset = 0; ; ) {
+          const page = await supabaseRequest("trust_material_transactions?order=transaction_date.desc,created_at.desc,id.asc&limit=500&offset=" + offset);
+          if (!page.length) break;
+          records.push(...page.map(materialHistoryCells));
+          offset += page.length;
+        }
+        if (!records.length) throw new Error("No inventory transactions to export.");
+        const rows = records.map(([date, material, type, quantity, party, submitter]) => ({
+          Date:date, Material:material, Type:type, Quantity:Number(quantity),
+          "Donor / Beneficiary":party, "Submitted By":submitter
+        }));
+        writeStyledReport(rows, "Inventory", "Sarvahit-Material-Transactions.xlsx");
+      }, "Inventory Excel downloaded.");
+    });
+
+    document.getElementById("festival-export").addEventListener("click", event => {
+      if (portalRole !== "admin") return;
+      runAdminAction(event.currentTarget, async () => {
+        const token = adminAccessToken;
+        const rows = [];
+        for (let offset = 0; ; ) {
+          const page = await supabaseRequest("trust_festival_schedules?select=festival,send_at,audiences,subject,repeat_yearly,state&order=send_at,id&limit=500&offset=" + offset);
+          if (token !== adminAccessToken) return false;
+          if (!page.length) break;
+          for (const schedule of page) {
+            rows.push({
+              Festival:schedule.festival,
+              "Scheduled Time (IST)":istDateTime.format(new Date(schedule.send_at)),
+              Recipients:schedule.audiences.map(value => value[0].toUpperCase() + value.slice(1)).join(", "),
+              Subject:schedule.subject,
+              Repeat:schedule.repeat_yearly ? "Yearly" : "Once",
+              Status:schedule.state
+            });
+          }
+          offset += page.length;
+        }
+        if (!rows.length) throw new Error("No festival email schedules to export.");
+        writeStyledReport(rows, "Festival Email Schedules", "Sarvahit-Festival-Email-Schedules.xlsx");
+      }, "Festival schedule Excel downloaded.");
+    });
+
+    async function loadFestivalManagement() {
+      const token = adminAccessToken;
+      if (!token || portalRole !== "admin") return;
+      const version = ++festivalLoadVersion;
+      const status = document.getElementById("festival-status");
+      status.textContent = "Loading email schedules…";
+      try {
+        const [schedules, sent] = await Promise.all([
+          supabaseRequest("trust_festival_schedules?select=festival,send_at,audiences,subject,repeat_yearly,state&order=send_at,id"),
+          moduleRpc("trust_festival_sent_this_year")
+        ]);
+        if (token !== adminAccessToken || version !== festivalLoadVersion) return;
+        const scheduled = schedules.filter(row => row.state === "Scheduled");
+        const upcoming = scheduled.filter(row => new Date(row.send_at).getTime() >= Date.now());
+        renderPanelSummary("festival-summary", [
+          ["Upcoming Events", upcoming.length],
+          ["Next Festival", upcoming[0]?.festival || "None scheduled"],
+          ["Emails Sent This Year", sent]
+        ]);
+        renderManagementRows("festival-history", [...scheduled,...schedules.filter(row => row.state !== "Scheduled")]
+          .map(row => [row.festival, istDateTime.format(new Date(row.send_at)),
+            row.audiences.map(value => value[0].toUpperCase() + value.slice(1)).join(", "),
+            row.subject, row.repeat_yearly ? "Yearly" : "Once", row.state]), 6, "No schedules yet.");
+        status.textContent = "";
+        return true;
+      } catch {
+        if (token === adminAccessToken && version === festivalLoadVersion) status.textContent = "Unable to load email schedules.";
+        return false;
+      }
+    }
+
+    const festivalChoice = festivalForm.elements.festival;
+    const customFestival = festivalForm.elements.custom_festival;
+    function syncCustomFestival() {
+      const adding = festivalChoice.value === "__new__";
+      document.getElementById("festival-custom-field").hidden = !adding;
+      customFestival.disabled = !adding;
+    }
+
+    function appendFestivalChoice(name) {
+      const existing = [...festivalChoice.options].find(option => option.value.toLowerCase() === name.toLowerCase());
+      if (existing) return existing.value;
+      festivalChoice.add(new Option(name,name), festivalChoice.options[festivalChoice.options.length-1]);
+      return name;
+    }
+
+    festivalChoice.addEventListener("change", () => {
+      syncCustomFestival();
+      if (!customFestival.disabled) customFestival.focus();
+    });
+    document.getElementById("festival-add-option").addEventListener("click", event => {
+      const name = customFestival.value.trim();
+      if (!name || name === "__new__") {
+        customFestival.setCustomValidity("Enter a festival or special day name.");
+        customFestival.reportValidity();
+        return;
+      }
+      runAdminAction(event.currentTarget, async () => {
+        if (![...festivalChoice.options].some(option => option.value.toLowerCase() === name.toLowerCase())) {
+          await supabaseRequest("trust_festival_catalog", {
+            method:"POST", headers:{Prefer:"return=minimal,resolution=ignore-duplicates"},
+            body:JSON.stringify({name})
+          });
+        }
+        festivalChoice.value = appendFestivalChoice(name);
+        customFestival.value = "";
+        syncCustomFestival();
+      }, "Festival added to the list.");
+    });
+
+    function festivalDraft() {
+      const form = new FormData(festivalForm);
+      const banner = form.get("banner_url").trim();
+      return {subject:form.get("subject").trim(), body:form.get("body").trim(), banner_url:banner || null};
+    }
+
+    async function festivalBannerData() {
+      const file = festivalForm.elements.banner_file.files[0];
+      if (!file) return null;
+      if (!["image/png","image/jpeg","image/gif"].includes(file.type) || file.size > 512 * 1024 || !file.size) {
+        throw new Error("Choose a PNG, JPG or GIF up to 512 KB.");
+      }
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error("Could not read the banner."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function festivalContentIsValid() {
+      const {subject, body, banner_url:banner} = festivalDraft();
+      festivalForm.elements.subject.setCustomValidity(subject ? "" : "Enter an email subject.");
+      festivalForm.elements.body.setCustomValidity(body ? "" : "Enter the email body.");
+      festivalForm.elements.banner_url.setCustomValidity(!banner || /^https:\/\/[^\s]+$/.test(banner) ? "" : "Use an HTTPS banner URL.");
+      return ["subject","body","banner_url"].every(name => festivalForm.elements[name].reportValidity());
+    }
+
+    festivalForm.addEventListener("input", event => event.target.setCustomValidity?.(""));
+    festivalForm.elements.banner_file.addEventListener("change", () => {
+      if (festivalForm.elements.banner_file.files.length) {
+        festivalForm.elements.banner_url.value = "";
+        festivalForm.elements.banner_url.setCustomValidity("");
+      }
+    });
+    festivalForm.elements.banner_url.addEventListener("input", () => {
+      if (festivalForm.elements.banner_url.value.trim()) {
+        festivalForm.elements.banner_file.value = "";
+        festivalForm.elements.banner_file.setCustomValidity("");
+      }
+    });
+    document.getElementById("festival-new").addEventListener("click", () => {
+      if (portalRole !== "admin") return;
+      festivalForm.reset();
+      syncCustomFestival();
+      supabaseRequest("trust_festival_catalog?select=name&order=name").then(rows => {
+        if (festivalEditor.open) for (const row of rows) appendFestivalChoice(row.name);
+      }).catch(() => {});
+      for (const field of festivalForm.elements) field.setCustomValidity?.("");
+      festivalEditor.showModal();
+    });
+    document.getElementById("festival-preview-button").addEventListener("click", async () => {
+      if (!festivalContentIsValid()) return;
+      const draft = festivalDraft();
+      const banner = document.getElementById("festival-preview-banner");
+      let source;
+      try { source = await festivalBannerData() || draft.banner_url; }
+      catch (error) { festivalForm.elements.banner_file.setCustomValidity(error.message); festivalForm.elements.banner_file.reportValidity(); return; }
+      if (!festivalEditor.open) return;
+      banner.hidden = !source;
+      if (source) banner.src = source;
+      else banner.removeAttribute("src");
+      document.getElementById("festival-preview-subject").textContent = draft.subject;
+      document.getElementById("festival-preview-body").textContent = draft.body;
+      festivalPreview.showModal();
+    });
+    document.getElementById("festival-test-button").addEventListener("click", event => {
+      if (portalRole !== "admin" || !festivalContentIsValid()) return;
+      runAdminAction(event.currentTarget, async () => sendFinanceDriveUpload({
+        type:"festival_test_email", accessToken:adminAccessToken, ...festivalDraft(), banner_data:await festivalBannerData()
+      }), "Test email sent to your admin sign-in address.");
+    });
+    festivalForm.addEventListener("submit", event => {
+      event.preventDefault();
+      if (portalRole !== "admin" || !festivalContentIsValid()) return;
+      const form = new FormData(festivalForm);
+      runAdminAction(event.submitter, async () => {
+        const audiences = form.getAll("audience");
+        const sendAt = new Date(form.get("send_at") + ":00+05:30");
+        const festival = form.get("festival").trim();
+        if (!festival || festival === "__new__") throw new Error("Select a festival or add the new name to the list first.");
+        if (!audiences.length) throw new Error("Choose at least one recipient group.");
+        if (!(sendAt.getTime() > Date.now())) throw new Error("Choose a future date and time in IST.");
+        await supabaseRequest("trust_festival_schedules", {method:"POST", body:JSON.stringify({
+          ...festivalDraft(), banner_data:await festivalBannerData(), festival, send_at:sendAt.toISOString(), audiences, repeat_yearly:form.has("repeat_yearly")
+        })});
+        festivalEditor.close();
+        await loadFestivalManagement();
+      }, "Festival email schedule saved.");
+    });
+
     const dashboardPanelDisplays = [];
 
     function syncDashboardPanelControls() {
@@ -7569,6 +8056,8 @@ for (const tab of Object.keys(tabs)) {
         { id: "donation-report-panel", title: "donation-panel-title", table: "donation-list" },
         { id: "team-admin-panel" },
         { id: "event-admin-panel", content: "#event-admin-content" },
+        { id: "material-management-panel", content: "#material-management-content", eager: true, onExpand: loadMaterialManagement },
+        { id: "festival-email-panel", content: "#festival-email-content", eager: true, onExpand: loadFestivalManagement },
         { id: "database-monitoring-panel", content: "#database-monitoring-content" },
         { id: "campaign-admin-panel", content: "#campaign-admin-content" },
         { id: "partners-admin-panel" },
@@ -7681,8 +8170,6 @@ for (const tab of Object.keys(tabs)) {
       ["activation", "Donor activations pending", "donor-management"]
     ];
 
-    const notificationIconPaths = ["M6 4h12M6 9h12M8 4c7 0 7 10 0 10H6l11 7","M6 3h9l4 4v14H6zM9 13l2 2 5-5","M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8m-7 9v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2","M3 10l5-5 4 3 4-3 5 5-8 8a2 2 0 0 1-3 0zM8 13l3 3","M12 20 4 12a4 4 0 0 1 6-6l2 2 2-2a4 4 0 0 1 6 6z","M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18m0 4v5l4 2","M6 3h9l4 4v14H6zM9 11h7m-7 4h7","M3 5h18v14H3zM3 6l9 7 9-7","M10 13l3 3 7-7M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M3 21v-2a5 5 0 0 1 5-5"];
-
     function notificationRpc(name, body = {}) {
       return supabaseRequest("rpc/" + name, {method:"POST", body:JSON.stringify(body)});
     }
@@ -7695,35 +8182,57 @@ for (const tab of Object.keys(tabs)) {
       return canViewNotifications() && (canManagePortal() || sharedNotificationKeys.has(key));
     }
 
+    let adminNotificationEntries = [];
+    let adminNotificationAccount = "";
+    let adminReadNotifications = new Set();
+
+    function adminNotificationKey() {
+      const payload = adminAccessToken.split(".")[1];
+      if (!payload) return "";
+      try {
+        return "trust-notifications:admin:" + JSON.parse(atob(payload.replace(/-/g,"+").replace(/_/g,"/"))).sub;
+      } catch { return ""; }
+    }
+
+    function renderAdminNotifications() {
+      const unread = adminNotificationEntries.filter(entry =>
+        canViewNotification(entry.kind) && !adminReadNotifications.has(entry.kind + ":" + entry.record_id));
+      document.querySelectorAll("[data-touch-count]").forEach(button => {
+        button.querySelector("strong").textContent = unread.filter(entry => entry.kind === button.dataset.touchCount).length;
+      });
+      notificationBell.toggleAttribute("data-has-pending", unread.length > 0);
+      notificationCount.textContent = unread.length;
+      notificationTotal.textContent = unread.length + " Pending";
+      notificationBell.setAttribute("aria-label", "Notifications, " + unread.length + " unread");
+      const rows = unread.map(entry => {
+        const index = notificationLinks.findIndex(([kind]) => kind === entry.kind);
+        const label = notificationLinks[index][1];
+        return '<tr data-notification="' + index + '" data-notice-record="' + escapeHtml(String(entry.record_id)) +
+          '"><td><button type="button" class="notification-row-link">' + escapeHtml(label) +
+          '</button></td><td>' + escapeHtml(entry.label || String(entry.record_id)) + '</td></tr>';
+      }).join("") || '<tr><td colspan="2">No new notifications.</td></tr>';
+      if (notificationWorkRows.dataset.renderedRows !== rows) {
+        notificationWorkRows.innerHTML = rows;
+        notificationWorkRows.dataset.renderedRows = rows;
+      }
+    }
+
     async function refreshNotifications() {
       if (!canViewNotifications()) return;
       const token = adminAccessToken;
-      notificationStatus.textContent = "Loading notifications…";
+      const account = adminNotificationKey();
+      if (account !== adminNotificationAccount) {
+        adminNotificationAccount = account;
+        adminNotificationEntries = [];
+        adminReadNotifications = new Set();
+        try { adminReadNotifications = new Set(JSON.parse(localStorage.getItem(account) || "[]")); } catch {}
+        renderAdminNotifications();
+      }
       try {
-        const counts = await notificationRpc("trust_admin_notification_counts");
+        const entries = await notificationRpc("trust_admin_notification_entries");
         if (token !== adminAccessToken) return;
-        const total = notificationLinks.reduce((sum, [key]) => sum + (canViewNotification(key) ? Number(counts[key] || 0) : 0), 0);
-        document.querySelectorAll("[data-touch-count]").forEach(button => {
-          button.querySelector("strong").textContent = Number(counts[button.dataset.touchCount] || 0);
-        });
-        notificationBell.toggleAttribute("data-has-pending", total > 0);
-        notificationCount.textContent = total;
-        notificationTotal.textContent = total + " Pending";
-        notificationBell.setAttribute("aria-label", "Notifications, " + total + " pending");
-        const rows = notificationLinks.map(([key,label],index) => {
-          if (!canViewNotification(key)) return "";
-          const count = Number(counts[key] || 0);
-          const pending = count > 0;
-          const caption = '<span class="notification-work-label"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' +
-            notificationIconPaths[index] + '"/></svg><span>' + label + '</span></span>';
-          return '<tr' + (pending ? ' data-notification="' + index + '"' : '') + '><td>' +
-            (pending ? '<button type="button" class="notification-row-link">' + caption + '</button>' : caption) +
-            '</td><td>' + count + '</td></tr>';
-        }).join("");
-        if (notificationWorkRows.dataset.renderedRows !== rows) {
-          notificationWorkRows.innerHTML = rows;
-          notificationWorkRows.dataset.renderedRows = rows;
-        }
+        adminNotificationEntries = entries;
+        renderAdminNotifications();
         notificationStatus.textContent = "";
       } catch {
         if (token !== adminAccessToken) return;
@@ -7739,29 +8248,75 @@ for (const tab of Object.keys(tabs)) {
       const link = event.target.closest("[data-notification]");
       if (!link) return;
       event.preventDefault();
-      openTouchAdminNotification(Number(link.dataset.notification));
+      void openTouchAdminNotification(Number(link.dataset.notification), link.dataset.noticeRecord);
     });
 
-    function openTouchAdminNotification(index) {
+    async function openTouchAdminNotification(index, recordId) {
       const notification = notificationLinks[index];
       if (!notification || !canViewNotification(notification[0])) return;
       const [key, , panelId, detailId] = notification;
+      const account = adminNotificationAccount;
       const target = document.getElementById(panelId);
       if (notificationPanel.open) notificationPanel.close();
-      if (key === "support") return openVolunteerSupportRequests();
+      if (key === "support") {
+        if (!recordId) return openVolunteerSupportRequests();
+        volunteerSupportYear.value = "";
+        await openVolunteerSupportRequests();
+      }
+      const legalLoad = recordId && key === "legal" ? window.loadLegalRecords?.(false) : null;
       const toggle = target.querySelector('.dashboard-section-toggle[aria-expanded="false"]');
       toggle?.click();
       if (key === "tasks") {
         volunteerActivityForm.elements.kind.value = "assigned_task";
         syncVolunteerActivityFields();
         if (!volunteerAdminPanel.open) volunteerAdminPanel.showModal();
-        void loadVolunteerWorkflowsAdmin();
+        if (recordId) document.getElementById("workflow-task-year").value = "";
+        await loadVolunteerWorkflowsAdmin();
       }
-      const detail = document.getElementById(detailId) || target;
+      const detail = key === "support" ? volunteerSupportDialog : document.getElementById(detailId) || target;
+      if (recordId) {
+        if (key === "activation" && !donorAccountRows.rows.length) await loadDonorAccounts();
+        if (key === "legal") {
+          await legalLoad;
+          for (const [id, event] of [["search","input"],["category","change"]]) {
+            const field = target.querySelector("#" + id);
+            if (field?.value) {
+              field.value = "";
+              field.dispatchEvent(new Event(event));
+            }
+          }
+        }
+        if (key === "volunteers" && ![...target.querySelectorAll("tr[data-portal-record]")].some(row => row.dataset.portalRecord === recordId)) {
+          volunteerState.value = volunteerCity.value = "";
+          await renderVolunteers();
+        }
+        if (panelId === "donation-report-panel" && !selectedDonations().some(donation => String(donation.id) === recordId)) {
+          document.getElementById("donation-year").value = "all";
+          document.getElementById("donation-month").value = "all";
+          await renderDonationReport(!allDonations.some(donation => String(donation.id) === recordId));
+        }
+        if (account !== adminNotificationKey()) return;
+      }
       if (detail.closest("details")) detail.closest("details").open = true;
       detail.tabIndex = -1;
       detail.scrollIntoView({block:"start"});
       detail.focus({preventScroll:true});
+      if (!recordId) return;
+      const acknowledge = () => {
+        if (account !== adminNotificationKey()) return;
+        adminReadNotifications.add(key + ":" + recordId);
+        try { if (account) localStorage.setItem(account, JSON.stringify([...adminReadNotifications])); } catch {}
+        renderAdminNotifications();
+      };
+      const row = [...detail.querySelectorAll("tr[data-portal-record], tr[data-volunteer-alert]")]
+        .find(item => item.dataset.portalRecord === recordId || (key === "tasks" && item.dataset.volunteerAlert === "task:" + recordId));
+      if (row) {
+        if (row.closest("details")) row.closest("details").open = true;
+        highlightPortalNotification(row, acknowledge);
+        row.tabIndex = -1;
+        row.focus({preventScroll:true});
+        row.scrollIntoView({block:"nearest"});
+      }
     }
 
     const donorPeriodFormatter = new Intl.DateTimeFormat("en-IN",{year:"numeric",month:"2-digit",timeZone:"Asia/Kolkata"});
@@ -7802,7 +8357,7 @@ for (const tab of Object.keys(tabs)) {
         const status = account.enabled ? (account.activated_at ? "Active" : "Pending activation") : "Deactivated";
         const id = "SCTD_" + String(account.serial).padStart(3, "0");
         const activated = account.activated_at ? dateFormat.format(new Date(account.activated_at)) : "—";
-        return '<tr><td>' + escapeHtml(id) + '</td><td>' + escapeHtml(account.name || names.get(account.email)?.donor_name || '-') + '</td><td>' + escapeHtml(account.email) + '</td><td>' + escapeHtml(activated) + '</td><td>' + (totals ? escapeHtml(formatCurrency(totals.get(account.email) || 0)) : "—") + '</td><td>' +
+        return '<tr data-portal-record="' + escapeHtml(String(account.serial)) + '"><td>' + escapeHtml(id) + '</td><td>' + escapeHtml(account.name || names.get(account.email)?.donor_name || '-') + '</td><td>' + escapeHtml(account.email) + '</td><td>' + escapeHtml(activated) + '</td><td>' + (totals ? escapeHtml(formatCurrency(totals.get(account.email) || 0)) : "—") + '</td><td>' +
           status + '</td><td><button type="button" class="btn ' + (account.enabled ? "btn-danger" : "btn-primary") + '" data-donor-serial="' +
           escapeHtml(String(account.serial)) + '" data-donor-enabled="' + String(!account.enabled) +
           '">' + (account.enabled ? "Deactivate" : "Reactivate") + '</button></td></tr>';
@@ -8026,6 +8581,7 @@ for (const tab of Object.keys(tabs)) {
         const record = allDonations.find((item) => item.id === id && item.entry_type !== "donation");
         if (!record || !confirm("Verify this donation and publish it in the public totals?")) return;
         const restore = beginAdminAction(publishButton);
+        const finish = window.beginTrustProcessing?.();
         let deliveryNeedsAttention = false;
         let published = false;
         try {
@@ -8040,7 +8596,7 @@ for (const tab of Object.keys(tabs)) {
           await renderDonationReport(true);
           if (!deliveryNeedsAttention) showAdminSuccess("Donation published successfully.");
         } catch (error) { showAdminError((published ? "Donation was published, but certificate delivery status could not be saved: " : "Could not publish donation: ") + error.message); await renderDonationReport(true); }
-        finally { restore(); }
+        finally { finish?.(); restore(); }
         return;
       }
       const sendButton = event.target.closest("[data-send-certificate]");
@@ -8048,6 +8604,7 @@ for (const tab of Object.keys(tabs)) {
         const record = allDonations.find((item) => item.id === sendButton.dataset.sendCertificate);
         if (!record) return;
         const restore = beginAdminAction(sendButton);
+        const finish = window.beginTrustProcessing?.();
         try {
           const delivery = await sendDonationCertificate(record);
           const failures = Object.entries(delivery).filter(([, state]) => String(state).startsWith("failed"));
@@ -8055,7 +8612,7 @@ for (const tab of Object.keys(tabs)) {
           await renderDonationReport(true);
           if (!failures.length) showAdminSuccess("Certificate sent successfully.");
         } catch (error) { showAdminError("Could not save certificate delivery status: " + error.message); }
-        finally { restore(); }
+        finally { finish?.(); restore(); }
         return;
       }
       const button = event.target.closest("[data-delete-donation]");
@@ -8066,6 +8623,7 @@ for (const tab of Object.keys(tabs)) {
       const record = allDonations.find((item) => recordKey(item) === id && (source === "ledger" ? item.entry_type === "donation" : item.entry_type !== "donation"));
       if (!record || !confirm("Delete this donation and move its linked Drive files to Trash?")) return;
       const restore = beginAdminAction(button);
+        const finish = window.beginTrustProcessing?.();
       let removed = true;
       try {
         if (!supabaseEnabled()) {
@@ -8079,7 +8637,7 @@ for (const tab of Object.keys(tabs)) {
       } catch (error) {
         showAdminError("Could not delete donation: " + error.message);
         return;
-      } finally { restore(); }
+      } finally { finish?.(); restore(); }
       if (removed) showAdminSuccess("Donation deleted successfully.");
     });
     const financePaymentType = document.querySelector('#finance-entry-form [name="payment_method"]');
@@ -8195,7 +8753,7 @@ for (const tab of Object.keys(tabs)) {
     document.querySelector("[data-close-entry-dialog]").addEventListener("click", () => entryDialog.close());
   </script>
 <dialog id="legal-preview" class="legal-ui" aria-labelledby="legal-preview-title"><div class="row"><strong>Sarvahit Charitable Trust</strong><form method="dialog"><button aria-label="Close preview">×</button></form></div><div class="paper"><h2 id="legal-preview-title"></h2><p id="legal-preview-meta"></p><div id="legal-preview-file"></div></div></dialog>
-<script src="legal-compliance.js?v=admin-actions-1"></script>
+<script src="legal-compliance.js?v=admin-notifications-1"></script>
 <script>
   const adminStatusControls = 'button, a, input[type="button"], input[type="submit"]';
   const adminStatusGroups = {
@@ -8254,7 +8812,7 @@ for (const tab of Object.keys(tabs)) {
   styleAdminStatuses(adminStatusRoot);
   statusObserver.observe(adminStatusRoot,{subtree:true,childList:true,characterData:true});
 </script>
-<script src="trust-date-time.js"></script>
+<script src="trust-date-time.js?v=clock-picker-2"></script>
 <script src="trust-processing.js"></script>
 </body>
 </html>

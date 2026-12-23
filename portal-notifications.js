@@ -14,6 +14,7 @@ function createPortalNotifications(portal) {
   const list = dialog.querySelector(".portal-notification-list");
   let accountKey;
   let read = new Set();
+  let currentItems = [];
 
   function updateBadge(items) {
     const unread = items.filter(item => !read.has(item.id)).length;
@@ -23,31 +24,32 @@ function createPortalNotifications(portal) {
   }
 
   function update(items) {
+    currentItems = items;
     updateBadge(items);
     list.replaceChildren();
-    for (const item of items) {
+    for (const item of items.filter(item => !read.has(item.id))) {
       const row = document.createElement("button");
       row.type = "button";
-      row.className = "portal-notification-row";
-      row.classList.toggle("is-unread", !read.has(item.id));
+      row.className = "portal-notification-row is-unread";
       const title = document.createElement("strong");
       title.textContent = item.title;
       const detail = document.createElement("span");
       detail.textContent = item.detail || "";
       row.append(title, detail);
       row.addEventListener("click", () => {
-        read.add(item.id);
-        try { localStorage.setItem(accountKey, JSON.stringify([...read])); } catch {}
-        updateBadge(items);
-        row.classList.remove("is-unread");
-        if (item.open) {
-          dialog.close();
-          item.open();
-        }
+        if (!item.open) return;
+        const openedAccount = accountKey;
+        dialog.close();
+        item.open(() => {
+          if (accountKey !== openedAccount || read.has(item.id)) return;
+          read.add(item.id);
+          try { localStorage.setItem(accountKey, JSON.stringify([...read])); } catch {}
+          update(currentItems);
+        });
       });
       list.append(row);
     }
-    if (!items.length) list.textContent = "No notifications yet.";
+    if (!list.children.length) list.textContent = "No new notifications.";
   }
 
   return (account, items) => {
@@ -55,18 +57,34 @@ function createPortalNotifications(portal) {
     if (key !== accountKey) {
       accountKey = key;
       read = new Set();
-      try { read = new Set(JSON.parse(localStorage.getItem(key) || "[]")); } catch {}
+      try { read = new Set(JSON.parse(localStorage.getItem(key) || "[]").map(id => id.replace(/^((?:task|support):[^:]+):.*$/, "$1"))); } catch {}
     }
     update(Array.from(new Map(items.map(item => [item.id, item])).values()));
   };
 }
 
-function focusPortalRecord(panel, recordId) {
+function focusPortalRecord(panel, recordId, acknowledge) {
   if (!panel) return false;
   const row = [...panel.querySelectorAll("[data-portal-record]")].find(item => item.dataset.portalRecord === String(recordId));
+  if (row && acknowledge) highlightPortalNotification(row, acknowledge);
   const target = row || panel;
   target.tabIndex = -1;
   target.focus({preventScroll:true});
   target.scrollIntoView({block:"nearest"});
   return Boolean(row);
+}
+
+const portalNotificationTargets = new WeakMap();
+function highlightPortalNotification(target, acknowledge) {
+  if (!portalNotificationTargets.has(target)) {
+    const callbacks = new Set();
+    portalNotificationTargets.set(target, callbacks);
+    target.classList.add("portal-notification-target");
+    target.addEventListener("click", () => {
+      target.classList.remove("portal-notification-target");
+      portalNotificationTargets.delete(target);
+      for (const callback of callbacks) callback();
+    }, {once:true, capture:true});
+  }
+  portalNotificationTargets.get(target).add(acknowledge);
 }

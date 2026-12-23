@@ -297,6 +297,7 @@
     }));
     $("rows").replaceChildren(...visible.map((row, index) => {
       const tr = node("tr");
+      tr.dataset.portalRecord = row.id;
       for (const value of [index + 1, row.name, row.category, row.access]) tr.append(node("td", value));
       const badge = node("td");
       badge.append(node("span", row.status, "tag legal-" + row.status.toLowerCase()));

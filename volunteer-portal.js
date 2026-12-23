@@ -216,7 +216,7 @@ function renderYearFilter(section, rows, render) {
 let savedVolunteerActivity = [];
 const updateVolunteerNotifications = createPortalNotifications("volunteer");
 let volunteerWorkflowNotices = [];
-function openVolunteerNotice(tab, row) {
+function openVolunteerNotice(tab, row, acknowledge) {
   volunteerNav.querySelector('[data-tab="' + tab + '"]')?.click();
   const panel = byId(tab);
   for (const select of panel.querySelectorAll(".record-year-filter select, .record-month-filter select")) {
@@ -224,7 +224,7 @@ function openVolunteerNotice(tab, row) {
     select.value = "";
     select.dispatchEvent(new Event("change"));
   }
-  if (!focusPortalRecord(panel, row.id)) {
+  if (!focusPortalRecord(panel, row.id, acknowledge)) {
     byId("volunteer-record-detail-title").textContent = row.title;
     byId("volunteer-record-detail-text").textContent = row.details || row.activity_date || row.status || "";
     byId("volunteer-record-detail").showModal();
@@ -235,7 +235,7 @@ function renderVolunteerNotifications() {
   const titles = {event:"Upcoming event", certificate:"Certificate available", notification:"Volunteer notice"};
   updateVolunteerNotifications(workflowVolunteerId, [
     ...savedVolunteerActivity.filter(row => titles[row.kind]).map(row => ({
-      id:row.kind + ":" + row.id, title:titles[row.kind] + ": " + row.title, detail:row.activity_date, open:() => openVolunteerNotice(row.kind, row)
+      id:row.kind + ":" + row.id, title:titles[row.kind] + ": " + row.title, detail:row.activity_date, open:acknowledge => openVolunteerNotice(row.kind, row, acknowledge)
     })),
     ...volunteerWorkflowNotices
   ]);
@@ -435,10 +435,10 @@ async function loadVolunteerWorkflows() {
   const [support, tasks, attendance] = result;
   volunteerWorkflowNotices = [
     ...(tasks.status === "fulfilled" ? tasks.value.map(row => ({
-      id:"task:" + row.id + ":" + row.status, title:"Task: " + row.title, detail:row.status, open:() => openVolunteerNotice("assigned-tasks", row)
+      id:"task:" + row.id, title:"Task: " + row.title, detail:row.status, open:acknowledge => openVolunteerNotice("assigned-tasks", row, acknowledge)
     })) : []),
     ...(support.status === "fulfilled" ? support.value.map(row => ({
-      id:"support:" + row.id + ":" + row.status, title:"Support request: " + row.title, detail:row.status, open:() => openVolunteerNotice("support-requests", row)
+      id:"support:" + row.id, title:"Support request: " + row.title, detail:row.status, open:acknowledge => openVolunteerNotice("support-requests", row, acknowledge)
     })) : [])
   ];
   renderVolunteerNotifications();

@@ -51,13 +51,52 @@
     const clockButton = document.createElement("button");
     clockButton.type = "button";
     clockButton.className = "trust-clock-button";
-    clockButton.setAttribute("aria-label", "Open hour picker for " + label);
-    clockButton.append(icon("M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18z M12 7v5l3 2"));
-    clockButton.addEventListener("click", () => {
-      hour.focus();
-      try { hour.showPicker(); } catch {}
+    clockButton.setAttribute("aria-label", "Open time picker for " + label);
+    clockButton.setAttribute("aria-haspopup", "dialog");
+    clockButton.append(icon("M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18z M12 7v5l3 2"));
+    const picker = document.createElement("div");
+    picker.className = "trust-clock-picker";
+    picker.popover = "auto";
+    picker.setAttribute("role", "dialog");
+    picker.setAttribute("aria-label", label + " time");
+    const pickerFields = timeFields.map((field, index) => {
+      const choice = field.cloneNode();
+      if (index < 2) choice.size = 4;
+      choice.addEventListener("change", () => {
+        field.value = choice.value;
+        updateValue();
+        syncPicker();
+      });
+      picker.append(choice);
+      return choice;
     });
-    timePart.append(hour, minuteSeparator, minute, period, clockButton);
+    function syncPicker() {
+      timeFields.forEach((field, index) => {
+        if (pickerFields[index] === document.activeElement && pickerFields[index].value === field.value) return;
+        pickerFields[index].replaceChildren(...Array.from(field.options, option => option.cloneNode(true)));
+        pickerFields[index].value = field.value;
+      });
+    }
+    clockButton.addEventListener("click", () => {
+      if (!picker.showPopover) {
+        hour.focus();
+        try { hour.showPicker(); } catch {}
+        return;
+      }
+      if (picker.matches(":popover-open")) {
+        picker.hidePopover();
+        return;
+      }
+      syncPicker();
+      picker.showPopover();
+      const rect = timePart.getBoundingClientRect();
+      const width = picker.offsetWidth;
+      const height = picker.offsetHeight;
+      picker.style.left = Math.max(8, Math.min(rect.left, window.innerWidth - width - 8)) + "px";
+      picker.style.top = Math.max(8, rect.bottom + height <= window.innerHeight - 8 ? rect.bottom : rect.top - height) + "px";
+      pickerFields[0].focus({preventScroll:true});
+    });
+    timePart.append(hour, minuteSeparator, minute, period, clockButton, picker);
     group.append(datePart, timePart);
     input.before(group);
     input.hidden = true;
@@ -135,6 +174,9 @@
       date.setCustomValidity("");
       const digits = date.value.replace(/\D/g, "").slice(0, 8);
       date.value = [digits.slice(0,2),digits.slice(2,4),digits.slice(4)].filter(Boolean).join("/");
+    });
+    input.closest("dialog")?.addEventListener("close", () => {
+      if (picker.matches(":popover-open")) picker.hidePopover();
     });
     input.form?.addEventListener("reset", () => queueMicrotask(sync));
     input.form?.addEventListener("submit", event => {

@@ -1040,8 +1040,8 @@ body:has(#home) header > .nav { box-shadow:0 2px 8px #173b3029; }
 @media (prefers-reduced-motion:reduce) { .trust-processing-spinner { animation:none; } }
 
 .trust-time-part {
-  display:grid; grid-template-columns:minmax(22px,.75fr) auto minmax(24px,.85fr) minmax(28px,1fr);
-  align-items:center; padding-inline:3px 23px;
+  display:grid; grid-template-columns:23px max-content 23px minmax(29px,1fr) 28px;
+  align-items:center; padding-inline:3px;
 }
 #event-admin-dialog .trust-time-part select,
 .trust-time-part select {
@@ -1049,14 +1049,16 @@ body:has(#home) header > .nav { box-shadow:0 2px 8px #173b3029; }
 }
 .trust-time-part svg { inset-inline-end:4px; width:15px; height:15px; }
 
-.trust-time-part { grid-template-columns:minmax(20px,.75fr) auto minmax(20px,.8fr) minmax(35px,1.2fr) 24px; padding-inline:3px; }
 .trust-time-part > .trust-clock-button,
 #event-admin-dialog .trust-time-part > .trust-clock-button {
-  display:grid; place-items:center; width:24px; min-width:0; height:34px; padding:0;
+  display:grid; place-items:center; width:28px; min-width:0; height:34px; padding:0;
   border:0; border-radius:4px; background:transparent; color:#0c4b3b; cursor:pointer;
 }
 .trust-clock-button:disabled { cursor:default; opacity:.55; }
-.trust-time-part .trust-clock-button svg { position:static; translate:none; }
+.trust-time-part .trust-clock-button svg { position:static; translate:none; display:block; width:17px; height:17px; max-width:none; overflow:visible; }
+@media (max-width: 425px) {
+  .trust-date-time { grid-template-columns:minmax(0,1fr) minmax(116px,auto); }
+}
 
 #public-event-list .public-event-summary .public-event-artwork,
 #public-event-dialog .public-event-summary .public-event-artwork {
@@ -1079,3 +1081,34 @@ body:has(#home) header > .nav { box-shadow:0 2px 8px #173b3029; }
   align-self:flex-end; margin-top:auto; width:auto;
 }
 #campaigns .campaign-card button.btn { display:block; margin-inline-start:auto; }
+
+/* Bell notifications stay highlighted until the record is opened. */
+.portal-notification-target, tr.portal-notification-target > td {
+  background: #fff1c8 !important;
+}
+
+.trust-clock-picker:popover-open {
+  position:fixed;
+  inset:auto;
+  margin:0;
+  display:grid;
+  grid-template-columns: minmax(54px,1fr) minmax(54px,1fr) minmax(68px,1fr);
+  align-items:start;
+  gap:6px;
+  padding:6px;
+  background:#fff;
+  color:#18372d;
+  border:1px solid #a9c2b6;
+  border-radius:8px;
+  box-shadow:0 8px 24px #18372d30;
+}
+.trust-time-part .trust-clock-picker select {
+  appearance:auto;
+  padding:3px;
+  border:1px solid #a9c2b6;
+  border-radius:5px;
+  background:#fff;
+  color:#18372d;
+  width:100%;
+}
+.trust-clock-picker option { padding:5px; }

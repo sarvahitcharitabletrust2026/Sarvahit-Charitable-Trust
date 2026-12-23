@@ -268,17 +268,17 @@ function renderDashboard(profile) {
     });
   }
   const rows = profile.donations;
-  function openDonorRecord(section, id) {
+  function openDonorRecord(section, id, acknowledge) {
     [...byId("donor-navigation").querySelectorAll("[data-section]")]
       .find(button => button.dataset.section === section)?.click();
-    focusPortalRecord(byId("donor-content").querySelector("section:not([hidden])"), id);
+    focusPortalRecord(byId("donor-content").querySelector("section:not([hidden])"), id, acknowledge);
   }
   updateDonorNotifications(profile.donor_id, rows.flatMap(row => {
     const detail = row.date + " · " + (row.purpose || "Donation");
     return [
-      {id:"donation:" + row.id, title:"Donation received", detail, open:() => openDonorRecord("Donation History", row.id)},
-      ...(row.appreciation ? [{id:"appreciation:" + row.id, title:"Appreciation certificate available", detail, open:() => openDonorRecord("Appreciation Certificates", row.id)}] : []),
-      ...(row.eighty_g ? [{id:"80g:" + row.id, title:"80G certificate available", detail, open:() => openDonorRecord("80G Certificates", row.id)}] : [])
+      {id:"donation:" + row.id, title:"Donation received", detail, open:acknowledge => openDonorRecord("Donation History", row.id, acknowledge)},
+      ...(row.appreciation ? [{id:"appreciation:" + row.id, title:"Appreciation certificate available", detail, open:acknowledge => openDonorRecord("Appreciation Certificates", row.id, acknowledge)}] : []),
+      ...(row.eighty_g ? [{id:"80g:" + row.id, title:"80G certificate available", detail, open:acknowledge => openDonorRecord("80G Certificates", row.id, acknowledge)}] : [])
     ];
   }));
   byId("donor-welcome-name").textContent = "Donor Dashboard";
@@ -307,7 +307,7 @@ function renderDashboard(profile) {
   profileBody.append(fields);
   const history = records => records.map(row => [row.date,row.purpose,money.format(row.amount)]);
   table(addSection("◷","Donation History"),["Date","Purpose","Amount"],history(rows),rows.map(row => row.id));
-  table(addSection("▤","Donation Receipts"),["Date","Receipt Reference","Receipt"],rows.map(row => [row.date,row.id,documentButton(row,"receipt")]));
+  table(addSection("▤","Donation Receipts"),["Date","Receipt Number","Receipt"],rows.map(row => [row.date,row.receipt_number || "—",documentButton(row,"receipt")]));
   for (const [icon,title,kind,filter] of [["♧","Appreciation Certificates","appreciation","appreciation"],["✓","80G Certificates","80g","eighty_g"]]) {
     const docs = rows.filter(row => row[filter]);
     table(addSection(icon,title),["Date","Purpose","PDF"],docs.map(row => [row.date,row.purpose,documentButton(row,kind)]),docs.map(row => row.id));
