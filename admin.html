@@ -935,12 +935,13 @@ body .admin-status-cell[data-status-tone]{color:var(--status-ink)!important;font
   display:flex; flex-direction:column; justify-content:center; gap:5px; padding:12px 15px; min-height:76px;
   background:var(--summary-bg,#e9f3ee); border:1px solid var(--summary-border,#c3d9ce);
 }
-#dashboard :is(.panel-dashboard-summary,.legal-ui .stats) .stat small {
+#dashboard :is(.panel-dashboard-summary,.legal-ui .stats) .stat :is(small,span),
+#dashboard .financial-summary-card dt {
   order:0; font:700 .91rem/1.3 "Hind",system-ui,sans-serif; color:#4a5e68; overflow-wrap:anywhere;
 }
-#dashboard :is(.panel-dashboard-summary,.legal-ui .stats) .stat b,
+#dashboard :is(.panel-dashboard-summary,.legal-ui .stats) .stat :is(b,strong),
 #dashboard :is(.report-stat strong,.financial-summary-card dd) {
-  order:1; font:750 clamp(1.05rem,2vw,1.45rem)/1.2 "Poppins",system-ui,sans-serif;
+  order:1; font:750 clamp(.937125rem,1.785vw,1.294125rem)/1.2 "Poppins",system-ui,sans-serif;
   overflow-wrap:anywhere;
 }
 #dashboard :is(.panel-dashboard-summary,.legal-ui .stats) .stat b { color:var(--summary-ink,#0c4b3b); }
@@ -1885,8 +1886,8 @@ body{background:#fbfaf7}main{padding:24px 20px;max-width:1440px;margin:auto}.she
 .media-reference #dashboard{background:#edf5f0;border-color:#aac4b7}
 .media-reference #stats{grid-template-columns:repeat(auto-fit,minmax(min(110px,100%),1fr));gap:8px}
 .media-reference #stats .stat{background:white;padding:9px;margin:0;border:1px solid #b6cfc2;box-shadow:none}
-.media-reference #stats .stat strong{font-size:19px}
-.media-reference #stats .stat small{color:#172026}
+.media-reference #stats .stat strong{font-size:clamp(.937125rem,1.785vw,1.294125rem)}
+.media-reference #stats .stat small{color:#172026;font-size:.91rem}
 #reference-analytics .scroll{max-height:166px}
 #reference-analytics .media-report-stats{margin-bottom:0}
 .media-reference :is(input[type=checkbox],input[type=radio]){appearance:none;display:inline-block;box-sizing:border-box;width:18px;height:18px;min-width:18px;min-height:18px;flex:0 0 18px;padding:0;border:1.5px solid #126a51;border-radius:50%;background:#fff;box-shadow:none;vertical-align:middle;cursor:pointer}
