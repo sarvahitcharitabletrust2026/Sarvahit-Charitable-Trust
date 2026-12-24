@@ -695,7 +695,10 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
   #material-editor .form-grid label { min-width:0; }
   #material-editor .form-grid :is(input,select) { box-sizing:border-box; height:44px; min-height:44px; }
   #material-unit { font-size:.875em; font-weight:600; color:#48665a; }
-  .material-year-filter { display:flex; align-items:center; gap:8px; margin-block:8px; }
+  .material-year-filter { display:flex; align-items:center; margin-inline-end:auto; }
+  .material-history-details { margin-top:14px; }
+  .material-history-details summary { cursor:pointer; font-weight:700; }
+  .material-history-details .table-wrap { margin-top:8px; }
   .material-year-filter select { width:auto; }
   @media (max-width:900px) {
     #dashboard :is(.dashboard-panel-actions,.admin-form-actions,.financial-document-form-actions,.campaign-editor-actions,.toolbar,.actions):has(> button.btn) {
@@ -726,7 +729,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
   #festival-preview-banner { width:100%; border-radius:7px; }
     body.admin-page :is(#dashboard, dialog) :is(button.btn, button.primary, form:not([method="dialog"]) button[type="submit"]):not(.dashboard-section-toggle,.entry-dialog-close,.password-toggle,.portal-refresh-icon,.touch-admin-menu,.portal-home-arrow,#open-notifications) {
       box-sizing:border-box; flex:0 1 auto; width:auto; min-width:0; height:auto;
-      min-height:33.12px !important; padding:4.14px 9.2px !important; font-size:.8625rem !important; line-height:1.2;
+      block-size:33.12px !important; min-block-size:33.12px !important; min-height:33.12px !important; padding:4.14px 9.2px !important; font-size:.8625rem !important; line-height:1.2;
     }
   @media (max-width:700px) {
     body.admin-page :is(#dashboard, dialog) :is(.dashboard-panel-actions,.admin-form-actions,.financial-document-form-actions,.campaign-editor-actions,.toolbar,.actions,.finance-actions):has(> button:not(.dashboard-section-toggle)) {
@@ -738,8 +741,9 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     }
     body.admin-page #festival-form .festival-actions { display:flex; }
   }
-  body.admin-page #dashboard button.btn.marked-compact-action {
-    align-self:center; min-height:29.808px !important; padding-block:3.726px !important;
+  body.admin-page :is(#dashboard,dialog) :is(.toolbar,.financial-records-filters,.financial-records-toolbar,.report-filters,.volunteer-filters,.volunteer-record-toolbar,.volunteer-record-filters,.donor-period-filters,.partner-filters,.material-year-filter) :is(select,input:not([type]),input[type="text"],input[type="search"],input[type="date"],input[type="number"]) {
+    box-sizing:border-box; block-size:33.12px !important; min-block-size:33.12px !important;
+    min-height:33.12px !important; padding-block:3px !important; align-self:center;
   }
   #campaign-admin-form > .financial-document-form-actions { margin-block-start: 14px; }
   .campaign-editor-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:12px; }
@@ -1184,19 +1188,22 @@ body .admin-status-cell[data-status-tone]{color:var(--status-ink)!important;font
           <a class="touch-admin-home" href="#dashboard" data-touch-module="dashboard"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7v10h-6v-6H9v6H3z"/></svg><span>Dashboard</span></a>
           <a href="#donation-report-panel" data-touch-module="donation-report-panel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 3.8 13a5 5 0 0 1 7-7l1.2 1.2L13.2 6a5 5 0 0 1 7 7z"/></svg><span>Donation Received<small>Manage and verify donations</small></span><span class="touch-chevron" aria-hidden="true">›</span></a>
           <a href="#expense-report" data-touch-module="expense-report"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM8 8h8m-8 4h8m-8 4h5"/></svg><span>Expense Report<small>Record and track expenses</small></span><span class="touch-chevron" aria-hidden="true">›</span></a>
-          <a href="#volunteer-panel" data-touch-module="volunteer-panel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4M8.9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm9-8a4 4 0 0 1 0 8"/></svg><span>Volunteer Management<small>Manage registrations and activity</small></span><span class="touch-chevron" aria-hidden="true">›</span></a>
-          <a class="admin-only" href="#donor-management" data-touch-module="donor-management"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4M8.9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm9-8a4 4 0 0 1 0 8"/></svg><span>Donor Management<small>Manage donor portal access</small></span><span class="touch-chevron" aria-hidden="true">›</span></a>
           <a class="admin-only" href="#event-admin-panel" data-touch-module="event-admin-panel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/></svg><span>Upcoming Events &amp; Programs<small>Manage homepage events</small></span><span class="touch-chevron" aria-hidden="true">&gt;</span></a>
-          <a class="admin-only" href="#campaign-admin-panel" data-touch-module="campaign-admin-panel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h5l12-5v16L8 15H3zM8 15l2 6"/></svg><span>Campaigns & Fundraising<small>Manage campaigns and progress</small></span><span class="touch-chevron" aria-hidden="true">›</span></a>
+          <a href="#volunteer-panel" data-touch-module="volunteer-panel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4M8.9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm9-8a4 4 0 0 1 0 8"/></svg><span>Volunteer Management<small>Manage registrations and activity</small></span><span class="touch-chevron" aria-hidden="true">›</span></a>
           <a class="admin-only" href="#workflow-admin-support" data-touch-module="workflow-admin-support"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 3.8 13a5 5 0 0 1 7-7l1.2 1.2L13.2 6a5 5 0 0 1 7 7z"/></svg><span>Support Requests<small>Review requests for assistance</small></span><span class="touch-chevron" aria-hidden="true">›</span></a>
-          <a href="#legal-admin" data-touch-module="legal-admin"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM8 8h8m-8 4h8m-8 4h5"/></svg><span>Legal Documents<small>Review compliance and renewals</small></span><span class="touch-chevron" aria-hidden="true">›</span></a>
-          <a href="#financial-documents-panel" data-touch-module="financial-documents-panel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM8 8h8m-8 4h8m-8 4h5"/></svg><span>Financial Records<small>View financial and compliance records</small></span><span class="touch-chevron" aria-hidden="true">›</span></a>
-          <a class="admin-only" href="#media-social-panel" data-touch-module="media-social-panel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>Media & Social<small>Manage photos, videos and publishing</small></span><span class="touch-chevron" aria-hidden="true">›</span></a>
-          <a class="admin-only" href="#homepage-content-panel" data-touch-module="homepage-content-panel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7v10h-6v-6H9v6H3z"/></svg><span>Homepage Settings<small>Update impact data and notices</small></span><span class="touch-chevron" aria-hidden="true">›</span></a>
+          <a class="admin-only" href="#campaign-admin-panel" data-touch-module="campaign-admin-panel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h5l12-5v16L8 15H3zM8 15l2 6"/></svg><span>Campaigns & Fundraising<small>Manage campaigns and progress</small></span><span class="touch-chevron" aria-hidden="true">›</span></a>
+          <a href="#material-management-panel" data-touch-module="material-management-panel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16v13H4zM3 4h18v3H3zM10 11h4"/></svg><span>Inventory & Material Donations</span><span class="touch-chevron" aria-hidden="true">&gt;</span></a>
           <a class="admin-only" href="#beneficiary-institutions-panel" data-touch-module="beneficiary-institutions-panel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4M8.9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm9-8a4 4 0 0 1 0 8"/></svg><span>Beneficiaries & Institutions<small>Manage beneficiaries and institutions</small></span><span class="touch-chevron" aria-hidden="true">›</span></a>
+          <a class="admin-only" href="#donor-management" data-touch-module="donor-management"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4M8.9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm9-8a4 4 0 0 1 0 8"/></svg><span>Donor Management<small>Manage donor portal access</small></span><span class="touch-chevron" aria-hidden="true">›</span></a>
           <a class="admin-only" href="#partners-admin-panel" data-touch-module="partners-admin-panel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4M8.9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm9-8a4 4 0 0 1 0 8"/></svg><span>Partners & Supporters<small>Review partnership applications</small></span><span class="touch-chevron" aria-hidden="true">›</span></a>
-          <a class="admin-only" href="#team-admin-panel" data-touch-module="team-admin-panel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4M8.9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm9-8a4 4 0 0 1 0 8"/></svg><span>Leadership & Team<small>Manage team profiles</small></span><span class="touch-chevron" aria-hidden="true">›</span></a>
           <a class="admin-only" href="#reviews-panel" data-touch-module="reviews-panel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM8 8h8m-8 4h8m-8 4h5"/></svg><span>Reviews<small>Review visitor feedback</small></span><span class="touch-chevron" aria-hidden="true">›</span></a>
+          <a href="#financial-documents-panel" data-touch-module="financial-documents-panel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM8 8h8m-8 4h8m-8 4h5"/></svg><span>Financial Records<small>View financial and compliance records</small></span><span class="touch-chevron" aria-hidden="true">›</span></a>
+          <a href="#legal-admin" data-touch-module="legal-admin"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM8 8h8m-8 4h8m-8 4h5"/></svg><span>Legal Documents<small>Review compliance and renewals</small></span><span class="touch-chevron" aria-hidden="true">›</span></a>
+          <a class="admin-only" href="#homepage-content-panel" data-touch-module="homepage-content-panel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7v10h-6v-6H9v6H3z"/></svg><span>Homepage Settings<small>Update impact data and notices</small></span><span class="touch-chevron" aria-hidden="true">›</span></a>
+          <a class="admin-only" href="#media-social-panel" data-touch-module="media-social-panel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>Media & Social<small>Manage photos, videos and publishing</small></span><span class="touch-chevron" aria-hidden="true">›</span></a>
+          <a class="admin-only" href="#festival-email-panel" data-touch-module="festival-email-panel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><span>Festival & Special Day Email</span><span class="touch-chevron" aria-hidden="true">&gt;</span></a>
+          <a class="admin-only" href="#team-admin-panel" data-touch-module="team-admin-panel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4M8.9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm9-8a4 4 0 0 1 0 8"/></svg><span>Leadership & Team<small>Manage team profiles</small></span><span class="touch-chevron" aria-hidden="true">›</span></a>
+          <a class="admin-only" href="#database-monitoring-panel" data-touch-module="database-monitoring-panel"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0zm0 0v12a8 3 0 0 0 16 0V6"/></svg><span>Database Health &amp; Monitoring</span><span class="touch-chevron" aria-hidden="true">&gt;</span></a>
           <button type="button" class="touch-admin-logout"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l4-3 4 5-3 3c1 2 3 4 5 5l3-3 5 4-3 4C9 21 3 15 3 6z"/></svg><span>Logout</span></button>
         </nav>
         <section class="touch-admin-recent" aria-labelledby="touch-admin-recent-title">
@@ -1219,220 +1226,7 @@ body .admin-status-cell[data-status-tone]{color:var(--status-ink)!important;font
           </div>
         </dialog>
 
-        <section id="homepage-content-panel" class="panel admin-only">
-          <div class="expense-report-heading"><h2>Impact Data and Notice Format</h2></div>
-          <div class="panel-dashboard-summary legal-ui"><div class="stats" id="impact-dashboard-summary" aria-live="polite"></div></div>
-          <div class="grid-2 dashboard-panel-content">
-          <section class="panel">
-            <form id="stats-form">
-              <div class="form-grid">
-                <label>
-                  Food packets distributed
-                  <input name="foodPackets" type="number" min="0" required />
-                </label>
-                <label>
-                  Students supported
-                  <input name="studentsSupported" type="number" min="0" required />
-                </label>
-                <label>
-                  Medical help cases
-                  <input name="medicalCases" type="number" min="0" required />
-                </label>
-                <label>
-                  Awareness drives
-                  <input name="awarenessDrives" type="number" min="0" required />
-                </label>
-                <label>
-                  Tree plantations
-                  <input name="treePlantations" type="number" min="0" required />
-                </label>
-                <label>
-                  Community welfare
-                  <input name="communityWelfare" type="number" min="0" required />
-                </label>
-                <div class="full dashboard-panel-actions">
-                  <button class="btn btn-primary" type="submit">Update Data</button>
-                </div>
-              </div>
-            </form>
-            <div class="message" id="stats-message">Impact data updated.</div>
-          </section>
-
-          <section class="panel">
-            <form id="notice-form">
-              <div class="form-grid">
-                <label>
-                  Notice Type
-                  <select name="title">
-                    <option>Notice</option>
-                    <option>Important</option>
-                    <option>Event</option>
-                    <option>Donation Drive</option>
-                    <option>Volunteer Call</option>
-                  </select>
-                </label>
-                <label>
-                  Short Heading
-                  <input name="customTitle" placeholder="Optional custom label" />
-                </label>
-                <label class="full">
-                  Notice Message
-                  <textarea name="message" required></textarea>
-                </label>
-                <div class="full dashboard-panel-actions">
-                  <button class="btn btn-primary" type="submit">Update Notice</button>
-                </div>
-              </div>
-            </form>
-            <div class="notice-preview">
-              <span id="notice-preview-title">Notice</span>
-              <p id="notice-preview-message">New food distribution and education support activities will be announced here.</p>
-            </div>
-            <div class="message" id="notice-message">Notice updated.</div>
-          </section>
-          </div>
-        </section>
-
-        <dialog class="entry-dialog finance-dialog" id="finance-entry-dialog" aria-labelledby="finance-dialog-title">
-          <div class="financial-document-header"><div><h2 id="finance-dialog-title">Trust Financial Ledger</h2><p>Trustees can submit expenses for approval. Only approved expenses appear in public totals.</p></div><button class="entry-dialog-close" type="button" id="finance-dialog-close" aria-label="Close form">&times;</button></div>
-          <div class="finance-dialog-body"><form id="finance-entry-form"><input type="hidden" name="id" /><div class="form-grid">
-            <label>Date<input name="entry_date" type="date" required /></label>
-            <label>Amount (INR)<input name="amount" type="text" inputmode="numeric" pattern="[0-9]+" data-integer-amount required /></label>
-            <label>Donation Purpose<select name="category" required><option value="">Select purpose</option><option>Food Distribution</option><option>Education Support</option><option>Medical Help</option><option>Community Welfare</option><option>Tree Plantations</option><option>General Donation</option></select></label>
-            <label>Payment type<select name="payment_method"><option value="cash">Cash</option><option value="upi">UPI / Google Pay / PhonePe</option><option value="bank_transfer">Bank transfer / RTGS / NEFT</option><option value="cheque">Cheque</option><option value="other">Other</option></select></label>
-            <label class="full" id="finance-reference-row">Bank reference / transaction ID<input name="bank_reference" maxlength="160" placeholder="Cheque number, UPI transaction ID, or bank reference" /></label>
-            <label class="full">Receipt / bill file (private, up to 8 MB)<input name="attachment" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" /></label>
-            <label class="full">Public note<input name="public_note" maxlength="240" placeholder="Optional; visible only after publication" /></label>
-            <div class="full"><button class="btn btn-primary" type="submit">Save as Draft</button> <button class="btn btn-light form-clear" type="button" id="finance-cancel-edit">Clear</button></div>
-          </div></form><div class="message" id="finance-admin-message" role="status"></div></div>
-        </dialog>
-
-
-
-<section class="panel trustee-report legal-ui" id="legal-admin"><div class="expense-report-heading"><h2>Legal &amp; Statutory Compliance Management</h2></div><p class="dashboard-panel-note">Manage registrations, permissions, publication and renewals.</p><p id="legal-status" role="status"></p><div id="legal-save-success" role="status"></div><div class="stats" id="stats"></div><div class="dashboard-panel-content" id="legal-records-content" hidden><div class="panel"><div class="row"><h2>Legal Records <span id="count"></span></h2><button class="primary" data-legal-admin hidden onclick="legalEdit()">+ Add Document</button></div><div class="toolbar"><input id="search" placeholder="Search documents"><select id="category" style="width:auto"></select><button class="btn btn-primary" type="button" onclick="loadLegalRecords()" data-portal-action="refresh">Refresh</button><button class="btn btn-primary marked-compact-action" type="button" data-legal-admin hidden onclick="legalExport(this)" data-portal-action="download excel">Download Excel</button></div><div class="scroll"><table><thead><tr><th>Sr.</th><th>Document</th><th>Category</th><th>Access</th><th>Status</th><th>Valid until</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div></div><details><summary>Compliance Renewal Tracker</summary><div class="panel" id="renewRows"></div></details></div><dialog class="entry-dialog" id="legal-editor" aria-labelledby="formTitle"><div class="financial-document-header"><div><h2 id="formTitle">Add New Legal Document</h2><p>Sarvahit Charitable Trust · Admin Panel</p></div><button class="entry-dialog-close" id="legal-editor-close" type="button" aria-label="Close form">&times;</button></div><form id="docForm" class="panel"><div class="formgrid"><div class="legal-catalog-field"><div class="legal-catalog-label"><label for="formCategory">Document Category *</label><button class="btn btn-danger" id="delete-legal-category" type="button" aria-label="Delete custom document category" hidden data-portal-action="delete">Delete</button></div><select name="category" required id="formCategory"></select></div><div class="legal-catalog-field"><div class="legal-catalog-label"><label for="legal-document-name">Document Name *</label><button class="btn btn-danger" id="delete-legal-name" type="button" aria-label="Delete custom document name" hidden data-portal-action="delete">Delete</button></div><select name="name" id="legal-document-name" required disabled></select></div><label>Registration / Certificate Number<input name="number"></label><label>Issuing Authority *<input name="authority" maxlength="160" required></label><label>Issue Date *<input type="date" name="issue" required></label><label>Validity Type<select name="validity"><option>Permanent</option><option>Fixed Validity</option><option>Not Applicable</option></select></label><label id="expiryField" hidden>Valid Until *<input type="date" name="expiry"></label><label id="legal-renewal-reminder" hidden>Renewal Reminder<select name="reminder"><option>30 days</option><option>60 days</option><option>90 days</option><option>7 days</option></select></label></div><label style="margin-top:16px">Description<textarea name="description" rows="2"></textarea></label><fieldset><legend>Upload Legal Document</legend><input type="file" name="file" accept=".pdf,.jpg,.jpeg,.png" aria-label="Choose legal document" aria-describedby="legal-file-note"><small id="legal-file-note">PDF, JPG or PNG, up to 10 MB.</small></fieldset><fieldset><legend>Document Access Permission</legend><label>Access<select name="access"><option>Private</option><option>Restricted</option><option>Public</option></select></label></fieldset><fieldset id="displaySettings"><legend>Website Display Settings</legend><div class="checks"><label><input type="checkbox" name="home">Show on Home Page</label><label><input type="checkbox" name="listing">Show on Legal Documents Page</label><label><input type="checkbox" name="preview">Allow Public Preview</label><label><input type="checkbox" name="download">Allow Public Download</label><label><input type="checkbox" name="showNumber">Show Registration Number</label></div><label>Display Order<input type="number" name="order" min="1" value="1"></label></fieldset><div class="legal-form-footer"><p id="legal-form-status" role="status"></p><div class="financial-document-form-actions legal-form-actions"><button class="btn btn-light form-clear" type="reset">Clear</button><button class="btn btn-light form-save-draft" type="submit" value="Draft">Save Draft</button><button class="btn btn-primary" type="submit" value="Published">Upload &amp; Publish</button></div></div></form></dialog>
-<dialog id="legal-catalog-editor" class="entry-dialog legal-ui" aria-labelledby="legal-catalog-title">
-  <form id="legal-catalog-form">
-    <div class="legal-catalog-header"><h2 id="legal-catalog-title"></h2><button class="entry-dialog-close" id="legal-catalog-close" type="button" aria-label="Close">&times;</button></div>
-    <label>Name *<input name="label" maxlength="140" required autofocus></label>
-    <label id="legal-catalog-access">Default Access *<select name="access"><option>Private</option><option>Restricted</option><option>Public</option></select></label>
-    <p id="legal-catalog-status" role="alert"></p>
-    <div class="legal-catalog-actions"><button class="btn btn-primary" type="submit">Add</button></div>
-  </form>
-</dialog></section>
-        <section class="panel trustee-report" id="financial-documents-panel" aria-labelledby="financial-records-title">
-          <header class="financial-records-header">
-            <div class="expense-report-heading">
-              <div><h2 id="financial-records-title">Financial &amp; Compliance Records</h2>
-                <p class="financial-records-access">Authorized Trustees &amp; Admin Only</p>
-              </div>
-            </div>
-          </header>
-          <div class="financial-records-content">
-            <div class="financial-records-group financial-records-overview">
-              <div class="financial-records-filters">
-                <label>Select Financial Year<select id="financial-doc-year"></select></label>
-                <label>Search Documents<input id="financial-doc-search" type="search" placeholder="Search document name" /></label>
-              </div>
-              <dl class="financial-records-summary" id="financial-doc-summary" hidden>
-                <div class="financial-summary-card"><dt>Total Income</dt><dd id="financial-doc-income">&mdash;</dd></div>
-                <div class="financial-summary-card"><dt>Total Expenditure</dt><dd id="financial-doc-spent">&mdash;</dd></div>
-                <div class="financial-summary-card"><dt>Closing Fund Balance</dt><dd id="financial-doc-balance">&mdash;</dd></div>
-                <div class="financial-summary-card"><dt>Uploaded Documents</dt><dd id="financial-doc-count">&mdash;</dd></div>
-              </dl>
-              <p class="financial-summary-note" id="financial-doc-summary-note" hidden>Based on published Trust finance records.</p>
-            </div>
-            <div class="financial-records-group financial-records-year" id="financial-documents-year-content">
-              <div class="financial-checklist" hidden>
-                <div class="financial-checklist-heading"><p id="financial-checklist-status" role="status"></p><span class="financial-year-status" id="financial-doc-year-status" hidden></span></div>
-                <progress id="financial-checklist-progress" max="8" value="0" aria-label="Year-end compliance progress"></progress>
-                <details>
-                  <summary>Financial Year Closing Checklist</summary>
-                  <div id="financial-checklist-options"></div>
-                </details>
-              </div>
-              <div class="financial-records-heading">
-                <h3 id="financial-doc-list-title">Financial Documents</h3>
-              </div>
-              <div id="financial-documents-details">
-                <div class="financial-records-toolbar">
-                  <div class="financial-records-tabs" id="financial-doc-tabs" role="group" aria-label="Document categories">
-                    <button class="btn btn-light" type="button" data-record-filter="all" aria-pressed="true">All Documents</button>
-                    <button class="btn btn-light" type="button" data-record-filter="financial" aria-pressed="false">Financial</button>
-                    <button class="btn btn-light" type="button" data-record-filter="tax" aria-pressed="false">Tax &amp; Audit</button>
-                    <button class="btn btn-light" type="button" data-record-filter="annual" aria-pressed="false">Annual Reports</button>
-                  </div>
-                  <button class="btn btn-primary" id="financial-doc-new" type="button" aria-haspopup="dialog" hidden>Upload Financial Document</button>
-                </div>
-                <p id="financial-doc-message" role="status"></p>
-                <div id="financial-doc-list"></div>
-                <p class="financial-records-footer">Confidential Records &middot; Sarvahit Charitable Trust</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <div id="financial-doc-success" role="status"></div>
-        <dialog class="entry-dialog" id="financial-doc-dialog" aria-labelledby="financial-doc-title">
-          <div class="financial-document-header">
-            <div><h2 id="financial-doc-title">Upload Financial Document</h2><p>Sarvahit Charitable Trust · Admin Panel</p></div>
-            <button class="entry-dialog-close" id="financial-doc-close" type="button" aria-label="Close form">&times;</button>
-          </div>
-          <div id="financial-doc-wait" hidden role="status"><div class="doc-wait-card"><span class="doc-wait-spinner" aria-hidden="true"></span><span id="financial-doc-wait-label"></span></div></div>
-          <form id="financial-doc-form">
-            <label>Financial Year *<select name="fiscal_year" required></select></label>
-            <label>Assessment Year<input id="financial-doc-ay" type="text" readonly /></label>
-            <label>Document Category *<select name="category" required></select></label>
-            <label>Document Name *<input name="title" maxlength="160" placeholder="e.g. Balance Sheet FY 2026-27" required /></label>
-            <label>Document Date<input name="document_date" type="date" /></label>
-            <label>Prepared By<input name="prepared_by" maxlength="120" placeholder="Accountant / Auditor / CA Name" /></label>
-            <label>Document Reference Number<input name="reference_number" maxlength="100" placeholder="Acknowledgement / Reference No." /></label>
-            <label>Description / Remarks<textarea name="remarks" maxlength="2000" rows="3" placeholder="Enter additional document details"></textarea></label>
-            <div>
-              <label for="financial-doc-file">Upload Document</label>
-              <div id="financial-doc-drop">
-                <strong>Drag &amp; Drop a File Here</strong>
-                <p>PDF, XLSX, DOCX, JPG or PNG · Up to 25 MB</p>
-                <input id="financial-doc-file" name="document" type="file" accept=".pdf,.xlsx,.docx,.jpg,.jpeg,.png" />
-                <p id="financial-doc-filename" role="status"></p>
-              </div>
-            </div>
-            <fieldset>
-              <legend>Document Access Permission</legend>
-              <label class="financial-access-choice"><input type="radio" name="access_level" value="admin" checked /><span>Admin Only</span></label>
-              <label class="financial-access-choice"><input type="radio" name="access_level" value="all" /><span>Admin &amp; All Trustees</span></label>
-              <label class="financial-access-choice"><input type="radio" name="access_level" value="selected" /><span>Admin &amp; Selected Trustees</span></label>
-              <label id="financial-doc-trustee-picker" hidden>Selected Trustees
-                <select name="trustee_ids" multiple size="5"></select>
-              </label>
-            </fieldset>
-            <label>Document Status *<select name="status">
-              <option>Draft</option><option>Finalized</option><option>Audited</option><option>Filed</option>
-            </select></label>
-            <p id="financial-doc-form-message" role="status"></p>
-            <div class="financial-document-form-actions">
-              <button class="btn btn-light" name="save_action" value="draft" type="submit">Save Draft</button>
-              <button class="btn btn-primary" name="save_action" value="publish" type="submit">Upload &amp; Publish</button>
-            </div>
-          </form>
-        </dialog>
-        <section class="panel trustee-report" id="expense-report">
-          <div class="expense-report-heading"><h2>Expense Report</h2></div>
-          <p>Review recorded expenses by year or month. Only approved expenses are included in the public financial totals.</p>
-          <div class="report-filters">
-            <select id="expense-year" aria-label="Expense year"><option value="all">All Years</option></select>
-            <select id="expense-month" aria-label="Expense month"><option value="all">All Months</option><option value="0">January</option><option value="1">February</option><option value="2">March</option><option value="3">April</option><option value="4">May</option><option value="5">June</option><option value="6">July</option><option value="7">August</option><option value="8">September</option><option value="9">October</option><option value="10">November</option><option value="11">December</option></select>
-            <button class="btn btn-primary" type="button" id="refresh-expenses" data-portal-action="refresh">Refresh</button>
-            <button class="btn btn-primary marked-compact-action" type="button" id="export-expenses" data-portal-action="download excel">Download Excel</button>
-            <button class="btn btn-primary marked-compact-action report-end-action" type="button" id="open-finance-ledger" hidden>Financial Ledger</button>
-          </div>
-          <div class="report-summary">
-            <div class="report-stat">Monthly Expenses<strong id="expense-selected-total">INR 0.00</strong></div>
-            <div class="report-stat">Yearly Expenses<strong id="expense-year-total">INR 0.00</strong></div>
-            <div class="report-stat">Expense Records<strong id="expense-record-count">0</strong></div>
-          </div>
-          <div class="table-wrap"><table class="donation-table"><thead><tr><th>Date</th><th>Time</th><th>Donation Purpose</th><th>Payee</th><th>Payment type</th><th>Amount</th><th>Submitted by</th><th>Status</th><th>Receipt / Bill</th><th class="admin-only">Actions</th></tr></thead><tbody id="expense-list"><tr><td colspan="10">Login to load expense data.</td></tr></tbody></table></div>
-        </section>
-        <section class="panel">
+        <section class="panel" id="donation-report-panel">
           <div class="expense-report-heading"><h2 id="donation-panel-title">Donation Report</h2></div>
           <p>Online donations are included in public totals only after you verify and publish them. Pending submissions remain visible here for review.</p>
           <div class="report-filters">
@@ -1447,8 +1241,8 @@ body .admin-status-cell[data-status-tone]{color:var(--status-ink)!important;font
                 <option value="10">November</option><option value="11">December</option>
               </select>
             <button class="btn btn-primary" type="button" id="refresh-donations" data-portal-action="refresh">Refresh</button>
-            <button class="btn btn-primary marked-compact-action" type="button" id="export-donations" data-portal-action="download excel">Download Excel</button>
-            <button class="btn btn-primary marked-compact-action report-end-action" type="button" id="open-cash-donation">Add Donation</button>
+            <button class="btn btn-primary" type="button" id="export-donations" data-portal-action="download excel">Download Excel</button>
+            <button class="btn btn-primary report-end-action" type="button" id="open-cash-donation">Add Donation</button>
           </div>
           <div class="report-summary">
             <div class="report-stat">Monthly Received<strong id="donation-selected-total">INR 0</strong></div>
@@ -1461,6 +1255,24 @@ body .admin-status-cell[data-status-tone]{color:var(--status-ink)!important;font
               <tbody id="donation-list"><tr><td colspan="14">Login to load donation data.</td></tr></tbody>
             </table>
           </div>
+        </section>
+
+        <section class="panel trustee-report" id="expense-report">
+          <div class="expense-report-heading"><h2>Expense Report</h2></div>
+          <p>Review recorded expenses by year or month. Only approved expenses are included in the public financial totals.</p>
+          <div class="report-filters">
+            <select id="expense-year" aria-label="Expense year"><option value="all">All Years</option></select>
+            <select id="expense-month" aria-label="Expense month"><option value="all">All Months</option><option value="0">January</option><option value="1">February</option><option value="2">March</option><option value="3">April</option><option value="4">May</option><option value="5">June</option><option value="6">July</option><option value="7">August</option><option value="8">September</option><option value="9">October</option><option value="10">November</option><option value="11">December</option></select>
+            <button class="btn btn-primary" type="button" id="refresh-expenses" data-portal-action="refresh">Refresh</button>
+            <button class="btn btn-primary" type="button" id="export-expenses" data-portal-action="download excel">Download Excel</button>
+            <button class="btn btn-primary report-end-action" type="button" id="open-finance-ledger" hidden>Financial Ledger</button>
+          </div>
+          <div class="report-summary">
+            <div class="report-stat">Monthly Expenses<strong id="expense-selected-total">INR 0.00</strong></div>
+            <div class="report-stat">Yearly Expenses<strong id="expense-year-total">INR 0.00</strong></div>
+            <div class="report-stat">Expense Records<strong id="expense-record-count">0</strong></div>
+          </div>
+          <div class="table-wrap"><table class="donation-table"><thead><tr><th>Date</th><th>Time</th><th>Donation Purpose</th><th>Payee</th><th>Payment type</th><th>Amount</th><th>Submitted by</th><th>Status</th><th>Receipt / Bill</th><th class="admin-only">Actions</th></tr></thead><tbody id="expense-list"><tr><td colspan="10">Login to load expense data.</td></tr></tbody></table></div>
         </section>
 
         <section class="panel" id="event-admin-panel">
@@ -1516,45 +1328,6 @@ body .admin-status-cell[data-status-tone]{color:var(--status-ink)!important;font
           <div id="event-admin-qr"></div>
           </div>
         </section>
-        <section class="panel admin-only" id="campaign-admin-panel">
-          <div class="expense-report-heading"><h2>Campaign &amp; Fundraising Management</h2></div>
-          <div class="panel-dashboard-summary legal-ui"><div class="stats" id="campaign-admin-summary" aria-live="polite"></div></div>
-          <div class="dashboard-panel-content" id="campaign-admin-content">
-            <div class="dashboard-section-intro">
-              <p>Approved campaign donations are counted in the homepage totals.</p>
-              <div class="dashboard-panel-actions"><button class="btn btn-primary" type="button" id="refresh-campaigns" data-portal-action="refresh">Refresh</button></div>
-            </div>
-            <div class="dashboard-panel-actions"><button class="btn btn-primary" id="open-campaign-editor" type="button">Add Campaign</button></div>
-            <dialog class="entry-dialog finance-dialog" id="campaign-editor-dialog" aria-labelledby="campaign-editor-title">
-            <div class="financial-document-header"><h2 id="campaign-editor-title">Add Campaign</h2><form method="dialog"><button class="entry-dialog-close" aria-label="Close campaign editor">&times;</button></form></div>
-            <form id="campaign-admin-form" class="finance-dialog-body">
-              <div class="form-grid">
-                <label>Campaign Name<input name="title" required maxlength="160"></label>
-                <label>Category<select name="category" required><option>Education</option><option>Food &amp; Ration</option><option>Medical</option><option>Clothes</option><option>Community Welfare</option></select></label>
-                <label>Target Amount (&#8377;)<input name="goal" type="number" required min="1" max="9999999999.99" step=".01"></label>
-                <label>End Date<input name="end_date" type="date" required></label>
-                <label class="full">Description<textarea name="description" required maxlength="2000"></textarea></label>
-              </div>
-              <div class="financial-document-form-actions">
-              <button class="btn btn-light" type="button" id="cancel-campaign-edit">Cancel</button>
-                <button class="btn btn-primary" type="submit">Create &amp; Publish</button>
-              </div>
-            </form>
-            </dialog>
-            <div class="table-wrap" id="campaign-admin-list" style="margin-top:16px" role="region" tabindex="0" aria-label="Campaigns and fundraising" aria-live="polite"></div>
-          </div>
-        </section>
-
-        <section class="panel admin-only" id="beneficiary-institutions-panel">
-          <h2>Beneficiary &amp; Institution Management</h2>
-          <p class="dashboard-section-intro">Use this section to register institutions the Trust supports, track donations and follow-ups, and upload related photos and documents.</p>
-          <div class="panel-dashboard-summary legal-ui">
-            <h3>Dashboard</h3>
-            <div class="stats" id="institution-dashboard-summary" aria-live="polite"></div>
-          </div>
-          <iframe id="beneficiary-institutions-frame" title="Beneficiary &amp; Institution Management"
-            style="width:100%;height:min(820px,85vh);border:0"></iframe>
-        </section>
 
         <section class="panel trustee-report" id="volunteer-panel">
           <div class="expense-report-heading"><h2>Volunteer Management</h2></div>
@@ -1564,7 +1337,7 @@ body .admin-status-cell[data-status-tone]{color:var(--status-ink)!important;font
             <div class="stats admin-only" id="volunteer-support-summary" aria-live="polite"></div>
           </div>
           <div class="dashboard-panel-content" id="volunteer-details">
-            <div class="volunteer-tools"><div class="dashboard-panel-actions"><div class="volunteer-filters"><select id="volunteer-filter-state" aria-label="Filter volunteers by State"><option value="">All States</option></select><select id="volunteer-filter-city" aria-label="Filter volunteers by City"><option value="">All Cities</option></select></div><button class="btn btn-primary marked-compact-action" type="button" id="open-volunteer-portal-admin" aria-haspopup="dialog" aria-controls="volunteer-portal-admin" hidden>Volunteer Portal Management</button><button class="btn btn-primary marked-compact-action" type="button" id="open-volunteer-support" aria-haspopup="dialog" aria-controls="volunteer-support-dialog">Volunteer Support Requests</button><button class="btn btn-primary marked-compact-action" type="button" id="open-volunteer-annual-report" aria-haspopup="dialog" aria-controls="volunteer-annual-report" hidden>Annual Volunteer Contributions</button><button class="btn btn-primary marked-compact-action" type="button" id="export-volunteers" data-portal-action="download excel">Download Excel</button><button class="btn btn-primary" type="button" id="refresh-volunteers" data-portal-action="refresh">Refresh</button></div></div>
+            <div class="volunteer-tools"><div class="dashboard-panel-actions"><div class="volunteer-filters"><select id="volunteer-filter-state" aria-label="Filter volunteers by State"><option value="">All States</option></select><select id="volunteer-filter-city" aria-label="Filter volunteers by City"><option value="">All Cities</option></select></div><button class="btn btn-primary" type="button" id="open-volunteer-portal-admin" aria-haspopup="dialog" aria-controls="volunteer-portal-admin" hidden>Volunteer Portal Management</button><button class="btn btn-primary" type="button" id="open-volunteer-support" aria-haspopup="dialog" aria-controls="volunteer-support-dialog">Volunteer Support Requests</button><button class="btn btn-primary" type="button" id="open-volunteer-annual-report" aria-haspopup="dialog" aria-controls="volunteer-annual-report" hidden>Annual Volunteer Contributions</button><button class="btn btn-primary" type="button" id="export-volunteers" data-portal-action="download excel">Download Excel</button><button class="btn btn-primary" type="button" id="refresh-volunteers" data-portal-action="refresh">Refresh</button></div></div>
             <div class="volunteer-list" id="volunteer-list"></div>
             <dialog id="volunteer-support-dialog" class="entry-dialog finance-dialog" aria-labelledby="volunteer-support-title">
               <div class="financial-document-header">
@@ -1670,6 +1443,7 @@ body .admin-status-cell[data-status-tone]{color:var(--status-ink)!important;font
                   <div id="workflow-admin-tasks"></div>
                 </details>
               </section>
+
               <section class="volunteer-workflow-box" hidden>
                 <h3 id="workflow-qr-heading">QR Attendance</h3>
                 <div class="workflow-qr-layout">
@@ -1708,6 +1482,89 @@ body .admin-status-cell[data-status-tone]{color:var(--status-ink)!important;font
           </div>
         </section>
 
+        <section class="panel admin-only" id="campaign-admin-panel">
+          <div class="expense-report-heading"><h2>Campaign &amp; Fundraising Management</h2></div>
+          <div class="panel-dashboard-summary legal-ui"><div class="stats" id="campaign-admin-summary" aria-live="polite"></div></div>
+          <div class="dashboard-panel-content" id="campaign-admin-content">
+            <div class="dashboard-section-intro">
+              <p>Approved campaign donations are counted in the homepage totals.</p>
+              <div class="dashboard-panel-actions"><button class="btn btn-primary" type="button" id="refresh-campaigns" data-portal-action="refresh">Refresh</button></div>
+            </div>
+            <div class="dashboard-panel-actions"><button class="btn btn-primary" id="open-campaign-editor" type="button">Add Campaign</button></div>
+            <dialog class="entry-dialog finance-dialog" id="campaign-editor-dialog" aria-labelledby="campaign-editor-title">
+            <div class="financial-document-header"><h2 id="campaign-editor-title">Add Campaign</h2><form method="dialog"><button class="entry-dialog-close" aria-label="Close campaign editor">&times;</button></form></div>
+            <form id="campaign-admin-form" class="finance-dialog-body">
+              <div class="form-grid">
+                <label>Campaign Name<input name="title" required maxlength="160"></label>
+                <label>Category<select name="category" required><option>Education</option><option>Food &amp; Ration</option><option>Medical</option><option>Clothes</option><option>Community Welfare</option></select></label>
+                <label>Target Amount (&#8377;)<input name="goal" type="number" required min="1" max="9999999999.99" step=".01"></label>
+                <label>End Date<input name="end_date" type="date" required></label>
+                <label class="full">Description<textarea name="description" required maxlength="2000"></textarea></label>
+              </div>
+              <div class="financial-document-form-actions">
+              <button class="btn btn-light" type="button" id="cancel-campaign-edit">Cancel</button>
+                <button class="btn btn-primary" type="submit">Create &amp; Publish</button>
+              </div>
+            </form>
+            </dialog>
+            <div class="table-wrap" id="campaign-admin-list" style="margin-top:16px" role="region" tabindex="0" aria-label="Campaigns and fundraising" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section class="panel trustee-report" id="material-management-panel">
+          <h2>Inventory &amp; Material Donation Management</h2>
+          <div class="panel-dashboard-summary legal-ui"><div class="stats" id="material-summary" aria-live="polite"></div></div>
+          <div class="dashboard-panel-content" id="material-management-content">
+            <div class="dashboard-panel-actions">
+              <div class="material-year-filter"><select id="material-year" aria-label="Filter inventory by year"><option value="">All Years</option></select></div>
+              <button class="btn btn-primary" type="button" id="material-receive">Receive Material</button>
+              <button class="btn btn-primary" type="button" id="material-distribute">Distribute Material</button>
+              <button class="btn btn-primary" type="button" id="material-export" data-portal-action="download excel">Download Excel</button>
+            </div>
+            <p id="material-status" role="status"></p>
+            <div class="table-wrap"><table class="donation-table">
+              <thead><tr><th>Material</th><th>Unit</th><th>Received</th><th>Distributed</th><th>Balance</th></tr></thead>
+              <tbody id="material-stock"></tbody>
+            </table></div>
+            <details class="material-history-details">
+              <summary>Transaction History</summary>
+            <div class="table-wrap"><table class="donation-table">
+              <thead><tr><th>Date</th><th>Material</th><th>Type</th><th>Quantity</th><th>Donor / Beneficiary</th><th>Submitted By</th></tr></thead>
+              <tbody id="material-history"></tbody>
+            </table></div>
+            </details>
+            <dialog class="entry-dialog finance-dialog" id="material-editor" aria-labelledby="material-editor-title">
+              <div class="financial-document-header"><h2 id="material-editor-title">Receive Material</h2>
+                <form method="dialog"><button class="entry-dialog-close" aria-label="Close">&times;</button></form>
+              </div>
+              <form class="finance-dialog-body" id="material-form">
+                <div class="form-grid">
+                  <label>Material<select name="material" required></select></label>
+                  <label><span>Quantity <span id="material-unit"></span></span><input name="quantity" type="number" required></label>
+                  <label id="material-custom-field" class="full" hidden>New Material<input name="custom_material" maxlength="80" disabled></label>
+                  <label><span id="material-party-label">Donor</span><input name="party" required maxlength="160"></label>
+                  <label>Date<input name="date" type="date" required></label>
+                </div>
+                <div class="financial-document-form-actions stacked-module-actions">
+                  <button class="btn btn-light" type="button" data-close-module-dialog>Cancel</button>
+                  <button class="btn btn-primary" type="submit">Save Record</button>
+                </div>
+              </form>
+            </dialog>
+          </div>
+        </section>
+
+        <section class="panel admin-only" id="beneficiary-institutions-panel">
+          <h2>Beneficiary &amp; Institution Management</h2>
+          <p class="dashboard-section-intro">Use this section to register institutions the Trust supports, track donations and follow-ups, and upload related photos and documents.</p>
+          <div class="panel-dashboard-summary legal-ui">
+            <h3>Dashboard</h3>
+            <div class="stats" id="institution-dashboard-summary" aria-live="polite"></div>
+          </div>
+          <iframe id="beneficiary-institutions-frame" title="Beneficiary &amp; Institution Management"
+            style="width:100%;height:min(820px,85vh);border:0"></iframe>
+        </section>
+
         <section id="donor-management" class="panel admin-only">
           <div class="expense-report-heading"><h2>Donor Management</h2></div>
           <div class="panel-dashboard-summary legal-ui"><div class="stats" id="donor-account-summary" aria-live="polite"></div></div>
@@ -1727,7 +1584,7 @@ body .admin-status-cell[data-status-tone]{color:var(--status-ink)!important;font
 
         <section class="panel admin-only" id="partners-admin-panel">
           <div class="expense-report-heading"><h2>Partners and Supporters</h2></div>
-          <div class="dashboard-section-intro"><p>Review applications and choose which published profiles appear on the homepage.</p><div class="dashboard-panel-actions"><button class="btn btn-primary" type="button" id="refresh-partners" data-portal-action="refresh">Refresh</button><button class="btn btn-primary marked-compact-action" type="button" id="add-partner">Add New Partner</button></div></div>
+          <div class="dashboard-section-intro"><p>Review applications and choose which published profiles appear on the homepage.</p><div class="dashboard-panel-actions"><button class="btn btn-primary" type="button" id="refresh-partners" data-portal-action="refresh">Refresh</button><button class="btn btn-primary" type="button" id="add-partner">Add New Partner</button></div></div>
           <div class="panel-dashboard-summary legal-ui"><div class="stats" id="partners-dashboard-summary" aria-live="polite"></div></div>
           <div class="dashboard-panel-content">
           <div class="form-grid partner-filters">
@@ -1740,17 +1597,148 @@ body .admin-status-cell[data-status-tone]{color:var(--status-ink)!important;font
           </div>
         </section>
 
-        <section class="panel admin-only" id="team-admin-panel">
-          <div class="expense-report-heading"><h2>Our Leadership &amp; Team</h2></div>
-          <div class="dashboard-section-intro"><p>Manage the Founder &amp; President and ten core team profiles. Saving a new photo replaces the previous Drive photo. Delete moves the photo to Drive trash and removes it from the website.</p><div class="dashboard-panel-actions"><button class="btn btn-primary marked-compact-action" type="button" id="open-trustee-access" aria-haspopup="dialog">Login Access</button><button class="btn btn-primary" type="button" id="refresh-team-members" data-portal-action="refresh">Refresh</button></div></div>
-          <div class="panel-dashboard-summary legal-ui"><div class="stats" id="team-dashboard-summary" aria-live="polite"></div></div>
-          <div class="table-wrap">
-            <table class="donation-table team-admin-table">
-              <thead><tr><th>Sr.No</th><th>Designation</th><th>Photo</th><th>Name</th><th>Contact</th><th>Email ID</th><th>PAN</th><th>Address</th><th>Contribution</th><th>Actions</th></tr></thead>
-              <tbody id="team-admin-list"><tr><td colspan="10">Login to load team profiles.</td></tr></tbody>
-            </table>
+        <section class="panel admin-only" id="reviews-panel">
+          <div class="expense-report-heading"><h2 id="reviews-panel-title">Trusted Person Reviews</h2></div>
+          <div class="dashboard-section-intro"><p>Only names are listed here. Click a name to read the visitor’s review. Delete any unsuitable review.</p><div class="dashboard-panel-actions"><button class="btn btn-primary" type="button" id="refresh-reviews" data-portal-action="refresh">Refresh</button></div></div>
+          <div class="panel-dashboard-summary legal-ui"><div class="stats" id="reviews-rating-summary" aria-live="polite"></div></div>
+          <div class="volunteer-list" id="review-list"></div>
+        </section>
+
+        <section class="panel trustee-report" id="financial-documents-panel" aria-labelledby="financial-records-title">
+          <header class="financial-records-header">
+            <div class="expense-report-heading">
+              <div><h2 id="financial-records-title">Financial &amp; Compliance Records</h2>
+                <p class="financial-records-access">Authorized Trustees &amp; Admin Only</p>
+              </div>
+            </div>
+          </header>
+          <div class="financial-records-content">
+            <div class="financial-records-group financial-records-overview">
+              <div class="financial-records-filters">
+                <label>Select Financial Year<select id="financial-doc-year"></select></label>
+                <label>Search Documents<input id="financial-doc-search" type="search" placeholder="Search document name" /></label>
+              </div>
+              <dl class="financial-records-summary" id="financial-doc-summary" hidden>
+                <div class="financial-summary-card"><dt>Total Income</dt><dd id="financial-doc-income">&mdash;</dd></div>
+                <div class="financial-summary-card"><dt>Total Expenditure</dt><dd id="financial-doc-spent">&mdash;</dd></div>
+                <div class="financial-summary-card"><dt>Closing Fund Balance</dt><dd id="financial-doc-balance">&mdash;</dd></div>
+                <div class="financial-summary-card"><dt>Uploaded Documents</dt><dd id="financial-doc-count">&mdash;</dd></div>
+              </dl>
+              <p class="financial-summary-note" id="financial-doc-summary-note" hidden>Based on published Trust finance records.</p>
+            </div>
+            <div class="financial-records-group financial-records-year" id="financial-documents-year-content">
+              <div class="financial-checklist" hidden>
+                <div class="financial-checklist-heading"><p id="financial-checklist-status" role="status"></p><span class="financial-year-status" id="financial-doc-year-status" hidden></span></div>
+                <progress id="financial-checklist-progress" max="8" value="0" aria-label="Year-end compliance progress"></progress>
+                <details>
+                  <summary>Financial Year Closing Checklist</summary>
+                  <div id="financial-checklist-options"></div>
+                </details>
+              </div>
+              <div class="financial-records-heading">
+                <h3 id="financial-doc-list-title">Financial Documents</h3>
+              </div>
+              <div id="financial-documents-details">
+                <div class="financial-records-toolbar">
+                  <div class="financial-records-tabs" id="financial-doc-tabs" role="group" aria-label="Document categories">
+                    <button class="btn btn-light" type="button" data-record-filter="all" aria-pressed="true">All Documents</button>
+                    <button class="btn btn-light" type="button" data-record-filter="financial" aria-pressed="false">Financial</button>
+                    <button class="btn btn-light" type="button" data-record-filter="tax" aria-pressed="false">Tax &amp; Audit</button>
+                    <button class="btn btn-light" type="button" data-record-filter="annual" aria-pressed="false">Annual Reports</button>
+                  </div>
+                  <button class="btn btn-primary" id="financial-doc-new" type="button" aria-haspopup="dialog" hidden>Upload Financial Document</button>
+                </div>
+                <p id="financial-doc-message" role="status"></p>
+                <div id="financial-doc-list"></div>
+                <p class="financial-records-footer">Confidential Records &middot; Sarvahit Charitable Trust</p>
+              </div>
+            </div>
           </div>
-          <div class="message" id="team-admin-message" role="status"></div>
+        </section>
+
+<section class="panel trustee-report legal-ui" id="legal-admin"><div class="expense-report-heading"><h2>Legal &amp; Statutory Compliance Management</h2></div><p class="dashboard-panel-note">Manage registrations, permissions, publication and renewals.</p><p id="legal-status" role="status"></p><div id="legal-save-success" role="status"></div><div class="stats" id="stats"></div><div class="dashboard-panel-content" id="legal-records-content" hidden><div class="panel"><div class="row"><h2>Legal Records <span id="count"></span></h2><button class="primary" data-legal-admin hidden onclick="legalEdit()">+ Add Document</button></div><div class="toolbar"><input id="search" placeholder="Search documents"><select id="category" style="width:auto"></select><button class="btn btn-primary" type="button" onclick="loadLegalRecords()" data-portal-action="refresh">Refresh</button><button class="btn btn-primary" type="button" data-legal-admin hidden onclick="legalExport(this)" data-portal-action="download excel">Download Excel</button></div><div class="scroll"><table><thead><tr><th>Sr.</th><th>Document</th><th>Category</th><th>Access</th><th>Status</th><th>Valid until</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div></div><details><summary>Compliance Renewal Tracker</summary><div class="panel" id="renewRows"></div></details></div><dialog class="entry-dialog" id="legal-editor" aria-labelledby="formTitle"><div class="financial-document-header"><div><h2 id="formTitle">Add New Legal Document</h2><p>Sarvahit Charitable Trust · Admin Panel</p></div><button class="entry-dialog-close" id="legal-editor-close" type="button" aria-label="Close form">&times;</button></div><form id="docForm" class="panel"><div class="formgrid"><div class="legal-catalog-field"><div class="legal-catalog-label"><label for="formCategory">Document Category *</label><button class="btn btn-danger" id="delete-legal-category" type="button" aria-label="Delete custom document category" hidden data-portal-action="delete">Delete</button></div><select name="category" required id="formCategory"></select></div><div class="legal-catalog-field"><div class="legal-catalog-label"><label for="legal-document-name">Document Name *</label><button class="btn btn-danger" id="delete-legal-name" type="button" aria-label="Delete custom document name" hidden data-portal-action="delete">Delete</button></div><select name="name" id="legal-document-name" required disabled></select></div><label>Registration / Certificate Number<input name="number"></label><label>Issuing Authority *<input name="authority" maxlength="160" required></label><label>Issue Date *<input type="date" name="issue" required></label><label>Validity Type<select name="validity"><option>Permanent</option><option>Fixed Validity</option><option>Not Applicable</option></select></label><label id="expiryField" hidden>Valid Until *<input type="date" name="expiry"></label><label id="legal-renewal-reminder" hidden>Renewal Reminder<select name="reminder"><option>30 days</option><option>60 days</option><option>90 days</option><option>7 days</option></select></label></div><label style="margin-top:16px">Description<textarea name="description" rows="2"></textarea></label><fieldset><legend>Upload Legal Document</legend><input type="file" name="file" accept=".pdf,.jpg,.jpeg,.png" aria-label="Choose legal document" aria-describedby="legal-file-note"><small id="legal-file-note">PDF, JPG or PNG, up to 10 MB.</small></fieldset><fieldset><legend>Document Access Permission</legend><label>Access<select name="access"><option>Private</option><option>Restricted</option><option>Public</option></select></label></fieldset><fieldset id="displaySettings"><legend>Website Display Settings</legend><div class="checks"><label><input type="checkbox" name="home">Show on Home Page</label><label><input type="checkbox" name="listing">Show on Legal Documents Page</label><label><input type="checkbox" name="preview">Allow Public Preview</label><label><input type="checkbox" name="download">Allow Public Download</label><label><input type="checkbox" name="showNumber">Show Registration Number</label></div><label>Display Order<input type="number" name="order" min="1" value="1"></label></fieldset><div class="legal-form-footer"><p id="legal-form-status" role="status"></p><div class="financial-document-form-actions legal-form-actions"><button class="btn btn-light form-clear" type="reset">Clear</button><button class="btn btn-light form-save-draft" type="submit" value="Draft">Save Draft</button><button class="btn btn-primary" type="submit" value="Published">Upload &amp; Publish</button></div></div></form></dialog>
+<dialog id="legal-catalog-editor" class="entry-dialog legal-ui" aria-labelledby="legal-catalog-title">
+  <form id="legal-catalog-form">
+    <div class="legal-catalog-header"><h2 id="legal-catalog-title"></h2><button class="entry-dialog-close" id="legal-catalog-close" type="button" aria-label="Close">&times;</button></div>
+    <label>Name *<input name="label" maxlength="140" required autofocus></label>
+    <label id="legal-catalog-access">Default Access *<select name="access"><option>Private</option><option>Restricted</option><option>Public</option></select></label>
+    <p id="legal-catalog-status" role="alert"></p>
+    <div class="legal-catalog-actions"><button class="btn btn-primary" type="submit">Add</button></div>
+  </form>
+</dialog></section>
+
+        <section id="homepage-content-panel" class="panel admin-only">
+          <div class="expense-report-heading"><h2>Impact Data and Notice Format</h2></div>
+          <div class="panel-dashboard-summary legal-ui"><div class="stats" id="impact-dashboard-summary" aria-live="polite"></div></div>
+          <div class="grid-2 dashboard-panel-content">
+          <section class="panel">
+            <form id="stats-form">
+              <div class="form-grid">
+                <label>
+                  Food packets distributed
+                  <input name="foodPackets" type="number" min="0" required />
+                </label>
+                <label>
+                  Students supported
+                  <input name="studentsSupported" type="number" min="0" required />
+                </label>
+                <label>
+                  Medical help cases
+                  <input name="medicalCases" type="number" min="0" required />
+                </label>
+                <label>
+                  Awareness drives
+                  <input name="awarenessDrives" type="number" min="0" required />
+                </label>
+                <label>
+                  Tree plantations
+                  <input name="treePlantations" type="number" min="0" required />
+                </label>
+                <label>
+                  Community welfare
+                  <input name="communityWelfare" type="number" min="0" required />
+                </label>
+                <div class="full dashboard-panel-actions">
+                  <button class="btn btn-primary" type="submit">Update Data</button>
+                </div>
+              </div>
+            </form>
+            <div class="message" id="stats-message">Impact data updated.</div>
+          </section>
+
+          <section class="panel">
+            <form id="notice-form">
+              <div class="form-grid">
+                <label>
+                  Notice Type
+                  <select name="title">
+                    <option>Notice</option>
+                    <option>Important</option>
+                    <option>Event</option>
+                    <option>Donation Drive</option>
+                    <option>Volunteer Call</option>
+                  </select>
+                </label>
+                <label>
+                  Short Heading
+                  <input name="customTitle" placeholder="Optional custom label" />
+                </label>
+                <label class="full">
+                  Notice Message
+                  <textarea name="message" required></textarea>
+                </label>
+                <div class="full dashboard-panel-actions">
+                  <button class="btn btn-primary" type="submit">Update Notice</button>
+                </div>
+              </div>
+            </form>
+            <div class="notice-preview">
+              <span id="notice-preview-title">Notice</span>
+              <p id="notice-preview-message">New food distribution and education support activities will be announced here.</p>
+            </div>
+            <div class="message" id="notice-message">Notice updated.</div>
+          </section>
+          </div>
         </section>
 
         <section class="panel admin-only" id="media-social-panel" aria-labelledby="media-social-title">
@@ -3204,61 +3192,12 @@ for (const tab of Object.keys(tabs)) {
           </template>
         </section>
 
-        <section class="panel admin-only">
-          <div class="expense-report-heading"><h2 id="reviews-panel-title">Trusted Person Reviews</h2></div>
-          <div class="dashboard-section-intro"><p>Only names are listed here. Click a name to read the visitor’s review. Delete any unsuitable review.</p><div class="dashboard-panel-actions"><button class="btn btn-primary" type="button" id="refresh-reviews" data-portal-action="refresh">Refresh</button></div></div>
-          <div class="panel-dashboard-summary legal-ui"><div class="stats" id="reviews-rating-summary" aria-live="polite"></div></div>
-          <div class="volunteer-list" id="review-list"></div>
-        </section>
-
-
-        <section class="panel trustee-report" id="material-management-panel">
-          <h2>Inventory &amp; Material Donation Management</h2>
-          <div class="panel-dashboard-summary legal-ui"><div class="stats" id="material-summary" aria-live="polite"></div></div>
-          <div class="dashboard-panel-content" id="material-management-content">
-            <div class="dashboard-panel-actions">
-              <button class="btn btn-primary marked-compact-action" type="button" id="material-receive">Receive Material</button>
-              <button class="btn btn-primary marked-compact-action" type="button" id="material-distribute">Distribute Material</button>
-              <button class="btn btn-primary marked-compact-action" type="button" id="material-export" data-portal-action="download excel">Download Excel</button>
-            </div>
-            <div class="material-year-filter"><select id="material-year" aria-label="Filter inventory by year"><option value="">All Years</option></select></div>
-            <p id="material-status" role="status"></p>
-            <div class="table-wrap"><table class="donation-table">
-              <thead><tr><th>Material</th><th>Unit</th><th>Received</th><th>Distributed</th><th>Balance</th></tr></thead>
-              <tbody id="material-stock"></tbody>
-            </table></div>
-            <h3>Transaction History</h3>
-            <div class="table-wrap"><table class="donation-table">
-              <thead><tr><th>Date</th><th>Material</th><th>Type</th><th>Quantity</th><th>Donor / Beneficiary</th><th>Submitted By</th></tr></thead>
-              <tbody id="material-history"></tbody>
-            </table></div>
-            <dialog class="entry-dialog finance-dialog" id="material-editor" aria-labelledby="material-editor-title">
-              <div class="financial-document-header"><h2 id="material-editor-title">Receive Material</h2>
-                <form method="dialog"><button class="entry-dialog-close" aria-label="Close">&times;</button></form>
-              </div>
-              <form class="finance-dialog-body" id="material-form">
-                <div class="form-grid">
-                  <label>Material<select name="material" required></select></label>
-                  <label><span>Quantity <span id="material-unit"></span></span><input name="quantity" type="number" required></label>
-                  <label id="material-custom-field" class="full" hidden>New Material<input name="custom_material" maxlength="80" disabled></label>
-                  <label><span id="material-party-label">Donor</span><input name="party" required maxlength="160"></label>
-                  <label>Date<input name="date" type="date" required></label>
-                </div>
-                <div class="financial-document-form-actions stacked-module-actions">
-                  <button class="btn btn-light" type="button" data-close-module-dialog>Cancel</button>
-                  <button class="btn btn-primary" type="submit">Save Record</button>
-                </div>
-              </form>
-            </dialog>
-          </div>
-        </section>
-
         <section class="panel admin-only" id="festival-email-panel">
           <h2>Festival &amp; Special Day Email Management</h2>
           <div class="panel-dashboard-summary legal-ui"><div class="stats" id="festival-summary" aria-live="polite"></div></div>
           <div class="dashboard-panel-content" id="festival-email-content">
-            <div class="dashboard-panel-actions"><button class="btn btn-primary marked-compact-action" id="festival-new" type="button">Add Email Schedule</button>
-              <button class="btn btn-primary marked-compact-action" type="button" id="festival-export" data-portal-action="download excel">Download Excel</button></div>
+            <div class="dashboard-panel-actions"><button class="btn btn-primary" id="festival-new" type="button">Add Email Schedule</button>
+              <button class="btn btn-primary" type="button" id="festival-export" data-portal-action="download excel">Download Excel</button></div>
             <p id="festival-status" role="status"></p>
             <h3>Saved Schedules</h3>
             <div class="table-wrap"><table class="donation-table">
@@ -3345,6 +3284,19 @@ for (const tab of Object.keys(tabs)) {
           </div>
         </section>
 
+        <section class="panel admin-only" id="team-admin-panel">
+          <div class="expense-report-heading"><h2>Our Leadership &amp; Team</h2></div>
+          <div class="dashboard-section-intro"><p>Manage the Founder &amp; President and ten core team profiles. Saving a new photo replaces the previous Drive photo. Delete moves the photo to Drive trash and removes it from the website.</p><div class="dashboard-panel-actions"><button class="btn btn-primary" type="button" id="open-trustee-access" aria-haspopup="dialog">Login Access</button><button class="btn btn-primary" type="button" id="refresh-team-members" data-portal-action="refresh">Refresh</button></div></div>
+          <div class="panel-dashboard-summary legal-ui"><div class="stats" id="team-dashboard-summary" aria-live="polite"></div></div>
+          <div class="table-wrap">
+            <table class="donation-table team-admin-table">
+              <thead><tr><th>Sr.No</th><th>Designation</th><th>Photo</th><th>Name</th><th>Contact</th><th>Email ID</th><th>PAN</th><th>Address</th><th>Contribution</th><th>Actions</th></tr></thead>
+              <tbody id="team-admin-list"><tr><td colspan="10">Login to load team profiles.</td></tr></tbody>
+            </table>
+          </div>
+          <div class="message" id="team-admin-message" role="status"></div>
+        </section>
+
         <section class="panel admin-only" id="database-monitoring-panel">
           <div class="expense-report-heading"><h2>Database Health &amp; Monitoring</h2></div>
           <div class="panel-dashboard-summary legal-ui">
@@ -3366,6 +3318,81 @@ for (const tab of Object.keys(tabs)) {
             <p id="database-monitoring-status" role="status" aria-live="polite"></p>
           </div>
         </section>
+
+        <dialog class="entry-dialog finance-dialog" id="finance-entry-dialog" aria-labelledby="finance-dialog-title">
+          <div class="financial-document-header"><div><h2 id="finance-dialog-title">Trust Financial Ledger</h2><p>Trustees can submit expenses for approval. Only approved expenses appear in public totals.</p></div><button class="entry-dialog-close" type="button" id="finance-dialog-close" aria-label="Close form">&times;</button></div>
+          <div class="finance-dialog-body"><form id="finance-entry-form"><input type="hidden" name="id" /><div class="form-grid">
+            <label>Date<input name="entry_date" type="date" required /></label>
+            <label>Amount (INR)<input name="amount" type="text" inputmode="numeric" pattern="[0-9]+" data-integer-amount required /></label>
+            <label>Donation Purpose<select name="category" required><option value="">Select purpose</option><option>Food Distribution</option><option>Education Support</option><option>Medical Help</option><option>Community Welfare</option><option>Tree Plantations</option><option>General Donation</option></select></label>
+            <label>Payment type<select name="payment_method"><option value="cash">Cash</option><option value="upi">UPI / Google Pay / PhonePe</option><option value="bank_transfer">Bank transfer / RTGS / NEFT</option><option value="cheque">Cheque</option><option value="other">Other</option></select></label>
+            <label class="full" id="finance-reference-row">Bank reference / transaction ID<input name="bank_reference" maxlength="160" placeholder="Cheque number, UPI transaction ID, or bank reference" /></label>
+            <label class="full">Receipt / bill file (private, up to 8 MB)<input name="attachment" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" /></label>
+            <label class="full">Public note<input name="public_note" maxlength="240" placeholder="Optional; visible only after publication" /></label>
+            <div class="full"><button class="btn btn-primary" type="submit">Save as Draft</button> <button class="btn btn-light form-clear" type="button" id="finance-cancel-edit">Clear</button></div>
+          </div></form><div class="message" id="finance-admin-message" role="status"></div></div>
+        </dialog>
+
+
+
+
+
+
+        <div id="financial-doc-success" role="status"></div>
+        <dialog class="entry-dialog" id="financial-doc-dialog" aria-labelledby="financial-doc-title">
+          <div class="financial-document-header">
+            <div><h2 id="financial-doc-title">Upload Financial Document</h2><p>Sarvahit Charitable Trust · Admin Panel</p></div>
+            <button class="entry-dialog-close" id="financial-doc-close" type="button" aria-label="Close form">&times;</button>
+          </div>
+          <div id="financial-doc-wait" hidden role="status"><div class="doc-wait-card"><span class="doc-wait-spinner" aria-hidden="true"></span><span id="financial-doc-wait-label"></span></div></div>
+          <form id="financial-doc-form">
+            <label>Financial Year *<select name="fiscal_year" required></select></label>
+            <label>Assessment Year<input id="financial-doc-ay" type="text" readonly /></label>
+            <label>Document Category *<select name="category" required></select></label>
+            <label>Document Name *<input name="title" maxlength="160" placeholder="e.g. Balance Sheet FY 2026-27" required /></label>
+            <label>Document Date<input name="document_date" type="date" /></label>
+            <label>Prepared By<input name="prepared_by" maxlength="120" placeholder="Accountant / Auditor / CA Name" /></label>
+            <label>Document Reference Number<input name="reference_number" maxlength="100" placeholder="Acknowledgement / Reference No." /></label>
+            <label>Description / Remarks<textarea name="remarks" maxlength="2000" rows="3" placeholder="Enter additional document details"></textarea></label>
+            <div>
+              <label for="financial-doc-file">Upload Document</label>
+              <div id="financial-doc-drop">
+                <strong>Drag &amp; Drop a File Here</strong>
+                <p>PDF, XLSX, DOCX, JPG or PNG · Up to 25 MB</p>
+                <input id="financial-doc-file" name="document" type="file" accept=".pdf,.xlsx,.docx,.jpg,.jpeg,.png" />
+                <p id="financial-doc-filename" role="status"></p>
+              </div>
+            </div>
+            <fieldset>
+              <legend>Document Access Permission</legend>
+              <label class="financial-access-choice"><input type="radio" name="access_level" value="admin" checked /><span>Admin Only</span></label>
+              <label class="financial-access-choice"><input type="radio" name="access_level" value="all" /><span>Admin &amp; All Trustees</span></label>
+              <label class="financial-access-choice"><input type="radio" name="access_level" value="selected" /><span>Admin &amp; Selected Trustees</span></label>
+              <label id="financial-doc-trustee-picker" hidden>Selected Trustees
+                <select name="trustee_ids" multiple size="5"></select>
+              </label>
+            </fieldset>
+            <label>Document Status *<select name="status">
+              <option>Draft</option><option>Finalized</option><option>Audited</option><option>Filed</option>
+            </select></label>
+            <p id="financial-doc-form-message" role="status"></p>
+            <div class="financial-document-form-actions">
+              <button class="btn btn-light" name="save_action" value="draft" type="submit">Save Draft</button>
+              <button class="btn btn-primary" name="save_action" value="publish" type="submit">Upload &amp; Publish</button>
+            </div>
+          </form>
+        </dialog>
+
+
+
+
+
+
+
+
+
+
+
       </section>
     </div>
 
