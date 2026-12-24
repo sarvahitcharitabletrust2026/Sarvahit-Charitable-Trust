@@ -559,6 +559,15 @@
     .media-destinations { margin-top: 12px; }
     .media-studio-frame { display: block; width: 100%; min-height: 460px; border: 1px solid var(--line); border-radius: 8px; margin-top: 16px; background: #f0f6f2; }
     #dashboard > .grid-2 { align-items: start; }
+    #dashboard :is(.dashboard-panel-actions,.admin-form-actions,.financial-document-form-actions,.campaign-editor-actions,.toolbar,.actions):has(> button) {
+      justify-content: flex-end;
+      justify-items: end;
+    }
+    #legal-records-content > .panel > .row > button {
+      margin-inline-start: auto;
+      justify-self: end;
+      align-self: flex-end;
+    }
     .dashboard-panel-actions { display: flex; justify-content: flex-end; align-items: center; gap: 8px; flex-wrap: wrap; }
     #media-social-panel .media-destinations .btn-light { background: #daeae1; border-color: #779786; }
     #media-social-panel .media-destinations .btn-light:is(:hover, :focus-visible) { background: #c7e1d3; border-color: var(--green); }
@@ -686,7 +695,17 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
   #material-editor .form-grid label { min-width:0; }
   #material-editor .form-grid :is(input,select) { box-sizing:border-box; height:44px; min-height:44px; }
   #material-unit { font-size:.875em; font-weight:600; color:#48665a; }
-  #material-management-content > .dashboard-panel-actions { gap:8px; flex-wrap:wrap; }
+  .material-year-filter { display:flex; align-items:center; gap:8px; margin-block:8px; }
+  .material-year-filter select { width:auto; }
+  @media (max-width:900px) {
+    #dashboard :is(.dashboard-panel-actions,.admin-form-actions,.financial-document-form-actions,.campaign-editor-actions,.toolbar,.actions):has(> button.btn) {
+      display:flex; flex-wrap:wrap; justify-content:flex-end; gap:4px;
+      max-inline-size:100%; min-inline-size:0; padding-block:2px;
+    }
+    #dashboard :is(.dashboard-panel-actions,.admin-form-actions,.financial-document-form-actions,.campaign-editor-actions,.toolbar,.actions) > button.btn {
+      flex:0 1 auto; min-inline-size:0; padding-inline:clamp(3px,1vw,8px); font-size:clamp(.62rem,2.45vw,.82rem); white-space:normal; overflow-wrap:anywhere;
+    }
+  }
   .stacked-module-actions { margin-block-start:16px; }
   .festival-recipients { display:flex; flex-wrap:nowrap; justify-content:space-between; gap:8px; overflow-x:auto; min-width:0; border:1px solid #a9c2b6; border-radius:8px; }
   #festival-form :is(.festival-recipients label,.festival-repeat) { display:flex; align-items:center; gap:7px; }
@@ -705,6 +724,20 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
   #festival-add-option { margin-block-start:8px; }
   #festival-preview-body { white-space:pre-wrap; }
   #festival-preview-banner { width:100%; border-radius:7px; }
+    body.admin-page :is(#dashboard, dialog) :is(button.btn, button.primary, form:not([method="dialog"]) button[type="submit"]):not(.dashboard-section-toggle,.entry-dialog-close,.password-toggle,.portal-refresh-icon,.touch-admin-menu,.portal-home-arrow,#open-notifications) {
+      box-sizing:border-box; flex:0 1 auto; width:auto; min-width:0; height:auto;
+      min-height:33.12px !important; padding:4.14px 9.2px !important; font-size:.8625rem !important; line-height:1.2;
+    }
+  @media (max-width:700px) {
+    body.admin-page :is(#dashboard, dialog) :is(.dashboard-panel-actions,.admin-form-actions,.financial-document-form-actions,.campaign-editor-actions,.toolbar,.actions,.finance-actions):has(> button:not(.dashboard-section-toggle)) {
+      display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:5px;
+    }
+
+    body.admin-page :is(#dashboard, dialog) form:not([method="dialog"]) > button[type="submit"] {
+      display:block; margin-inline-start:auto;
+    }
+    body.admin-page #festival-form .festival-actions { display:flex; }
+  }
   #campaign-admin-form > .financial-document-form-actions { margin-block-start: 14px; }
   .campaign-editor-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:12px; }
   #campaign-admin-list .campaign-action-edit { background:#e0edf9; color:#18486d; border-color:#b7d0e7; }
@@ -1064,11 +1097,6 @@ body .admin-status-cell[data-status-tone]{color:var(--status-ink)!important;font
 <style>#event-admin-new[hidden], #dashboard:not([data-role="admin"]) #event-admin-new { display:none !important; }</style>
 <style>#dashboard:not([data-role="admin"]) #database-monitoring-panel { display:none !important; }</style>
 <style>
-  #database-monitoring-panel :is(#database-check, #database-backup) {
-    min-height:36.8px !important;
-    padding:4.6px 9.2px !important;
-    font-size:clamp(.8625rem, 1.265vw, 1.012rem);
-  }
   #database-monitoring-panel .donation-table :is(th,td):not(:last-child) {
     border-inline-end:1px solid #c8d9d0;
   }
@@ -1219,7 +1247,7 @@ body .admin-status-cell[data-status-tone]{color:var(--status-ink)!important;font
                   Community welfare
                   <input name="communityWelfare" type="number" min="0" required />
                 </label>
-                <div class="full">
+                <div class="full dashboard-panel-actions">
                   <button class="btn btn-primary" type="submit">Update Data</button>
                 </div>
               </div>
@@ -1248,7 +1276,7 @@ body .admin-status-cell[data-status-tone]{color:var(--status-ink)!important;font
                   Notice Message
                   <textarea name="message" required></textarea>
                 </label>
-                <div class="full">
+                <div class="full dashboard-panel-actions">
                   <button class="btn btn-primary" type="submit">Update Notice</button>
                 </div>
               </div>
@@ -3190,6 +3218,7 @@ for (const tab of Object.keys(tabs)) {
               <button class="btn btn-primary" type="button" id="material-distribute">Distribute Material</button>
               <button class="btn btn-primary" type="button" id="material-export" data-portal-action="download excel">Download Excel</button>
             </div>
+            <div class="material-year-filter"><select id="material-year" aria-label="Filter inventory by year"><option value="">All Years</option></select></div>
             <p id="material-status" role="status"></p>
             <div class="table-wrap"><table class="donation-table">
               <thead><tr><th>Material</th><th>Unit</th><th>Received</th><th>Distributed</th><th>Balance</th></tr></thead>
@@ -3206,8 +3235,9 @@ for (const tab of Object.keys(tabs)) {
               </div>
               <form class="finance-dialog-body" id="material-form">
                 <div class="form-grid">
-                  <label>Material<select name="material"><option>Blankets</option><option>Ration Kits</option><option>School Kits</option><option>Rice</option></select></label>
+                  <label>Material<select name="material" required></select></label>
                   <label><span>Quantity <span id="material-unit"></span></span><input name="quantity" type="number" required></label>
+                  <label id="material-custom-field" class="full" hidden>New Material<input name="custom_material" maxlength="80" disabled></label>
                   <label><span id="material-party-label">Donor</span><input name="party" required maxlength="160"></label>
                   <label>Date<input name="date" type="date" required></label>
                 </div>
@@ -3243,12 +3273,12 @@ for (const tab of Object.keys(tabs)) {
                       <option value="">Select a festival or special day</option>
                       <option>New Year</option><option>Makar Sankranti</option><option>Republic Day</option>
                       <option>Maha Shivaratri</option><option>Holi</option><option>Gudi Padwa</option>
-                      <option>Eid al-Fitr</option><option>Ram Navami</option><option>Ambedkar Jayanti</option>
-                      <option>Maharashtra Day</option><option>Buddha Purnima</option><option>Eid al-Adha</option>
-                      <option>Independence Day</option><option>Raksha Bandhan</option><option>Janmashtami</option>
+                      
+                      
+                      <option>Independence Day</option>
                       <option>Ganesh Chaturthi</option><option>Gandhi Jayanti</option><option>Dussehra</option>
-                      <option>Diwali</option><option>Children’s Day</option><option>Guru Nanak Jayanti</option>
-                      <option>Christmas</option><option value="__new__">Add New Festival or Special Day</option>
+                      <option>Diwali</option><option>Children’s Day</option>
+                      <option>Christmas</option><option>Trust Foundation Day</option><option>World NGO Day</option><option value="__new__">Add New Festival or Special Day</option>
                     </select>
                   </label>
                   <label>Scheduled Date and Time (IST)<input name="send_at" type="datetime-local" required></label>
@@ -3752,7 +3782,7 @@ for (const tab of Object.keys(tabs)) {
     const PAYMENT_BUCKET = "payment-screenshots";
     const FINANCE_BUCKET = "trust-finance-private";
     const FINANCE_TABLE = "trust_financial_entries";
-    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbzYyQ5tFuuApKF50JBTYKUdTPBNIaylBpuOPDAlm6UT7OIBtnw5DC_-NrhWVFpFi4KM/exec";
+    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbymxfCUszYX2DtPhv6TflWrCP8COpZwEox3s_BQu3A4XwowtluCSenPmDfDdh6JADNs/exec";
     let adminAccessToken = sessionStorage.getItem("trustAdminAccessToken") || "";
     let portalRole = "";
     let portalIdentity = null;
@@ -7738,7 +7768,8 @@ for (const tab of Object.keys(tabs)) {
       runAdminAction(event.currentTarget, () => saveDatabaseBackup(), "Backup saved in Google Drive.");
     });
 
-    const materials = new Map([["Blankets","pieces"], ["Ration Kits","kits"], ["School Kits","kits"], ["Rice","kg"]]);
+    const materials = new Map([["Blankets","pieces"], ["Ration Kits","kits"], ["School Kits","kits"], ["Rice","kg"], ["Tree","pieces"], ["Bag","pieces"]]);
+    let inventoryStock = [];
     const materialForm = document.getElementById("material-form");
     const materialEditor = document.getElementById("material-editor");
     const festivalForm = document.getElementById("festival-form");
@@ -7774,6 +7805,12 @@ for (const tab of Object.keys(tabs)) {
       return [row.transaction_date, row.material, row.direction, row.quantity, row.party, row.submitted_by];
     }
 
+    const materialYear = document.getElementById("material-year");
+    function materialYearQuery(year) {
+      return year ? "&transaction_date=gte." + year + "-01-01&transaction_date=lt." + (Number(year)+1) + "-01-01" : "";
+    }
+    materialYear.addEventListener("change", loadMaterialManagement);
+
     async function loadMaterialManagement() {
       const token = adminAccessToken;
       if (!token || !portalRole) return;
@@ -7781,17 +7818,25 @@ for (const tab of Object.keys(tabs)) {
       const status = document.getElementById("material-status");
       status.textContent = "Loading inventory…";
       try {
-        const [totals, history] = await Promise.all([
-          moduleRpc("trust_material_stock"),
-          supabaseRequest("trust_material_transactions?order=transaction_date.desc,created_at.desc,id.asc&limit=100")
+        const year = materialYear.value;
+        const [totals, history, years, allStock] = await Promise.all([
+          year ? moduleRpc("trust_material_stock_year", {p_year:Number(year)}) : moduleRpc("trust_material_stock"),
+          supabaseRequest("trust_material_transactions?order=transaction_date.desc,created_at.desc,id.asc&limit=100" + materialYearQuery(year)),
+          moduleRpc("trust_material_years"),
+          year ? moduleRpc("trust_material_stock") : null
         ]);
         if (token !== adminAccessToken || version !== materialLoadVersion) return;
-        const stock = [...materials].map(([name, unit]) => {
+        const catalog = new Map(materials);
+        for (const row of totals) if (!catalog.has(row.material)) catalog.set(row.material,"pieces");
+        const stock = [...catalog].map(([name, unit]) => {
           const totalsForMaterial = totals.find(item => item.material === name);
           const received = Number(totalsForMaterial?.received ?? 0);
           const distributed = Number(totalsForMaterial?.distributed ?? 0);
           return [name, unit, received, distributed, Number((received - distributed).toFixed(2))];
         });
+        inventoryStock = allStock ? allStock.map(row => [row.material]) : stock;
+        materialYear.replaceChildren(new Option("All Years",""), ...years.map(item => new Option(String(item.year),String(item.year))));
+        materialYear.value = year;
         renderPanelSummary("material-summary", stock.map(([name, unit, , , balance]) => [name + " Balance", balance + " " + unit]));
         renderManagementRows("material-stock", stock, 5, "No materials.");
         renderManagementRows("material-history", history.map(materialHistoryCells), 6, "No transactions yet.");
@@ -7804,16 +7849,35 @@ for (const tab of Object.keys(tabs)) {
     }
 
     function syncMaterialQuantity() {
-      const rice = materialForm.elements.material.value === "Rice";
+      const selection = materialForm.elements.material.value;
+      const custom = materialForm.elements.custom_material;
+      custom.disabled = custom.closest("label").hidden = selection !== "__new__";
+      custom.required = !custom.disabled;
+      const rice = selection === "Rice";
+      const stock = inventoryStock.find(row => row[0] === selection);
+      if (materialDirection === "Distributed" && stock) materialForm.elements.quantity.max = stock[4];
+      else materialForm.elements.quantity.removeAttribute("max");
       materialForm.elements.quantity.step = rice ? "0.01" : "1";
       materialForm.elements.quantity.min = rice ? "0.01" : "1";
       document.getElementById("material-unit").textContent = rice ? "(kg)" : "(whole units)";
     }
 
-    function openMaterialEditor(direction) {
+    async function openMaterialEditor(direction) {
       if (!adminAccessToken || !portalRole) return;
+      const token = adminAccessToken;
+      if (direction === "Distributed") {
+        const stock = await moduleRpc("trust_material_stock").catch(() => null);
+        if (token !== adminAccessToken || materialEditor.open) return;
+        if (!stock) { showAdminError("Unable to check available stock."); return; }
+        inventoryStock = stock.map(row => [row.material, materials.get(row.material) || "pieces", Number(row.received), Number(row.distributed), Number((Number(row.received) - Number(row.distributed)).toFixed(2))]);
+        if (!inventoryStock.some(row => row[4] > 0)) { showAdminError("No material is available to distribute."); return; }
+      }
       materialDirection = direction;
       materialForm.reset();
+      const names = direction === "Distributed" ? inventoryStock.filter(row => row[4] > 0).map(row => row[0])
+        : [...new Set([...materials.keys(), ...inventoryStock.map(row => row[0])])];
+      materialForm.elements.material.replaceChildren(...names.map(name => new Option(name,name)));
+      if (direction === "Received") materialForm.elements.material.add(new Option("Add New Material","__new__"));
       materialForm.elements.date.value = new Intl.DateTimeFormat("sv-SE", {timeZone:"Asia/Kolkata"}).format(new Date());
       document.getElementById("material-editor-title").textContent = direction === "Received" ? "Receive Material" : "Distribute Material";
       document.getElementById("material-party-label").textContent = direction === "Received" ? "Donor" : "Beneficiary";
@@ -7830,7 +7894,7 @@ for (const tab of Object.keys(tabs)) {
       const data = new FormData(materialForm);
       runAdminAction(event.submitter, async () => {
         await moduleRpc("trust_record_material", {
-          p_material:data.get("material"), p_quantity:Number(data.get("quantity")),
+          p_material:data.get("material") === "__new__" ? data.get("custom_material").trim() : data.get("material"), p_quantity:Number(data.get("quantity")),
           p_party:data.get("party").trim(), p_date:data.get("date"), p_direction:materialDirection
         });
         materialEditor.close();
@@ -7841,8 +7905,9 @@ for (const tab of Object.keys(tabs)) {
     document.getElementById("material-export").addEventListener("click", event => {
       runAdminAction(event.currentTarget, async () => {
         const records = [];
+        const year = materialYear.value;
         for (let offset = 0; ; ) {
-          const page = await supabaseRequest("trust_material_transactions?order=transaction_date.desc,created_at.desc,id.asc&limit=500&offset=" + offset);
+          const page = await supabaseRequest("trust_material_transactions?order=transaction_date.desc,created_at.desc,id.asc&limit=500&offset=" + offset + materialYearQuery(year));
           if (!page.length) break;
           records.push(...page.map(materialHistoryCells));
           offset += page.length;
@@ -7852,9 +7917,15 @@ for (const tab of Object.keys(tabs)) {
           Date:date, Material:material, Type:type, Quantity:Number(quantity),
           "Donor / Beneficiary":party, "Submitted By":submitter
         }));
-        writeStyledReport(rows, "Inventory", "Sarvahit-Material-Transactions.xlsx");
+        writeStyledReport(rows, "Inventory", "Sarvahit-Material-Transactions" + (year ? "-" + year : "") + ".xlsx");
       }, "Inventory Excel downloaded.");
     });
+
+    function festivalScheduleCutoff(now = new Date()) {
+      const today = new Intl.DateTimeFormat("sv-SE", {timeZone:"Asia/Kolkata"}).format(now);
+      const year = Number(today.slice(0,4)) - (today.endsWith("-01-01") ? 1 : 0);
+      return "&send_at=gte." + encodeURIComponent(year + "-01-01T00:00:00+05:30");
+    }
 
     document.getElementById("festival-export").addEventListener("click", event => {
       if (portalRole !== "admin") return;
@@ -7862,7 +7933,7 @@ for (const tab of Object.keys(tabs)) {
         const token = adminAccessToken;
         const rows = [];
         for (let offset = 0; ; ) {
-          const page = await supabaseRequest("trust_festival_schedules?select=festival,send_at,audiences,subject,repeat_yearly,state&order=send_at,id&limit=500&offset=" + offset);
+          const page = await supabaseRequest("trust_festival_schedules?select=festival,send_at,audiences,subject,repeat_yearly,state&order=send_at,id&limit=500&offset=" + offset + festivalScheduleCutoff());
           if (token !== adminAccessToken) return false;
           if (!page.length) break;
           for (const schedule of page) {
@@ -7882,6 +7953,20 @@ for (const tab of Object.keys(tabs)) {
       }, "Festival schedule Excel downloaded.");
     });
 
+    function upcomingCalendarFestivals(dates, now = new Date()) {
+      const today = new Intl.DateTimeFormat("sv-SE", {timeZone:"Asia/Kolkata"}).format(now);
+      const year = Number(today.slice(0,4));
+      const end = new Date(Date.parse(today + "T00:00:00Z") + 2 * 86400000).toISOString().slice(0,10);
+      const annual = [["New Year","01-01"],["Republic Day","01-26"],["World NGO Day","02-27"],
+        ["Independence Day","08-15"],["Gandhi Jayanti","10-02"],["Children’s Day","11-14"],["Christmas","12-25"]];
+      const fixed = [year,year+1].flatMap(y => annual.map(([name,date]) => ({name,festival_date:y + "-" + date})));
+      const overrides = new Set(dates.map(row => row.name.toLowerCase() + ":" + row.festival_date.slice(0,4)));
+      return [...fixed.filter(row => !overrides.has(row.name.toLowerCase() + ":" + row.festival_date.slice(0,4))),...dates]
+        .filter(row => row.festival_date >= today && row.festival_date <= end)
+        .sort((a,b) => a.festival_date.localeCompare(b.festival_date) || a.name.localeCompare(b.name));
+    }
+
+
     async function loadFestivalManagement() {
       const token = adminAccessToken;
       if (!token || portalRole !== "admin") return;
@@ -7889,23 +7974,29 @@ for (const tab of Object.keys(tabs)) {
       const status = document.getElementById("festival-status");
       status.textContent = "Loading email schedules…";
       try {
-        const [schedules, sent] = await Promise.all([
-          supabaseRequest("trust_festival_schedules?select=festival,send_at,audiences,subject,repeat_yearly,state&order=send_at,id"),
-          moduleRpc("trust_festival_sent_this_year")
+        const [schedules, sent, calendar, scheduler] = await Promise.all([
+          supabaseRequest("trust_festival_schedules?select=festival,send_at,audiences,subject,repeat_yearly,state&order=send_at,id" + festivalScheduleCutoff()),
+          moduleRpc("trust_festival_sent_this_year"),
+          supabaseRequest("trust_festival_calendar?select=name,festival_date").catch(() => []),
+          sendFinanceDriveUpload({type:"festival_scheduler_status",accessToken:token}).catch(() => null)
         ]);
         if (token !== adminAccessToken || version !== festivalLoadVersion) return;
         const scheduled = schedules.filter(row => row.state === "Scheduled");
-        const upcoming = scheduled.filter(row => new Date(row.send_at).getTime() >= Date.now());
+        const upcoming = upcomingCalendarFestivals(calendar);
+        const overdue = scheduled.filter(row => new Date(row.send_at).getTime() < Date.now()).length;
         renderPanelSummary("festival-summary", [
           ["Upcoming Events", upcoming.length],
-          ["Next Festival", upcoming[0]?.festival || "None scheduled"],
+          ["Next Festival", upcoming.map(row => row.name).join(", ") || "None in the next 2 days"],
           ["Emails Sent This Year", sent]
         ]);
         renderManagementRows("festival-history", [...scheduled,...schedules.filter(row => row.state !== "Scheduled")]
           .map(row => [row.festival, istDateTime.format(new Date(row.send_at)),
             row.audiences.map(value => value[0].toUpperCase() + value.slice(1)).join(", "),
-            row.subject, row.repeat_yearly ? "Yearly" : "Once", row.state]), 6, "No schedules yet.");
-        status.textContent = "";
+            row.subject, row.repeat_yearly ? "Yearly" : "Once",
+            row.state === "Scheduled" && new Date(row.send_at).getTime() < Date.now() ? "Overdue" : row.state]), 6, "No schedules yet.");
+        status.textContent = scheduler && !scheduler.installed ? "Email trigger is missing. Run installFestivalEmailTrigger in Apps Script."
+          : scheduler?.error ? scheduler.error
+          : overdue ? overdue + " overdue schedule(s). Check Apps Script executions and email quota." : "";
         return true;
       } catch {
         if (token === adminAccessToken && version === festivalLoadVersion) status.textContent = "Unable to load email schedules.";
@@ -7922,6 +8013,7 @@ for (const tab of Object.keys(tabs)) {
     }
 
     function appendFestivalChoice(name) {
+      if (["eid al-fitr","ram navami","ambedkar jayanti","maharashtra day","buddha purnima","eid al-adha","raksha bandhan","janmashtami","guru nanak jayanti"].includes(name.trim().toLowerCase())) return "";
       const existing = [...festivalChoice.options].find(option => option.value.toLowerCase() === name.toLowerCase());
       if (existing) return existing.value;
       festivalChoice.add(new Option(name,name), festivalChoice.options[festivalChoice.options.length-1]);
@@ -7934,7 +8026,7 @@ for (const tab of Object.keys(tabs)) {
     });
     document.getElementById("festival-add-option").addEventListener("click", event => {
       const name = customFestival.value.trim();
-      if (!name || name === "__new__") {
+      if (!name || name === "__new__" || ["eid al-fitr","ram navami","ambedkar jayanti","maharashtra day","buddha purnima","eid al-adha","raksha bandhan","janmashtami","guru nanak jayanti"].includes(name.toLowerCase())) {
         customFestival.setCustomValidity("Enter a festival or special day name.");
         customFestival.reportValidity();
         return;

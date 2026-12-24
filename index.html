@@ -323,7 +323,7 @@
       overflow: hidden;
       background:
         linear-gradient(90deg, rgba(10, 34, 29, 0.88), rgba(10, 34, 29, 0.62) 46%, rgba(10, 34, 29, 0.22)),
-        url("https://raw.githubusercontent.com/sarvahitcharitabletrust2026/Sarvahit-Charitable-Trust/main/assets/home%20background%20image.png") center/cover;
+        url("assets/home-hero.png") center/cover;
       color: #fff;
     }
 
@@ -2489,7 +2489,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
   @media (max-width: 860px) { #homepage-campaign-list.campaign-carousel { --campaign-slots: 2; } }
   @media (max-width: 560px) { #homepage-campaign-list.campaign-carousel { --campaign-slots: 1; } }
 </style>
-<link rel="stylesheet" href="responsive-portals.css">
+<link rel="stylesheet" href="responsive-portals.css?v=home-mobile-2">
 <style>
   .public-event-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:14px; }
   .public-event-card { background:#fff; border:1px solid #a9c2b6; border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
@@ -2776,8 +2776,8 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
         </div>
         <div class="public-event-cards-box">
           <div class="public-event-viewport"><div class="public-event-grid" id="public-event-list"></div></div>
+          <p id="public-event-status" role="status">Loading upcoming events…</p>
         </div>
-        <p id="public-event-status" role="status">Loading upcoming events…</p>
         <button type="button" class="btn btn-primary" id="public-event-all" aria-label="View all events" hidden>View</button>
       </div>
     </section>
@@ -3424,6 +3424,13 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     <div class="footer-inner">
       <span>© 2026 Sarvahit Charitable Trust. All rights reserved.</span>
       <span>Made for social work, donation and community support.</span>
+      <nav class="footer-socials" aria-label="Social media">
+        <a class="social-icon" href="https://x.com/SarvahitCTrust" target="_blank" rel="noopener noreferrer" aria-label="X" title="X"><span class="social-x-mark" aria-hidden="true">&#120143;</span></a>
+        <a class="social-icon" href="https://www.facebook.com/profile.php?id=61596207564292" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><img src="https://marketplace.canva.com/KrzKM/MAGzNqKrzKM/1/tl/canva-facebook-logo-MAGzNqKrzKM.png" alt="" /></a>
+        <a class="social-icon" href="https://www.instagram.com/sarvahitcharitabletrust2026/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><img src="assets/instagram-icon.jpg" alt="" /></a>
+        <a class="social-icon" href="https://www.linkedin.com/in/sarvahit-charitable-trust-06a594442/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><img src="assets/linkedin-icon.png" alt="" /></a>
+        <a class="social-icon" href="https://www.youtube.com/@SarvahitCharitableTrust" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><img src="https://marketplace.canva.com/KE6ns/MAElfQKE6ns/1/tl/canva-youtube-logo-MAElfQKE6ns.png" alt="" /></a>
+      </nav>
     </div>
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
@@ -3460,7 +3467,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     // Paste your deployed Google Apps Script Web App URL here.
     // The gallery will show one photo at a time for each work-wise folder.
     const GOOGLE_DRIVE_GALLERY_API_URL = "https://script.google.com/macros/s/AKfycby-g5wS4xmG9Y0zrGXkJIe-dKmI8QkXGGlHbNGp4Gav6QknLYVry0td3KvFm7VeGDGXGQ/exec";
-    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbzYyQ5tFuuApKF50JBTYKUdTPBNIaylBpuOPDAlm6UT7OIBtnw5DC_-NrhWVFpFi4KM/exec";
+    const GOOGLE_DRIVE_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbymxfCUszYX2DtPhv6TflWrCP8COpZwEox3s_BQu3A4XwowtluCSenPmDfDdh6JADNs/exec";
     const GOOGLE_DRIVE_TEAM_API_URL = GOOGLE_DRIVE_UPLOAD_URL;
     const volunteerCount = document.getElementById("volunteer-count");
     const noticeMessage = document.getElementById("notice-text");
