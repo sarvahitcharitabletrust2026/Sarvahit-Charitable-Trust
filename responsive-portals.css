@@ -216,7 +216,7 @@ body :is(.btn, form button[type="submit"]):not(.portal-notification-toggle,.port
     max-width: none;
     padding: clamp(23px, 5vw, 56px) clamp(14px, 4vw, 56px) 28px;
     background: linear-gradient(90deg, #09392cf2 0%, #0b3b2cbe 48%, #0b3b2c36 100%),
-      url("assets/home-hero.png") center 45% / cover;
+      var(--home-hero-image, url("assets/home-hero.png")) center 45% / cover;
   }
   #home .hero h1 { max-width: 15ch; margin-block: 5px 8px; font-size: clamp(1.7rem, 4.4vw, 2.9rem); line-height: 1.08; }
   #home .hero p { max-width: 45ch; font-size: clamp(.85rem, 2vw, 1.06rem); line-height: 1.45; }

@@ -323,7 +323,7 @@
       overflow: hidden;
       background:
         linear-gradient(90deg, rgba(10, 34, 29, 0.88), rgba(10, 34, 29, 0.62) 46%, rgba(10, 34, 29, 0.22)),
-        url("assets/home-hero.png") center/cover;
+        var(--home-hero-image, url("assets/home-hero.png")) center/cover;
       color: #fff;
     }
 
@@ -2489,7 +2489,7 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
   @media (max-width: 860px) { #homepage-campaign-list.campaign-carousel { --campaign-slots: 2; } }
   @media (max-width: 560px) { #homepage-campaign-list.campaign-carousel { --campaign-slots: 1; } }
 </style>
-<link rel="stylesheet" href="responsive-portals.css?v=home-mobile-2">
+<link rel="stylesheet" href="responsive-portals.css?v=hero-source-1">
 <style>
   .public-event-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:14px; }
   .public-event-card { background:#fff; border:1px solid #a9c2b6; border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
@@ -2704,6 +2704,32 @@ body input:is([type=checkbox],[type=radio]):disabled{opacity:.55;cursor:not-allo
     <a href="#volunteer-window" data-open-modal="volunteer-window"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4M8.9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm9-8a4 4 0 0 1 0 8"/></svg>Join</a>
     <a href="#contact"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l4-3 4 5-3 3c1 2 3 4 5 5l3-3 5 4-3 4C9 21 3 15 3 6z"/></svg>Contact</a>
   </nav>
+  <script>
+    (() => {
+      const sources = [
+        "https://raw.githubusercontent.com/sarvahitcharitabletrust2026/Sarvahit-Charitable-Trust/main/assets/home%20background%20image.png",
+        "https://drive.google.com/thumbnail?id=1RpPaivO-Ja7T-aGYLKUYOmjqnJrrG7Xo&sz=w1800"
+      ];
+      function loadHero(index) {
+        if (index >= sources.length) return;
+        const image = new Image();
+        const fallback = setTimeout(() => {
+          image.onload = image.onerror = null;
+          loadHero(index + 1);
+        }, 6000);
+        image.onload = () => {
+          clearTimeout(fallback);
+          document.documentElement.style.setProperty("--home-hero-image", 'url("' + sources[index] + '")');
+        };
+        image.onerror = () => {
+          clearTimeout(fallback);
+          loadHero(index + 1);
+        };
+        image.src = sources[index];
+      }
+      loadHero(0);
+    })();
+  </script>
   <main id="home">
     <section class="hero" aria-label="Sarvahit Charitable Trust introduction">
       <div class="hero-inner">
